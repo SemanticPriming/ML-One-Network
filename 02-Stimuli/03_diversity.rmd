@@ -362,10 +362,11 @@ language <- "uk"
 out_dir <- paste0(language, "/")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-# download the 2018 subtitles monolingual files
-# put it in a folder called open_subs
-# within the open_subs folder, have the folder be the language label
-path <- paste0("open_subs/", language)
+# OpenSubtitles2024 monolingual files are downloaded by 01_subs_count.rmd into
+# <shared data folder>/open_subs/<language>/ (RESEARCH_DATA_DIR, see paths.R;
+# a local ./open_subs/ if it isn't set)
+source("paths.R")
+path <- paste0(subs_root(), "/", language)
 
 # OpenSubtitles2024 ships as one monolithic file per language (see
 # 01_subs_count.rmd), but build_context_space() batches file-by-file and
