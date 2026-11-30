@@ -34,3 +34,8 @@ data_path <- function(...) {
   d <- research_data_dir()
   if (is.null(d)) file.path(...) else file.path(d, ...)
 }
+
+# Processed SPAML data (v1.0.2): spaml_output("item_data/ar_item_data.csv"),
+# spaml_output("priming_data/ar_prime_summary.csv"). Files are flat inside
+# item_data/, priming_data/, full_data/, participant_data/, trial_data/.
+spaml_output <- function(...) data_path("spaml", "data_processing", "output_data", ...)

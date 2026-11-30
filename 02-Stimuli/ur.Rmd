@@ -33,7 +33,7 @@ primeData <- primeData %>%
 
 # only need this line if you don't have the dataset yet 
 DF <- import_prime("ur_item_data.csv")
-DF <- import(data_path("item_data/ur/ur_item_data.csv")) %>%
+DF <- import(spaml_output("item_data/ur_item_data.csv")) %>%
   filter(class == "word") %>%
   select(word)
 ```
@@ -239,7 +239,7 @@ primeData <- primeData %>%
   filter(language == "fi") 
 
 nl_prime <- import_prime("fi_prime_summary.csv")
-nl_prime <- import(data_path("priming_data/fi/fi_prime_summary.csv"))
+nl_prime <- import(spaml_output("priming_data/fi_prime_summary.csv"))
 
 nl_matched <- import_prime("fi_trial_unique.csv")
 ```
