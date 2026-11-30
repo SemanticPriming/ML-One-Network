@@ -26,3 +26,11 @@ subs_root <- function() {
   d <- research_data_dir()
   if (is.null(d)) "open_subs" else file.path(d, "open_subs")
 }
+
+# Shared data folders: item_data/, lab_data/, priming_data/, matched_stimuli/
+# data_path("lab_data/Eilola2010.csv") -> <RESEARCH_DATA_DIR>/lab_data/Eilola2010.csv,
+# or the old relative path (resolved from this folder) if it isn't set.
+data_path <- function(...) {
+  d <- research_data_dir()
+  if (is.null(d)) file.path(...) else file.path(d, ...)
+}

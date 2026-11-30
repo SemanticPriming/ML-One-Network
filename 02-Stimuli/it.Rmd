@@ -19,6 +19,7 @@ First, the lexical level variables for each item pair (prime and target frequenc
 library(dplyr)
 library(semanticprimeR)
 library(rio)
+source("paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
 ```
 
 ## Item Data
@@ -32,7 +33,7 @@ primeData <- primeData %>%
 
 # only need this line if you don't have the dataset yet 
 #DF <- import_prime("it_item_data.csv")
-DF <- import("item_data/it/it_item_data.csv") %>% 
+DF <- import(data_path("item_data/it/it_item_data.csv")) %>% 
   filter(class == "word") %>% 
   select(word)
 ```
@@ -74,12 +75,12 @@ aoaData <- labData %>%
 #Cameirao2010$word_portuguese <- tolower(Cameirao2010$word_portuguese)
 
 #DellaRosa2010 <- import_lab("DellaRosa2010")
-DellaRosa2010 <- import("lab_data/DellaRosa2010.csv")
+DellaRosa2010 <- import(data_path("lab_data/DellaRosa2010.csv"))
 DellaRosa2010$word_italian <- tolower(DellaRosa2010$word_italian)
 #Lotto2010 <- import_lab("Lotto2010")
-Lotto2010 <- import("lab_data/Lotto2010.csv")
+Lotto2010 <- import(data_path("lab_data/Lotto2010.csv"))
 #Rinaldi2004 <- import_lab("Rinaldi2004")
-#Rinaldi2004 <- import("lab_data/Rinaldi2004.csv") #populated - no AOA variable 
+#Rinaldi2004 <- import(data_path("lab_data/Rinaldi2004.csv")) #populated - no AOA variable 
 
 # join together 
 aoaDF <- DF %>% 
@@ -113,10 +114,10 @@ imageData <- labData %>%
   filter(imagine == 1) 
 
 #DellaRosa2010 <- import_lab("DellaRosa2010")
-DellaRosa2010 <- import("lab_data/DellaRosa2010.csv")
+DellaRosa2010 <- import(data_path("lab_data/DellaRosa2010.csv"))
 DellaRosa2010$word_italian <- tolower(DellaRosa2010$word_italian)
 #Rinaldi2004 <- import_lab("Rinaldi2004")
-Rinaldi2004 <- import("lab_data/Rinaldi2004.csv") #populated - no AOA variable 
+Rinaldi2004 <- import(data_path("lab_data/Rinaldi2004.csv")) #populated - no AOA variable 
 
 # join together 
 imageDF <- DF %>% 
@@ -145,7 +146,7 @@ concreteData <- labData %>%
   filter(concrete == 1)
 
 #DellaRosa2010 <- import_lab("DellaRosa2010")
-DellaRosa2010 <- import("lab_data/DellaRosa2010.csv")
+DellaRosa2010 <- import(data_path("lab_data/DellaRosa2010.csv"))
 DellaRosa2010$word_italian <- tolower(DellaRosa2010$word_italian)
 
 # join together 
@@ -176,7 +177,7 @@ valData <- labData %>%
 #no italian valence 
 
 #Leveau2012 <- import_lab("Leveau2012")
-#Leveau2012 <- import("lab_data/Leveau2012.csv") # says it has italian but no such luck on the variables incldued 
+#Leveau2012 <- import(data_path("lab_data/Leveau2012.csv")) # says it has italian but no such luck on the variables incldued 
 
 # join together 
 #valDF <- DF %>% 
@@ -204,7 +205,7 @@ arouData <- labData %>%
 #no italian arousal 
 
 #Leveau2012 <- import_lab("Leveau2012")
-#Leveau2012 <- import("lab_data/Leveau2012.csv") # says it has italian but no such luck on the variables incldued 
+#Leveau2012 <- import(data_path("lab_data/Leveau2012.csv")) # says it has italian but no such luck on the variables incldued 
 
 # join together 
 #arouDF <- DF %>% 
@@ -236,12 +237,12 @@ familiarData <- labData %>%
   filter(familiar == 1)
 
 #DellaRosa2010 <- import_lab("DellaRosa2010")
-DellaRosa2010 <- import("lab_data/DellaRosa2010.csv")
+DellaRosa2010 <- import(data_path("lab_data/DellaRosa2010.csv"))
 DellaRosa2010$word_italian <- tolower(DellaRosa2010$word_italian)
 #Lotto2010 <- import_lab("Lotto2010")
-Lotto2010 <- import("lab_data/Lotto2010.csv")
+Lotto2010 <- import(data_path("lab_data/Lotto2010.csv"))
 #Montefinese2013 <- import_lab("Montefinese2013")
-#Montefinese2013 <- import("lab_data/Montefinese2013.csv")
+#Montefinese2013 <- import(data_path("lab_data/Montefinese2013.csv"))
 
 # join together 
 familiarDF <- DF %>% 
@@ -273,7 +274,7 @@ primeData <- primeData %>%
   filter(language == "it") 
 
 it_prime <- import_prime("it_prime_summary.csv")
-it_prime <- import("priming_data/it/it_prime_summary.csv")
+it_prime <- import(data_path("priming_data/it/it_prime_summary.csv"))
 
 it_matched <- import_prime("it_trial_unique.csv")
 ```

@@ -19,6 +19,7 @@ First, the lexical level variables for each item pair (prime and target frequenc
 library(dplyr)
 library(semanticprimeR)
 library(rio)
+source("paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
 ```
 
 ## Item Data
@@ -32,7 +33,7 @@ primeData <- primeData %>%
 
 # only need this line if you don't have the dataset yet 
 #DF <- import_prime("es_item_data.csv")
-DF <- import("item_data/es/es_item_data.csv") %>% 
+DF <- import(data_path("item_data/es/es_item_data.csv")) %>% 
   filter(class == "word") %>% 
   select(word)
 ```
@@ -84,18 +85,18 @@ aoaData <- labData %>%
   filter(aoa == 1)
 
 #Alonso2015 <- import_lab("Alonso2015")
-Alonso2015 <- import("lab_data/Alonso2015.csv")
+Alonso2015 <- import(data_path("lab_data/Alonso2015.csv"))
 Alonso2015$word_spanish <- tolower(Alonso2015$word_spanish)
 #Alonso2016 <- import_lab("Alonso2016")
-Alonso2016 <- import("lab_data/Alonso2016.csv")
+Alonso2016 <- import(data_path("lab_data/Alonso2016.csv"))
 Alonso2016$word_spanish <- tolower(Alonso2016$word_spanish)
 #DiezAlamo2018 <- import_lab("Diez-Alamo2018")
-DiezAlamo2018 <- import("lab_data/Diez-Alamo2018.csv")
+DiezAlamo2018 <- import(data_path("lab_data/Diez-Alamo2018.csv"))
 DiezAlamo2018$word_spanish <- tolower(DiezAlamo2018$word_spanish)
 #Izura2005 <- import_lab("Izura2005")
-Izura2005 <- import("lab_data/Izura2005.csv")
+Izura2005 <- import(data_path("lab_data/Izura2005.csv"))
 #MorenoMartinez2014 <- import_lab("Moreno-Martinez2014")
-MorenoMartinez2014 <- import("lab_data/Moreno-Martinez2014.csv")
+MorenoMartinez2014 <- import(data_path("lab_data/Moreno-Martinez2014.csv"))
 
 
 
@@ -145,9 +146,9 @@ imageData <- labData %>%
   filter(imagine == 1) 
 
 #Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import("lab_data/Guasch2016.csv")
+Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
 #Izura2005 <- import_lab("Izura2005")
-Izura2005 <- import("lab_data/Izura2005.csv")
+Izura2005 <- import(data_path("lab_data/Izura2005.csv"))
 
 
 # join together 
@@ -178,7 +179,7 @@ concreteData <- labData %>%
   filter(concrete == 1)
 
 #Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import("lab_data/Guasch2016.csv")
+Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
 
 # join together 
 concreteDF <- DF %>% 
@@ -213,12 +214,12 @@ valData <- labData %>%
   filter(valence == 1)
 
 #Ferre2012 <- import_lab("Ferre2012")
-Ferre2012 <- import("lab_data/Ferre2012.csv")
+Ferre2012 <- import(data_path("lab_data/Ferre2012.csv"))
 Ferre2012$word_spanish <- tolower(Ferre2012$word_spanish)
 #Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import("lab_data/Guasch2016.csv")
+Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
 #StadthagenGonzalez2017 <- import_lab("Stadthagen-Gonzalez2017")
-StadthagenGonzalez2017 <- import("lab_data/Stadthagen-Gonzalez2017.csv")
+StadthagenGonzalez2017 <- import(data_path("lab_data/Stadthagen-Gonzalez2017.csv"))
 
 # join together 
 valDF <- DF %>% 
@@ -258,9 +259,9 @@ arouData <- labData %>%
   filter(arousal == 1)
 
 #Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import("lab_data/Guasch2016.csv")
+Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
 #StadthagenGonzalez2017 <- import_lab("Stadthagen-Gonzalez2017")
-StadthagenGonzalez2017 <- import("lab_data/Stadthagen-Gonzalez2017.csv")
+StadthagenGonzalez2017 <- import(data_path("lab_data/Stadthagen-Gonzalez2017.csv"))
 
 # join together 
 arouDF <- DF %>% 
@@ -301,11 +302,11 @@ familiarData <- labData %>%
   filter(familiar == 1)
 
 #Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import("lab_data/Guasch2016.csv")
+Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
 #Izura2005 <- import_lab("Izura2005")
-Izura2005 <- import("lab_data/Izura2005.csv")
+Izura2005 <- import(data_path("lab_data/Izura2005.csv"))
 #MorenoMartinez2014 <- import_lab("Moreno-Martinez2014")
-MorenoMartinez2014 <- import("lab_data/Moreno-Martinez2014.csv")
+MorenoMartinez2014 <- import(data_path("lab_data/Moreno-Martinez2014.csv"))
 
 
 # join together 
@@ -343,7 +344,7 @@ primeData <- primeData %>%
   filter(language == "es") 
 
 #en_prime <- import_prime("en_prime_summary.csv")
-es_prime <- import("priming_data/es/es_prime_summary.csv")
+es_prime <- import(data_path("priming_data/es/es_prime_summary.csv"))
 
 es_matched <- import_prime("es_trial_unique.csv")
 ```

@@ -19,6 +19,7 @@ First, the lexical level variables for each item pair (prime and target frequenc
 library(dplyr)
 library(semanticprimeR)
 library(rio)
+source("paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
 ```
 
 ## Item Data
@@ -32,7 +33,7 @@ primeData <- primeData %>%
 
 # only need this line if you don't have the dataset yet 
 # DF <- import_prime("fi_item_data.csv")
-# DF <- import("item_data/fi/fi_item_data.csv") %>%
+# DF <- import(data_path("item_data/fi/fi_item_data.csv")) %>%
 #   filter(class == "word") %>%
 #   select(word)
 ```
@@ -72,7 +73,7 @@ aoaData <- labData %>%
 
 # #Imbir2015$word_polish <- tolower(Imbir2015$word_polish)
 # Imbir2015 <- import_lab("Imbir2015")
-# Imbir2015 <- import("lab_data/Imbir2015.csv")
+# Imbir2015 <- import(data_path("lab_data/Imbir2015.csv"))
 # 
 # # join together 
 # aoaDF <- DF %>% 
@@ -99,7 +100,7 @@ imageData <- labData %>%
 # no finnish image data 
 
 #Riegel2015 <- import_lab("Riegel2015")
-# Riegel2015 <- import("lab_data/Riegel2015.csv")
+# Riegel2015 <- import(data_path("lab_data/Riegel2015.csv"))
 # 
 # # join together
 # imageDF <- DF %>%
@@ -124,7 +125,7 @@ concreteData <- labData %>%
 
 #Imbir2015$word_polish <- tolower(Imbir2015$word_polish)
 Eilola2010 <- import_lab("Eilola2010")
-Eilola2010 <- import("lab_data/Eilola2010.csv")
+Eilola2010 <- import(data_path("lab_data/Eilola2010.csv"))
 
 
 # join together 
@@ -152,7 +153,7 @@ valData <- labData %>%
 
 #Imbir2015$word_polish <- tolower(Imbir2015$word_polish)
 #Eilola2010 <- import_lab("Eilola2010")
-Eilola2010 <- import("lab_data/Eilola2010.csv")
+Eilola2010 <- import(data_path("lab_data/Eilola2010.csv"))
 
 # join together
 valDF <- Eilola2010 %>%
@@ -177,7 +178,7 @@ arouData <- labData %>%
 
 #Imbir2015$word_polish <- tolower(Imbir2015$word_polish)
 #Imbir2015 <- import_lab("Imbir2015")
-# Imbir2015 <- import("lab_data/Imbir2015.csv")
+# Imbir2015 <- import(data_path("lab_data/Imbir2015.csv"))
 
 # # join together 
 # arouDF <- DF %>%
@@ -212,7 +213,7 @@ familiarData <- labData %>%
 
 # #Imbir2015$word_polish <- tolower(Imbir2015$word_polish)
 # Eilola2010 <- import_lab("Eilola2010")
-Eilola2010 <- import("lab_data/Eilola2010.csv")
+Eilola2010 <- import(data_path("lab_data/Eilola2010.csv"))
 
 # join together
 familiarDF <- Eilola2010 %>%
@@ -238,7 +239,7 @@ primeData <- primeData %>%
   filter(language == "fi") 
 
 nl_prime <- import_prime("fi_prime_summary.csv")
-nl_prime <- import("priming_data/fi/fi_prime_summary.csv")
+nl_prime <- import(data_path("priming_data/fi/fi_prime_summary.csv"))
 
 nl_matched <- import_prime("fi_trial_unique.csv")
 ```

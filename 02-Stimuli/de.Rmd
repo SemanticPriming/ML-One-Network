@@ -19,6 +19,7 @@ First, the lexical level variables for each item pair (prime and target frequenc
 library(dplyr)
 library(semanticprimeR)
 library(rio)
+source("paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
 ```
 
 ## Item Data
@@ -32,7 +33,7 @@ primeData <- primeData %>%
 
 # only need this line if you don't have the dataset yet 
 #DF <- import_prime("de_item_data.csv")
-DF <- import("item_data/de/de_item_data.csv") %>% 
+DF <- import(data_path("item_data/de/de_item_data.csv")) %>% 
   filter(class == "word") %>% 
   select(word)
 ```
@@ -73,10 +74,10 @@ aoaData <- labData %>%
   filter(aoa == 1)
 
 #Birchenough2017 <- import_lab("Birchenough2017")
-Birchenough2017 <- import("lab_data/Birchenough2017.csv")
+Birchenough2017 <- import(data_path("lab_data/Birchenough2017.csv"))
 Birchenough2017$word_german <- tolower(Birchenough2017$word_german)
 #Russell1970 <- import_lab("Russell1970")
-Russell1970 <- import("lab_data/Russell1970.csv")
+Russell1970 <- import(data_path("lab_data/Russell1970.csv"))
 
 
 # join together 
@@ -111,9 +112,9 @@ imageData <- labData %>%
   filter(imagine == 1) 
 
 #Gruhn2008a <- import_lab("Gruhn2008a")
-Gruhn2008a <- import("lab_data/Gruhn2008a.csv")
+Gruhn2008a <- import(data_path("lab_data/Gruhn2008a.csv"))
 #Schmidtke2014 <- import_lab("Schmidtke2014")
-Schmidtke2014 <- import("lab_data/Schmidtke2014.csv")
+Schmidtke2014 <- import(data_path("lab_data/Schmidtke2014.csv"))
 
 
 # join together 
@@ -144,7 +145,7 @@ concreteData <- labData %>%
   filter(concrete == 1)
 
 #Kanske2010 <- import_lab("Kanske2010")
-Kanske2010 <- import("lab_data/Kanske2010.csv")
+Kanske2010 <- import(data_path("lab_data/Kanske2010.csv"))
 Kanske2010$word_german <- tolower(Kanske2010$word_german)
 
 # join together 
@@ -180,13 +181,13 @@ valData <- labData %>%
   filter(valence == 1)
 
 #Kanske2010 <- import_lab("Kanske2010")
-Kanske2010 <- import("lab_data/Kanske2010.csv")
+Kanske2010 <- import(data_path("lab_data/Kanske2010.csv"))
 Kanske2010$word_german <- tolower(Kanske2010$word_german)
 #Schauenburg2015 <- import_lab("Schauenburg2015")
-Schauenburg2015 <- import("lab_data/Schauenburg2015.csv")
+Schauenburg2015 <- import(data_path("lab_data/Schauenburg2015.csv"))
 Schauenburg2015$word_german <- tolower(Schauenburg2015$word_german)
 #Schmidtke2014 <- import_lab("Schmidtke2014")
-Schmidtke2014 <- import("lab_data/Schmidtke2014.csv")
+Schmidtke2014 <- import(data_path("lab_data/Schmidtke2014.csv"))
 
 # join together 
 valDF <- DF %>% 
@@ -232,13 +233,13 @@ arouData <- labData %>%
   filter(arousal == 1)
 
 #Kanske2010 <- import_lab("Kanske2010")
-Kanske2010 <- import("lab_data/Kanske2010.csv")
+Kanske2010 <- import(data_path("lab_data/Kanske2010.csv"))
 Kanske2010$word_german <- tolower(Kanske2010$word_german)
 #Schauenburg2015 <- import_lab("Schauenburg2015")
-Schauenburg2015 <- import("lab_data/Schauenburg2015.csv")
+Schauenburg2015 <- import(data_path("lab_data/Schauenburg2015.csv"))
 Schauenburg2015$word_german <- tolower(Schauenburg2015$word_german)
 #Schmidtke2014 <- import_lab("Schmidtke2014")
-Schmidtke2014 <- import("lab_data/Schmidtke2014.csv")
+Schmidtke2014 <- import(data_path("lab_data/Schmidtke2014.csv"))
 
 # join together 
 arouDF <- DF %>% 
@@ -301,7 +302,7 @@ primeData <- primeData %>%
   filter(language == "de") 
 
 #de_prime <- import_prime("de_prime_summary.csv")
-de_prime <- import("priming_data/de/de_prime_summary.csv")
+de_prime <- import(data_path("priming_data/de/de_prime_summary.csv"))
 
 de_matched <- import_prime("de_trial_unique.csv")
 ```

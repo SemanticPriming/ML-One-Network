@@ -19,6 +19,7 @@ First, the lexical level variables for each item pair (prime and target frequenc
 library(dplyr)
 library(semanticprimeR)
 library(rio)
+source("paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
 ```
 
 ## Item Data
@@ -32,7 +33,7 @@ primeData <- primeData %>%
 
 # only need this line if you don't have the dataset yet 
 DF <- import_prime("zh_item_data.csv")
-DF <- import("item_data/zh/zh_item_data.csv") %>% 
+DF <- import(data_path("item_data/zh/zh_item_data.csv")) %>% 
   filter(class == "word") %>% 
   select(word)
 ```
@@ -77,9 +78,9 @@ aoaData <- labData %>%
 
 #Birchenough2017$word_german <- tolower(Birchenough2017$word_german)
 #Bonin2021 <- import_lab("Bonin2021")
-Bonin2021 <- import("lab_data/Bonin2021.csv")
+Bonin2021 <- import(data_path("lab_data/Bonin2021.csv"))
 #Ferrand2008 <- import_lab("Ferrand2008")
-Ferrand2008 <- import("lab_data/Ferrand2008.csv")
+Ferrand2008 <- import(data_path("lab_data/Ferrand2008.csv"))
 
 # join together 
 aoaDF <- DF %>% 
@@ -117,11 +118,11 @@ imageData <- labData %>%
   filter(imagine == 1) 
 
 #Bonin2021 <- import_lab("Bonin2021")
-Bonin2021 <- import("lab_data/Bonin2021.csv")
+Bonin2021 <- import(data_path("lab_data/Bonin2021.csv"))
 #Desrochers2009 <- import_lab("Desrochers2009")
-Desrochers2009 <- import("lab_data/Desrochers2009.csv")
+Desrochers2009 <- import(data_path("lab_data/Desrochers2009.csv"))
 #Monnier2014 <- import_lab("Monnier2014")
-Monnier2014 <- import("lab_data/Monnier2014.csv")
+Monnier2014 <- import(data_path("lab_data/Monnier2014.csv"))
 
 # join together 
 imageDF <- DF %>% 
@@ -157,7 +158,7 @@ concreteData <- labData %>%
 #no french concrete data except Quadflieg2014 that needs processed 
 
 #Kanske2010 <- import_lab("Kanske2010")
-#Kanske2010 <- import("lab_data/Kanske2010.csv")
+#Kanske2010 <- import(data_path("lab_data/Kanske2010.csv"))
 #Kanske2010$word_german <- tolower(Kanske2010$word_german)
 
 # join together 
@@ -193,11 +194,11 @@ valData <- labData %>%
   filter(valence == 1)
 
 #Leveau2012 <- import_lab("Leveau2012")
-Leveau2012 <- import("lab_data/Leveau2012.csv")
+Leveau2012 <- import(data_path("lab_data/Leveau2012.csv"))
 #Monnier2014 <- import_lab("Monnier2014")
-Monnier2014 <- import("lab_data/Monnier2014.csv")
+Monnier2014 <- import(data_path("lab_data/Monnier2014.csv"))
 #Syssau2009 <- import_lab("Syssau2009")
-Syssau2009 <- import("lab_data/Syssau2009.csv")
+Syssau2009 <- import(data_path("lab_data/Syssau2009.csv"))
 
 # join together 
 valDF <- DF %>% 
@@ -237,9 +238,9 @@ arouData <- labData %>%
   filter(arousal == 1)
 
 #Leveau2012 <- import_lab("Leveau2012")
-Leveau2012 <- import("lab_data/Leveau2012.csv")
+Leveau2012 <- import(data_path("lab_data/Leveau2012.csv"))
 #Monnier2014 <- import_lab("Monnier2014")
-Monnier2014 <- import("lab_data/Monnier2014.csv")
+Monnier2014 <- import(data_path("lab_data/Monnier2014.csv"))
 
 
 # join together 
@@ -277,9 +278,9 @@ familiarData <- labData %>%
   filter(familiar == 1)
 
 #Bonin2021 <- import_lab("Bonin2021")
-Bonin2021 <- import("lab_data/Bonin2021.csv")
+Bonin2021 <- import(data_path("lab_data/Bonin2021.csv"))
 #Cordier2005 <- import_lab("Cordier2005")
-Cordier2005 <- import("lab_data/Cordier2005.csv")
+Cordier2005 <- import(data_path("lab_data/Cordier2005.csv"))
 
 
 # join together 
@@ -313,7 +314,7 @@ primeData <- primeData %>%
   filter(language == "fe") 
 
 fe_prime <- import_prime("fe_prime_summary.csv")
-fe_prime <- import("priming_data/fe/fe_prime_summary.csv")
+fe_prime <- import(data_path("priming_data/fe/fe_prime_summary.csv"))
 
 fe_matched <- import_prime("fe_trial_unique.csv")
 ```

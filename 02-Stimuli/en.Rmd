@@ -20,6 +20,7 @@ library(dplyr)
 library(semanticprimeR)
 library(reticulate)
 library(rio)
+source("paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
 source("functions.R")
 ```
 
@@ -34,7 +35,7 @@ primeData <- primeData %>%
 
 # only need this line if you don't have the dataset yet 
 # import_prime("en_item_data.csv")
-DF <- rio::import("item_data/en/en_item_data.csv") %>% 
+DF <- rio::import(data_path("item_data/en/en_item_data.csv")) %>% 
   filter(class == "word") %>% 
   select(word)
 ```
@@ -134,22 +135,22 @@ aoaData <- labData %>%
   filter(aoa == 1)
 
 #Clark2004 <- import_lab("Clark2004")
-Clark2004 <- import("lab_data/Clark2004.csv")
+Clark2004 <- import(data_path("lab_data/Clark2004.csv"))
 Clark2004$word_english <- tolower(Clark2004$word_english)
 #Cortese2008 <- import_lab("Cortese2008")
-Cortese2008 <- import("lab_data/Cortese2008.csv")
+Cortese2008 <- import(data_path("lab_data/Cortese2008.csv"))
 #Elsherif2020 <- import_lab("Elsherif2020")
-Elsherif2020 <- import("lab_data/Elsherif2020.csv")
+Elsherif2020 <- import(data_path("lab_data/Elsherif2020.csv"))
 #Juhasz2015 <- import_lab("Juhasz2015")
-Juhasz2015 <- import("lab_data/Juhasz2015.csv")
+Juhasz2015 <- import(data_path("lab_data/Juhasz2015.csv"))
 #Khanna2011_1 <- import_lab("Khanna2011_1")
-Khanna2011_1 <- import("lab_data/Khanna2011_1.csv")
+Khanna2011_1 <- import(data_path("lab_data/Khanna2011_1.csv"))
 #Khanna2011_2 <- import_lab("Khanna2011_2")
-Khanna2011_2 <- import("lab_data/Khanna2011_2.csv")
+Khanna2011_2 <- import(data_path("lab_data/Khanna2011_2.csv"))
 #Morrow2005 <- import_lab("Morrow2005")
-Morrow2005 <- import("lab_data/Morrow2005.csv")
+Morrow2005 <- import(data_path("lab_data/Morrow2005.csv"))
 #Schock2012 <- import_lab("Schock2012")
-Schock2012 <- import("lab_data/Schock2012.csv")
+Schock2012 <- import(data_path("lab_data/Schock2012.csv"))
 
 # join together 
 aoaDF <- DF %>% 
@@ -253,29 +254,29 @@ imageData <- labData %>%
   filter(imagine == 1) 
 
 #Elsherif2020 <- import_lab("Elsherif2020")
-Elsherif2020 <- import("lab_data/Elsherif2020.csv")
+Elsherif2020 <- import(data_path("lab_data/Elsherif2020.csv"))
 #Altarriba1999 <- import_lab("Altarriba1999")
-Altarriba1999 <- import("lab_data/Altarriba1999.csv")
+Altarriba1999 <- import(data_path("lab_data/Altarriba1999.csv"))
 #Bestgen2012 <- import_lab("Bestgen2012")
-Bestgen2012 <- import("lab_data/Bestgen2012.csv") 
+Bestgen2012 <- import(data_path("lab_data/Bestgen2012.csv")) 
 #Chiarello1999 <- import_lab("Chiarello1999")
-Chiarello1999 <- import("lab_data/Chiarello1999.csv")
+Chiarello1999 <- import(data_path("lab_data/Chiarello1999.csv"))
 #Clark2004 <- import_lab("Clark2004")
 Clark2004$word_english <- tolower(Clark2004$word_english)
 #Clark2004 <- import_lab("Clark2004")
-Clark2004 <- import("lab_data/Clark2004.csv")
+Clark2004 <- import(data_path("lab_data/Clark2004.csv"))
 #Cohen_Shikora2013 <- import_lab("Cohen-Shikora2013")
-Cohen_Shikora2013 <- import("lab_data/Cohen-Shikora2013.csv")
+Cohen_Shikora2013 <- import(data_path("lab_data/Cohen-Shikora2013.csv"))
 #Cortese2004 <- import_lab("Cortese2004")
-Cortese2004 <- import("lab_data/Cortese2004.csv")
+Cortese2004 <- import(data_path("lab_data/Cortese2004.csv"))
 #Janschewitz2008 <- import_lab("Janschewitz2008")
-Janschewitz2008 <- import("lab_data/Janschewitz2008.csv")
+Janschewitz2008 <- import(data_path("lab_data/Janschewitz2008.csv"))
 #Juhasz2013 <- import_lab("Juhasz2013")
-Juhasz2013 <- import("lab_data/Juhasz2013.csv")
+Juhasz2013 <- import(data_path("lab_data/Juhasz2013.csv"))
 #Juhasz2015 <- import_lab("Juhasz2015")
-Juhasz2015 <- import("lab_data/Juhasz2015.csv")
+Juhasz2015 <- import(data_path("lab_data/Juhasz2015.csv"))
 #Morrow2005 <- import_lab("Morrow2005")
-Morrow2005 <- import("lab_data/Morrow2005.csv")
+Morrow2005 <- import(data_path("lab_data/Morrow2005.csv"))
 
 # join together 
 imageDF <- DF %>% 
@@ -367,15 +368,15 @@ concreteData <- labData %>%
   filter(concrete == 1)
 
 #Altarriba1999 <- import_lab("Altarriba1999")
-Altarriba1999 <- import("lab_data/Altarriba1999.csv")
+Altarriba1999 <- import(data_path("lab_data/Altarriba1999.csv"))
 #Bestgen2012 <- import_lab("Bestgen2012")
-Bestgen2012 <- import("lab_data/Bestgen2012.csv")
+Bestgen2012 <- import(data_path("lab_data/Bestgen2012.csv"))
 #Brysbaert2014 <- import_lab("Brysbaert2014")
-Brysbaert2014 <- import("lab_data/Brysbaert2014.csv") 
+Brysbaert2014 <- import(data_path("lab_data/Brysbaert2014.csv")) 
 #Eilola2010 <- import_lab("Eilola2010")
-Eilola2010 <- import("lab_data/Eilola2010.csv") 
+Eilola2010 <- import(data_path("lab_data/Eilola2010.csv")) 
 #Pexman2017 <- import_lab("Pexman2017")
-Pexman2017 <- import("lab_data/Pexman2017.csv") 
+Pexman2017 <- import(data_path("lab_data/Pexman2017.csv")) 
 
 
 # join together 
@@ -448,15 +449,15 @@ valData <- labData %>%
   filter(valence == 1)
 
 #Warriner2013 <- import_lab("Warriner2013")
-Warriner2013 <- import("lab_data/Warriner2013.csv")
+Warriner2013 <- import(data_path("lab_data/Warriner2013.csv"))
 #Bestgen2012 <- import_lab("Bestgen2012")
-Bestgen2012 <- import("lab_data/Bestgen2012.csv")
+Bestgen2012 <- import(data_path("lab_data/Bestgen2012.csv"))
 #Eilola2010 <- import_lab("Eilola2010")
-Eilola2010 <- import("lab_data/Eilola2010.csv")
+Eilola2010 <- import(data_path("lab_data/Eilola2010.csv"))
 #Ferstl2011 <- import_lab("Ferstl2011")
-Ferstl2011 <- import("lab_data/Ferstl2011.csv")
+Ferstl2011 <- import(data_path("lab_data/Ferstl2011.csv"))
 #Janschewitz2008 <- import_lab("Janschewitz2008")
-Janschewitz2008 <- import("lab_data/Janschewitz2008.csv")
+Janschewitz2008 <- import(data_path("lab_data/Janschewitz2008.csv"))
 
 # join together 
 valDF <- DF %>% 
@@ -510,11 +511,11 @@ arouData <- labData %>%
   filter(arousal == 1)
 
 #Bestgen2012 <- import_lab("Warriner2013")
-Bestgen2012 <- import("lab_data/Bestgen2012.csv")
+Bestgen2012 <- import(data_path("lab_data/Bestgen2012.csv"))
 #Janschewitz2008 <- import_lab("Janschewitz2008")
-Janschewitz2008 <- import("lab_data/Janschewitz2008.csv")
+Janschewitz2008 <- import(data_path("lab_data/Janschewitz2008.csv"))
 #Warriner2013 <- import_lab("Warriner2013")
-Warriner2013 <- import("lab_data/Warriner2013.csv")
+Warriner2013 <- import(data_path("lab_data/Warriner2013.csv"))
 
 # join together 
 arouDF <- DF %>% 
@@ -574,20 +575,20 @@ familiarData <- labData %>%
   filter(familiar == 1)
 
 #Amsel2012 <- import_lab("Amsel2012")
-Amsel2012 <- import("lab_data/Amsel2012.csv")
+Amsel2012 <- import(data_path("lab_data/Amsel2012.csv"))
 #Clark2004 <- import_lab("Clark2004")
-Clark2004 <- import("lab_data/Clark2004.csv")
+Clark2004 <- import(data_path("lab_data/Clark2004.csv"))
 Clark2004$word_english <- tolower(Clark2004$word_english)
 #Eilola2010 <- import_lab("Eilola2010")
-Eilola2010 <- import("lab_data/Eilola2010.csv")
+Eilola2010 <- import(data_path("lab_data/Eilola2010.csv"))
 #Elsherif2020 <- import_lab("Elsherif2020")
-Elsherif2020 <- import("lab_data/Elsherif2020.csv")
+Elsherif2020 <- import(data_path("lab_data/Elsherif2020.csv"))
 #Janschewitz2008 <- import_lab("Janschewitz2008")
-Janschewitz2008 <- import("lab_data/Janschewitz2008.csv")
+Janschewitz2008 <- import(data_path("lab_data/Janschewitz2008.csv"))
 #Juhasz2015 <- import_lab("Juhasz2015")
-Juhasz2015 <- import("lab_data/Juhasz2015.csv")
+Juhasz2015 <- import(data_path("lab_data/Juhasz2015.csv"))
 #Morrow2005 <- import_lab("Morrow2005")
-Morrow2005 <- import("lab_data/Morrow2005.csv")
+Morrow2005 <- import(data_path("lab_data/Morrow2005.csv"))
 
 # join together 
 familiarDF <- DF %>% 
@@ -647,7 +648,7 @@ primeData <- primeData %>%
   filter(language == "en") 
 
 #en_prime <- import_prime("en_prime_summary.csv")
-en_prime <- import("priming_data/en/en_prime_summary.csv")
+en_prime <- import(data_path("priming_data/en/en_prime_summary.csv"))
 en_matched <- import_prime("en_trial_unique.csv")
 ```
 
