@@ -78,7 +78,7 @@ ufo,εξωγήινο,related,word,word,0.432122856644264
 απαγωγή,απαγάγω,related,word,word,0.286014901647623
 απάντηση,απαντώ,related,word,word,0.463215996013246
 απαραίτητη,χρειάζομαι,related,word,word,0.33687498719559
-εργασίααπέναντι από,αντίθετος,related,word,word,
+απέναντι από,αντίθετος,related,word,word,
 απευθείας,κατευθείαν,related,word,word,0.767507434650495
 απλά,απλός,related,word,word,0.486860556799886
 απόβλητα,ξοδεύω,related,word,word,0.209205440933825
@@ -1079,7 +1079,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 νόμος,παιδική ηλικία,unrelated,word,word,
 περιέχω,πρόεδρος,unrelated,word,word,0.131430228379792
 προχωρώ,μαγιονέζα,unrelated,word,word,0.124211599377132
-επεξεργάζομαιαπέναντι από,νόστιμο,unrelated,word,word,
+απέναντι από,νόστιμο,unrelated,word,word,
 ορφανοτροφείο,αιτία,unrelated,word,word,0.086277612887656
 πρωτότυπο,υπόσχεση,unrelated,word,word,0.093684832093672
 λανθασμένος,εκδήλωση,unrelated,word,word,0.0620955010015139
@@ -2919,7 +2919,7 @@ dvd,τιτιότητα,nonword,word,nonword,
 άγγελος,ύαυτοτ,nonword,word,nonword,
 αληθής,αστέντ,nonword,word,nonword,
 τυπικός,συναάφηση,nonword,word,nonword,
-εργασίααπέναντι από,αποθοχεύσετε,nonword,word,nonword,
+απέναντι από,αποθοχεύσετε,nonword,word,nonword,
 πρεσβευτής,διατπιούν,nonword,word,nonword,
 πόλεμος,εμπούσα,nonword,word,nonword,
 πρώτα,πετυχαμέω,nonword,word,nonword,

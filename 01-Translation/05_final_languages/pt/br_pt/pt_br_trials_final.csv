@@ -2,7 +2,7 @@ pt_cue,pt_target,type,cue_type,target_type,pt_br_cosine
 suave,gentil,related,word,word,0.455271159821994
 sair,abandono,related,word,word,0.181585262711095
 espinal,abdominal,related,word,word,0.608998896386838
-seqüestrar,raptar,related,word,word,0.547419718763271
+sequestrar,raptar,related,word,word,0.547419718763271
 beijo,abraço,related,word,word,0.722312712229985
 refúgio,abrigo,related,word,word,0.685878963920576
 ridículo,absurdo,related,word,word,0.744015186755055
@@ -848,7 +848,7 @@ apavorante,assustador,related,word,word,0.555657379182132
 sujo,repugnante,related,word,word,0.413271176478709
 carreira,reputação,related,word,word,0.540043207963596
 quente,frio,related,word,word,0.653257459268466
-seqüestrador,resgate,related,word,word,0.373644567119128
+sequestrador,resgate,related,word,word,0.373644567119128
 resistência,resistir,related,word,word,0.531322598960764
 responda,responder,related,word,word,0.705164057621483
 bar,restaurante,related,word,word,0.659301723467389
@@ -1425,7 +1425,7 @@ poeta,orifício,unrelated,word,word,0.115280391668059
 ok,muitas vezes,unrelated,word,word,
 vermelho,diretor,unrelated,word,word,0.0310126442311651
 espinal,impressionar,unrelated,word,word,0.0681609570448149
-seqüestrar,erro,unrelated,word,word,0.113671589962856
+sequestrar,erro,unrelated,word,word,0.113671589962856
 presença,espaguete,unrelated,word,word,0.0599827273550727
 autor,dólar,unrelated,word,word,0.0822539691021535
 terminal,dar,unrelated,word,word,0.101391320389132
@@ -1668,7 +1668,7 @@ cápsula,realista,unrelated,word,word,0.0790445056312567
 processar,tartaruga,unrelated,word,word,0.106232137828562
 evidência,porta,unrelated,word,word,0.122124081598239
 maratona,cobra,unrelated,word,word,0.0644595295887717
-seqüestrador,neve,unrelated,word,word,0.121596953470507
+sequestrador,neve,unrelated,word,word,0.121596953470507
 na verdade,seguro,unrelated,word,word,
 registro,exercício,unrelated,word,word,0.107281330387914
 de volta,ministro,unrelated,word,word,
@@ -3231,7 +3231,7 @@ entrar,donse,nonword,word,nonword,
 saudável,donse,nonword,word,nonword,
 pesquisa,bridde,nonword,word,nonword,
 sexual,fres,nonword,word,nonword,
-seqüestrador,hanta,nonword,word,nonword,
+sequestrador,hanta,nonword,word,nonword,
 ketchup,rinta,nonword,word,nonword,
 banheiro,fuexaustivo,nonword,word,nonword,
 passatempo,acrescional,nonword,word,nonword,
@@ -3298,7 +3298,7 @@ impressão,impodrite,nonword,word,nonword,
 experimentar,gimpres digelto,nonword,word,nonword,
 terra,impressiodei,nonword,word,nonword,
 neto,stindo,nonword,word,nonword,
-seqüestrar,insubsvel,nonword,word,nonword,
+sequestrar,insubsvel,nonword,word,nonword,
 futuro,indições,nonword,word,nonword,
 responsabilidade,gividualeni,nonword,word,nonword,
 fragmento,chiperadamente,nonword,word,nonword,
