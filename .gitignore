@@ -76,3 +76,6 @@ rsconnect/
 
 # our working notes to self (kept locally)
 02-Stimuli/*/*_notes.md
+
+# logs from run_new_languages.R
+02-Stimuli/logs/

@@ -356,8 +356,8 @@ compute_semd_hoffman_parallel <- function(
 ## Data
 
 ```{r}
-# change this variable
-language <- "en"
+# change the default; run_new_languages.R sets SPAML_LANG
+language <- Sys.getenv("SPAML_LANG", "en")
 
 # How the corpus is split and how much of it is used.
 #   chunk_lines  lines per chunk file
@@ -367,7 +367,8 @@ language <- "en"
 # English is about 1.1 billion lines (Ukrainian: 15 million). 2,000-line chunks
 # would mean about 560,000 files, and the full corpus would build a context
 # matrix too large to hold, so it uses big chunks and 1 in 20 of them (about 55
-# million lines, nearly four times the Ukrainian corpus).
+# million lines, nearly four times the Ukrainian corpus). Any other corpus over
+# 2.5 GB of text is sampled the same way, down to about 2 GB; report that.
 settings <- list(chunk_lines = 2000, batch_files = 200, sample_every = 1)
 if (language == "en") {
   settings <- list(chunk_lines = 100000, batch_files = 4, sample_every = 20)
@@ -392,6 +393,14 @@ path <- paste0(subs_root(), "/", language)
 # into many smaller chunk files once (streamed, so this doesn't itself
 # require holding the whole corpus in memory) and read those instead.
 raw_txt_path <- paste0(path, "/", language, ".txt")
+corpus_gb <- file.size(raw_txt_path) / 1e9
+if (language != "en" && isTRUE(corpus_gb > 2.5)) {
+  settings <- list(chunk_lines = 100000, batch_files = 4,
+                   sample_every = as.integer(ceiling(corpus_gb / 2)))
+}
+# to stderr, so it also reaches the log of run_new_languages.R
+cat(sprintf("corpus %.2f GB, using 1 chunk in %d\n", corpus_gb,
+            as.integer(settings$sample_every)), file = stderr())
 # non-default settings get their own folder, so old chunks are never reused by
 # mistake; the default keeps the plain "chunks" name already used for uk
 chunks_name <- if (settings$chunk_lines == 2000 && settings$sample_every == 1) {
@@ -403,9 +412,10 @@ chunks_dir <- paste0(path, "/", chunks_name, "/")
 done_flag <- paste0(chunks_dir, "complete")
 
 # a "complete" marker means splitting finished; an interrupted split starts over
-# (the older uk "chunks" folder has no marker and is used as it is)
+# (only the older uk "chunks" folder has no marker and is used as it is)
 split_needed <- !file.exists(done_flag) &&
-  !(chunks_name == "chunks" && length(list.files(chunks_dir, pattern = "\\.txt$")) > 0)
+  !(language == "uk" && chunks_name == "chunks" &&
+      length(list.files(chunks_dir, pattern = "\\.txt$")) > 0)
 
 if (split_needed) {
   dir.create(chunks_dir, recursive = TRUE, showWarnings = FALSE)

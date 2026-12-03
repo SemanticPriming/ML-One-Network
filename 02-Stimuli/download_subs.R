@@ -2,6 +2,7 @@
 # data folder, with progress printed as it goes.
 #
 #   Rscript download_subs.R en            (run from 02-Stimuli/)
+#   Rscript download_subs.R zh zh_CN      (when OPUS uses a different code)
 #   Rscript download_subs.R en > en.log 2>&1 &     then:  tail -f en.log
 #
 # Needs RESEARCH_DATA_DIR (see paths.R / .Renviron.example). Output goes to
@@ -23,8 +24,9 @@ dir <- file.path(subs_root(), lang)
 dir.create(dir, recursive = TRUE, showWarnings = FALSE)
 gz <- file.path(dir, paste0(lang, ".txt.gz"))
 txt <- file.path(dir, paste0(lang, ".txt"))
+opus <- if (length(args) >= 2) args[2] else lang
 url <- paste0("https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2024/mono/",
-              lang, ".txt.gz")
+              opus, ".txt.gz")
 
 say <- function(...) cat(format(Sys.time(), "%H:%M:%S"), "-", ..., "\n")
 gb <- function(x) sprintf("%.2f GB", x / 1e9)
@@ -55,7 +57,10 @@ if (file.exists(txt) && !file.exists(paste0(txt, ".partial"))) {
 } else {
   part <- paste0(txt, ".partial")
   say("decompressing to", part)
-  system2("sh", c("-c", shQuote(sprintf("gzip -dc %s > %s &", shQuote(gz), shQuote(part)))))
+  ok <- paste0(part, ".ok")  # only written if gzip finishes cleanly
+  unlink(ok)
+  system2("sh", c("-c", shQuote(sprintf("(gzip -dc %s > %s && touch %s) &",
+                                        shQuote(gz), shQuote(part), shQuote(ok)))))
   Sys.sleep(5)
   repeat {
     running <- length(system2("pgrep", c("-f", shQuote(paste0("gzip -dc ", gz))), stdout = TRUE)) > 0
@@ -63,6 +68,9 @@ if (file.exists(txt) && !file.exists(paste0(txt, ".partial"))) {
     if (!running) break
     Sys.sleep(30)
   }
+  Sys.sleep(2)
+  if (!file.exists(ok)) stop("Decompression failed (disk full?); re-run to retry.")
+  unlink(ok)
   file.rename(part, txt)
   say("done:", txt, "(", gb(file.size(txt)), ")")
 }

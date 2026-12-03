@@ -16,6 +16,17 @@ This folder builds the word-level variables for each language and the word lists
 
 Step 04 lives in each language's folder.
 
+### Running several languages unattended
+
+`run_new_languages.R` downloads the subtitles and runs steps 01 to 03 (and 04 where the script has been rewritten) for one language after another. From the project root:
+
+```bash
+Rscript 02-Stimuli/run_new_languages.R --check de fr es    # report only
+caffeinate -i Rscript 02-Stimuli/run_new_languages.R de fr es
+```
+
+Finished steps are skipped on a rerun. If a step fails, the rest of that language is skipped and the next one starts (`--stop` stops everything instead). Logs and a summary go to `logs/`. Semantic diversity uses a sample of any corpus over 2.5 GB of text; the log says how much, and it should be reported.
+
 ### What's in a language folder
 
 A finished language folder should contain:
