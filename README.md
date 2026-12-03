@@ -8,7 +8,7 @@ This repository contains the materials, stimuli, and tasks for the ML One Networ
 
 **[02-Stimuli](02-Stimuli/README.md)** — Per-language norming files and scripts for creating the final stimuli sets used in the experiment.
 
-**[03-Tasks](03-Tasks/)** — JATOS experiment templates and build scripts for each task, organized by study.
+**[03-Tasks](03-Tasks/README.md)** — JATOS experiment templates and build scripts for each task, organized by study.
 
 **[04-Ethics](04-Ethics/)** — IRB application, approval, and ethics packet.
 

@@ -24,7 +24,7 @@
 #
 # Usage (from the spaml2-private repo root, same sibling-repo convention as
 # pipeline/sync_public_repo.R):
-#   source("../ML-One-Network/03-Tasks/make_clickworker_urls.R")
+#   source("../ML-One-Network/03-Tasks/02_make_clickworker_urls.R")
 #   make_clickworker_urls(n = 30, base_url = "https://psa007.psysciacc.org/uk/",
 #                         lang = "uk", task = "priming")
 #   make_clickworker_urls(n = 30, base_url = "<jatos link>", lang = "uk",

@@ -141,7 +141,7 @@ apa_table(tasks, caption = "Rating tasks and response scales.",
 ```
 
 Word lists are generated from words that still need norms (via `05_create_stimuli.ipynb`),
-translated through `translate_build_experiment.ipynb`, and built as JATOS
+translated through `01_build_experiment.ipynb`, and built as JATOS
 templates under `03-Tasks/builds/<lang>/`. The target is **35 ratings per word**
 (responses of "unknown" count).
 
