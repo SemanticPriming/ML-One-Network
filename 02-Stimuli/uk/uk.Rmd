@@ -28,7 +28,7 @@ First, the lexical level variables for each item pair (prime and target frequenc
 ```{r}
 # load translation
 # convert to item data format
-DF <- rio::import("../../01-Translation/05_final_languages/uk/uk_trials_final.csv") %>%
+DF <- rio::import("../../01-Translation/04_final_languages/uk/uk_trials_final.csv") %>%
   filter(type == "related") %>%
   select(uk_cue, uk_target) %>%
   pivot_longer(cols = everything(),
@@ -218,7 +218,7 @@ hf <- (function(model_name) {
 # handful of targets that repeat across the 1,000 pairs -- kept as-is here
 # since it's what goes into the sentences and what embed_dataframe indexes
 # on; `word` (suffix stripped) is what's used later to join back onto DF
-llm_embed <- rio::import("../../01-Translation/03_match_stimuli/matched_stimuli/uk_trial_unique.csv") %>%
+llm_embed <- rio::import("../../01-Translation/05_match_stimuli/matched_stimuli/uk_trial_unique.csv") %>%
   mutate(
     word = sub("\\.[0-9]+$", "", target_word_unique),
     sentence_related = paste0("Дано слово ", cue_word_related, ", наступне слово - ", target_word_unique),

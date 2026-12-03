@@ -43,7 +43,7 @@ English is the source language, so there is no translation step: these are the l
 ```{r item-data}
 # load final trials
 # convert to item data format
-DF <- rio::import("../../01-Translation/05_final_languages/en/en_trials_final.csv") %>%
+DF <- rio::import("../../01-Translation/04_final_languages/en/en_trials_final.csv") %>%
   filter(type == "related") %>%
   select(en_cue, en_target) %>%
   pivot_longer(cols = everything(),
@@ -310,7 +310,7 @@ hf <- (function(model_name) {
 # targets that repeat across the 1,000 pairs -- kept as-is here since it's what
 # goes into the sentences and what embed_dataframe indexes on; `word` (suffix
 # stripped) is what's used later to join back onto DF
-llm_embed <- rio::import("../../01-Translation/03_match_stimuli/matched_stimuli/en_trial_unique.csv") %>%
+llm_embed <- rio::import("../../01-Translation/05_match_stimuli/matched_stimuli/en_trial_unique.csv") %>%
   mutate(
     word = sub("\\.[0-9]+$", "", target_word_unique),
     sentence_related = paste0("Given the word ", cue_word_related, ", the next word is ", target_word_unique),

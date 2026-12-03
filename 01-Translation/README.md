@@ -35,8 +35,11 @@ The other files in each subfolder (possibly) include:
 -   `LANG_translated_updated.xlsx`: The new fake words combined with the previous translations files given back to translators.
 -   `LANG_translated_final.xlsx`: the finalized excel document that translators provided to create the trials from.
 -   `LANG_trials_final.csv`: final trials information used to create the experiment copied over to procedure files.
--   `materias_LANG.docx/pdf`: materials translated into language added from translators.
+-   `materials_LANG.docx/pdf`: materials translated into language added from translators.
 -   `consent_LANG.docx/pdf`: consent form translated into language added from translators.
+-   Scripts that apply to a single language stay in that language's folder. Besides `LANG_update.R`, these are:
+    -   `th/th_model.Rmd`: builds the Thai vector file (`matrix_with_labels.csv`) that `02_finalize_stimuil.Rmd` reads for the Thai cosines.
+    -   `el/nonwords_fix.Rmd`: records the accent corrections made to the Greek nonwords after the main script.
 -   All other files come from translation teams and are used to create the finalized trials, please see code.
 -   We did our best to normalize the names in this manner - please let us know if you see any issues.
 

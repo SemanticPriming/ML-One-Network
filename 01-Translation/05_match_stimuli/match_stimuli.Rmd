@@ -23,7 +23,7 @@ library(tidyr)
 ```{r}
 # Path where per-language files from 01_translation_stimuli.Rmd and 02_finalize_stimuil.Rmd were written
 # (relative to matched_stimuli/, which is the working directory when knitting this file)
-out_path <- "../../05_final_languages"
+out_path <- "../../04_final_languages"
 ```
 
 ## Make Files
@@ -87,7 +87,7 @@ import("sl_matched.csv") %>%
   ) %>%
   export("sl_trial_unique.csv")
 
-# uk went through 05_final_languages, not the *_matched.csv step above,
+# uk went through 04_final_languages, not the *_matched.csv step above,
 # so both the related and unrelated side come from uk_trials_final.csv
 import(paste0(out_path, "/uk/uk_trials_final.csv")) %>%
   filter(type == "related") %>%

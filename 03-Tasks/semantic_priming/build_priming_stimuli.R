@@ -30,7 +30,7 @@
 #   -----------------------------------------------
 #   400 pairs total            → 800 items across 8 blocks of 50 pairs each
 #
-# Inputs (from 05_final_languages/{lang}/):
+# Inputs (from 04_final_languages/{lang}/):
 #   {lang}_trials_final.csv   — 5000 pairs (1000 each type)
 #   {lang}_practice_trials.csv — practice pairs (same column format)
 #
@@ -42,14 +42,14 @@
 # Configuration -----------------------------------------------------------
 
 MODE           <- "lab"     # "panel" or "lab" -- see mode comments above
-# language code matching 05_final_languages/{lang}/; pass it as the first argument
+# language code matching 04_final_languages/{lang}/; pass it as the first argument
 LANG           <- commandArgs(trailingOnly = TRUE)[1]
 if (is.na(LANG)) stop("Pass a language: Rscript build_priming_stimuli.R <lang>")
 NUMBER_FOLDERS <- 14        # number of panel versions (panel mode only)
 RANDOM_SEED    <- 42        # panel mode only -- lab mode is always truly random
 
 # Paths (relative to this script's location in 03-Tasks/semantic_priming/)
-lang_path   <- paste0("../../01-Translation/05_final_languages/", LANG, "/")
+lang_path   <- paste0("../../01-Translation/04_final_languages/", LANG, "/")
 builds_path <- paste0("../builds/", LANG, "/priming/")
 
 # Hash filenames — fixed, must match spaml_template.json poolPaths

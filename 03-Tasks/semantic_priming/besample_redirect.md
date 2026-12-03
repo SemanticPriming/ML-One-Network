@@ -55,7 +55,7 @@ Replace its empty `messageHandlers` entry with a `run` handler:
 ## Translations
 
 The end-screen text needs rows in
-`01-Translation/05_final_languages/<lang>/<lang>_experiment.csv`:
+`01-Translation/04_final_languages/<lang>/<lang>_experiment.csv`:
 
 - `You will be returned to BeSample in a few seconds.`
 - `If you are not redirected automatically,`

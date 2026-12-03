@@ -63,7 +63,7 @@ rsconnect/
 .DS_Store
 04-Ethics/~$_Ethics_Packet_awc.docx
 .positai
-01-Translation/04_translate_experiment/~$task_translation_template.xlsx
+01-Translation/03_translate_experiment/~$task_translation_template.xlsx
 *.log
 *.err
 *.sh

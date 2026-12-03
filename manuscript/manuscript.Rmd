@@ -105,7 +105,7 @@ vector files, and Vietnamese was pre-populated; subs2vec downloads now require a
 **Translation.** Native-speaker translation teams reviewed
 `LANG_translate.csv` files (cues, targets, Wuggy-style nonwords; no Wuggy for Chinese).
 Finalized translations were used to build `LANG_trials_final.csv`
-(`01-Translation/05_final_languages/<lang>`): unrelated pairs were created by
+(`01-Translation/04_final_languages/<lang>`): unrelated pairs were created by
 re-pairing English-matched words and shuffling to minimize cosine similarity;
 related pairs were added; nonword pairs were randomly shuffled.
 Each final list has 5,000 pairs (1,000 per type; related, unrelated, and three nonword conditions).
@@ -118,7 +118,7 @@ flagging which words already have norms from published studies
 
 ```{r lang-table, eval = FALSE}
 # TODO: language table (code, name, script, n pairs, n translators, n participants)
-langs <- list.files("01-Translation/05_final_languages")
+langs <- list.files("01-Translation/04_final_languages")
 ```
 
 ## Rating Tasks

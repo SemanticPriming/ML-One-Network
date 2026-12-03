@@ -34,7 +34,7 @@ load_dotenv()
 
 ## Language
 
-Set these two, then run the rest of the document for that language. `lang_code` is the project's two-letter code (matches the folder names used elsewhere in the repo, e.g. `01-Translation/05_final_languages/{lang_code}`). `lang_espeak` is the espeak-ng voice code, which doesn't always match `lang_code` (e.g. English is `en-us`, not `en` -- run `espeak-ng --voices` to look one up).
+Set these two, then run the rest of the document for that language. `lang_code` is the project's two-letter code (matches the folder names used elsewhere in the repo, e.g. `01-Translation/04_final_languages/{lang_code}`). `lang_espeak` is the espeak-ng voice code, which doesn't always match `lang_code` (e.g. English is `en-us`, not `en` -- run `espeak-ng --voices` to look one up).
 
 ```{r language-params}
 lang_code <- "en"

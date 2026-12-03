@@ -22,8 +22,7 @@ library(stringi)
 
 ```{r}
 trials <- import("el_trials_final.csv")
-words_DF <- import("../../../04_Procedure/el/el_words.csv")
-matching <- import("../../matched_stimuli/el_matched.csv")
+matching <- import("../../05_match_stimuli/matched_stimuli/el_matched.csv")
 
 vowels <- c("ί", "ό", "ά", "ύ", "έ", "ή", "ώ" )
 replace <- c("ι", "ο", "α", "ν", "ε", "η", "ω")
@@ -138,20 +137,6 @@ trials$el_target <- stri_replace_all_regex(
   vectorize_all = FALSE
 )
 
-words_DF$el_cue <- stri_replace_all_regex(
-  str = words_DF$el_cue, 
-  pattern = DF$words, 
-  replacement = DF$fix,
-  vectorize_all = FALSE
-)
-
-words_DF$el_target <- stri_replace_all_regex(
-  str = words_DF$el_target, 
-  pattern = DF$words, 
-  replacement = DF$fix,
-  vectorize_all = FALSE
-)
-
 matching$el_fake_cue <- stri_replace_all_regex(
   str = matching$el_fake_cue, 
   pattern = DF$words, 
@@ -167,7 +152,6 @@ matching$el_fake_target <- stri_replace_all_regex(
 )
 
 apply(trials, 2, function (x) sum(is.na(x)))
-apply(words_DF, 2, function (x) sum(is.na(x)))
 apply(matching, 2, function (x) sum(is.na(x)))
 ```
 
@@ -176,8 +160,7 @@ apply(matching, 2, function (x) sum(is.na(x)))
 
 ```{r}
 export(trials, "el_trials_final.csv", row.names = F)
-export(words_DF, "../../../04_Procedure/el/el_words.csv", row.names = F)
-export(matching, "../../matched_stimuli/el_matched.csv", row.names = F)
+export(matching, "../../05_match_stimuli/matched_stimuli/el_matched.csv", row.names = F)
 ```
 
 

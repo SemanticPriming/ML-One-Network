@@ -7,7 +7,7 @@ library(stringdist)
 library(stringr)
 
 
-DF <- import("01-Translation/05_final_languages/uk/uk_translated_final.xlsx")
+DF <- import("01-Translation/04_final_languages/uk/uk_translated_final.xlsx")
 cues <- DF |> 
   filter(is.na(uk_fake_cue_trans)) |> 
   select(uk_cue_trans) |> 
@@ -184,5 +184,5 @@ DF <- DF %>%
   ) %>%
   select(-ends_with("_update"))
 
-export(DF, "01-Translation/05_final_languages/uk/uk_translated_final.xlsx")
+export(DF, "01-Translation/04_final_languages/uk/uk_translated_final.xlsx")
 

@@ -33,10 +33,10 @@ library(dplyr)
 spaml_path <- "../01_stimuli_selection"
 
 # Path where per-language files from 01_translation_stimuli.Rmd were written
-out_path <- "../05_final_languages"
+out_path <- "../04_final_languages"
 
 # Path where matched stimuli outputs will be written
-match_path <- "../03_match_stimuli/matched_stimuli"
+match_path <- "../05_match_stimuli/matched_stimuli"
 ```
 
 Note: all models were downloaded from subs2vec github and stored on a separate drive, as they are very large. Also, this document is in the order that we added languages, not alphabetical like the other documents.
@@ -4970,7 +4970,7 @@ ur <- import(paste0(out_path, "/ur/ur_translate.csv"))
 ur$en_cue <- gsub("digusting", "disgusting", ur$en_cue)
 
 # fix real words ----
-ur_update <- import(paste0(out_path, "/ur/ur_translate2 SPAML Apr 2022.xlsx")) %>% 
+ur_update <- import(paste0(out_path, "/ur/ur_translated_final.xlsx")) %>% 
   mutate(across(everything(), tolower))
 
 # fix cue words ----
@@ -5002,6 +5002,11 @@ for (i in 1:nrow(targets)){
             & ur$en_target == targets$en_target[i]] <- #english match
     targets$ur_fake_target_trans[i] #new target
 }
+
+# fix stray English letters in three nonword cues from the spreadsheet
+# (for "speech", the final list has an extra reh in place of the letters)
+ur$ur_fake_cue <- gsub("^isریر$", "رریر", ur$ur_fake_cue)
+ur$ur_fake_cue <- gsub("[A-Za-z]", "", ur$ur_fake_cue)
 
 sum(duplicated(ur$ur_cue))
 sum(duplicated(ur$ur_target))
@@ -6298,7 +6303,7 @@ export(th_final, paste0(out_path, "/th/th_trials_final.csv"))
 
 ```{r eval = F}
 # original words
-sl <- import(paste0(out_path, "/sl/sl_translate_final.xlsx"))
+sl <- import(paste0(out_path, "/sl/sl_translated_final.xlsx"))
 sl$en_cue <- gsub("digusting", "disgusting", sl$en_cue)
 
 sl <- sl %>% 
@@ -6498,7 +6503,7 @@ export(sl_final, paste0(out_path, "/sl/sl_trials_final.csv"))
 
 ```{r eval = F}
 # original words
-hi <- import(paste0(out_path, "/hi/hi_translate_final.xlsx"))
+hi <- import(paste0(out_path, "/hi/hi_translated_final.xlsx"))
 hi$en_cue <- gsub("digusting", "disgusting", hi$en_cue)
 
 hi <- hi %>% 
