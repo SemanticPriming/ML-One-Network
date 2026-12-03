@@ -3174,7 +3174,7 @@
       "RemoteUsername": "SemanticPriming",
       "RemoteRepo": "semanticprimeR",
       "RemoteRef": "master",
-      "RemoteSha": "3b0fb2d51d9159092e7ee12ab52ee29921737dc6"
+      "RemoteSha": "d729f77cbc45956a39d6df2a751bb9e766e7d8f9"
     },
     "slam": {
       "Package": "slam",

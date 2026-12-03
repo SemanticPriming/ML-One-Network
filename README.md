@@ -6,7 +6,7 @@ This repository contains the materials, stimuli, and tasks for the ML One Networ
 
 **[01-Translation](01-Translation/README.md)** — Stimuli selection, translation pipeline, and finalized word pairs for each language. Start here to understand how cue-target pairs were chosen and translated.
 
-**[02-Stimuli](02-Stimuli/)** — Per-language norming files and scripts for creating the final stimuli sets used in the experiment.
+**[02-Stimuli](02-Stimuli/README.md)** — Per-language norming files and scripts for creating the final stimuli sets used in the experiment.
 
 **[03-Tasks](03-Tasks/)** — JATOS experiment templates and build scripts for each task, organized by study.
 

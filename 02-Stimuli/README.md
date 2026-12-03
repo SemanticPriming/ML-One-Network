@@ -1,0 +1,49 @@
+# Stimuli
+
+This folder builds the word-level variables for each language and the word lists for new ratings.
+
+## Run order
+
+| Step | File | What it does | Main output |
+|---|---|---|---|
+| 01 | `01_subs_count.rmd` | Downloads the OpenSubtitles2024 text for a language and counts the words | `LANG/LANG_unigram_frequency.csv` |
+| 02 | `02_phonemizer.rmd` | Adds pronunciations to the counted words | `LANG/LANG_subs_phono.csv` |
+| 03 | `03_diversity.rmd` | Computes semantic diversity from the subtitle text; it can take a long time | `LANG/LANG_semantic_diversity.csv` |
+| 04 | `LANG/LANG.Rmd` | Combines the lexical variables, existing norms, priming and embeddings for one language | `LANG/LANG_variables_normed.csv` |
+| 05 | `05_create_stimuli.ipynb` | Builds rating lists from the words that have not been normed, and new lists after collection starts. Only needed for paid samples | `LANG/TASK/TASK_list_N.csv` |
+
+`LANG` stands for the language code, such as `en` or `uk`, and `TASK` for a rating task, such as `aoa` or `valence`.
+
+Step 04 lives in each language's folder.
+
+### What's in a language folder
+
+A finished language folder should contain:
+
+| File | Made by | Contents |
+|---|---|---|
+| `LANG.Rmd` | | The step 04 script; knitting it also makes `LANG.html` |
+| `LANG_unigram_frequency.csv` | 01 | Word counts from the subtitles |
+| `LANG_subs_phono.csv` | 02 | The counted words with pronunciations |
+| `LANG_semantic_diversity.csv` | 03 | Semantic diversity values |
+| `LANG_variables_normed.csv` | 04 | One row per word, with a TRUE/FALSE column for each rating task (`aoa`, `image`, `concrete`, `valence`, `arousal`, `familiar`). TRUE means no existing norm covers the word, so it still needs ratings. Step 05 reads this file |
+| `LANG_embeddings.csv.gz` | 04 | Embeddings and related and unrelated cue-target cosines |
+| `LANG_norm_sources.csv` | 04 | The existing norm datasets considered for each rating task, their coverage and whether they were excluded |
+| `TASK/TASK_list_N.csv` | 05 | Rating lists, in one folder per task (paid samples only) |
+| `LANG_completion_summary.csv` | `spaml2-private` | Progress of rating collection, which step 05 reads when making new lists |
+
+## Other files
+
+-   `functions.r`: functions used by the scripts, such as neighborhood measures, Levenshtein distances, semantic diversity and embeddings.
+-   `paths.R`: finds the shared data folder.
+-   `download_subs.R`: downloads a subtitle file with progress shown, run from this folder as `Rscript download_subs.R en`.
+-   `lab_variables_target_means.csv`: lists the word and variable columns in the existing lab norm datasets.
+
+## Shared data folder
+
+The subtitle text, lab norms and SPAML results are too large for the repository. Copy `.Renviron.example` in the project root to `.Renviron`, set `RESEARCH_DATA_DIR` to the shared data folder, and restart R. See the [main README](../README.md) for details.
+
+## Inputs from other folders
+
+-   Final trial lists: `01-Translation/04_final_languages/LANG/LANG_trials_final.csv`
+-   Unique target lists: `01-Translation/05_match_stimuli/matched_stimuli/LANG_trial_unique.csv`
