@@ -1,48 +1,90 @@
-# Translation 
+# Translation
 
-To create the materials, we started with `01_stimuli_selection`:
+This folder takes the stimuli from selection to finalized word pairs in each language.
 
--   The file `stimuli_creation.Rmd` shows how the stimuli were originally generated according to our pre-print description. You can also view a picture of the process using the `selection_flowchart` files (original .drawio form or .jpg). Note that the files used from subs2vec were stored externally to this repository because they are several GB large. The links for them can be found in the stimuli options file. As of June 2026, subs2vec requires a login to download, so that portion of the pipeline is not fully reproducible without credentials.
+| Folder | What happens there | Main output |
+|---|---|---|
+| [01_stimuli_selection](01_stimuli_selection/) | Choose English cue-target pairs | `final_selected_words.csv` |
+| [02_stimuli_translation](02_stimuli_translation/) | Prepare translator files, then build trials from the returned translations | `LANG_trials_final.csv`, `LANG_matched.csv` |
+| [03_translate_experiment](03_translate_experiment/) | Translate the experiment text and build priming stimulus files | `LANG_experiment.csv` |
+| [04_final_languages](04_final_languages/) | One folder per language with its translation files and final lists | |
+| [05_match_stimuli](05_match_stimuli/) | Line up stimuli across languages | `matched_stimuli.csv`, `LANG_trial_unique.csv` |
 
-    Three languages required hand-created word vector files rather than subs2vec downloads. These files are large and not in the repository — place them in the locations below before running those chunks:
+The `archive` folder holds older material (`translate_stimuli.ipynb`, `en_words.csv`).
 
-    | Language | File | Location |
-    |---|---|---|
-    | Japanese | `ja_300_5_sg_wxd.csv` | `01_stimuli_selection/subs_vec/ja/` |
-    | Chinese Simplified | `zh_300_5_sg_wxd.csv` | `01_stimuli_selection/subs_vec/zh_cn/` |
-    | Chinese Traditional | `tw_300_5_sg_wxd.csv` | `01_stimuli_selection/subs_vec/zh_tw/` |
+`LANG` stands for the language code, such as `cs` or `uk`.
 
-    These are word2vec-style CSVs with a `word` column followed by 300 embedding dimensions. Vietnamese (`vi`) also had its count and vector zip files pre-populated rather than downloaded; those belong at `01_stimuli_selection/subs_count/vi/vi.zip` and `01_stimuli_selection/subs_vec/vi/vi.zip`.
--   In the `similarity` folder, the output from `stimuli_creation.Rmd` can be found. Each file is formatted as *(language code)*\_ sims.csv to indicate the two-digit language code and that they are the simulation output. These files contain the top 10,000 words by top 5 cosine values related to each word as a starting point for stimuli.
--   These files were then combined together into `translation_dict.csv`, merging all potential starting cue-target pairs into one file. These are loosely translated using Google Translate.
--   From this file `finalstimuli_list.xlsx` was created. This file contains the English word-pairs selected with the most overlap between languages, trying to avoid using words twice, avoid some direct orthographic forms, and more (this was not totally possible, but were the guidelines we followed).
--   Last, `final_selected_words.csv` was created, which was the starting point for the final stimuli: it contains all available translations for the stimuli from English to other languages. These are not the procedure stimuli, as they have not yet undergone translation checks and fixes.
+## 01_stimuli_selection
 
-Next, we created the `02_stimuli_translation` folder:
+-   `stimuli_creation.Rmd`: shows how the stimuli were originally generated, as described in our pre-print. The process is also drawn in `selection_flowchart.drawio` and `selection_flowchart.png`.
+-   `stimuli_options.xlsx`: all the languages we could use, with links to their *subs2vec* files and *udpipe* information.
+-   `similarity/LANG_sims.csv`: output of `stimuli_creation.Rmd`, containing the top 10,000 words with the top 5 cosine values for each word, as a starting point for stimuli.
+-   `translation_dict.csv`: those files combined into one list of potential cue-target pairs, loosely translated with Google Translate.
+-   `finalstimuli_list.xlsx`: the English word pairs with the most overlap between languages. We tried to avoid using words twice and to avoid some direct orthographic forms, although this was not always possible.
+-   `final_selected_words.csv`: the starting point for the final stimuli, with all available translations from English. These are not the experiment stimuli, because they had not yet been checked and fixed by translators.
 
--   `final_selected_words.xlsx` is a file that contains all the final words from the previous folder filled in using Google Translate to give translators a starting point from which to work.
--   Next, we used `01_translation_stimuli.Rmd` to create the files for translators (which are stored in individual folders within this folder). This document takes the proposed stimuli and creates the information for each one to be included in the experiment for translation purposes. This file creates the Wuggy-like fake words for most languages (but not Chinese) and originally created trial pairings for each language. We ended up reorganizing these original trial pairings in the final step, as the unrelated pairs needed to be controlled for their cosine similarity. The outputs for this document are in each subfolder. The important information is:
-    -   `LANG_translate.csv`: original file given to translators to review
-    -   `LANG_fake_cues.csv`: statistics information Wuggy style of the original fake cues (note that many of these changed during the translation process)
-    -   `LANG_fake_targets.csv`: statistics information Wuggy style of the original fake targets (note that many of these changed during the translation process)
-    -   Note that the `hyphen` folder contains the hyphenation rules used when available for our Wuggy-like algorithm.
--   Next, the `02_finalize_stimuil.Rmd` was used on the the files provided by translators to create the list actually shown to participants. All cues, targets, and fake words were updated from the original translate list. The trials were created by matching unrelated pairings from the English version to the current language. These were shuffled until the lowest pairings could be found. Then the related pairs were added, and the non-word pairings were created with a random shuffle. Other notes are included, as well as noting that this file is an informal record of what order the language versions were created in.
+### Subtitle and vector files
 
-The other files in each subfolder (possibly) include:
+The subs2vec files are several GB and are not in the repository. As of June 2026, subs2vec requires a login to download them, so this part of the pipeline cannot be fully reproduced without credentials.
 
--   `LANG_translated.xlsx`: a step between `LANG_translate.csv` and the finalized translations. Not included in all languages, but sometimes necessary when new fake words were needed be generated.
--   `LANG_update.R`: used to create new fake words when requested, this file was used to created the `_updated` file.
--   `LANG_translated_updated.xlsx`: The new fake words combined with the previous translations files given back to translators.
--   `LANG_translated_final.xlsx`: the finalized excel document that translators provided to create the trials from.
--   `LANG_trials_final.csv`: final trials information used to create the experiment copied over to procedure files.
--   `materials_LANG.docx/pdf`: materials translated into language added from translators.
--   `consent_LANG.docx/pdf`: consent form translated into language added from translators.
--   Scripts that apply to a single language stay in that language's folder. Besides `LANG_update.R`, these are:
-    -   `th/th_model.Rmd`: builds the Thai vector file (`matrix_with_labels.csv`) that `02_finalize_stimuil.Rmd` reads for the Thai cosines.
-    -   `el/nonwords_fix.Rmd`: records the accent corrections made to the Greek nonwords after the main script.
--   All other files come from translation teams and are used to create the finalized trials, please see code.
--   We did our best to normalize the names in this manner - please let us know if you see any issues.
+We had to build the files below ourselves. Place them here before running those chunks:
 
-Other files in this folder include:
+| Language | File | Location |
+|---|---|---|
+| Japanese | `ja_300_5_sg_wxd.csv` | `01_stimuli_selection/subs_vec/ja/` |
+| Chinese Simplified | `zh_300_5_sg_wxd.csv` | `01_stimuli_selection/subs_vec/zh_cn/` |
+| Chinese Traditional | `tw_300_5_sg_wxd.csv` | `01_stimuli_selection/subs_vec/zh_tw/` |
+| Vietnamese (counts) | `vi.zip` | `01_stimuli_selection/subs_count/vi/` |
+| Vietnamese (vectors) | `vi.zip` | `01_stimuli_selection/subs_vec/vi/` |
 
--   `stimuli_options.xlsx`: this file includes all the possible languages we could use, links to their *subs2vec* files and *udpipe* information. This file was used in stimuli creation.
+The CSV files are in word2vec style, with a `word` column followed by 300 embedding dimensions.
+
+## 02_stimuli_translation
+
+-   `final_selected_words.xlsx`: the selected words filled in with Google Translate, to give translators a starting point.
+-   `01_translation_stimuli.Rmd`: creates the translator files for each language, saved in `04_final_languages/LANG/`. It makes Wuggy-like nonwords for most languages (Chinese samples nonwords from the Chinese Lexicon Project, `CLP.xlsx`) and first-pass trial pairings, which were later reorganized to control the cosine similarity of the unrelated pairs.
+-   `hyphen/`: hyphenation rules used by the nonword algorithm, where available.
+-   `02_finalize_stimuli.Rmd`: builds the lists shown to participants from the files translators returned. Cues, targets and nonwords are updated from the original translator list. Unrelated pairs start from the English pairings and are reshuffled until their cosine similarity is low. The related pairs and randomly shuffled nonword pairs complete the list. It writes `LANG_trials_final.csv` to `04_final_languages/LANG/` and `LANG_matched.csv` to `05_match_stimuli/matched_stimuli/`. The sections are in the order we added the languages, not alphabetical.
+
+## 03_translate_experiment
+
+-   `translate_experiment.ipynb`: translates the experiment text in `task_translation_template.xlsx` and saves `LANG_experiment.csv` into the language's folder. It also builds the priming stimulus files from `LANG_trials_final.csv`.
+
+## 04_final_languages
+
+Not every language folder has finished translations; some hold only the translator starting files. A folder may include:
+
+| File | Contents |
+|---|---|
+| `LANG_translate.csv` | Original file given to translators |
+| `LANG_fake_cues.csv`, `LANG_fake_targets.csv` | Statistics for the original nonwords (many nonwords changed during translation) |
+| `LANG_translated.xlsx` | A step between the original and final translations, used in some languages when new nonwords were needed |
+| `LANG_update.R` | Creates new nonwords when translators requested them |
+| `LANG_translated_updated.xlsx` | The new nonwords combined with the earlier translations, returned to translators |
+| `LANG_translated_final.xlsx` | Finalized translations from translators |
+| `LANG_trials_final.csv` | Final trial list |
+| `LANG_practice_trials.csv` | Practice trials |
+| `LANG_experiment.csv` | Translated experiment text |
+| `materials_LANG.docx` or `.pdf` | Translated materials |
+| `consent_LANG.docx` or `.pdf` | Translated consent form |
+
+Other files come from the translation teams or are used to create the final trials; see the code.
+
+### Language variants and exceptions
+
+-   **Chinese:** Simplified files are in `zh/simplified/` and Traditional (`zh_hk`) files in `zh/traditional/`.
+-   **Portuguese:** European files are in `pt/` and Brazilian files, with the code `br_pt`, in `pt/br_pt/`.
+-   **Spanish:** Argentinian consent and materials files in `es/` end in `_arg`.
+-   **Korean:** there are two final trial files; see [ko_notes.md](04_final_languages/ko/ko_notes.md).
+-   **Thai:** Thai could not go through the normal pipeline because udpipe and the other resources did not make it possible. A collaborator requested it, so we added it manually from the English translation. As a result, the finalize script reads `th_stimuli_final.xlsx` and `th_fake_final.xlsx`. `materials_th_corrections.docx` lists corrections to the materials. `th_model.Rmd` builds the Thai vector file (`matrix_with_labels.csv`) used for the Thai cosines.
+-   **Greek:** `nonwords_fix.Rmd` records the accent corrections made to the nonwords after the main script. It is kept as a record rather than something to re-run.
+-   **Ukrainian:** some target words were replaced after poor performance; see [uk_stimulus_fixes.md](04_final_languages/uk/uk_stimulus_fixes.md).
+
+## 05_match_stimuli
+
+-   `match_stimuli.Rmd`: combines the languages into `matched_stimuli.csv`.
+-   `matched_stimuli/LANG_matched.csv`: each language's words and nonwords next to the English pairs, written by `02_finalize_stimuli.Rmd`.
+-   `matched_stimuli/LANG_trial_unique.csv`: one row per target with its related and unrelated cues, used by the scripts in `02-Stimuli`.
+-   `make_trial_unique.R`: creates that file for a new language once its `LANG_trials_final.csv` exists. From inside `05_match_stimuli`, run `Rscript make_trial_unique.R LANG`. It does not add the language to `matched_stimuli.csv`.
+
+We did our best to keep file names consistent. Please let us know if you see any issues.

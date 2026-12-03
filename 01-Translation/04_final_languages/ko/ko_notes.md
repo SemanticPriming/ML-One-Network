@@ -10,7 +10,9 @@
 All pairs in both files appear in the collected SPAML trial data
 (v1.0.2, `ko_trial_data.csv.gz`).
 
-The target 배 is a related target twice but has only one unrelated pair.
+The target 배 has two related pairs (잠수함 and 크루) and one unrelated pair
+(강인한). In `05_match_stimuli/matched_stimuli/ko_trial_unique.csv`, that same
+unrelated pair is used for both (`배` and `배.1`).
 
-`02_finalize_stimuil.Rmd` writes `ko_trials_final.csv`; it does not create
+`02_finalize_stimuli.Rmd` writes `ko_trials_final.csv`; it does not create
 `ko_trials_final2.csv`.

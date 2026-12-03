@@ -21,7 +21,7 @@ library(tidyr)
 ```
 
 ```{r}
-# Path where per-language files from 01_translation_stimuli.Rmd and 02_finalize_stimuil.Rmd were written
+# Path where per-language files from 01_translation_stimuli.Rmd and 02_finalize_stimuli.Rmd were written
 # (relative to matched_stimuli/, which is the working directory when knitting this file)
 out_path <- "../../04_final_languages"
 ```
@@ -730,86 +730,5 @@ colmissing[colmissing > 0]
 colmissing2[colmissing2 > 0]
 # ar_target_word_unique due to our setup to exclude taboo words
 
-temp <- matchDF2_final %>%
-       select(en_cue, en_target, ar_target_word_unique, ar_cue, ar_target) %>%
-  mutate(trial_copy = paste0(ar_cue, ar_target, ",", ar_target),
-         word_combo = paste0(ar_cue, ar_target)) %>% 
-  full_join(
-    import("ar_matched.csv") %>% 
-      mutate(across(everything(), tolower)) %>% 
-      mutate(en_cue = gsub("naïve", "naive", en_cue)), 
-    by = c("en_cue", "en_target")
-  ) %>% 
-  full_join(
-    import("ar_trial_unique.csv") %>% 
-                        mutate(across(everything(), tolower),
-                               lang = "fa"),
-    by = c("ar_target_word_unique" = "target_word_unique")
-  )
-
-temp_nchar <- temp %>% 
-      filter(is.na(ar_target_word_unique) | is.na(en_cue) | nchar(word_combo_related) < 1 | nchar(word_combo_unrelated) < 1) %>% pull(ar_target_word_unique)
-
-temp2 <- import(paste0(out_path, "/ar/ar_trials_final.csv")) %>%
-  #filter(type == "unrelated") %>% 
-  #filter(ar_target %in% temp_nchar) %>% 
-  mutate(word_combo_unrelated = paste0(ar_cue, ar_target),
-         cue_word_unrelated = ar_cue)
-
-export(matchDF2_final, "matched_stimuli.csv", row.names = F)
+export(matchDF2_final, "../matched_stimuli.csv", row.names = F)
 ```
-
-## Put the Files In Order
-
-```{r}
-matched_files <- list.files(
-  path = ".",
-  pattern = "matched.csv",
-  full.names = T
-)
-
-matched.data <- lapply(matched_files, import)
-
-# Define the desired column order with precise patterns
-desired_order <- c(
-  "^(?!.*en).*_cue$",        # Matches columns ending with "_cue" (e.g., sr_cue, cs_cue)
-  "^(?!.*en).*_target$",     # Matches columns ending with "_target" (e.g., sr_target, cs_target)
-  "^.*fake_cue$",    # Matches columns ending with "fake_cue"
-  "^.*fake_target$", # Matches columns ending with "fake_target"
-  "^en_cue$",        # Matches only "en_cue"
-  "^en_target$"      # Matches only "en_target"
-)
-
-# Function to reorder columns
-reorder_columns <- function(df, desired_order) {
-  # Match the desired order with the current columns using precise patterns
-  col_order <- sapply(desired_order, function(pattern) {
-    grep(pattern, colnames(df), value = TRUE, perl = TRUE)
-  })
-  
-  # Flatten the list and drop duplicates, ensuring each column is included only once
-  col_order <- unique(unlist(col_order))
-  
-  # Filter to include only columns that exist in the dataframe
-  col_order <- col_order[col_order %in% colnames(df)]
-  
-  # Reorder the dataframe
-  df <- df[, col_order, drop = FALSE]
-  
-  return(df)
-}
-
-# Apply to each dataframe in the list
-matched.data <- lapply(matched.data, reorder_columns, desired_order)
-
-# Check the result
-lapply(matched.data, colnames)
-
-names(matched.data) <- gsub("./", "", matched_files)
-
-lapply(names(matched.data), function(name) {
-  file_name <- name
-  write.csv(matched.data[[name]], file_name, row.names = FALSE)
-})
-```
-

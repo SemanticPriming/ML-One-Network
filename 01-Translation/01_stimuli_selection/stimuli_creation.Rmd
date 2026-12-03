@@ -45,7 +45,7 @@ Three languages did not use subs2vec and instead required hand-created vector fi
 Japanese (`ja`), Chinese Simplified (`zh_cn`), and Chinese Traditional (`zh_tw`) each
 need a word2vec-style CSV placed in the appropriate `subs_vec/{lang}/` subfolder.
 Vietnamese (`vi`) subs_count and subs_vec zip files were also pre-populated rather than
-downloaded. See `updatenotes.md` in the project root for exact filenames and locations.
+downloaded. Additionally, we created Thai after a request from a collaborator. 
 
 ```{r}
 root <- paste0(getwd(), "/")
