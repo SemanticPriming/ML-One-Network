@@ -1,0 +1,514 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  english,
+  man,floatsintext]{apa6}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Manuscript styling
+\usepackage{upgreek}
+\captionsetup{font=singlespacing,justification=justified}
+
+% Table formatting
+\usepackage{longtable}
+\usepackage{lscape}
+% \usepackage[counterclockwise]{rotating}   % Landscape page setup for large tables
+\usepackage{multirow}		% Table styling
+\usepackage{tabularx}		% Control Column width
+\usepackage[flushleft]{threeparttable}	% Allows for three part tables with a specified notes section
+\usepackage{threeparttablex}            % Lets threeparttable work with longtable
+
+% Create new environments so endfloat can handle them
+% \newenvironment{ltable}
+%   {\begin{landscape}\centering\begin{threeparttable}}
+%   {\end{threeparttable}\end{landscape}}
+\newenvironment{lltable}{\begin{landscape}\centering\begin{ThreePartTable}}{\end{ThreePartTable}\end{landscape}}
+
+% Enables adjusting longtable caption width to table width
+% Solution found at http://golatex.de/longtable-mit-caption-so-breit-wie-die-tabelle-t15767.html
+\makeatletter
+\newcommand\LastLTentrywidth{1em}
+\newlength\longtablewidth
+\setlength{\longtablewidth}{1in}
+\newcommand{\getlongtablewidth}{\begingroup \ifcsname LT@\roman{LT@tables}\endcsname \global\longtablewidth=0pt \renewcommand{\LT@entry}[2]{\global\advance\longtablewidth by ##2\relax\gdef\LastLTentrywidth{##2}}\@nameuse{LT@\roman{LT@tables}} \fi \endgroup}
+
+% \setlength{\parindent}{0.5in}
+% \setlength{\parskip}{0pt plus 0pt minus 0pt}
+
+% Overwrite redefinition of paragraph and subparagraph by the default LaTeX template
+% See https://github.com/crsh/papaja/issues/292
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\parindent}%
+  {0\baselineskip \@plus 0.2ex \@minus 0.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries\itshape\typesectitle}}
+
+\renewcommand{\subparagraph}[1]{\@startsection{subparagraph}{5}{1em}%
+  {0\baselineskip \@plus 0.2ex \@minus 0.2ex}%
+  {-\z@\relax}%
+  {\normalfont\normalsize\itshape\hspace{\parindent}{#1}\textit{\addperi}}{\relax}}
+\makeatother
+
+\makeatletter
+\usepackage{etoolbox}
+\patchcmd{\maketitle}
+  {\section{\normalfont\normalsize\abstractname}}
+  {\section*{\normalfont\normalsize\abstractname}}
+  {}{\typeout{Failed to patch abstract.}}
+\patchcmd{\maketitle}
+  {\section{\protect\normalfont{\@title}}}
+  {\section*{\protect\normalfont{\@title}}}
+  {}{\typeout{Failed to patch title.}}
+\makeatother
+
+\usepackage{xpatch}
+\makeatletter
+\xapptocmd\appendix
+  {\xapptocmd\section
+    {\addcontentsline{toc}{section}{\appendixname\ifoneappendix\else~\theappendix\fi: #1}}
+    {}{\InnerPatchFailed}%
+  }
+{}{\PatchFailed}
+\makeatother
+\keywords{semantic priming, norms, cross-language, lexical decision, psycholinguistics\newline\indent Word count: TODO}
+\usepackage{csquotes}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={ML One Network: A Many-Language Dataset of Psycholinguistic Norms and Semantic Priming},
+  pdfauthor={Erin M. Buchanan1 \& TODO: collaborators2},
+  pdflang={en-EN},
+  pdfkeywords={semantic priming, norms, cross-language, lexical decision, psycholinguistics},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{ML One Network: A Many-Language Dataset of Psycholinguistic Norms and Semantic Priming}
+\author{Erin M. Buchanan\textsuperscript{1} \& TODO: collaborators\textsuperscript{2}}
+\date{}
+
+
+\shorttitle{ML ONE NETWORK}
+
+\authornote{
+
+DRAFT SKELETON -- data descriptor outline. Priming research questions from the grant are separate papers. Numbers marked TODO are
+placeholders to be filled from the pipelines in \texttt{spaml2-private}.
+
+Correspondence concerning this article should be addressed to Erin M. Buchanan, TODO. E-mail: \href{mailto:buchananlab@gmail.com}{\nolinkurl{buchananlab@gmail.com}}
+
+}
+
+\affiliation{\vspace{0.5cm}\textsuperscript{1} Harrisburg University of Science and Technology\\\textsuperscript{2} TODO}
+
+\abstract{%
+TODO. We describe a many-language extension of the SPAML semantic priming
+project. We present (1) translated cue-target stimuli in 40+ languages, (2) subjective
+rating norms (age of acquisition, arousal, concreteness, familiarity,
+imageability, valence) collected for the same stimuli, and (3) the accompanying lexical
+decision data. We document the collection and processing pipeline and evaluate
+the quality of the norms.
+}
+
+
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+\begin{itemize}
+\tightlist
+\item
+  Norms for subjective word properties exist mainly for a few languages, and rarely for matched stimuli.
+\item
+  ML One Network extends the SPAML project (SPAML Team, 2025) with translated cue-target stimuli in many
+  languages, rating norms for those stimuli, and lexical decision data on the same pairs.
+\item
+  This paper is a \textbf{data descriptor}: it documents the stimuli, collection, processing, and
+  quality of the dataset. Substantive priming questions from the grant (e.g., priming effects,
+  cross-language variation, links to item properties) are reserved for separate papers.
+\item
+  Aims:
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    Describe how comparable stimuli were built across languages.
+  \item
+    Describe the rating and priming data collection and processing.
+  \item
+    Evaluate the quality of the norms.
+  \end{enumerate}
+\end{itemize}
+
+\section{Method}\label{method}
+
+\subsection{Stimuli}\label{stimuli}
+
+\textbf{Selection.} English cue-target pairs were drawn from subtitle-based word
+embeddings {[}subs2vec; Paridon and Thompson (2021){]}: for each language, the top 10,000 words
+by their top five cosine neighbours were the starting pool (\texttt{01-Translation/01\_stimuli\_selection}).
+Pairs were merged into one translation dictionary (initial Google Translate
+glosses), then English pairs with the most overlap across languages were
+selected, avoiding word reuse and direct orthographic cognates where possible.
+Three languages (Japanese, Simplified and Traditional Chinese) needed hand-built
+vector files, and Vietnamese was pre-populated; subs2vec downloads now require a login
+(June 2026), so this step is not fully re-runnable.
+
+\textbf{Translation.} Native-speaker translation teams reviewed
+\texttt{LANG\_translate.csv} files (cues, targets, Wuggy-style nonwords; no Wuggy for Chinese).
+Finalized translations were used to build \texttt{LANG\_trials\_final.csv}
+(\texttt{01-Translation/05\_final\_languages/\textless{}lang\textgreater{}}): unrelated pairs were created by
+re-pairing English-matched words and shuffling to minimize cosine similarity;
+related pairs were added; nonword pairs were randomly shuffled.
+Each final list has 5,000 pairs (1,000 per type; related, unrelated, and three nonword conditions).
+Consent forms and task materials were also translated.
+
+\textbf{Per-language lexical variables.} \texttt{02-Stimuli/\textless{}lang\textgreater{}} holds unigram frequency, phonological
+information, semantic diversity, and embeddings, plus a \texttt{variables\_normed.csv}
+flagging which words already have norms from published studies
+(\texttt{lab\_variables\_target\_means.csv}), so only missing words are collected.
+
+\subsection{Rating Tasks}\label{rating-tasks}
+
+Six self-paced rating tasks (JATOS, jsPsych/SurveyJS, 10 pages per list; 200 words per list):
+
+\begin{table}[tbp]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:task-table}Rating tasks and response scales.}
+
+\begin{tabular}{lll}
+\toprule
+Task & \multicolumn{1}{c}{Response} & \multicolumn{1}{c}{Unknown}\\
+\midrule
+Age of acquisition & Age in years (1--100) & Checkbox\\
+Arousal & 1 = very calm, 9 = very excited & X (don't know the word)\\
+Concreteness & 1 = very abstract, 9 = very concrete & X (don't know the word)\\
+Familiarity & 1 = very unfamiliar, 9 = very familiar & X (don't know the word)\\
+Imageability & 1 = very difficult, 9 = very easy to imagine & X (don't know the word)\\
+Valence & 1 = very unpleasant, 9 = very pleasant & X (don't know the word)\\
+\bottomrule
+\addlinespace
+\end{tabular}
+
+\begin{tablenotes}[para]
+\normalsize{\textit{Note.} Arousal and valence use the SAM figures.}
+\end{tablenotes}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+Word lists are generated from words that still need norms (via \texttt{create\_stimuli.ipynb}),
+translated through \texttt{translate\_build\_experiment.ipynb}, and built as JATOS
+templates under \texttt{03-Tasks/builds/\textless{}lang\textgreater{}/}. The target is \textbf{35 ratings per word}
+(responses of ``unknown'' count).
+
+\subsection{Priming Task}\label{priming-task}
+
+Lexical decision with cue-target pairs (lab.js, labjs server with PHP/SQLite).
+Each participant completes 400 pairs (800 items) in 8 blocks of 50 pairs:
+150 nonword-nonword, 100 mixed, 75 related, and 75 unrelated word pairs. Practice trials precede the task and response
+keys are specified per language (\texttt{response\_keys.csv}, one left/right key pair per language).
+BeSample participants can be redirected back with a completion code. Stimulus
+assignment is \textbf{adaptive}: each run regenerates the embedded trial set to prioritize pairs
+with the fewest observations, then pairs not yet precise enough, and finished pairs only
+when a condition runs short.
+
+\subsection{Participants and Recruitment}\label{participants-and-recruitment}
+
+TODO: Ukrainian (pilot language) via BeSample and Clickworker; labs for other languages.
+Recruitment source is reported descriptively (BeSample, Clickworker, lab), not analyzed.
+Participant demographics (age, sex, native language) and counts are summarized per language and task in the Results.
+
+\section{Data Processing}\label{data-processing}
+
+Raw data: JATOS API / labjs SQLite -\textgreater{} \texttt{formatted/} CSVs -\textgreater{} QC -\textgreater{} app-ready files
+(\texttt{spaml2-private/pipeline}). Raw zips are committed as the backup.
+
+\subsection{Rating tasks}\label{rating-tasks-1}
+
+Exclusion funnel, in order:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Remove test/empty entries.
+\item
+  Keep participants with at least 40 trials.
+\item
+  Exclude participants who marked more than 50\% of words unknown.
+\item
+  Exclude straightliners (one distinct answer to every item).
+\item
+  Drop individual blocks with block RT more than 2 MADs below the task median.
+\end{enumerate}
+
+Exception: for familiarity only, participants who rated all items 9 are retained (high familiarity is plausible there).
+Character-encoding mismatches in stimuli are remapped before scoring.
+
+\subsection{Priming task}\label{priming-task-1}
+
+Following SPAML-PSA summaries (processing only; no priming analyses in this paper):
+
+\begin{itemize}
+\tightlist
+\item
+  Exclude participants under 18, with fewer than 100 real stimuli, or below 80\% correct (timeouts count as wrong).
+\item
+  Correct targets with RT \(\geq\) 160 ms are \emph{z}-scored within participant.
+\item
+  Per pair: mean \(z\) (\texttt{M\_Z}), \(SD_Z\), \(SE_Z\), and number of \(z\)-scored RTs; priming = unrelated minus related.
+\item
+  ``Done'': 50+ answered; \texttt{done\_both} = (50+ answered and \(SE \leq .09\)) or 320+ answered.
+\end{itemize}
+
+\subsection{Sample size}\label{sample-size}
+
+Item-level sample sizes follow AIPE (accuracy in parameter estimation) simulations
+{[}\texttt{semanticprimeR}; Buchanan (n.d.){]} on the finalized SPAML datasets (\texttt{05-Power}): pilot sweep (n = 5--500, step 10)
+then a refined window (step 5, 100 simulations/step) with an n = 20 floor,
+reporting where precision and split-half reliability reach target.
+
+\section{Planned Analyses: Norm Quality}\label{planned-analyses-norm-quality}
+
+Only norm quality is analyzed here; priming analyses are out of scope.
+The priming data are described (Method, Data Processing) and released, not analyzed.
+The structure follows what established norming papers report (e.g., the Glasgow Norms): rater
+description, exclusions, descriptives, reliability, validity, and the structure among dimensions.
+All analyses are by task and language.
+
+\subsection{Raters}\label{raters}
+
+\begin{itemize}
+\tightlist
+\item
+  Unique raters, ratings per word (M, SD, range), and demographics (age, sex, native language) by language and task.
+\item
+  Recruitment source reported descriptively only.
+\end{itemize}
+
+\subsection{Exclusions and coverage}\label{exclusions-and-coverage}
+
+\begin{itemize}
+\tightlist
+\item
+  Participants retained at each step of the exclusion funnel, with percent removed.
+\item
+  Percent of blocks dropped for rushing (block RT rule).
+\item
+  Unknown rate per task and language, and the number of words with high unknown rates.
+\item
+  Ratings per word against the 35-rating target.
+\end{itemize}
+
+\subsection{Item-level descriptives}\label{item-level-descriptives}
+
+\begin{itemize}
+\tightlist
+\item
+  Table of M, SD, range, and N of word means per task and language, with scale and range.
+\item
+  Distribution of responses across scale points per task (response-count profile) and
+  AoA distribution in years.
+\item
+  Distribution of per-word SDs, to show rater agreement on each word.
+\end{itemize}
+
+\subsection{Reliability}\label{reliability}
+
+\begin{itemize}
+\tightlist
+\item
+  Split-half reliability (Spearman-Brown) of word means per task and language, from many random splits (report mean and interval), and ICC.
+\item
+  Compare achieved precision and reliability with the AIPE targets from the power analysis.
+\end{itemize}
+
+\subsection{Validity}\label{validity}
+
+\begin{itemize}
+\tightlist
+\item
+  Convergent validity: correlate new norms with existing published norms (\texttt{lab\_variables\_target\_means.csv}) where words overlap; report number of norm sets and overlap \emph{n}.
+\item
+  Expected relations between norms (e.g., concreteness-imageability, valence-arousal, familiarity-AoA) and with frequency.
+\item
+  Cross-language agreement of norms for translation-equivalent words (descriptive).
+\end{itemize}
+
+\subsection{Structure among dimensions}\label{structure-among-dimensions}
+
+\begin{itemize}
+\tightlist
+\item
+  Correlation matrix among the six tasks within each language (words rated on multiple tasks).
+\item
+  Optional: principal component analysis per language, reported descriptively.
+\end{itemize}
+
+\section{Data Release and Data Dictionary}\label{data-release-and-data-dictionary}
+
+\begin{itemize}
+\tightlist
+\item
+  Word-level file per language: word, and for each task the mean, SD, N, and unknown rate.
+\item
+  Stimulus files: cue, target, type, cosine, and nonwords (\texttt{\textless{}lang\textgreater{}\_trials\_final.csv}).
+\item
+  Priming data summaries released alongside (not analyzed here).
+\item
+  Instructions and scale anchors for each task and language, and the consent forms.
+\item
+  Codebook describing every column and exclusion flag.
+\end{itemize}
+
+\section{Timeline and Status}\label{timeline-and-status}
+
+TODO: languages collected / in progress; Ukrainian pilot is furthest along.
+
+\section{Open Science}\label{open-science}
+
+Materials and code: \texttt{ML-One-Network} (public). Data processing code: \texttt{spaml2-private} (private; summaries
+pushed to the public repo as counts only). Ethics: Harrisburg University IRB (\texttt{04-Ethics}).
+
+\newpage
+
+\section{References}\label{references}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-semanticprimeR}
+Buchanan, E. M. (n.d.). \emph{semanticprimeR: Sample size planning for semantic norming variables}.
+
+\bibitem[\citeproctext]{ref-vanparidon2021}
+Paridon, J. van, \& Thompson, B. (2021). subs2vec: Word embeddings from subtitles in 55 languages. \emph{Behavior Research Methods}, \emph{53}, 629--655.
+
+\bibitem[\citeproctext]{ref-spaml2025}
+SPAML Team. (2025). Semantic priming across many languages. \emph{Nature Human Behaviour}. \url{https://doi.org/10.1038/s41562-025-02254-x}
+
+\end{CSLReferences}
+
+
+\end{document}
