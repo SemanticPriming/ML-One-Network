@@ -1,0 +1,6 @@
+ur_cue,ur_target,cue_type,target_type
+قتل,ہونٹ,nonword,word
+ٹار,"ح,ت",word,nonword
+خنس,تحفہ,nonword,word
+پپائپ,گولی مار دی,nonword,word
+"و,",بوٹ,nonword,word

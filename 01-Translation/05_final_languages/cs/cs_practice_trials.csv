@@ -1,0 +1,6 @@
+cs_cue,cs_target,cue_type,target_type
+drzos,pozice,nonword,word
+tým,puh,word,nonword
+drub,hladový,nonword,word
+koger,dávka,nonword,word
+nethem,pirát,nonword,word

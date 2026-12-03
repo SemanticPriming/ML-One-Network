@@ -42,7 +42,9 @@
 # Configuration -----------------------------------------------------------
 
 MODE           <- "lab"     # "panel" or "lab" -- see mode comments above
-LANG           <- "uk"      # language code matching 05_final_languages/{lang}/
+# language code matching 05_final_languages/{lang}/; pass it as the first argument
+LANG           <- commandArgs(trailingOnly = TRUE)[1]
+if (is.na(LANG)) stop("Pass a language: Rscript build_priming_stimuli.R <lang>")
 NUMBER_FOLDERS <- 14        # number of panel versions (panel mode only)
 RANDOM_SEED    <- 42        # panel mode only -- lab mode is always truly random
 

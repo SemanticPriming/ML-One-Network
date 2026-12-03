@@ -1,0 +1,6 @@
+sr_cue,sr_target,cue_type,target_type
+течно,усне,word,word
+тар,одли,word,nonword
+дрењи,поклон,nonword,word
+остатжи,пуцањ,nonword,word
+радга,боот,nonword,nonword
