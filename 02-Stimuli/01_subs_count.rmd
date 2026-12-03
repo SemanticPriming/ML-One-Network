@@ -29,7 +29,7 @@ First, this document pulls the **OpenSubtitles2024** monolingual dump directly f
 Set this, then run the rest of the document for that language.
 
 ```{r language-params}
-lang_code <- "uk"
+lang_code <- "en"
 
 # .Renviron sits at the project root, so load it if this session didn't
 if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
