@@ -20,6 +20,8 @@ library(reticulate)
 library(rio)
 source("../functions.r")
 
+# install_py_pangoling()
+
 # .Renviron sits at the project root, so it isn't picked up when knitting here
 if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../../.Renviron")) {
   readRenviron("../../.Renviron")
