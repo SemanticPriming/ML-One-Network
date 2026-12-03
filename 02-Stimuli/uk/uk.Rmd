@@ -145,7 +145,7 @@ DF <- DF %>%
 
 ```{r}
 DF <- DF %>%
-  left_join(combine_subjective(labData, "image", "image"), by = "word")
+  left_join(combine_subjective(labData, "imagine", "image"), by = "word")
 ```
 
 ### Concrete
