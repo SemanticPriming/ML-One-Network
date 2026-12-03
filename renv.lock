@@ -3143,6 +3143,7 @@
         "tidyr",
         "tidytext",
         "utils",
+        "yaml",
         "janitor",
         "methods"
       ],
@@ -3167,14 +3168,13 @@
       "RoxygenNote": "7.3.2",
       "VignetteBuilder": "knitr",
       "URL": "https://semanticpriming.github.io/semanticprimeR/",
+      "Author": "Erin M. Buchanan [aut, cre] (ORCID: <https://orcid.org/0000-0002-9689-4189>)",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
-      "RemoteRepo": "semanticprimeR",
       "RemoteUsername": "SemanticPriming",
-      "RemoteRef": "HEAD",
-      "RemoteSha": "a5ff37da8ea04ad9c3c617c9a70ea0bf07ecb2dc",
-      "NeedsCompilation": "no",
-      "Author": "Erin M. Buchanan [aut, cre] (ORCID: <https://orcid.org/0000-0002-9689-4189>)"
+      "RemoteRepo": "semanticprimeR",
+      "RemoteRef": "master",
+      "RemoteSha": "3b0fb2d51d9159092e7ee12ab52ee29921737dc6"
     },
     "slam": {
       "Package": "slam",

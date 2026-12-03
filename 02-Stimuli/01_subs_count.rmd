@@ -31,6 +31,8 @@ Set this, then run the rest of the document for that language.
 ```{r language-params}
 lang_code <- "uk"
 
+# .Renviron sits at the project root, so load it if this session didn't
+if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
 source("paths.R")  # subs_root(): shared data folder if RESEARCH_DATA_DIR is set, else ./open_subs
 
 subs_dir <- paste0(subs_root(), "/", lang_code, "/")

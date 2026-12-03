@@ -357,7 +357,21 @@ compute_semd_hoffman_parallel <- function(
 
 ```{r}
 # change this variable
-language <- "uk"
+language <- "en"
+
+# How the corpus is split and how much of it is used.
+#   chunk_lines  lines per chunk file
+#   batch_files  chunk files tokenized together (chunk_lines * batch_files is
+#                what is held in memory at once: 400,000 lines either way)
+#   sample_every keep every n-th chunk, spread through the corpus; 1 = all of it
+# English is about 1.1 billion lines (Ukrainian: 15 million). 2,000-line chunks
+# would mean about 560,000 files, and the full corpus would build a context
+# matrix too large to hold, so it uses big chunks and 1 in 20 of them (about 55
+# million lines, nearly four times the Ukrainian corpus).
+settings <- list(chunk_lines = 2000, batch_files = 200, sample_every = 1)
+if (language == "en") {
+  settings <- list(chunk_lines = 100000, batch_files = 4, sample_every = 20)
+}
 
 out_dir <- paste0(language, "/")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -365,6 +379,8 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # OpenSubtitles2024 monolingual files are downloaded by 01_subs_count.rmd into
 # <shared data folder>/open_subs/<language>/ (RESEARCH_DATA_DIR, see paths.R;
 # a local ./open_subs/ if it isn't set)
+# .Renviron sits at the project root, so load it if this session didn't
+if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
 source("paths.R")
 path <- paste0(subs_root(), "/", language)
 
@@ -376,22 +392,39 @@ path <- paste0(subs_root(), "/", language)
 # into many smaller chunk files once (streamed, so this doesn't itself
 # require holding the whole corpus in memory) and read those instead.
 raw_txt_path <- paste0(path, "/", language, ".txt")
-chunks_dir <- paste0(path, "/chunks/")
-chunk_lines <- 2000  # lines per chunk file -- roughly one "document" worth
+# non-default settings get their own folder, so old chunks are never reused by
+# mistake; the default keeps the plain "chunks" name already used for uk
+chunks_name <- if (settings$chunk_lines == 2000 && settings$sample_every == 1) {
+  "chunks"
+} else {
+  sprintf("chunks_%d_every%d", settings$chunk_lines, settings$sample_every)
+}
+chunks_dir <- paste0(path, "/", chunks_name, "/")
+done_flag <- paste0(chunks_dir, "complete")
 
-if (!dir.exists(chunks_dir) || length(list.files(chunks_dir, pattern = "\\.txt$")) == 0) {
+# a "complete" marker means splitting finished; an interrupted split starts over
+# (the older uk "chunks" folder has no marker and is used as it is)
+split_needed <- !file.exists(done_flag) &&
+  !(chunks_name == "chunks" && length(list.files(chunks_dir, pattern = "\\.txt$")) > 0)
+
+if (split_needed) {
   dir.create(chunks_dir, recursive = TRUE, showWarnings = FALSE)
+  unlink(list.files(chunks_dir, pattern = "\\.txt$", full.names = TRUE))
 
   con <- file(raw_txt_path, "rt", encoding = "UTF-8")
   chunk_i <- 0L
   repeat {
-    lines <- readLines(con, n = chunk_lines, encoding = "UTF-8")
+    lines <- readLines(con, n = settings$chunk_lines, encoding = "UTF-8")
     if (length(lines) == 0) break
     chunk_i <- chunk_i + 1L
-    writeLines(lines, sprintf("%s%s_chunk_%05d.txt", chunks_dir, language, chunk_i),
-               useBytes = TRUE)
+    if ((chunk_i - 1L) %% settings$sample_every == 0) {
+      writeLines(lines, sprintf("%s%s_chunk_%06d.txt", chunks_dir, language, chunk_i),
+                 useBytes = TRUE)
+    }
+    if (chunk_i %% 100 == 0) message("read ", chunk_i, " chunks of the corpus")
   }
   close(con)
+  file.create(done_flag)
 }
 
 file_list <- list.files(path = chunks_dir,
@@ -415,7 +448,7 @@ my_keep <- rio::import(paste0("../01-Translation/05_final_languages/",
 # 1) Build the context space (LSA)
 ctx_space <- build_context_space(
   file_list,
-  batch_size     = 200,
+  batch_size     = settings$batch_files,
   context_tokens = 1000,
   min_docfreq    = 5,
   min_termfreq   = 10,

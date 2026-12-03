@@ -1,0 +1,322 @@
+category,file,variable,excluded,covered
+aoa,Brysbaert2017.csv,aoa_mean_testbased,"from a vocabulary test, not rated",1935
+aoa,Prior2007_en_pairs.csv,translate_aoa_mean,rating of the translation word,437
+aoa,Fear1997.csv,aoa_mean_welsh,ratings of another language,237
+aoa,Clarke2024.csv,aoa_mean,ratings of another language,163
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_finnish,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_italian,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_russian,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_spanish,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_turkish,ratings of another language,143
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,142
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,142
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,129
+aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,129
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,129
+aoa,Russell1970.csv,aoa_mean,ratings of another language,100
+aoa,Cuetos1999.csv,aoa_mean,ratings of another language,79
+aoa,Cannard2008.csv,aoa_mean_alvarez2007,ratings of another language,75
+aoa,Cannard2008.csv,aoa_mean_morrison1997,ratings of another language,73
+aoa,Cannard2008.csv,aoa_mean_pind2000,ratings of another language,73
+aoa,Cannard2008.csv,aoa_mean_chalard2003,ratings of another language,72
+aoa,Cannard2008.csv,aoa_mean,ratings of another language,71
+aoa,Cannard2008.csv,aoa_mean_perez2005,ratings of another language,42
+aoa,Cannard2008.csv,aoa_mean_barbarotto2005,ratings of another language,17
+aoa,Wang2020_en.csv,aoa_mean_english_l2,second-language raters,854
+aoa,Allen2014.csv,aoa_mean_japanese_l1,second-language raters,96
+aoa,Brysbaert2017_2.csv,aoa_mean_kuperman_lemma,,1936
+aoa,Brysbaert2017_2.csv,aoa_mean_kuperman,,1928
+aoa,Kuperman2012.csv,aoa_mean,,1928
+aoa,Brysbaert2017.csv,aoa_mean_rating,,1884
+aoa,Scott2017.csv,aoa_mean,,1261
+aoa,Scott2019.csv,aoa_mean,,1261
+aoa,Chang2007.csv,aoa_mean,,1127
+aoa,Brysbaert2017_2.csv,aoa_mean_bristol_lemma,,859
+aoa,Perry2018.csv,aoa_mean_kuperman,,820
+aoa,Brysbaert2017_2.csv,aoa_mean_bird_lemma,,616
+aoa,Bird2001.csv,aoa_mean,,615
+aoa,Brysbaert2017_2.csv,aoa_mean_schock,,602
+aoa,Schock2012.csv,aoa_mean,,602
+aoa,Brysbaert2017_2.csv,aoa_mean_cort_lemma,,586
+aoa,Cortese2008.csv,aoa_subjective_mean,,582
+aoa,Gilhooly1980a.csv,aoa_mean,,551
+aoa,Coltheart1981.csv,aoa_mean,,547
+aoa,Fearnley1997.csv,aoa_mean,,547
+aoa,Khanna2011_1.csv,aoa_mean,,453
+aoa,Davies2016a_en.csv,aoa_mean,,425
+aoa,Prior2007_en.csv,aoa_mean,,365
+aoa,Stadthagen-Gonzalez2006.csv,aoa_mean_100_700,,340
+aoa,Stadthagen-Gonzalez2006.csv,aoa_mean_years,,340
+aoa,Clark2004.csv,aoa_mean,,300
+aoa,Fear1997.csv,aoa_mean_english,,237
+aoa,Prior2007_en_pairs.csv,word_aoa_mean,,223
+aoa,Luniewska2016.csv,aoa_mean_english,,143
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,,143
+aoa,Luniewska2019_en.csv,aoa_mean,,140
+aoa,Masterson1998.csv,aoa_mean,,139
+aoa,Gilhooly1980.csv,aoa_mean,,127
+aoa,Snodgrass1996.csv,aoa_mean,,115
+aoa,Bird2001.csv,aoa_mean_mrc,,112
+aoa,Stration1975.csv,aoa_mean,,112
+aoa,Khanna2011_2.csv,aoa_mean_dominance,,111
+aoa,Khanna2011_2.csv,aoa_mean_subordinate,,111
+aoa,Salmon2010.csv,aoa_subjective_mean,,111
+aoa,Salmon2010.csv,aoa_subjective_mean_afm,,111
+aoa,Salmon2010.csv,aoa_subjective_mean_fma,,111
+aoa,Salmon2010.csv,aoa_subjective_mean_maf,,111
+aoa,Morrow2005.csv,aoa_mean_older,,105
+aoa,Morrow2005.csv,aoa_mean_younger,,105
+aoa,Carroll1973.csv,aoa_mean,,73
+aoa,Carroll1973.csv,aoa_mean_female,,73
+aoa,Carroll1973.csv,aoa_mean_male,,73
+aoa,Gilhooly1977.csv,aoa_mean,,60
+aoa,Saryazdi2018.csv,aoa_mean,,58
+aoa,Snodgrass1980.csv,aoa_mean,,51
+aoa,Walley1992.csv,aoa_adult_mean,,29
+aoa,Walley1992.csv,aoa_mean_older,,29
+aoa,Walley1992.csv,aoa_mean_young,,29
+aoa,Juhasz2015.csv,aoa_subjective_mean,,15
+aoa,Salmon2010.csv,aoa_subjective_practice_mean,,5
+aoa,Elsherif2020.csv,aoa_mean_log,,4
+aoa,Elsherif2020.csv,aoa_mean_log_first_lexeme,,4
+aoa,Elsherif2020.csv,aoa_mean_log_second_lexeme,,4
+arousal,Bestgen2012.csv,arousal_mean_lsa,"estimated by a model, not rated",1912
+arousal,Yi2025.csv,arousal_mean_chinese,ratings of another language,1229
+arousal,Schmidtke2014.csv,arousal_mean_bawl,ratings of another language,406
+arousal,Mahjoubnavaz2024.csv,arousal_mean_persian,ratings of another language,215
+arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_female,ratings of another language,215
+arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_male,ratings of another language,215
+arousal,Warriner2013.csv,arousal_mean,,1856
+arousal,Warriner2013.csv,arousal_mean_female,,1856
+arousal,Warriner2013.csv,arousal_mean_high_education,,1856
+arousal,Warriner2013.csv,arousal_mean_low_education,,1856
+arousal,Warriner2013.csv,arousal_mean_male,,1856
+arousal,Warriner2013.csv,arousal_mean_old,,1856
+arousal,Warriner2013.csv,arousal_mean_young,,1856
+arousal,Scott2017.csv,arousal_mean,,1261
+arousal,Scott2019.csv,arousal_mean,,1261
+arousal,Yi2025.csv,arousal_mean_english,,1229
+arousal,Gruhn2016.csv,arousal_mean_noun,,502
+arousal,Bestgen2012.csv,arousal_mean_norms,,410
+arousal,Bradley1999.csv,arousal_mean,,409
+arousal,Bradley1999.csv,arousal_mean_female,,409
+arousal,Bradley1999.csv,arousal_mean_male,,409
+arousal,Schmidtke2014.csv,arousal_mean_anew,,406
+arousal,Mahjoubnavaz2024.csv,arousal_mean_english,,215
+arousal,Mahjoubnavaz2024.csv,arousal_mean_english_female,,215
+arousal,Mahjoubnavaz2024.csv,arousal_mean_english_male,,215
+arousal,Gruhn2016.csv,arousal_mean_adj,,155
+arousal,Janschewitz2008.csv,arousal_mean,,142
+arousal,Janschewitz2008.csv,arousal_mean_anew,,123
+concrete,Bestgen2012.csv,concrete_mean_lsa,"estimated by a model, not rated",1912
+concrete,Prior2007_en_pairs.csv,translate_concrete_mean,rating of the translation word,428
+concrete,Fear1997.csv,concrete_mean_welsh,ratings of another language,237
+concrete,Eilola2010.csv,concrete_mean_finnish,ratings of another language,112
+concrete,Allen2014.csv,concrete_mean_japanese_l1,second-language raters,96
+concrete,Brysbaert2014.csv,concrete_mean,,1973
+concrete,Scott2017.csv,concrete_mean,,1261
+concrete,Scott2019.csv,concrete_mean,,1261
+concrete,Nelson2004.csv,concrete_mean,,1201
+concrete,Coltheart1981.csv,concrete_mean,,1106
+concrete,Fearnley1997.csv,concrete_mean,,1106
+concrete,Perry2018.csv,concrete_mean,,823
+concrete,Toglia1978.csv,concrete_mean,,780
+concrete,Pexman2017.csv,concrete_mean,,632
+concrete,Gilhooly1980a.csv,concrete_mean,,551
+concrete,Bestgen2012.csv,concrete_mean_norms,,545
+concrete,Gruhn2016.csv,concrete_mean_noun,,502
+concrete,Friendly1982.csv,concrete_mean,,422
+concrete,Prior2007_en_pairs.csv,word_concrete_mean,,421
+concrete,Prior2007_en.csv,concrete_mean,,421
+concrete,Clark2004.csv,concrete_mean,,300
+concrete,Paivio1968.csv,concrete_mean,,300
+concrete,Brown1969.csv,concrete_mean,,285
+concrete,Fear1997.csv,concrete_mean_english,,237
+concrete,Spreen1966.csv,concrete_mean,,180
+concrete,Gruhn2016.csv,concrete_mean_adj,,155
+concrete,Altarriba1999.csv,concrete_mean,,154
+concrete,Gilhooly1980.csv,concrete_mean,,127
+concrete,Eilola2010.csv,concrete_mean_english,,112
+concrete,Klee1976.csv,concrete_mean,,90
+concrete,Montefinese2023_en.csv,concrete_mean,,64
+concrete,Gilhooly1977.csv,concrete_mean,,60
+concrete,Kerr1991.csv,concrete_mean,,60
+concrete,Benjafield1989.csv,concrete_mean,,18
+familiar,Prior2007_en_pairs.csv,translate_familiar_mean,rating of the translation word,428
+familiar,Fear1997.csv,familiar_mean_welsh,ratings of another language,237
+familiar,Mahjoubnavaz2024.csv,familiar_mean_persian,ratings of another language,215
+familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_female,ratings of another language,215
+familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_male,ratings of another language,215
+familiar,Sanfeliu1996.csv,familiar_mean_english,ratings of another language,118
+familiar,Sanfeliu1996.csv,familiar_mean_spanish,ratings of another language,118
+familiar,Eilola2010.csv,familiar_mean_finnish,ratings of another language,112
+familiar,Russell1970.csv,familiar_mean,ratings of another language,100
+familiar,Cuetos1999.csv,familiar_mean,ratings of another language,79
+familiar,Wang2020_en.csv,familiar_mean_english_l2,second-language raters,854
+familiar,Allen2014.csv,familiar_mean_english_l2,second-language raters,96
+familiar,Scott2017.csv,familiar_mean,,1261
+familiar,Scott2019.csv,familiar_mean,,1261
+familiar,Coltheart1981.csv,familiar_mean,,1217
+familiar,Fearnley1997.csv,familiar_mean,,1217
+familiar,Chang2007.csv,familiar_mean,,1129
+familiar,Toglia1978.csv,familiar_mean,,675
+familiar,Gilhooly1980a.csv,familiar_mean,,551
+familiar,Gruhn2016.csv,familiar_mean_noun,,502
+familiar,Prior2007_en_pairs.csv,word_familiar_mean,,421
+familiar,Prior2007_en.csv,familiar_mean,,421
+familiar,Stadthagen-Gonzalez2006.csv,familiar_mean,,340
+familiar,Clark2004.csv,familiar_mean,,300
+familiar,Clark2004.csv,familiar_mean_replication,,300
+familiar,Chiarello1999.csv,familiar_mean,,286
+familiar,Fear1997.csv,familiar_mean_english,,237
+familiar,Gruhn2016.csv,familiar_mean_adj,,155
+familiar,Janschewitz2008.csv,familiar_mean,,142
+familiar,Amsel2012.csv,familiar_mean,,141
+familiar,Masterson1998.csv,familiar_mean,,139
+familiar,Brodeur2014.csv,familiar_mean,,132
+familiar,Gilhooly1980.csv,familiar_mean,,127
+familiar,Rossion2004.csv,familiar_mean_color,,118
+familiar,Rossion2004.csv,familiar_mean_gray,,118
+familiar,Rossion2004.csv,familiar_mean_line,,118
+familiar,Snodgrass1980.csv,familiar_mean,,118
+familiar,Brodeur2010.csv,familiar_mean,,114
+familiar,Torrance2018_en.csv,familiar_mean,,114
+familiar,Eilola2010.csv,familiar_mean_english,,112
+familiar,Stration1975.csv,familiar_mean,,112
+familiar,Salmon2010.csv,familiar_mean,,111
+familiar,Salmon2010.csv,familiar_mean_afm,,111
+familiar,Salmon2010.csv,familiar_mean_fma,,111
+familiar,Salmon2010.csv,familiar_mean_maf,,111
+familiar,Morrow2005.csv,familiar_mean_older,,105
+familiar,Morrow2005.csv,familiar_mean_younger,,105
+familiar,Gilhooly1977.csv,familiar_mean,,60
+familiar,Kerr1991.csv,familiar_mean,,60
+familiar,Yoon2004.csv,familiar_mean,,47
+familiar,Surprenant1999.csv,familiar_mean,,45
+familiar,Benjafield1989.csv,familiar_mean,,18
+familiar,Juhasz2015.csv,familiar_mean,,15
+familiar,Janssen2011.csv,familiar_mean,,12
+familiar,Erickson1987.csv,familiar_mean,,10
+familiar,Whalen1994.csv,familiar_mean,,9
+familiar,Fiez1997.csv,familiar_mean,,6
+familiar,Salmon2010.csv,familiar_practice_mean,,5
+familiar,Whalen1994.csv,familiar_mean_name,,5
+familiar,Elsherif2020.csv,familiar_mean_american,,4
+familiar,Elsherif2020.csv,familiar_mean_british,,4
+familiar,Elsherif2020.csv,familiar_mean_first_lexeme,,4
+familiar,Elsherif2020.csv,familiar_mean_second_lexeme,,4
+image,Bestgen2012.csv,imagine_mean_lsa,"estimated by a model, not rated",1912
+image,Prior2007_en_pairs.csv,translate_imagine_mean,rating of the translation word,422
+image,Schmidtke2014.csv,imagine_mean,ratings of another language,406
+image,Fear1997.csv,imagine_mean_welsh,ratings of another language,237
+image,Clarke2024.csv,imagine_mean,ratings of another language,163
+image,Scott2017.csv,imagine_mean,,1261
+image,Scott2019.csv,imagine_mean,,1261
+image,Coltheart1981.csv,imagine_mean,,1210
+image,Fearnley1997.csv,imagine_mean,,1210
+image,Toglia1978.csv,imagine_mean,,780
+image,Schock2011.csv,imagine_mean,,602
+image,Cortese2004.csv,imagine_mean,,582
+image,Gilhooly1980a.csv,imagine_mean,,551
+image,Bestgen2012.csv,imagine_mean_norms,,545
+image,Gruhn2016.csv,imagine_mean_noun,,502
+image,Bird2001.csv,imagine_mean_mrc,,440
+image,Davies2016a_en.csv,imagine_mean,,425
+image,Friendly1982.csv,imagine_mean,,422
+image,Prior2007_en_pairs.csv,word_imagine_mean,,421
+image,Prior2007_en.csv,imagine_mean,,421
+image,Cohen-Shikora2013.csv,imagine_mean,,363
+image,Bird2001.csv,imagine_mean,,359
+image,Stadthagen-Gonzalez2006.csv,imagine_mean,,340
+image,Clark2004.csv,imagine_mean,,300
+image,Clark2004.csv,imagine_mean_replication,,300
+image,Paivio1968.csv,imagine_mean,,300
+image,Chiarello1999.csv,imagine_mean,,286
+image,Chiarello1999.csv,imagine_mean_rt,,286
+image,Fear1997.csv,imagine_mean_english,,237
+image,Bennett2011.csv,imagine_mean,,176
+image,Walker1970.csv,imagine_mean,,170
+image,Gruhn2016.csv,imagine_mean_adj,,155
+image,Altarriba1999.csv,imagine_mean,,154
+image,Berrian1979.csv,imagine_mean,,144
+image,Janschewitz2008.csv,imagine_mean,,142
+image,Masterson1998.csv,imagine_mean,,139
+image,Gilhooly1980.csv,imagine_mean,,127
+image,Rossion2004.csv,imagine_mean_color,,115
+image,Rossion2004.csv,imagine_mean_gray,,115
+image,Rossion2004.csv,imagine_mean_line,,115
+image,Stration1975.csv,imagine_mean,,112
+image,Morrow2005.csv,imagine_mean_older,,105
+image,Morrow2005.csv,imagine_mean_younger,,105
+image,Lippman1974.csv,imagine_mean,,74
+image,Gilhooly1977.csv,imagine_mean,,60
+image,Kerr1991.csv,imagine_mean,,60
+image,Raslescu2023.csv,imagine_mean,,55
+image,Walley1992.csv,imagine_mean,,29
+image,Benjafield1989.csv,imagine_mean,,18
+image,Juhasz2015.csv,imagine_mean,,15
+image,Bellezza1986.csv,imagine_mean,,14
+image,Bellezza1986.csv,imagine_mean_female,,14
+image,Bellezza1986.csv,imagine_mean_male,,14
+image,Janssen2011.csv,imagine_mean,,12
+image,Elsherif2020.csv,imagine_mean_american,,4
+image,Elsherif2020.csv,imagine_mean_british,,4
+image,Elsherif2020.csv,imagine_mean_first_lexeme,,4
+image,Elsherif2020.csv,imagine_mean_second_lexeme,,4
+image,Hunt1978.csv,imagine_mean,,1
+image,Hunt1978.csv,imagine_mean_female,,1
+image,Hunt1978.csv,imagine_mean_male,,1
+valence,Bestgen2012.csv,valence_mean_lsa,"estimated by a model, not rated",1912
+valence,Yi2025.csv,valence_mean_chinese,ratings of another language,1229
+valence,Schmidtke2014.csv,valence_mean,ratings of another language,406
+valence,Mahjoubnavaz2024.csv,valence_mean_persian,ratings of another language,215
+valence,Mahjoubnavaz2024.csv,valence_mean_persian_female,ratings of another language,215
+valence,Mahjoubnavaz2024.csv,valence_mean_persian_male,ratings of another language,215
+valence,Eilola2010.csv,valence_mean_finnish,ratings of another language,112
+valence,Warriner2013.csv,valence_mean,,1856
+valence,Warriner2013.csv,valence_mean_female,,1856
+valence,Warriner2013.csv,valence_mean_high_education,,1856
+valence,Warriner2013.csv,valence_mean_low_education,,1856
+valence,Warriner2013.csv,valence_mean_male,,1856
+valence,Warriner2013.csv,valence_mean_old,,1856
+valence,Warriner2013.csv,valence_mean_young,,1856
+valence,Scott2017.csv,valence_mean,,1261
+valence,Scott2019.csv,valence_mean,,1261
+valence,Yi2025.csv,valence_mean_english,,1229
+valence,Toglia1978.csv,valence_mean,,675
+valence,Gruhn2016.csv,valence_mean_noun,,502
+valence,Bestgen2012.csv,valence_mean_norms,,410
+valence,Bradley1999.csv,valence_mean,,409
+valence,Bradley1999.csv,valence_mean_female,,409
+valence,Bradley1999.csv,valence_mean_male,,409
+valence,Clark2004.csv,valence_mean,,300
+valence,Brown1969.csv,valence_mean,,285
+valence,Mahjoubnavaz2024.csv,valence_mean_english,,215
+valence,Mahjoubnavaz2024.csv,valence_mean_english_female,,215
+valence,Mahjoubnavaz2024.csv,valence_mean_english_male,,215
+valence,Gruhn2016.csv,valence_mean_adj,,155
+valence,Janschewitz2008.csv,valence_mean,,142
+valence,Rocklage2018.csv,valence_mean,,136
+valence,Janschewitz2008.csv,valence_mean_anew,,123
+valence,Eilola2010.csv,valence_mean_english,,112
+valence,Silverstein1968.csv,valence_mean_men,,58
+valence,Silverstein1968.csv,valence_mean_women,,58
+valence,Raslescu2023.csv,valence_mean,,55
+valence,Bellezza1986.csv,valence_mean,,14
+valence,Bellezza1986.csv,valence_mean_female,,14
+valence,Bellezza1986.csv,valence_mean_male,,14
+valence,Ferstl2011.csv,valence_mean,,5
+valence,Garnham2020.csv,valence_mean_subtlex,,5
