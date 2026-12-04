@@ -7,7 +7,8 @@ library(tibble)
 library(pangoling)
 
 # same length requirement colthearts N
-calc_neighbors <- function(DF, subs_DF) {
+# alphabet: the letters tried in each position; set it for non-Latin scripts
+calc_neighbors <- function(DF, subs_DF, alphabet = letters) {
   # --- Prep lexicon ---
   lex <- subs_DF %>%
     mutate(
@@ -31,11 +32,11 @@ calc_neighbors <- function(DF, subs_DF) {
   gen_sub_neighbors <- function(w) {
     ch <- str_split(w, "", simplify = TRUE)
     L  <- ncol(ch)
-    out <- character(L * (26 - 1))
+    out <- character(L * length(alphabet))
     k <- 1L
     for (i in seq_len(L)) {
       orig <- ch[1, i]
-      for (a in letters) {
+      for (a in alphabet) {
         if (a != orig) {
           ch[1, i] <- a
           out[k] <- str_c(ch, collapse = "")
@@ -44,7 +45,7 @@ calc_neighbors <- function(DF, subs_DF) {
       }
       ch[1, i] <- orig
     }
-    unique(out)
+    unique(out[nzchar(out)])
   }
   
   # wrapper for a single word
