@@ -67,6 +67,7 @@ aoa,Luniewska2016.csv,aoa_mean_english,,143
 aoa,Luniewska2016.csv,aoa_mean_south_african_english,,143
 aoa,Luniewska2019_en.csv,aoa_mean,,140
 aoa,Masterson1998.csv,aoa_mean,,139
+aoa,Morrison1997.csv,aoa_rated_scale,,137
 aoa,Gilhooly1980.csv,aoa_mean,,127
 aoa,Snodgrass1996.csv,aoa_mean,,115
 aoa,Bird2001.csv,aoa_mean_mrc,,112
@@ -121,6 +122,7 @@ arousal,Mahjoubnavaz2024.csv,arousal_mean_english_male,,215
 arousal,Gruhn2016.csv,arousal_mean_adj,,155
 arousal,Janschewitz2008.csv,arousal_mean,,142
 arousal,Janschewitz2008.csv,arousal_mean_anew,,123
+arousal,Muraki2025.csv,arousal_mean,,86
 concrete,Bestgen2012.csv,concrete_mean_lsa,"estimated by a model, not rated",1912
 concrete,Prior2007_en_pairs.csv,translate_concrete_mean,rating of the translation word,428
 concrete,Fear1997.csv,concrete_mean_welsh,ratings of another language,237
@@ -151,6 +153,7 @@ concrete,Altarriba1999.csv,concrete_mean,,154
 concrete,Gilhooly1980.csv,concrete_mean,,127
 concrete,Eilola2010.csv,concrete_mean_english,,112
 concrete,Klee1976.csv,concrete_mean,,90
+concrete,Muraki2025.csv,concrete_mean,,86
 concrete,Montefinese2023_en.csv,concrete_mean,,64
 concrete,Gilhooly1977.csv,concrete_mean,,60
 concrete,Kerr1991.csv,concrete_mean,,60
@@ -186,6 +189,7 @@ familiar,Gruhn2016.csv,familiar_mean_adj,,155
 familiar,Janschewitz2008.csv,familiar_mean,,142
 familiar,Amsel2012.csv,familiar_mean,,141
 familiar,Masterson1998.csv,familiar_mean,,139
+familiar,Morrison1997.csv,familiar_mean,,137
 familiar,Brodeur2014.csv,familiar_mean,,132
 familiar,Gilhooly1980.csv,familiar_mean,,127
 familiar,Rossion2004.csv,familiar_mean_color,,118
@@ -254,6 +258,7 @@ image,Altarriba1999.csv,imagine_mean,,154
 image,Berrian1979.csv,imagine_mean,,144
 image,Janschewitz2008.csv,imagine_mean,,142
 image,Masterson1998.csv,imagine_mean,,139
+image,Morrison1997.csv,imagine_mean,,137
 image,Gilhooly1980.csv,imagine_mean,,127
 image,Rossion2004.csv,imagine_mean_color,,115
 image,Rossion2004.csv,imagine_mean_gray,,115
@@ -261,6 +266,7 @@ image,Rossion2004.csv,imagine_mean_line,,115
 image,Stration1975.csv,imagine_mean,,112
 image,Morrow2005.csv,imagine_mean_older,,105
 image,Morrow2005.csv,imagine_mean_younger,,105
+image,Muraki2025.csv,imagine_mean,,86
 image,Lippman1974.csv,imagine_mean,,74
 image,Gilhooly1977.csv,imagine_mean,,60
 image,Kerr1991.csv,imagine_mean,,60
@@ -312,6 +318,7 @@ valence,Janschewitz2008.csv,valence_mean,,142
 valence,Rocklage2018.csv,valence_mean,,136
 valence,Janschewitz2008.csv,valence_mean_anew,,123
 valence,Eilola2010.csv,valence_mean_english,,112
+valence,Muraki2025.csv,valence_mean,,86
 valence,Silverstein1968.csv,valence_mean_men,,58
 valence,Silverstein1968.csv,valence_mean_women,,58
 valence,Raslescu2023.csv,valence_mean,,55
