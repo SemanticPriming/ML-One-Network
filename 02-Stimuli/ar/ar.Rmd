@@ -122,9 +122,7 @@ Candidate sources are found automatically from `lab_variables_target_means.csv`:
 
 The available norms come from speakers of different varieties of Arabic (for example Tunisian, Lebanese and Moroccan). They count when the written form matches. These are left out:
 
-- `Alyahya2015` `word_arabic` -- the column is garbled in the data file (letters don't spell the words)
 - `Alyahya2015` synonym words paired with the main word's rating, and the reverse
-- `Khwaileh2018` `word_arabic_aralex` -- a form used to look up frequency in Aralex, which often differs from the word given for the picture
 - picture agreement and visual complexity
 
 ```{r subjective-functions}
@@ -147,9 +145,7 @@ exclusion_reason <- function(file, word_column, variable) {
   synonym_word <- grepl("synonym", word_column)
   synonym_value <- grepl("synonym", v)
   case_when(
-    file == "Alyahya2015.csv" & word_column == "word_arabic" ~ "word column is garbled",
     file == "Alyahya2015.csv" & synonym_word != synonym_value ~ "rating of a different word",
-    word_column == "word_arabic_aralex"          ~ "lookup form, not the rated word",
     grepl("agree|variability|matchimage", v)     ~ "picture agreement, not imageability"
   )
 }

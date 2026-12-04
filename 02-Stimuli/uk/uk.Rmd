@@ -50,8 +50,9 @@ subs_DF <- rio::import("uk_subs_phono.csv") %>%
 DF <- DF %>% 
   left_join(subs_DF, by = c("word" = "unigram"))
 
-# orthographic neighborhood
-DF <- calc_neighbors(DF, subs_DF)
+# orthographic neighborhood, substituting Ukrainian letters
+ukrainian_letters <- strsplit("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя", "")[[1]]
+DF <- calc_neighbors(DF, subs_DF, alphabet = ukrainian_letters)
 
 # bigram frequency
 DF <- add_bigram_frequency(DF, subs_DF, weight = "unigram_freq")
