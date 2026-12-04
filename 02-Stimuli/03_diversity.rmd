@@ -77,7 +77,9 @@ build_context_space <- function(
     if (!length(ln)) return("")
     keep <- !tolower(trimws(ln)) %in% tolower(exclude_lines)
     ln <- ln[keep]
-    stringi::stri_trans_nfc(tolower(paste(ln, collapse = " ")))
+    # lowercase line by line with stringi: base tolower() on one long non-ASCII
+    # string takes quadratic time (minutes per 100,000-line chunk)
+    stringi::stri_trans_nfc(paste(stringi::stri_trans_tolower(ln), collapse = " "))
   }
 
   .dfm_for_batch_contexts <- function(paths, batch_index) {
@@ -169,6 +171,9 @@ build_context_space <- function(
       .format_secs(elapsed), .format_secs(eta)
     ))
     utils::setTxtProgressBar(pb, i)
+    # to stderr, so progress shows in the log of run_new_languages.R
+    cat(sprintf("%s batch %d/%d, about %s left\n", format(Sys.time(), "%H:%M"),
+                i, n_batches, .format_secs(eta)), file = stderr())
   }
   close(pb)
   if (is.null(C) || quanteda::ndoc(C) == 0) stop("No contexts produced.")
@@ -197,24 +202,14 @@ build_context_space <- function(
   dimnames(X) <- list(ctx_ids, feat)     # <-- ensure row/col names survive
   X@x <- log1p(X@x)
 
+  # all terms at once on the stored values; subsetting X[, j] term by term
+  # takes hours on a large matrix
   col_sums <- Matrix::colSums(X)
-  nonzero <- which(col_sums > 0)
-  H <- numeric(ncol(X))
-  if (length(nonzero)) {
-    message(sprintf("Computing per-term entropy weights for %d terms...", length(nonzero)))
-    pb_H <- utils::txtProgressBar(min = 0, max = length(nonzero), style = 3)
-    for (k in seq_along(nonzero)) {
-      j <- nonzero[k]
-      v <- X[, j]; s <- sum(v)
-      if (s > 0) {
-        p <- as.numeric(v) / s
-        p <- p[p > 0]
-        H[j] <- -sum(p * log(p))
-      }
-      if (k %% 500 == 0 || k == length(nonzero)) utils::setTxtProgressBar(pb_H, k)
-    }
-    close(pb_H)
-  }
+  P <- X
+  P@x <- X@x / rep(col_sums, diff(X@p))                # share of each context
+  P@x <- ifelse(!is.na(P@x) & P@x > 0, P@x * log(P@x), 0)
+  H <- unname(-Matrix::colSums(P))                     # 0 for empty columns
+  rm(P)
   w <- ifelse(H > 0, 1/H, 1)  # divide by entropy; if H==0 keep as-is
   X <- X %*% Matrix::Diagonal(x = w)
 

@@ -6,7 +6,7 @@ This folder builds the word-level variables for each language and the word lists
 
 | Step | File | What it does | Main output |
 |---|---|---|---|
-| 01 | `01_subs_count.rmd` | Downloads the OpenSubtitles2024 text for a language and counts the words | `LANG/LANG_unigram_frequency.csv` |
+| 01 | `01_subs_count.rmd` | Downloads the OpenSubtitles2024 text for a language and counts the words | `LANG/LANG_unigram_frequency.csv.gz` |
 | 02 | `02_phonemizer.rmd` | Adds pronunciations to the counted words | `LANG/LANG_subs_phono.csv` |
 | 03 | `03_diversity.rmd` | Computes semantic diversity from the subtitle text; it can take a long time | `LANG/LANG_semantic_diversity.csv` |
 | 04 | `LANG/LANG.Rmd` | Combines the lexical variables, existing norms, priming and embeddings for one language | `LANG/LANG_variables_normed.csv` |
@@ -34,7 +34,7 @@ A finished language folder should contain:
 | File | Made by | Contents |
 |---|---|---|
 | `LANG.Rmd` | | The step 04 script; knitting it also makes `LANG.html` |
-| `LANG_unigram_frequency.csv` | 01 | Word counts from the subtitles |
+| `LANG_unigram_frequency.csv.gz` | 01 | Word counts from the subtitles (`en` and `uk` have an uncompressed `.csv`) |
 | `LANG_subs_phono.csv` | 02 | The counted words with pronunciations |
 | `LANG_semantic_diversity.csv` | 03 | Semantic diversity values |
 | `LANG_variables_normed.csv` | 04 | One row per word, with a TRUE/FALSE column for each rating task (`aoa`, `image`, `concrete`, `valence`, `arousal`, `familiar`). TRUE means no existing norm covers the word, so it still needs ratings. Step 05 reads this file |

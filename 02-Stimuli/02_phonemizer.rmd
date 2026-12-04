@@ -49,7 +49,10 @@ dir.create(lang_dir, recursive = TRUE, showWarnings = FALSE)
 
 ```{r data-work}
 # import_subs(lang_code, "subs_count")
-subs_DF <- rio::import(paste0(lang_dir, lang_code, "_unigram_frequency.csv"))
+count_path <- paste0(lang_dir, lang_code, "_unigram_frequency.csv.gz")
+# languages counted earlier have an uncompressed file
+if (!file.exists(count_path)) count_path <- sub("\\.gz$", "", count_path)
+subs_DF <- rio::import(count_path)
 subs_DF <- subs_DF %>%
   # lower case
   # trim white space

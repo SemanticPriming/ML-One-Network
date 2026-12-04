@@ -59,7 +59,12 @@ trials_file <- function(l) {
 
 outputs <- list(
   download  = function(l) file.path(corpus_dir(l), paste0(l, ".txt")),
-  counts    = function(l) out_file(l, "unigram_frequency.csv"),
+  counts    = function(l) {
+    # languages counted earlier have an uncompressed file
+    f <- out_file(l, "unigram_frequency.csv.gz")
+    old <- sub("\\.gz$", "", f)
+    if (!file.exists(f) && file.exists(old)) old else f
+  },
   phonemes  = function(l) out_file(l, "subs_phono.csv"),
   diversity = function(l) out_file(l, "semantic_diversity.csv"),
   combine   = function(l) out_file(l, "variables_normed.csv")
