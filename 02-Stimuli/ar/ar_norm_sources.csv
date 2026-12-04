@@ -1,0 +1,25 @@
+category,file,word_column,variable,excluded,covered
+aoa,Alyahya2015.csv,word_arabic_synonym,aoa_mean,rating of a different word,2
+aoa,Alyahya2015.csv,word_arabic,aoa_mean_synonym,rating of a different word,0
+aoa,Khwaileh2018.csv,word_arabic_aralex,aoa_mean,,246
+aoa,Khwaileh2018.csv,word_arabic,aoa_mean,,199
+aoa,Khwaileh2018.csv,word_arabic_name_agreement,aoa_mean,,105
+aoa,Luniewska2019_ar.csv,word_arabic,aoa_mean,,38
+aoa,Alyahya2015.csv,word_arabic,aoa_mean,,23
+aoa,Rami2022.csv,word_arabic_moroccan,aoa_mean,,17
+aoa,Alyahya2015.csv,word_arabic_synonym,aoa_mean_synonym,,2
+familiar,Khwaileh2018.csv,word_arabic_aralex,familiar_mean,,246
+familiar,Khwaileh2018.csv,word_arabic,familiar_mean,,199
+familiar,Khwaileh2018.csv,word_arabic_name_agreement,familiar_mean,,105
+familiar,Boukadi2016.csv,word_arabic_intended,familiar_mean,,41
+familiar,Boukadi2016.csv,word_arabic_modal,familiar_mean,,40
+image,Alyahya2015.csv,word_arabic_synonym,imagine_mean,rating of a different word,2
+image,Alyahya2015.csv,word_arabic,imagine_mean_synonym,rating of a different word,0
+image,Khwaileh2018.csv,word_arabic_aralex,imagine_mean,,246
+image,Khwaileh2018.csv,word_arabic,imagine_mean,,199
+image,Khwaileh2018.csv,word_arabic_name_agreement,imagine_mean,,105
+image,Boukadi2016.csv,word_arabic_intended,imagine_mean,,40
+image,Boukadi2016.csv,word_arabic_modal,imagine_mean,,40
+image,Alyahya2015.csv,word_arabic,imagine_mean,,23
+image,Rami2022.csv,word_arabic_moroccan,imagine_mean,,17
+image,Alyahya2015.csv,word_arabic_synonym,imagine_mean_synonym,,2
