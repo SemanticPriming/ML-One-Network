@@ -645,9 +645,9 @@ average_phrase_lexical <- function(DF, subs_DF, semd_file, alphabet = letters,
     at <- match(stringr::str_to_lower(words), P$word)
     for (m in setdiff(measures, c("semd", "prop"))) DF[[m]][i] <- mean(P[[m]][at])
     if (!is.null(semd)) {
-      s <- match(words, semd$term)
+      s <- match(ifelse(words %in% subs_DF$unigram, words, key(words)), semd$term)
       DF$semd[i] <- mean(semd$semd[s])
-      DF$prop[i] <- if (is.na(DF$semd[i])) NA_real_ else mean(semd$prop[s])
+      DF$prop[i] <- mean(semd$prop[s])
     }
     DF$phon[i] <- if (anyNA(P$phon[at])) NA_character_ else paste(P$phon[at], collapse = " ")
     DF$length[i] <- sum(nchar(key(words)))

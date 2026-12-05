@@ -179,12 +179,16 @@ build_context_space <- function(
   if (is.null(C) || quanteda::ndoc(C) == 0) stop("No contexts produced.")
 
   # trim + top-N + whitelist
+  C_all <- C
   C <- quanteda::dfm_trim(C, min_docfreq = min_docfreq, min_termfreq = min_termfreq)
   freq <- Matrix::colSums(C)
   top_pick <- names(sort(freq, decreasing = TRUE))[seq_len(min(top_n, length(freq)))]
   keep_norm <- unique(stringi::stri_trans_nfc(tolower(keep_always)))
   final_feats <- union(top_pick, keep_norm)
-  C <- quanteda::dfm_match(C, features = final_feats)   # add zero cols for missing whitelist
+  # matched against the untrimmed counts, so rare study words keep theirs; only
+  # words that never occur get an empty column (prop 0)
+  C <- quanteda::dfm_match(C_all, features = final_feats)
+  rm(C_all)
   # C is your contexts x terms dfm after dfm_trim + dfm_match
   feat    <- quanteda::featnames(C)      # terms
   ctx_ids <- quanteda::docnames(C)       # context ids
@@ -455,6 +459,9 @@ my_keep <- rio::import(paste0("../01-Translation/04_final_languages/",
 my_keep <- trimws(my_keep)
 phrases <- my_keep[grepl("\\s", my_keep)]
 my_keep <- unique(c(my_keep, unlist(strsplit(phrases, "\\s+"))))
+# Arabic words with vowel marks also need the unmarked spelling (see ar.Rmd)
+my_keep <- unique(c(my_keep, gsub("[\u064b-\u065f\u0670\u0640\u200c-\u200f]", "",
+                                  stringi::stri_trans_nfkc(my_keep))))
 
 # 1) Build the context space (LSA)
 ctx_space <- build_context_space(

@@ -415,6 +415,9 @@ colSums(DF_var_match[, -1])
 
 rio::export(DF_var_match, "cs_variables_normed.csv", row.names = F)
 
+# every calculated variable and existing norm, one row per word
+rio::export(DF, "cs_lexical.csv")
+
 sources %>%
   select(-data) %>%
   arrange(category, excluded, desc(covered)) %>%

@@ -71,7 +71,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 عقد,اتفاق,related,word,word,0.570788076874278
 شكوى,اتهام,related,word,word,0.332848947419632
 يمسك,يحتفظ,related,word,word,0.448009524904135
-تجربة - قام بتجارب,اختبار,related,word,word,
+تجربة,اختبار,related,word,word,
 أخذ,يختطف,related,word,word,0.237071799592145
 موت,اختفاء,related,word,word,0.537704475543916
 اختيار,خيار,related,word,word,0.469875598580433
@@ -82,7 +82,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 يقود,ركوب,related,word,word,0.289373423210301
 حل محل,يستبدل,related,word,word,
 المالية,يستثمر,related,word,word,0.272808146485023
-منعطف _ دور,استدارة,related,word,word,
+منعطف,استدارة,related,word,word,
 تحطيم,تكسير,related,word,word,0.527405032242632
 تطبيق,استعمال,related,word,word,0.373873399745413
 تقدم,استمر,related,word,word,0.23903993250838
@@ -149,7 +149,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 الربيع,الخريف,related,word,word,0.696905623446792
 العدو,الخصم,related,word,word,0.473319956274265
 يحمي,يدافع,related,word,word,0.377027924475724
-ماذا او ما,الذي - التي,related,word,word,
+ماذا او ما,الذي,related,word,word,
 فوضى سياسية,الرأسمالية,related,word,word,
 سنجاب,الراكون,related,word,word,0.354286582838539
 سوبرمان,الرجل الوطواط,related,word,word,
@@ -160,7 +160,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 يغرق,يسبح,related,word,word,0.47256830238705
 قميص,السترة,related,word,word,0.48701582578326
 ضربة جزاء,عقوبة السجن,related,word,word,
-خلية - زنزانة,السجن,related,word,word,
+زنزانة,السجن,related,word,word,
 القيمة,السعر,related,word,word,0.422835618721725
 الاختصاص القضائي,السلطة,related,word,word,
 سماء,سماوي,related,word,word,0.383435949027933
@@ -223,6 +223,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 رومان,اليونانية,related,word,word,0.162544584617052
 أرملة,امرأة,related,word,word,0.347166999851639
 الحملة الانتخابية,انتخابات,related,word,word,
+النشوة,انتصاب,related,word,word,0.377752061565914
 التوازن,انسجام,related,word,word,0.399745477400361
 هزة أرضية,انفجار,related,word,word,
 يقع,ينهار,related,word,word,0.350760801558039
@@ -249,6 +250,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 الحمض النووي,بصمة,related,word,word,
 وزة,بطة,related,word,word,0.476532215685788
 منافسة,بطولة,related,word,word,0.422694113321584
+المؤخرة,العقب,related,word,word,0.375076603912324
 قرب,بعيد,related,word,word,0.344072648737064
 قطعا,بقوة,related,word,word,0.107680625795338
 إسمنت,بلاستيك,related,word,word,0.382847537839372
@@ -325,6 +327,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 قراءة,كتابة,related,word,word,0.633951899921864
 كون,مجرة,related,word,word,0.280516845959374
 كلية,جامعة,related,word,word,0.631152506175832
+سحاقية,مثلي الجنس,related,word,word,
 تل,جبل,related,word,word,0.422212265384848
 خبز,جبنه,related,word,word,0.5113580356755
 جسم,جثة,related,word,word,0.411878385340489
@@ -336,6 +339,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مقال,جريدة,related,word,word,0.536210166165833
 خطيئة,جريمة,related,word,word,0.575222459593102
 عامل,عنصر,related,word,word,0.331875671398884
+جنسي,جسدي,related,word,word,0.425663021023596
 شيء,جُسيم,related,word,word,
 سحر,جمال,related,word,word,0.337874939425993
 عظم,جمجمة,related,word,word,0.456076071892501
@@ -488,12 +492,12 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 سخيف,غير معقول,related,word,word,
 ورم,سرطان,related,word,word,0.55996415669228
 تونة,سرطان البحر,related,word,word,
-مسافه: بعد,سرعة,related,word,word,
+مسافة,سرعة,related,word,word,
 سرقة,سلب,related,word,word,0.439009196566943
 كنبة,سرير,related,word,word,0.453272383170748
 البحرية,أسطول,related,word,word,0.402858889564671
 لاجئ,هارب,related,word,word,0.350913812630391
-طبقة,سطح - المظهر الخارجي,related,word,word,
+طبقة,سطح,related,word,word,
 راضي,سعيدة,related,word,word,0.442195820786355
 طاقم,سفينة,related,word,word,0.405445673777264
 رصين,سكران,related,word,word,0.29889309590868
@@ -534,7 +538,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 نادي,حانة,related,word,word,0.4656078748644
 انطباع,شعور,related,word,word,0.398595491418782
 حماس,شغف,related,word,word,0.418401491673278
-تعافي,شفاء - يشفى,related,word,word,
+تعافي,شفاء,related,word,word,
 بيت,شقة,related,word,word,0.431558780296221
 أخت,شقيق,related,word,word,0.563246558631671
 شاكر,شكر,related,word,word,0.454966495179359
@@ -577,13 +581,14 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 رضيع,طفل,related,word,word,0.602131678860358
 مطالبة,طلب,related,word,word,0.330959839214326
 بطاطة,طماطم,related,word,word,0.448714640187994
-تطوع,طوعا، بمحض ارادتك,related,word,word,
+تطوع,طوعا,related,word,word,
 قصيرة,طويل,related,word,word,0.44635575623949
 رائد فضاء,طيار,related,word,word,
 غرفة المركب,سطح المركب,related,word,word,
 ضعيف,عاجز,related,word,word,0.37389003101167
 صحي,عادي,related,word,word,0.413681955123489
 عار,عاري,related,word,word,0.436095111289148
+عشيقة,عاشق,related,word,word,0.281101196831165
 ريح,عاصفه,related,word,word,0.380784845941816
 عقلي,عاطفي,related,word,word,0.288999298535724
 العبقري,عالم,related,word,word,0.20773401161907
@@ -603,7 +608,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 عصب,عضلة,related,word,word,0.391666423823796
 أحمر الشفاه,عطر,related,word,word,
 جوع,عطش,related,word,word,0.373159980712878
-مئة عام,عقد، عشر سنوات,related,word,word,
+مئة عام,عقد,related,word,word,
 ضد,عكس,related,word,word,0.286845755648115
 علاج نفسي,علاج,related,word,word,
 تقنية,علم,related,word,word,0.164927459235938
@@ -667,10 +672,11 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 بروتين,فيتامين,related,word,word,0.462959960679094
 دي في دي,فيديو,related,word,word,
 مرض الإيدز,فيروس نقص المناعة المكتسبة,related,word,word,
+إباحية,فيلم,related,word,word,0.356440092761407
 قائد,كابتن,related,word,word,0.522376068664893
 القاتل,قاتل,related,word,word,0.569389300002759
 مرتزق,قاتل,related,word,word,0.442688413512213
-مميت,قاتلة - مهلك,related,word,word,
+مميت,مهلك,related,word,word,
 غواصة,قارب,related,word,word,0.424596810771039
 وحشي,قاسية,related,word,word,0.35011837395588
 محكمة,قاضي,related,word,word,0.50495549396649
@@ -687,6 +693,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 افتح,قريب,related,word,word,0.139729664803109
 معسكر,قرية,related,word,word,0.293586720422966
 نص,قصيدة,related,word,word,0.260830879535421
+مهبل,قضيب,related,word,word,0.595730584043773
 وحدة,قطاع,related,word,word,0.325289477136164
 كلب,قطة,related,word,word,0.498524108320886
 شظية,قطعة,related,word,word,0.483301031086475
@@ -778,6 +785,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 بحرية,مجانا,related,word,word,0.204769492684516
 المجيد,مجد,related,word,word,0.317834156775757
 لص,مجرم,related,word,word,0.58101163091431
+بلاي بوي,مجلة,related,word,word,
 البرلمان,مجلس الشيوخ,related,word,word,
 عصابة,مجموعة,related,word,word,0.454150878753175
 المذعور,مجنون,related,word,word,0.360601839500475
@@ -929,7 +937,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 ملف,وثيقة,related,word,word,0.305052397094309
 غذاء,وجبة,related,word,word,0.410252726861913
 وجبة عشاء,وجبة افطار,related,word,word,
-يلهم,وحي - الهام,related,word,word,
+يلهم,الهام,related,word,word,
 وحده,وحيدا,related,word,word,0.536851875687223
 أهلا,وداعا,related,word,word,0.395651736666985
 مؤدب,ودود,related,word,word,0.431376183359501
@@ -1019,6 +1027,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 شعر,واتسون,unrelated,word,word,0.105730522737725
 سحر,الشمس,unrelated,word,word,0.106639013198568
 غرفة,صداقة,unrelated,word,word,0.0658569022035013
+يثق,عاشق,unrelated,word,word,0.144852350623505
 رشوة,بنات,unrelated,word,word,0.126796983711228
 غواصة,طبيب,unrelated,word,word,0.108365631052543
 فتاة,تحليل,unrelated,word,word,0.0985675013512128
@@ -1126,6 +1135,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مخلص,نووي,unrelated,word,word,0.118982289984158
 واقع,شجرة,unrelated,word,word,0.0920678651543485
 بطيء,حكومة,unrelated,word,word,-0.00650230167570999
+مستعمرة,مثلي الجنس,unrelated,word,word,
 انطباع,معدن,unrelated,word,word,0.114079026073514
 حائط,تلاعب,unrelated,word,word,0.112045779190261
 الكرنفال,ذو قيمة,unrelated,word,word,
@@ -1197,6 +1207,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 خبرة,يربط,unrelated,word,word,0.0655094224080036
 مالك,خصوصية,unrelated,word,word,0.103953386896321
 نهر,غبار,unrelated,word,word,0.14050886570776
+مستأجر,العقب,unrelated,word,word,0.0785936411133631
 أول,يهين,unrelated,word,word,0.128435415849737
 عضو,أقصى,unrelated,word,word,0.099050580023459
 ندوة,لحم,unrelated,word,word,0.102377211788406
@@ -1215,6 +1226,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 يكره,ينجح,unrelated,word,word,0.144591323762411
 وجبة خفيفة,النموذج المبدئي,unrelated,word,word,
 إنسان آلي,عادة,unrelated,word,word,
+بلاي بوي,منطقة,unrelated,word,word,
 مربية,أهمية,unrelated,word,word,0.0598095599543691
 الخدمات,يتحقق,unrelated,word,word,0.118747327061953
 طلاق,خطير,unrelated,word,word,0.139668474208839
@@ -1230,7 +1242,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 كيلومتر,شرف,unrelated,word,word,0.073402784064045
 مدني,ابن شقيق,unrelated,word,word,
 انعكاس,مطاردة,unrelated,word,word,0.120397088859955
-مزيج,شفاء - يشفى,unrelated,word,word,
+مزيج,شفاء,unrelated,word,word,
 متواضع,التواصل,unrelated,word,word,0.0797969548860604
 السيولة النقدية,قدر,unrelated,word,word,
 شاشة,مبكرا,unrelated,word,word,0.0321986519504642
@@ -1258,6 +1270,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 هواء,الأسرة,unrelated,word,word,0.0401158129041367
 معاناة,محرك,unrelated,word,word,0.0347163278180731
 فنان,يضرب,unrelated,word,word,0.138076799043325
+مهبل,قطاع,unrelated,word,word,0.118710955875939
 نصف القطر,يتوقع,unrelated,word,word,
 مرحلة,صغير,unrelated,word,word,0.148350320161822
 رسمة,هيدروجين,unrelated,word,word,0.116137675139853
@@ -1274,7 +1287,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 حرفيا,المحقق,unrelated,word,word,0.142102300105876
 ثانوي,جائزة,unrelated,word,word,0.149925509326559
 أميرة,يجتمع,unrelated,word,word,0.0957446714093749
-خلية - زنزانة,قف,unrelated,word,word,
+زنزانة,قف,unrelated,word,word,
 رهينة,ينتج,unrelated,word,word,0.052025920735499
 خاص,جرذ,unrelated,word,word,0.106323413814682
 نوبل,الانسجة,unrelated,word,word,0.0829629271361654
@@ -1303,7 +1316,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 يسرق,مائة,unrelated,word,word,0.0678779042537221
 سرقة,مكان ما,unrelated,word,word,
 سلسلة,تقرير,unrelated,word,word,0.115989890126153
-منعطف _ دور,دورية,unrelated,word,word,
+منعطف,دورية,unrelated,word,word,
 الأمان,سهل,unrelated,word,word,0.109409749428031
 مرساة,أمريكا,unrelated,word,word,0.0344073587679237
 القرصان,بروتوكول,unrelated,word,word,0.138362519883265
@@ -1321,7 +1334,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 حاكم,السترة,unrelated,word,word,0.0505809215936386
 ملجا,التلفاز,unrelated,word,word,0.065682762895271
 اطلاق النار,بسرعة,unrelated,word,word,
-معتل الصحة,عقد، عشر سنوات,unrelated,word,word,
+معتل الصحة,عقد,unrelated,word,word,
 ختم,عيادة,unrelated,word,word,0.141057353431408
 ذهبي,تظل,unrelated,word,word,0.108664557490503
 ببساطة,قبض,unrelated,word,word,0.104218289181706
@@ -1338,7 +1351,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 لازانيا,ممر,unrelated,word,word,0.144470623323264
 كلام,مصاص دماء,unrelated,word,word,
 خبير,فودكا,unrelated,word,word,0.0467699265709731
-مسافه: بعد,يضغط,unrelated,word,word,
+مسافة,يضغط,unrelated,word,word,
 يضيع,التجربة,unrelated,word,word,0.0614773810625041
 هواية,دماغي,unrelated,word,word,0.128274886157914
 مشهور,المحيط الأطلسي,unrelated,word,word,
@@ -1351,10 +1364,12 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 قيلولة,تخريب,unrelated,word,word,0.0947029095174203
 قطعا,عاطفي,unrelated,word,word,0.12157741654351
 جنون,مرفأ,unrelated,word,word,0.0841502107098786
+حل محل,قضيب,unrelated,word,word,
 اقترح,جرام,unrelated,word,word,0.142828683988062
 يوم السبت,منتج,unrelated,word,word,
 العمل,شارع,unrelated,word,word,0.0509639437451837
 يغرق,ساحر,unrelated,word,word,0.138985420784934
+طريقة,مجلة,unrelated,word,word,0.115430885945831
 حرارة,مؤسسة,unrelated,word,word,0.105865038863
 تاج,أسبوعي,unrelated,word,word,0.113954648866724
 برق,يزود,unrelated,word,word,0.113456104898108
@@ -1387,8 +1402,9 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مرشح,ممتع,unrelated,word,word,-0.000248770284362482
 جيب,كائن فضائي,unrelated,word,word,
 جندي,نشاط,unrelated,word,word,0.0329569109790574
+ينظف,انتصاب,unrelated,word,word,0.121659926973111
 شيرلوك,معركة,unrelated,word,word,0.0942976355143644
-قوي,سطح - المظهر الخارجي,unrelated,word,word,
+قوي,سطح,unrelated,word,word,
 كنز,القوات البحرية,unrelated,word,word,
 مسدس,عالمي,unrelated,word,word,0.0884473614956757
 شهر,مقاتل,unrelated,word,word,0.129253310514089
@@ -1490,7 +1506,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 ميزانية,العبارة,unrelated,word,word,-0.00640656488385001
 كون,صافرة,unrelated,word,word,0.0481282430734268
 ورشة عمل,خدّ,unrelated,word,word,
-منفذ,طوعا، بمحض ارادتك,unrelated,word,word,
+منفذ,طوعا,unrelated,word,word,
 إطراء,بوابة,unrelated,word,word,0.11394420937579
 يعرض,حدث,unrelated,word,word,0.120386910066102
 المجيد,صحيح,unrelated,word,word,0.100263903541725
@@ -1532,6 +1548,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 السفارة,انسجام,unrelated,word,word,0.13752445014271
 زائد,سلاح,unrelated,word,word,0.0985112596806716
 فقر,رسالة,unrelated,word,word,0.0683449141793384
+إباحية,صديق,unrelated,word,word,0.114924048269163
 مغني,الملازم,unrelated,word,word,0.104142314137421
 البحرية,قلم جاف,unrelated,word,word,
 خاتم,غطرسة,unrelated,word,word,0.0710204235037993
@@ -1621,6 +1638,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مباشر,جوهرة,unrelated,word,word,0.128345193674691
 مقاطعة,قلادة,unrelated,word,word,0.0880309104869753
 عاجل,يتذكر,unrelated,word,word,0.0215176894441117
+النشوة,بارد,unrelated,word,word,0.125177621427159
 قط,يقبض على,unrelated,word,word,
 قنبلة,مشهور,unrelated,word,word,0.137498790885099
 مزورة,انفجار,unrelated,word,word,0.116786386144217
@@ -1682,6 +1700,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 زميل,معقول,unrelated,word,word,0.122943473473512
 كتف,جمال,unrelated,word,word,0.118408074050761
 الائتمان,مأتم,unrelated,word,word,0.0757169433284827
+عشيقة,جُسيم,unrelated,word,word,
 الفيزياء,يمشي,unrelated,word,word,0.124548330434403
 الفندق,جوليت,unrelated,word,word,0.0834582150985076
 ببطء,حالة,unrelated,word,word,0.056494515428264
@@ -1689,7 +1708,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 ابحاث,قاتل,unrelated,word,word,0.147550501770481
 علامة مرض,قرية,unrelated,word,word,
 شبكة,يقاتل,unrelated,word,word,0.101809906296134
-تجربة - قام بتجارب,مثير للشفقة,unrelated,word,word,
+تجربة,مثير للشفقة,unrelated,word,word,
 الشاهد,خيبة الامل,unrelated,word,word,
 ماذا او ما,إداري,unrelated,word,word,
 سينما,سهل,unrelated,word,word,0.126161104860531
@@ -1703,7 +1722,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مخ,علامة,unrelated,word,word,0.026873820678926
 منافسة,حلف,unrelated,word,word,0.142027124396545
 طاه,طاقة,unrelated,word,word,0.127101643480241
-رضيع,وحي - الهام,unrelated,word,word,
+رضيع,الهام,unrelated,word,word,
 تبغ,ملك,unrelated,word,word,0.0859689203144394
 يصل,غير سارة,unrelated,word,word,
 دراما,سميك,unrelated,word,word,0.103895827184985
@@ -1726,6 +1745,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 صوت بشري,موافقة,unrelated,word,word,
 وجبة عشاء,بؤس,unrelated,word,word,
 مراجع ,سمك,unrelated,word,word,
+سحاقية,موقعك,unrelated,word,word,0.13075949386576
 تقني,كوكب الزهرة,unrelated,word,word,
 ولادة,ما يزال,unrelated,word,word,
 عصري,طاسة,unrelated,word,word,0.0868297778689953
@@ -1733,6 +1753,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 إيماءة,حول,unrelated,word,word,0.0826789322099899
 جيد,بالكامل,unrelated,word,word,0.0833499679662027
 شركة,مثير للانتباه,unrelated,word,word,
+غاز,جسدي,unrelated,word,word,0.125046744926753
 بعض الأحيان,حقنة,unrelated,word,word,
 شكل,شجاع,unrelated,word,word,0.107034214240947
 خطة,ودود,unrelated,word,word,0.0321667033736732
@@ -1757,7 +1778,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مخيف,يخبر,unrelated,word,word,0.126282388440882
 ساذج,أسبوع,unrelated,word,word,0.0410955542230029
 رجل,أساسي,unrelated,word,word,0.147644385518611
-حاليا,قاتلة - مهلك,unrelated,word,word,
+حاليا,مهلك,unrelated,word,word,
 يمين,فرنسي,unrelated,word,word,0.087593706068189
 يرى,وباء,unrelated,word,word,0.131959917146555
 واحد,تعذيب,unrelated,word,word,0.0946819187851165
@@ -1768,10 +1789,11 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 شاويش,بوضوح,unrelated,word,word,0.0866681471893395
 سلالة حاكمة,يخبار,unrelated,word,word,
 مهمة,يعرف,unrelated,word,word,0.129923282263395
-دي في دي,الذي - التي,unrelated,word,word,
+دي في دي,الذي,unrelated,word,word,
 الثالث,فعل,unrelated,word,word,0.101118581174469
 إنوساك,سيدة,nonword,nonword,word,
 ـي,قهوة,nonword,nonword,word,
+ياطفديق,جسدي,nonword,nonword,word,
 يعفت,قاتل,nonword,nonword,word,
 اساوة,دقيقة,nonword,nonword,word,
 جدن,ثلاثي,nonword,nonword,word,
@@ -1887,7 +1909,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 تكيط,نملة,nonword,nonword,word,
 اضح,مثير للانتباه,nonword,nonword,word,
 التنسي,موضوع,nonword,nonword,word,
-اطلش,شفاء - يشفى,nonword,nonword,word,
+اطلش,شفاء,nonword,nonword,word,
 المستشلع,زجاجة,nonword,nonword,word,
 اضلخ,رئيس,nonword,nonword,word,
 لودج,الحاسوب,nonword,nonword,word,
@@ -1971,7 +1993,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 احاتالا,موافقة,nonword,nonword,word,
 يحبعي,يخبر,nonword,nonword,word,
 قريل,التعليم,nonword,nonword,word,
-المحياط,قاتلة - مهلك,nonword,nonword,word,
+المحياط,مهلك,nonword,nonword,word,
 البخوز,قلق,nonword,nonword,word,
 أخامي,الإشارة,nonword,nonword,word,
 مصتدي,خاطئة,nonword,nonword,word,
@@ -1980,6 +2002,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مؤتل,محتمل,nonword,nonword,word,
 ماجية,حدث,nonword,nonword,word,
 ضلق,فوق,nonword,nonword,word,
+لأجراف,فيلم,nonword,nonword,word,
 مرلغ,جائع,nonword,nonword,word,
 أقامرة,تلاعب,nonword,nonword,word,
 شتصال,سلب,nonword,nonword,word,
@@ -2070,6 +2093,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 الثلاء,الرأسمالية,nonword,nonword,word,
 الونر,مهاجم,nonword,nonword,word,
 أساب,فشل,nonword,nonword,word,
+مفجيم,العقب,nonword,nonword,word,
 عجار,طماطم,nonword,nonword,word,
 بنرك,الشمس,nonword,nonword,word,
 نضص,ساحة المعركة,nonword,nonword,word,
@@ -2174,6 +2198,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 كساع,يجد,nonword,nonword,word,
 مزصه,صلب,nonword,nonword,word,
 خاراوقة,إبداع,nonword,nonword,word,
+واسب,انتصاب,nonword,nonword,word,
 مفاجبك,يراقب,nonword,nonword,word,
 طم,مريب,nonword,nonword,word,
 مجحاث,إستراتيجية,nonword,nonword,word,
@@ -2206,6 +2231,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 صوارة,قارب,nonword,nonword,word,
 الاكتشار,الطريق السريع,nonword,nonword,word,
 الشماق,عاري,nonword,nonword,word,
+ماميز,قضيب,nonword,nonword,word,
 اقيع,حقيبة سفر,nonword,nonword,word,
 الثاقر,فيتامين,nonword,nonword,word,
 راتبل,محارب,nonword,nonword,word,
@@ -2377,7 +2403,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 شطة عام,سعيدة,nonword,nonword,word,
 دسس,مادة متفجرة,nonword,nonword,word,
 علاجبي,صغير,nonword,nonword,word,
-مينية,عقد، عشر سنوات,nonword,nonword,word,
+مينية,عقد,nonword,nonword,word,
 سرايح,محتمل,nonword,nonword,word,
 بوطارار,إغلاق,nonword,nonword,word,
 صوحيف,مقر رئيسي,nonword,nonword,word,
@@ -2448,7 +2474,7 @@ beم,ملك,nonword,nonword,word,
 ملزم تنس,شامبانيا,nonword,nonword,word,
 خودر,عرش,nonword,nonword,word,
 إخمواف,المنقذ,nonword,nonword,word,
-خوشى,الذي - التي,nonword,nonword,word,
+خوشى,الذي,nonword,nonword,word,
 اهارات,السمو,nonword,nonword,word,
 يطض,حمل,nonword,nonword,word,
 الانتحقي,فندق صغير,nonword,nonword,word,
@@ -2456,7 +2482,7 @@ beم,ملك,nonword,nonword,word,
 تظر,سطح المركب,nonword,nonword,word,
 القسلية,تصويت,nonword,nonword,word,
 مقسي,حقنة,nonword,nonword,word,
-افثل,سطح - المظهر الخارجي,nonword,nonword,word,
+افثل,سطح,nonword,nonword,word,
 معغفر,الساموراي,nonword,nonword,word,
 ثف,مسيحي,nonword,nonword,word,
 المهدد,هرب,nonword,nonword,word,
@@ -2468,6 +2494,7 @@ beم,ملك,nonword,nonword,word,
 ادس,أقصى,nonword,nonword,word,
 كاور,شحنة,nonword,nonword,word,
 يذ,نادرا,nonword,nonword,word,
+ثوق,مجلة,nonword,nonword,word,
 يضتم,غابة,nonword,nonword,word,
 الرافق,علاج,nonword,nonword,word,
 موجان,مشرق,nonword,nonword,word,
@@ -2479,7 +2506,7 @@ beم,ملك,nonword,nonword,word,
 راطي,الشيوعي,nonword,nonword,word,
 الكدس,متوفى,nonword,nonword,word,
 وذج,رسالة,nonword,nonword,word,
-غيش,وحي - الهام,nonword,nonword,word,
+غيش,الهام,nonword,nonword,word,
 راضك,شيء غامض,nonword,nonword,word,
 ورويمل,الحضارة,nonword,nonword,word,
 همر,حبل,nonword,nonword,word,
@@ -2501,6 +2528,7 @@ beم,ملك,nonword,nonword,word,
 رونة,زهرة,nonword,nonword,word,
 خنيبر,بيضة,nonword,nonword,word,
 خبحص,يجتمع,nonword,nonword,word,
+ربار,مثلي الجنس,nonword,nonword,word,
 طحلاق,أمير,nonword,nonword,word,
 سنانق,سلاح,nonword,nonword,word,
 الزاريف,وكالة,nonword,nonword,word,
@@ -2644,7 +2672,7 @@ beم,ملك,nonword,nonword,word,
 ترانية,شغل,nonword,nonword,word,
 مسدسة,غريب,nonword,nonword,word,
 مقزرعة,معدن,nonword,nonword,word,
-جبية,طوعا، بمحض ارادتك,nonword,nonword,word,
+جبية,طوعا,nonword,nonword,word,
 تذكرنفال,مثلث,nonword,nonword,word,
 مهتر,محفظة نقود,nonword,nonword,word,
 ميهؤوس,خطأ,nonword,nonword,word,
@@ -2700,6 +2728,7 @@ beم,ملك,nonword,nonword,word,
 طافين,مكتب,nonword,nonword,word,
 فوف,البضائع,nonword,nonword,word,
 عكاء,متزوجة,nonword,nonword,word,
+خطبة عشاء,عاشق,nonword,nonword,word,
 ركهم,محيط,nonword,nonword,word,
 وحقي,خدّ,nonword,nonword,word,
 بحلاث,داكن,nonword,nonword,word,
@@ -2836,6 +2865,7 @@ beم,ملك,nonword,nonword,word,
 واقع,احاحظ,nonword,word,nonword,
 متواضع,بيتبار,nonword,word,nonword,
 وجبة عشاء,بيتطف,nonword,word,nonword,
+جنسي,بيتفاء,nonword,word,nonword,
 نميمة,بيتيار,nonword,word,nonword,
 معدة,الصلار,nonword,word,nonword,
 حماس,نلهب,nonword,word,nonword,
@@ -2992,6 +3022,7 @@ beم,ملك,nonword,nonword,word,
 فنجان,غساز,nonword,word,nonword,
 دخان,اسبيز,nonword,word,nonword,
 أداة,مصبا,nonword,word,nonword,
+سحاقية,بالآق,nonword,word,nonword,
 يقاطع,باستيطار,nonword,word,nonword,
 التركيز,انع,nonword,word,nonword,
 عادي,بالفظف,nonword,word,nonword,
@@ -3196,10 +3227,12 @@ beم,ملك,nonword,nonword,word,
 تطوع,وزافعة,nonword,word,nonword,
 قوي,غذي,nonword,word,nonword,
 إيماءة,ذوتريمة,nonword,word,nonword,
+النشوة,واية,nonword,word,nonword,
 جندي,حكيس,nonword,word,nonword,
 تجاري,شكيس,nonword,word,nonword,
 مستشار,راحطة,nonword,word,nonword,
 أعلى,راظمة,nonword,word,nonword,
+بلاي بوي,رائتا,nonword,word,nonword,
 محكمة,راونا,nonword,word,nonword,
 راكب,راوش,nonword,word,nonword,
 مشكلة,راهد,nonword,word,nonword,
@@ -3214,7 +3247,7 @@ beم,ملك,nonword,nonword,word,
 جهل,اصة,nonword,word,nonword,
 قانون,الابيه,nonword,word,nonword,
 يعُدّ,شراود,nonword,word,nonword,
-خلية - زنزانة,رغري,nonword,word,nonword,
+زنزانة,رغري,nonword,word,nonword,
 سياره اسعاف,عوباة,nonword,word,nonword,
 أسبرين,سجص,nonword,word,nonword,
 ننسى,اقبة,nonword,word,nonword,
@@ -3302,6 +3335,7 @@ beم,ملك,nonword,nonword,word,
 تذكرة,آنيق,nonword,word,nonword,
 وضح,إفر,nonword,word,nonword,
 غزو,ثوال,nonword,word,nonword,
+عشيقة,عـوسي,nonword,word,nonword,
 مضاد سمي,ريعة,nonword,word,nonword,
 فجأة,برداة,nonword,word,nonword,
 يمكن,شيواط,nonword,word,nonword,
@@ -3323,6 +3357,7 @@ beم,ملك,nonword,nonword,word,
 عنكبوت,عاجيرة,nonword,word,nonword,
 اصبع اليد,بوايقة,nonword,word,nonword,
 خدش,ثوكب,nonword,word,nonword,
+المؤخرة,ساصلحا,nonword,word,nonword,
 حلو,فوتنسرافية,nonword,word,nonword,
 تفسير,حاح,nonword,word,nonword,
 موسيقى الجاز,حسمك,nonword,word,nonword,
@@ -3392,7 +3427,7 @@ beم,ملك,nonword,nonword,word,
 كذب,شعلف,nonword,word,nonword,
 كاثوليكي,فدبو,nonword,word,nonword,
 رقم,غطقبة,nonword,word,nonword,
-تجربة - قام بتجارب,غوريبه,nonword,word,nonword,
+تجربة,غوريبه,nonword,word,nonword,
 إطلاق النار,تشاب,nonword,word,nonword,
 تاجر,غيلير,nonword,word,nonword,
 معنى,غيجارة,nonword,word,nonword,
@@ -3482,7 +3517,7 @@ beم,ملك,nonword,nonword,word,
 عار,كنيرة,nonword,word,nonword,
 ضفدع,رغرباء,nonword,word,nonword,
 مصير,ذرربائي,nonword,word,nonword,
-منعطف _ دور,كوكمرة,nonword,word,nonword,
+منعطف,كوكمرة,nonword,word,nonword,
 رصين,كوفينيل,nonword,word,nonword,
 موت,كوميائا,nonword,word,nonword,
 مربية,كوشباك,nonword,word,nonword,
@@ -3507,6 +3542,7 @@ beم,ملك,nonword,nonword,word,
 جيب,ليبرمض,nonword,word,nonword,
 وزة,ليلمزين,nonword,word,nonword,
 بيت,ليدو,nonword,word,nonword,
+إباحية,تمتم,nonword,word,nonword,
 عصير الليمون,أجساوي,nonword,word,nonword,
 توقيع,لذوى,nonword,word,nonword,
 غواصة,مؤاوق,nonword,word,nonword,
@@ -3543,6 +3579,7 @@ beم,ملك,nonword,nonword,word,
 يكره,مجيو,nonword,word,nonword,
 صوت بشري,صيلة,nonword,word,nonword,
 هنا,اتايوخ,nonword,word,nonword,
+مهبل,مجراعة,nonword,word,nonword,
 المستشعر,ابنون,nonword,word,nonword,
 يعاقب,مجارو,nonword,word,nonword,
 مزورة,مجصيل,nonword,word,nonword,
@@ -3733,7 +3770,7 @@ beم,ملك,nonword,nonword,word,
 فعلا,آبد,nonword,word,nonword,
 أعمى,يعاش,nonword,word,nonword,
 عصري,يعاعه,nonword,word,nonword,
-مسافه: بعد,يفند,nonword,word,nonword,
+مسافة,يفند,nonword,word,nonword,
 ذكر,يقرحل,nonword,word,nonword,
 بيانات,يقتقم,nonword,word,nonword,
 تحكم,يقضالى,nonword,word,nonword,
@@ -4781,6 +4818,7 @@ beم,تسلاي,nonword,nonword,nonword,
 منتج,ندب,unrelated,word,word,0.0934244147682636
 قذر,الصعب,unrelated,word,word,0.128383913016641
 استقالة,مورفين,unrelated,word,word,0.0989728236944873
+رصين,فيلم,unrelated,word,word,0.0672288662116376
 مفيد,يدفن,unrelated,word,word,0.0883428413002804
 أخيرا,آلة,unrelated,word,word,0.140275826103758
 بريد,الخصم,unrelated,word,word,0.107517141055175
@@ -4790,6 +4828,7 @@ beم,تسلاي,nonword,nonword,nonword,
 بالغ,يحقق,unrelated,word,word,0.115233113106818
 حماس,بحيرة,unrelated,word,word,0.079129209324269
 توقيع,يقدر,unrelated,word,word,0.112619838934798
+جنسي,غباء,unrelated,word,word,0.149169369582136
 كبسولة,الثقة,unrelated,word,word,0.113625857223555
 ضعيف,فعل,unrelated,word,word,0.119817839606224
 ضحية,أسلوب,unrelated,word,word,0.144705432889688
@@ -4958,4 +4997,5 @@ beم,تسلاي,nonword,nonword,nonword,
 نحيف,مصيبة,unrelated,word,word,-0.0143204959851863
 عظم,الرسمية,unrelated,word,word,-0.0124839980988645
 شيء,الفائز,unrelated,word,word,0.0720731809035079
+المؤخرة,الوادي,unrelated,word,word,0.122315269857279
 لين,يعذر,unrelated,word,word,0.131245505106248

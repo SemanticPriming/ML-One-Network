@@ -27,6 +27,18 @@ caffeinate -i Rscript 02-Stimuli/run_new_languages.R de fr es
 
 Finished steps are skipped on a rerun. If a step fails, the rest of that language is skipped and the next one starts (`--stop` stops everything instead). Logs and a summary go to `logs/`. Semantic diversity uses a sample of any corpus over 2.5 GB of text; the log says how much, and it should be reported.
 
+### To do: semantic diversity sampling
+
+Decided but not yet in the code (December 2026): sample the **same amount of text** in every language, about 2 GB, rather than the same percentage, and **top up rare words**.
+
+- Corpora smaller than 2 GB are used in full. Larger ones are sampled to an exact fraction, replacing the current whole-number "1 chunk in N".
+- Study words, including each word inside a phrase, with fewer than 5 passages in the sample get more passages from the rest of the corpus, until they have 5 or the text runs out.
+- The extra passages are placed into the existing semantic space without rebuilding it, so other words' values don't change.
+- `prop` is calculated from the sample only. A new column records the number of extra passages per word.
+- A word with fewer than 2 passages anywhere keeps a blank `semd`, not 0.
+
+Suggested methods wording, once built: "Semantic diversity was calculated from an approximately 2 GB random sample of each language's subtitle corpus. Study words appearing in fewer than 5 sampled passages were supplemented with passages from the remaining corpus."
+
 ### What's in a language folder
 
 A finished language folder should contain:

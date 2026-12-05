@@ -102,12 +102,15 @@ DF <- add_phonographic_levenshtein(DF, k = 20, max_len_diff = 3)
 # rather than erroring) if that file isn't ready yet; rerun this chunk once
 # ar_semantic_diversity.csv exists to backfill the real values
 if (file.exists("ar_semantic_diversity.csv")) {
+  # the same spelling as for frequency: a rare marked word uses the unmarked one
   DF <- DF %>%
+    mutate(lookup = if_else(word %in% subs_DF$unigram, word, arabic_key(word))) %>%
     left_join(
       rio::import("ar_semantic_diversity.csv") %>%
         select(-V1),
-      by = c("word" = "term")
-    )
+      by = c("lookup" = "term")
+    ) %>%
+    select(-lookup)
 } else {
   message("ar_semantic_diversity.csv not found yet -- skipping for now")
 }
@@ -433,6 +436,9 @@ DF_var_match <- DF %>%
 colSums(DF_var_match[, -1])
 
 rio::export(DF_var_match, "ar_variables_normed.csv", row.names = F)
+
+# every calculated variable and existing norm, one row per word
+rio::export(DF, "ar_lexical.csv")
 
 sources %>%
   select(-data) %>%

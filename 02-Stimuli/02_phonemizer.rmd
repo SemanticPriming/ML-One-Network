@@ -71,9 +71,65 @@ cutoff <- subs_DF %>%
   pull(unigram_freq) %>%
   min()
 
-# filter all words at or above that cutoff
+# the study's own words are always kept, however rare, so they get a frequency
+# and pronunciation. Items of more than one word are split into their words,
+# and Arabic words with vowel marks are added without them (as ar.Rmd looks them up)
+study_words <- character()
+trials_path <- paste0("../01-Translation/04_final_languages/", lang_code, "/",
+                      lang_code, "_trials_final.csv")
+if (file.exists(trials_path)) {
+  trials <- rio::import(trials_path) %>%
+    filter(type == "related")
+  study_words <- unlist(trials[paste0(lang_code, c("_cue", "_target"))])
+  study_words <- unlist(strsplit(trimws(tolower(study_words)), "\\s+"))
+  unmarked <- gsub("[\u064b-\u065f\u0670\u0640\u200c-\u200f]", "",
+                   stringi::stri_trans_nfkc(study_words))
+  # a rare word written with vowel marks is left to the unmarked spelling, which
+  # ar.Rmd falls back to; its marked form is added only if that isn't counted
+  marked <- unmarked != study_words
+  study_words <- unique(c(study_words[!marked], unmarked,
+                          study_words[marked & !unmarked %in% subs_DF$unigram]))
+}
+
+# the word counts split at hyphens, so a hyphenated study word (German
+# "e-mail") is never counted as one word. Count those spellings directly in the
+# subtitle text; all other counts stay as they are
+hyphenated <- study_words[grepl("\\p{L}\\p{M}*[-\u2010\u2011]\\p{L}", study_words, perl = TRUE)]
+hyphenated <- setdiff(hyphenated, subs_DF$unigram)
+if (length(hyphenated)) {
+  if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
+  source("paths.R")
+  one_hyphen <- function(x) stringi::stri_replace_all_regex(x, "[\u2010\u2011]", "-")
+  # not inside a longer word or compound; a dialogue dash next to it is fine
+  patterns <- paste0("(?<![\\p{L}\\p{M}\\p{N}])(?<![\\p{L}\\p{M}]-)\\Q",
+                     one_hyphen(hyphenated),
+                     "\\E(?![\\p{L}\\p{M}\\p{N}])(?!-[\\p{L}\\p{N}])")
+  counts <- numeric(length(hyphenated))
+  con <- file(file.path(subs_root(), lang_code, paste0(lang_code, ".txt")), "rt", encoding = "UTF-8")
+  repeat {
+    lines <- readLines(con, n = 500000, encoding = "UTF-8")
+    if (!length(lines)) break
+    lines <- lines[stringi::stri_detect_regex(lines, "\\p{L}[-\u2010\u2011]\\p{L}")]
+    if (!length(lines)) next
+    lines <- one_hyphen(stringi::stri_trans_tolower(lines))
+    for (i in seq_along(patterns)) {
+      hit <- lines[stringi::stri_detect_fixed(lines, one_hyphen(hyphenated[i]))]
+      if (length(hit)) counts[i] <- counts[i] + sum(stringi::stri_count_regex(hit, patterns[i]))
+    }
+  }
+  close(con)
+  found <- data.frame(unigram = hyphenated, unigram_freq = counts)
+  message("hyphenated study words counted from the text: ",
+          paste(found$unigram, found$unigram_freq, collapse = ", "))
+  # one never seen stays out, so it is not treated as an existing word
+  subs_DF <- bind_rows(subs_DF, filter(found, unigram_freq > 0))
+}
+
+# filter all words at or above that cutoff, plus the study words
 subs_DF_final <- subs_DF %>%
-  filter(unigram_freq >= cutoff)
+  filter(unigram_freq >= cutoff | unigram %in% study_words)
+message(sum(subs_DF_final$unigram_freq < cutoff),
+        " rows for study words below the cutoff were added")
 ```
 
 ```{python phonemes}
