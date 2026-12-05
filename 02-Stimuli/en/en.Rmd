@@ -138,12 +138,12 @@ exclusion_reason <- function(file, variable) {
     "lithuanian|luxembourgish|maltese|polish|russian|serbian|slovak|swedish|turkish"
   )
   # these rate another language's word and list an English translation beside
-  # it (judged from their columns); Schmidtke2014 keeps its English ANEW column
+  # it. In Schmidtke2014 (ANGST) German speakers rated the German words,
+  # including arousal_mean_anew, which is named for the scale used
   translated <- c("Cuetos1999.csv", "Sanfeliu1996.csv", "Cannard2008.csv",
-                  "Russell1970.csv", "Clarke2024.csv")
+                  "Russell1970.csv", "Clarke2024.csv", "Schmidtke2014.csv")
   case_when(
     file %in% translated                        ~ "ratings of another language",
-    file == "Schmidtke2014.csv" & !grepl("anew", v) ~ "ratings of another language",
     grepl("_l2|_l1", v)                         ~ "second-language raters",
     grepl(other_languages, v)                   ~ "ratings of another language",
     grepl("^translate_", v)                     ~ "rating of the translation word",

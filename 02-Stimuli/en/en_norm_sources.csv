@@ -95,6 +95,7 @@ aoa,Elsherif2020.csv,aoa_mean_log_first_lexeme,,4
 aoa,Elsherif2020.csv,aoa_mean_log_second_lexeme,,4
 arousal,Bestgen2012.csv,arousal_mean_lsa,"estimated by a model, not rated",1912
 arousal,Yi2025.csv,arousal_mean_chinese,ratings of another language,1229
+arousal,Schmidtke2014.csv,arousal_mean_anew,ratings of another language,406
 arousal,Schmidtke2014.csv,arousal_mean_bawl,ratings of another language,406
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian,ratings of another language,215
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_female,ratings of another language,215
@@ -114,7 +115,6 @@ arousal,Bestgen2012.csv,arousal_mean_norms,,410
 arousal,Bradley1999.csv,arousal_mean,,409
 arousal,Bradley1999.csv,arousal_mean_female,,409
 arousal,Bradley1999.csv,arousal_mean_male,,409
-arousal,Schmidtke2014.csv,arousal_mean_anew,,406
 arousal,Mahjoubnavaz2024.csv,arousal_mean_english,,215
 arousal,Mahjoubnavaz2024.csv,arousal_mean_english_female,,215
 arousal,Mahjoubnavaz2024.csv,arousal_mean_english_male,,215
