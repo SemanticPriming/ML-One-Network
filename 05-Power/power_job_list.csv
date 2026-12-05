@@ -153,7 +153,6 @@ Rocklage2018.csv,valence,word_english,valence_mean,valence_sd,1541,0.26,8.57,30
 Roest2017.csv,valence,word_dutch,valence_mean,valence_sd,672,1.07,6.23,87
 Roest2017.csv,arousal,word_dutch,arousal_mean,arousal_sd,672,1.59,5.59,87
 Rogic2013.csv,familiar,word_croatian,familiar_mean,familiar_sd,61,2,4.8,56
-Russell1970.csv,familiar,word_german,familiar_mean,familiar_sd,824,1.26,5,20
 Salmon2010.csv,familiar,word_english,familiar_mean,familiar_sd,320,1.127272727,4.981818182,55
 Schauenburg2015.csv,valence,word_german,valence_mean,valence_sd,858,1.655,8.593,35
 Schauenburg2015.csv,arousal,word_german,arousal_mean,arousal_sd,858,2.053,8.083,35
@@ -257,7 +256,6 @@ Navarrete2019.csv,aoa,word_italian,aoa_mean,aoa_sd,357,1.42,6.83,81
 PetiStantic2021.csv,aoa,word_croatian,aoa_mean,aoa_sd,6000,2.24137931,16.72222222,30
 Raman2014.csv,aoa,word_turkish,aoa_mean,aoa_sd,260,0.18,1.47,61
 Rami2022.csv,aoa,word_arabic_moroccan,aoa_mean,aoa_sd,130,1,4.08,40
-Russell1970.csv,aoa,word_german,aoa_mean,aoa_sd,824,1.25,6.95,20
 Ruts2004.csv,aoa,word_dutch,aoa_mean,aoa_sd,338,3.38,12.86,24
 Schock2012.csv,aoa,word_english,aoa_mean,aoa_sd,3000,1.76,6.45,32
 Schroder2012.csv,aoa,word_german,aoa_mean,aoa_sd,824,1.25,6.947368421,20
