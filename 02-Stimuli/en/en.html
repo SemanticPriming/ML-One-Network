@@ -480,6 +480,9 @@ if (file.exists(&quot;en_semantic_diversity.csv&quot;)) {
   message(&quot;en_semantic_diversity.csv not found yet -- skipping for now&quot;)
 }
 
+# items of more than one word get the average over their words
+DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;en_semantic_diversity.csv&quot;)
+
 # check out the NAs
 colSums(is.na(DF))</code></pre>
 <pre><code>##                        word                      length 
@@ -497,7 +500,9 @@ colSums(is.na(DF))</code></pre>
 ##                phon_lev_min             phon_lev1_count 
 ##                           0                           0 
 ##                        semd                        prop 
-##                           0                           0</code></pre>
+##                           0                           0 
+##                     n_words 
+##                           0</code></pre>
 </div>
 <div id="subjective-data" class="section level2">
 <h2>Subjective Data</h2>

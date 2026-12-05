@@ -450,6 +450,12 @@ my_keep <- rio::import(paste0("../01-Translation/04_final_languages/",
   distinct(word) %>%
   pull(word)
 
+# items of more than one word also need each of their words, which the language
+# .Rmd averages over (average_phrase_lexical in functions.r)
+my_keep <- trimws(my_keep)
+phrases <- my_keep[grepl("\\s", my_keep)]
+my_keep <- unique(c(my_keep, unlist(strsplit(phrases, "\\s+"))))
+
 # 1) Build the context space (LSA)
 ctx_space <- build_context_space(
   file_list,

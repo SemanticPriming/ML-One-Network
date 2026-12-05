@@ -488,12 +488,16 @@ if (file.exists(&quot;cs_semantic_diversity.csv&quot;)) {
   message(&quot;cs_semantic_diversity.csv not found yet -- skipping for now&quot;)
 }
 
+# items of more than one word get the average over their words
+DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;cs_semantic_diversity.csv&quot;,
+                             alphabet = czech_letters)
+
 # check out the NAs
 colSums(is.na(DF))</code></pre>
 <pre><code>##                        word                      length 
 ##                           0                           0 
 ##                unigram_freq                        phon 
-##                          47                          47 
+##                          31                          31 
 ##      orthographic_neighbors orthographic_neighbors_freq 
 ##                           0                           0 
 ##             bigram_freq_sum            bigram_freq_mean 
@@ -501,11 +505,13 @@ colSums(is.na(DF))</code></pre>
 ##                        OLDk                     lev_min 
 ##                           0                           0 
 ##                  lev1_count                        PLDk 
-##                           0                          47 
+##                           0                          31 
 ##                phon_lev_min             phon_lev1_count 
-##                          47                          47 
+##                          31                          31 
 ##                        semd                        prop 
-##                          22                           0</code></pre>
+##                           6                           0 
+##                     n_words 
+##                           0</code></pre>
 </div>
 <div id="subjective-data" class="section level2">
 <h2>Subjective Data</h2>

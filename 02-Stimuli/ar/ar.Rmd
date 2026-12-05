@@ -112,6 +112,11 @@ if (file.exists("ar_semantic_diversity.csv")) {
   message("ar_semantic_diversity.csv not found yet -- skipping for now")
 }
 
+# items of more than one word get the average over their words
+DF <- average_phrase_lexical(DF, subs_DF, "ar_semantic_diversity.csv",
+                             alphabet = arabic_letters,
+                             key = arabic_key)
+
 # check out the NAs
 colSums(is.na(DF))
 ```
@@ -308,8 +313,12 @@ hf <- (function(model_name) {
 llm_embed <- rio::import("../../01-Translation/05_match_stimuli/matched_stimuli/ar_trial_unique.csv") %>%
   mutate(
     word = sub("\\.[0-9]+$", "", target_word_unique),
+    # a few related pairs have no unrelated pair in the final trials; their
+    # unrelated columns are left NA
+    cue_word_unrelated = na_if(cue_word_unrelated, ""),
     sentence_related = paste0("بالنظر إلى الكلمة ", cue_word_related, "، الكلمة التالية هي ", target_word_unique),
-    sentence_unrelated = paste0("بالنظر إلى الكلمة ", cue_word_unrelated, "، الكلمة التالية هي ", target_word_unique)
+    sentence_unrelated = if_else(is.na(cue_word_unrelated), NA_character_,
+      paste0("بالنظر إلى الكلمة ", cue_word_unrelated, "، الكلمة التالية هي ", target_word_unique))
   )
 
 embedded <- embed_dataframe(
@@ -323,6 +332,7 @@ embedded <- embed_dataframe(
   sent_unrel_col = "sentence_unrelated",
   quiet = FALSE
 )
+embedded$context_unrelated[is.na(llm_embed$cue_word_unrelated), ] <- NA
 
 # cue-target similarity from LaBSE, a multilingual embedding model built
 # for this kind of comparison
@@ -332,7 +342,7 @@ labse_model <- transformers$AutoModel$from_pretrained(labse_name)
 labse_model$eval()
 
 labse_embed <- function(words, batch_size = 64) {
-  words <- unique(words)
+  words <- unique(words[!is.na(words)])
   batches <- split(words, ceiling(seq_along(words) / batch_size))
   vecs <- do.call(rbind, lapply(batches, function(b) {
     enc <- labse_tokzr(as.list(b), padding = TRUE, return_tensors = "pt")
@@ -361,7 +371,8 @@ embeddings_DF <- bind_cols(
   target = llm_embed$target_word_unique,
   word = llm_embed$word,
   cosine_related = row_cosine(labse_vecs[llm_embed$cue_word_related, ], target_labse),
-  cosine_unrelated = row_cosine(labse_vecs[llm_embed$cue_word_unrelated, ], target_labse),
+  cosine_unrelated = row_cosine(
+    labse_vecs[match(llm_embed$cue_word_unrelated, rownames(labse_vecs)), ], target_labse),
   as.data.frame(embedded$static)            %>% rename_with(~paste0("static_", .x)),
   as.data.frame(embedded$context_related)   %>% rename_with(~paste0("context_related_", .x)),
   as.data.frame(embedded$context_unrelated) %>% rename_with(~paste0("context_unrelated_", .x))

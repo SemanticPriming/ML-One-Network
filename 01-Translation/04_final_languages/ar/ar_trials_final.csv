@@ -721,6 +721,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 كوكب المريخ,كوكب الزهرة,related,word,word,
 جنرال لواء,كولونيل,related,word,word,
 دراما,كوميديا,related,word,word,0.461214203926371
+رم,كونياك,related,word,word,0.321871767820495
 صندوق,كيس,related,word,word,0.487757484653382
 حلوى,كيك,related,word,word,0.557805117398853
 مدرب رياضي,لاعب,related,word,word,
@@ -731,6 +732,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 شعر,لحية,related,word,word,0.386796818178572
 طيب المذاق,لذيذ,related,word,word,
 لين,لطيف,related,word,word,0.231849041345003
+القمار,لعبة البوكر,related,word,word,
 لعب,لعبه,related,word,word,0.613182261626755
 مؤتمر,لقاء,related,word,word,0.347832978889627
 اسم الشهرة,لقب,related,word,word,
@@ -1041,6 +1043,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 عقبة,زى موحد,unrelated,word,word,
 إتبع,سيرك,unrelated,word,word,0.102588301539072
 خبز,يفوز,unrelated,word,word,0.129474074315446
+معدة,لعبة البوكر,unrelated,word,word,
 السكر,أبدا,unrelated,word,word,0.143628514194099
 دخان,إمكانية,unrelated,word,word,0.145930066829902
 حديقة حيوان,موقف سلوك,unrelated,word,word,
@@ -1048,6 +1051,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 افتح,فريق,unrelated,word,word,0.0781822775074277
 مقفل,سلاح المدفعية,unrelated,word,word,
 فنجان,عديم القيمة,unrelated,word,word,
+رم,بعيد,unrelated,word,word,0.0872267702101877
 حار,إجراء,unrelated,word,word,0.0885569689628184
 هيئة,إمبراطورية,unrelated,word,word,0.136309745847922
 التنقل,مملكة,unrelated,word,word,0.13080940297541
@@ -1102,6 +1106,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 عين,الرد,unrelated,word,word,0.0706404222190707
 غرب,وجبة,unrelated,word,word,0.121428193464168
 الصحة,جبر,unrelated,word,word,0.052009605508444
+الحملة الانتخابية,كونياك,unrelated,word,word,
 مغناطيسي,ترتيب,unrelated,word,word,0.13318421565111
 أنيق,تسجيل,unrelated,word,word,0.111731195614917
 عامل,الأصغر,unrelated,word,word,0.0877797971764268
@@ -1641,6 +1646,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 خارق للعادة,محاضرة,unrelated,word,word,
 ورق,خطر,unrelated,word,word,0.101984386474217
 عدد السكان,سلب,unrelated,word,word,
+القمار,ديسمبر,unrelated,word,word,0.101036863855059
 كبسولة,واقعي,unrelated,word,word,-0.0171362324530951
 معالجة,سلحفاة,unrelated,word,word,0.130514640852655
 الماراثون,ثعبان,unrelated,word,word,0.0430134739612582
@@ -1892,6 +1898,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 لسل,سلامة,nonword,nonword,word,
 الفاضتي,طويل,nonword,nonword,word,
 عياك,محتشم,nonword,nonword,word,
+تتجاعب,لعبة البوكر,nonword,nonword,word,
 اصع,مدير,nonword,nonword,word,
 يخوفر,سيئة,nonword,nonword,word,
 تشرجف,سجادة,nonword,nonword,word,
@@ -2607,6 +2614,7 @@ beم,ملك,nonword,nonword,word,
 لشفية,أرنب,nonword,nonword,word,
 إتيز,أب,nonword,nonword,word,
 حايا,عمدا,nonword,nonword,word,
+مراقين,كونياك,nonword,nonword,word,
 عاون,رقص,nonword,nonword,word,
 صاتفرض,اعمال صيانة,nonword,nonword,word,
 قوب,اذهب,nonword,nonword,word,
@@ -3333,6 +3341,7 @@ beم,ملك,nonword,nonword,word,
 مذياع,طوادك,nonword,word,nonword,
 ميزانية,ذكيل,nonword,word,nonword,
 خطة,إضار,nonword,word,nonword,
+رم,ظفينة,nonword,word,nonword,
 محرم,عادئة,nonword,word,nonword,
 بائس,لصدي,nonword,word,nonword,
 بطانية,بيرياة,nonword,word,nonword,
@@ -3465,6 +3474,7 @@ beم,ملك,nonword,nonword,word,
 فتاة,ذومة,nonword,word,nonword,
 اهتمام,نياب,nonword,word,nonword,
 علامة مرض,كرتا,nonword,word,nonword,
+القمار,بقامة,nonword,word,nonword,
 كنز,كروذ,nonword,word,nonword,
 خاص,كراه,nonword,word,nonword,
 جولة,جويم,nonword,word,nonword,

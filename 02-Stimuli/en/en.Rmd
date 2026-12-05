@@ -97,6 +97,9 @@ if (file.exists("en_semantic_diversity.csv")) {
   message("en_semantic_diversity.csv not found yet -- skipping for now")
 }
 
+# items of more than one word get the average over their words
+DF <- average_phrase_lexical(DF, subs_DF, "en_semantic_diversity.csv")
+
 # check out the NAs
 colSums(is.na(DF))
 ```

@@ -194,9 +194,15 @@ add_orthographic_levenshtein <- function(DF, subs_DF, k = 20, max_len_diff = 3) 
 
 # deps: dplyr, purrr, stringr
 add_phonographic_levenshtein <- function(DF, k = 20, max_len_diff = 3,
-                                         word_col = "word", phon_col = "phon") {
+                                         word_col = "word", phon_col = "phon", lexicon = NULL) {
   # --- Prep phoneme lexicon from DF itself ---
-  lex <- DF %>%
+  # lexicon: the data to search for neighbours, if it is not DF itself
+  own <- DF %>%
+    dplyr::transmute(
+      word = stringr::str_to_lower(stringr::str_trim(.data[[word_col]])),
+      phon = stringr::str_trim(.data[[phon_col]])
+    )
+  lex <- (if (is.null(lexicon)) DF else lexicon) %>%
     transmute(
       word = stringr::str_to_lower(stringr::str_trim(.data[[word_col]])),
       phon = stringr::str_trim(.data[[phon_col]])
@@ -216,8 +222,8 @@ add_phonographic_levenshtein <- function(DF, k = 20, max_len_diff = 3,
   # distance calc on space-separated phoneme strings
   compute_PLDk <- function(w) {
     w <- stringr::str_to_lower(stringr::str_trim(w))
-    phon_w <- lex$phon[match(w, lex$word)]
-    if (is.na(phon_w)) return(c(PLDk = NA_real_, lev_min = NA_real_, lev1_count = NA_integer_))
+    phon_w <- own$phon[match(w, own$word)]
+    if (is.na(phon_w) || phon_w == "") return(c(PLDk = NA_real_, lev_min = NA_real_, lev1_count = NA_integer_))
     
     L <- lengths(stringr::str_split(phon_w, "\\s+"))
     cands <- get_candidates(L)
@@ -588,4 +594,63 @@ embed_dataframe <- function(df,
     layer_used        = if (is.null(layer)) "last" else layer,
     occurrence        = occurrence
   )
+}
+
+# Items of more than one word: the corpus measures are for single words, so each
+# one is calculated for the individual words and averaged. A measure is NA if it
+# is NA for any of the words. length is the total letters without spaces, and
+# phon is the words' pronunciations joined. n_words marks these items.
+# Run after the lexical measures and the semantic diversity join.
+#   key        spelling used to count letters and as a fallback frequency lookup
+#   semd_file  <lang>_semantic_diversity.csv, which needs the individual words
+#              (03_diversity.rmd adds them)
+average_phrase_lexical <- function(DF, subs_DF, semd_file, alphabet = letters,
+                                   key = identity) {
+  pieces <- stringr::str_split(stringr::str_trim(DF$word), "\\s+")
+  DF$n_words <- lengths(pieces)
+  multi <- which(DF$n_words > 1)
+  if (!length(multi)) return(DF)
+
+  parts <- unique(unlist(pieces[multi]))
+  P <- data.frame(word = unique(stringr::str_to_lower(parts)))
+  P$length <- nchar(key(P$word))
+  P <- P %>%
+    dplyr::mutate(lookup = dplyr::if_else(word %in% subs_DF$unigram, word, key(word))) %>%
+    dplyr::left_join(subs_DF, by = c("lookup" = "unigram")) %>%
+    dplyr::select(-lookup)
+  stopifnot(!anyDuplicated(P$word))
+  P <- calc_neighbors(P, subs_DF, alphabet = alphabet)
+  P <- add_bigram_frequency(P, subs_DF, weight = "unigram_freq")
+  P <- add_orthographic_levenshtein(P, subs_DF, k = 20, max_len_diff = 3)
+  # same sound neighbourhood as the single-word items: the item list itself
+  P <- add_phonographic_levenshtein(P, k = 20, max_len_diff = 3, lexicon = DF[-multi, ])
+
+  semd <- if (file.exists(semd_file)) rio::import(semd_file) else NULL
+  if (!is.null(semd)) {
+    missing_parts <- setdiff(parts, semd$term)
+    if (length(missing_parts)) {
+      stop(semd_file, " lacks ", length(missing_parts),
+           " words used in phrases; rerun 03_diversity.rmd")
+    }
+  }
+
+  measures <- intersect(c("unigram_freq", "orthographic_neighbors",
+                          "orthographic_neighbors_freq", "bigram_freq_sum",
+                          "bigram_freq_mean", "OLDk", "lev_min", "lev1_count",
+                          "PLDk", "phon_lev_min", "phon_lev1_count", "semd", "prop"),
+                        names(DF))
+  DF[measures] <- lapply(DF[measures], as.numeric)
+  for (i in multi) {
+    words <- pieces[[i]]
+    at <- match(stringr::str_to_lower(words), P$word)
+    for (m in setdiff(measures, c("semd", "prop"))) DF[[m]][i] <- mean(P[[m]][at])
+    if (!is.null(semd)) {
+      s <- match(words, semd$term)
+      DF$semd[i] <- mean(semd$semd[s])
+      DF$prop[i] <- if (is.na(DF$semd[i])) NA_real_ else mean(semd$prop[s])
+    }
+    DF$phon[i] <- if (anyNA(P$phon[at])) NA_character_ else paste(P$phon[at], collapse = " ")
+    DF$length[i] <- sum(nchar(key(words)))
+  }
+  DF
 }
