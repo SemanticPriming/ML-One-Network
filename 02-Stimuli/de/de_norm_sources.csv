@@ -1,5 +1,4 @@
 category,file,variable,excluded,covered
-aoa,Russell1970.csv,aoa_mean,duplicate of Schroder2012,95
 aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,113
 aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,113
 aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,113
@@ -50,7 +49,6 @@ concrete,Koper2016.csv,concrete_mean,"estimated by a model, not rated",1894
 concrete,Kanske2010.csv,concrete_mean,,279
 concrete,Kanske2010.csv,concrete_mean_female,,279
 concrete,Kanske2010.csv,concrete_mean_male,,279
-familiar,Russell1970.csv,familiar_mean,duplicate of Schroder2012,95
 familiar,Conde2026_familiar_human.csv,familiar_mean,,630
 familiar,Torrance2018_de.csv,familiar_mean,,111
 familiar,Schroder2012.csv,familiar_mean,,95

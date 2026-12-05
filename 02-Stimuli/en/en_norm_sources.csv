@@ -2,7 +2,6 @@ category,file,variable,excluded,covered
 aoa,Brysbaert2017.csv,aoa_mean_testbased,"from a vocabulary test, not rated",1935
 aoa,Prior2007_en_pairs.csv,translate_aoa_mean,rating of the translation word,437
 aoa,Fear1997.csv,aoa_mean_welsh,ratings of another language,237
-aoa,Clarke2024.csv,aoa_mean,ratings of another language,163
 aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,143
 aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,143
 aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,143
@@ -26,15 +25,6 @@ aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,142
 aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,129
 aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,129
 aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,129
-aoa,Russell1970.csv,aoa_mean,ratings of another language,100
-aoa,Cuetos1999.csv,aoa_mean,ratings of another language,79
-aoa,Cannard2008.csv,aoa_mean_alvarez2007,ratings of another language,75
-aoa,Cannard2008.csv,aoa_mean_morrison1997,ratings of another language,73
-aoa,Cannard2008.csv,aoa_mean_pind2000,ratings of another language,73
-aoa,Cannard2008.csv,aoa_mean_chalard2003,ratings of another language,72
-aoa,Cannard2008.csv,aoa_mean,ratings of another language,71
-aoa,Cannard2008.csv,aoa_mean_perez2005,ratings of another language,42
-aoa,Cannard2008.csv,aoa_mean_barbarotto2005,ratings of another language,17
 aoa,Wang2020_en.csv,aoa_mean_english_l2,second-language raters,854
 aoa,Allen2014.csv,aoa_mean_japanese_l1,second-language raters,96
 aoa,Brysbaert2017_2.csv,aoa_mean_kuperman_lemma,,1936
@@ -95,8 +85,6 @@ aoa,Elsherif2020.csv,aoa_mean_log_first_lexeme,,4
 aoa,Elsherif2020.csv,aoa_mean_log_second_lexeme,,4
 arousal,Bestgen2012.csv,arousal_mean_lsa,"estimated by a model, not rated",1912
 arousal,Yi2025.csv,arousal_mean_chinese,ratings of another language,1229
-arousal,Schmidtke2014.csv,arousal_mean_anew,ratings of another language,406
-arousal,Schmidtke2014.csv,arousal_mean_bawl,ratings of another language,406
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian,ratings of another language,215
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_female,ratings of another language,215
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_male,ratings of another language,215
@@ -165,8 +153,6 @@ familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_male,ratings of another lang
 familiar,Sanfeliu1996.csv,familiar_mean_english,ratings of another language,118
 familiar,Sanfeliu1996.csv,familiar_mean_spanish,ratings of another language,118
 familiar,Eilola2010.csv,familiar_mean_finnish,ratings of another language,112
-familiar,Russell1970.csv,familiar_mean,ratings of another language,100
-familiar,Cuetos1999.csv,familiar_mean,ratings of another language,79
 familiar,Wang2020_en.csv,familiar_mean_english_l2,second-language raters,854
 familiar,Allen2014.csv,familiar_mean_english_l2,second-language raters,96
 familiar,Scott2017.csv,familiar_mean,,1261
@@ -223,9 +209,7 @@ familiar,Elsherif2020.csv,familiar_mean_first_lexeme,,4
 familiar,Elsherif2020.csv,familiar_mean_second_lexeme,,4
 image,Bestgen2012.csv,imagine_mean_lsa,"estimated by a model, not rated",1912
 image,Prior2007_en_pairs.csv,translate_imagine_mean,rating of the translation word,422
-image,Schmidtke2014.csv,imagine_mean,ratings of another language,406
 image,Fear1997.csv,imagine_mean_welsh,ratings of another language,237
-image,Clarke2024.csv,imagine_mean,ratings of another language,163
 image,Scott2017.csv,imagine_mean,,1261
 image,Scott2019.csv,imagine_mean,,1261
 image,Coltheart1981.csv,imagine_mean,,1210
@@ -286,7 +270,6 @@ image,Hunt1978.csv,imagine_mean_female,,1
 image,Hunt1978.csv,imagine_mean_male,,1
 valence,Bestgen2012.csv,valence_mean_lsa,"estimated by a model, not rated",1912
 valence,Yi2025.csv,valence_mean_chinese,ratings of another language,1229
-valence,Schmidtke2014.csv,valence_mean,ratings of another language,406
 valence,Mahjoubnavaz2024.csv,valence_mean_persian,ratings of another language,215
 valence,Mahjoubnavaz2024.csv,valence_mean_persian_female,ratings of another language,215
 valence,Mahjoubnavaz2024.csv,valence_mean_persian_male,ratings of another language,215
