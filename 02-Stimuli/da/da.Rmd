@@ -423,8 +423,13 @@ colSums(DF_var_match[, -1])
 
 rio::export(DF_var_match, "da_variables_normed.csv", row.names = F)
 
-# every calculated variable and existing norm, one row per word
-rio::export(DF, "da_lexical.csv")
+# the calculated lexical variables only (no norms, priming or embeddings), one
+# row per word, to check that every word has a value
+rio::export(dplyr::select(DF, dplyr::any_of(c("word", "length", "unigram_freq", "phon",
+              "orthographic_neighbors", "orthographic_neighbors_freq", "bigram_freq_sum",
+              "bigram_freq_mean", "OLDk", "lev_min", "lev1_count", "PLDk", "phon_lev_min",
+              "phon_lev1_count", "semd", "prop", "extra_passages", "n_words"))),
+            "da_lexical.csv")
 
 sources %>%
   select(-data) %>%
