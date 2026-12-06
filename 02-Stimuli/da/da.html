@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-05" />
+<meta name="date" content="2026-12-06" />
 
 <title>Danish Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Danish Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-05</h4>
+<h4 class="date">2026-12-06</h4>
 
 </div>
 
@@ -497,7 +497,7 @@ colSums(is.na(DF))</code></pre>
 <pre><code>##                        word                      length 
 ##                           0                           0 
 ##                unigram_freq                        phon 
-##                          15                          15 
+##                           0                           0 
 ##      orthographic_neighbors orthographic_neighbors_freq 
 ##                           0                           0 
 ##             bigram_freq_sum            bigram_freq_mean 
@@ -505,11 +505,11 @@ colSums(is.na(DF))</code></pre>
 ##                        OLDk                     lev_min 
 ##                           0                           0 
 ##                  lev1_count                        PLDk 
-##                           0                          15 
+##                           0                           0 
 ##                phon_lev_min             phon_lev1_count 
-##                          15                          15 
+##                           0                           0 
 ##                        semd                        prop 
-##                           6                           0 
+##                           2                           0 
 ##                     n_words 
 ##                           0</code></pre>
 </div>
@@ -661,7 +661,9 @@ add_subjective &lt;- function(df, category_name) {
 <h3>Human Prime</h3>
 <p>Danish priming was collected in SPAML, one row per target.</p>
 <pre class="r"><code>da_prime &lt;- rio::import(spaml_output(&quot;priming_data/da_prime_summary.csv&quot;)) %&gt;%
-  mutate(word = sub(&quot;\\.[0-9]+$&quot;, &quot;&quot;, target_word_unique)) %&gt;%
+  mutate(word = sub(&quot;\\.[0-9]+$&quot;, &quot;&quot;, target_word_unique),
+         # SPAML showed this target misspelled; its data goes with the correct word
+         word = recode(word, rettsag = &quot;retssag&quot;)) %&gt;%
   group_by(word) %&gt;%
   summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
             human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
@@ -892,6 +894,9 @@ colSums(DF_var_match[, -1])</code></pre>
 <pre><code>##      aoa    image concrete  valence  arousal familiar 
 ##     1875     1954     1954     1954     1954     1954</code></pre>
 <pre class="r"><code>rio::export(DF_var_match, &quot;da_variables_normed.csv&quot;, row.names = F)
+
+# every calculated variable and existing norm, one row per word
+rio::export(DF, &quot;da_lexical.csv&quot;)
 
 sources %&gt;%
   select(-data) %&gt;%

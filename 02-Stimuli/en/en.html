@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-05" />
+<meta name="date" content="2026-12-06" />
 
 <title>English Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">English Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-05</h4>
+<h4 class="date">2026-12-06</h4>
 
 </div>
 
@@ -901,6 +901,9 @@ colSums(DF_var_match[, -1])</code></pre>
 <pre><code>##      aoa    image concrete  valence  arousal familiar 
 ##       45      194       22       98      121      243</code></pre>
 <pre class="r"><code>rio::export(DF_var_match, &quot;en_variables_normed.csv&quot;, row.names = F)
+
+# every calculated variable and existing norm, one row per word
+rio::export(DF, &quot;en_lexical.csv&quot;)
 
 sources %&gt;%
   select(-data) %&gt;%

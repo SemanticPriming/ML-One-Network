@@ -29,7 +29,7 @@ aoa,Schroter2017.csv,aoa_mean,,528
 aoa,Luniewska2016.csv,aoa_mean_german,,113
 aoa,Schroder2012.csv,aoa_mean,,95
 arousal,Kanske2010.csv,arousal_sd_mean,"a standard deviation, not a rating",279
-arousal,Koper2016.csv,arousal_mean,"estimated by a model, not rated",1894
+arousal,Koper2016.csv,arousal_mean,"estimated by a model, not rated",1895
 arousal,Vo2009.csv,arousal_mean,,750
 arousal,Schroter2017.csv,arousal_mean,,528
 arousal,Schmidtke2014.csv,arousal_mean_anew,,382
@@ -45,14 +45,14 @@ arousal,Gruhn2008a.csv,arousal_mean_old_male,,40
 arousal,Gruhn2008a.csv,arousal_mean_young,,40
 arousal,Gruhn2008a.csv,arousal_mean_young_female,,40
 arousal,Gruhn2008a.csv,arousal_mean_young_male,,40
-concrete,Koper2016.csv,concrete_mean,"estimated by a model, not rated",1894
+concrete,Koper2016.csv,concrete_mean,"estimated by a model, not rated",1895
 concrete,Kanske2010.csv,concrete_mean,,279
 concrete,Kanske2010.csv,concrete_mean_female,,279
 concrete,Kanske2010.csv,concrete_mean_male,,279
 familiar,Conde2026_familiar_human.csv,familiar_mean,,630
 familiar,Torrance2018_de.csv,familiar_mean,,111
 familiar,Schroder2012.csv,familiar_mean,,95
-image,Koper2016.csv,imagine_mean,"estimated by a model, not rated",1894
+image,Koper2016.csv,imagine_mean,"estimated by a model, not rated",1895
 image,Vo2009.csv,imagine_mean,,750
 image,Schroter2017.csv,imagine_mean,,528
 image,Schmidtke2014.csv,imagine_mean,,382
@@ -64,7 +64,7 @@ image,Gruhn2008a.csv,imagine_mean_young,,40
 image,Gruhn2008a.csv,imagine_mean_young_female,,40
 image,Gruhn2008a.csv,imagine_mean_young_male,,40
 valence,Kanske2010.csv,valence_sd_mean,"a standard deviation, not a rating",279
-valence,Koper2016.csv,valence_mean,"estimated by a model, not rated",1894
+valence,Koper2016.csv,valence_mean,"estimated by a model, not rated",1895
 valence,Vo2009.csv,valence_mean,,750
 valence,Schroter2017.csv,valence_mean,,528
 valence,Schmidtke2014.csv,valence_mean,,382
