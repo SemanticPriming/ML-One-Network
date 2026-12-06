@@ -80,6 +80,10 @@ Other files come from the translation teams or are used to create the final tria
 -   **Greek:** `nonwords_fix.Rmd` records the accent corrections made to the nonwords after the main script. It is kept as a record rather than something to re-run.
 -   **Ukrainian:** some target words were replaced after poor performance; see [uk_stimulus_fixes.md](04_final_languages/uk/uk_stimulus_fixes.md).
 
+### Corrections to words SPAML ran
+
+[word_corrections.csv](word_corrections.csv) lists words that SPAML showed one way and that are spelled or entered differently here, for the next SPAML data release. When `carry_over_spaml_data` is `TRUE`, the old SPAML data belongs with the corrected word. When it is `FALSE`, the old data should not be attached to the corrected word. Ukrainian replacements are different words and are described above.
+
 ## 05_match_stimuli
 
 -   `match_stimuli.Rmd`: combines the languages into `matched_stimuli.csv`.
