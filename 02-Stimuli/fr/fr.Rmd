@@ -266,22 +266,20 @@ DF <- add_subjective(DF, "familiar")
 
 ### Human Prime
 
-French priming has not been collected in SPAML yet. When `fr_prime_summary.csv` exists there, it is joined here (one row per target); until then these columns are left empty.
+French priming was collected in SPAML, one row per target.
 
 ```{r human-prime}
-prime_file <- spaml_output("priming_data/fr_prime_summary.csv")
-if (file.exists(prime_file)) {
-  fr_prime <- rio::import(prime_file) %>%
-    mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
-    group_by(word) %>%
-    summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
-              human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
-              .groups = "drop")
-  DF <- DF %>% left_join(fr_prime, by = "word")
-  print(sum(!is.na(DF$human_avgZ_prime)))
-} else {
-  message("no SPAML priming file for fr yet -- skipping")
-}
+fr_prime <- rio::import(spaml_output("priming_data/fr_prime_summary.csv")) %>%
+  mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
+  group_by(word) %>%
+  summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
+            human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
+            .groups = "drop")
+
+DF <- DF %>%
+  left_join(fr_prime, by = "word")
+
+sum(!is.na(DF$human_avgZ_prime))
 ```
 
 ### BERT Priming

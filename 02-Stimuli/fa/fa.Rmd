@@ -266,11 +266,12 @@ DF <- add_subjective(DF, "familiar")
 
 ### Human Prime
 
-Farsi priming has not been collected in SPAML yet. When `fa_prime_summary.csv` exists there, it is joined here (one row per target); until then these columns are left empty.
+Farsi data collection did not finish by the official rules, so its priming is not joined here yet. Set `priming_finished <- TRUE` once the data count as finished (one row per target).
 
 ```{r human-prime}
+priming_finished <- FALSE
 prime_file <- spaml_output("priming_data/fa_prime_summary.csv")
-if (file.exists(prime_file)) {
+if (priming_finished && file.exists(prime_file)) {
   fa_prime <- rio::import(prime_file) %>%
     mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
     group_by(word) %>%
