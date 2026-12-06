@@ -9,331 +9,249 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Goals
-
-First, the lexical level variables for each item pair (prime and target frequency, etc.) will be included in the regression equation (see Goal 1 description). Next, the subjective level variables for each item pair will be added to the equation, followed by the similarity statistics. Last, the LLM embeddings for each target will be included in the regression equation.
-
 ## Libraries
 
-```{r}
+```{r libraries}
 library(dplyr)
+library(tidyr)
+library(purrr)
 library(semanticprimeR)
+library(reticulate)
 library(rio)
-# knitting from this folder: load RESEARCH_DATA_DIR from the project root
+source("../functions.r")
+
+# install_py_pangoling()
+
+# .Renviron sits at the project root, so it isn't picked up when knitting here
 if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../../.Renviron")) {
   readRenviron("../../.Renviron")
 }
-source("../paths.R")  # data_path(): shared data folder (RESEARCH_DATA_DIR)
+source("../paths.R")  # data_path(), spaml_output(): shared data folder
+if (!dir.exists(data_path("lab_data"))) {
+  stop("lab_data not found -- is the research drive connected?")
+}
 ```
+
+# Stimuli Requirements
+
+First, the lexical level variables for each item pair (prime and target frequency, etc.) will be included in the regression equation (see Goal 1 description). Next, the subjective level variables for each item pair will be added to the equation, followed by the similarity statistics. Last, the LLM embeddings for each target will be included in the regression equation.
 
 ## Item Data
 
-```{r}
-data("primeData")
-# filter to just spanish
-primeData <- primeData %>% 
-  filter(language == "es") %>% 
-  filter(type == "item_data")
+The words are the cues and targets of the related pairs in the final Spanish trials.
 
-# only need this line if you don't have the dataset yet 
-#DF <- import_prime("es_item_data.csv")
-DF <- import(spaml_output("item_data/es_item_data.csv")) %>% 
-  filter(class == "word") %>% 
-  select(word)
+```{r item-data}
+# load translation
+# convert to item data format
+DF <- rio::import("../../01-Translation/04_final_languages/es/es_trials_final.csv") %>%
+  filter(type == "related") %>%
+  select(es_cue, es_target) %>%
+  pivot_longer(cols = everything(),
+               names_to = "type",
+               values_to = "word") %>%
+  transmute(word = trimws(word)) %>%
+  distinct()
+
+nrow(DF)
 ```
-
 
 ## Lexical Data
 
-frequency open sub
-word length
+Needs `es_subs_phono.csv` in this folder, made by `01_subs_count.rmd` and then `02_phonemizer.rmd`. Phrases of more than one word have no frequency or pronunciation, because the counts are of single words. The counts are lowercase, so words are lowercased for these variables and their original spelling is restored afterwards.
 
-1) linguistic information including length, frequency, orthographic neighborhood, bigram frequency, orthographic and phonographic Levenshtein distance, and semantic diversity 
+```{r lexical}
+# keep the spelling in the trials for later joins
+trial_word <- DF$word
+DF$word <- tolower(DF$word)
+
+# length
+DF$length <- nchar(DF$word)
+
+# frequency processed with phonemes
+subs_DF <- rio::import("es_subs_phono.csv") %>%
+  unique()
+
+DF <- DF %>%
+  left_join(subs_DF, by = c("word" = "unigram"))
+
+# orthographic neighborhood, substituting Spanish letters
+spanish_letters <- strsplit("abcdefghijklmnñopqrstuvwxyzáéíóúü", "")[[1]]
+DF <- calc_neighbors(DF, subs_DF, alphabet = spanish_letters)
+
+# bigram frequency
+DF <- add_bigram_frequency(DF, subs_DF, weight = "unigram_freq")
+
+# orthographic Levenshtein
+DF <- add_orthographic_levenshtein(DF, subs_DF, k = 20, max_len_diff = 3)
+
+# phonographic Levenshtein
+DF <- add_phonographic_levenshtein(DF, k = 20, max_len_diff = 3)
+
+DF$word <- trial_word
+
+# semantic diversity -- 03_diversity.rmd can take a long time to run over the
+# full subtitle corpus, so this join is skipped (leaving no semdiv columns,
+# rather than erroring) if that file isn't ready yet; rerun this chunk once
+# es_semantic_diversity.csv exists to backfill the real values
+if (file.exists("es_semantic_diversity.csv")) {
+  DF <- DF %>%
+    left_join(
+      rio::import("es_semantic_diversity.csv") %>%
+        select(-V1),
+      by = c("word" = "term")
+    )
+} else {
+  message("es_semantic_diversity.csv not found yet -- skipping for now")
+}
+
+# items of more than one word get the average over their words
+DF <- average_phrase_lexical(DF, subs_DF, "es_semantic_diversity.csv",
+                             alphabet = spanish_letters)
+
+# check out the NAs
+colSums(is.na(DF))
+```
 
 ## Subjective Data
 
-```{r}
-data("labData")
-labData <- labData %>% 
-  filter(language == "Spanish" | language == "Multiple") %>% 
-  filter(type1 == "Words" | type1 == "Word Pairs")
+Candidate sources are found automatically from `lab_variables_target_means.csv`: any row whose `word_column` is `word_spanish`. Each row is matched to one of the six subjective categories by keyword in its `variable` name, and the matching file is loaded and averaged by word. Each source keeps its own column, named `{category}_{file}__{variable}`, so it's traceable which dataset a value came from.
+
+`Luniewska2016` lists age of acquisition for many languages side by side, and only its Spanish column counts; `Sanfeliu1996` and `Prior2007_es_pairs` also have columns about English words or about the translation, which do not count. Check each source's scale before combining it with our ratings.
+
+```{r subjective-functions}
+labData <- rio::import("../lab_variables_target_means.csv") %>%
+  filter(word_column == "word_spanish")
+
+# keyword(s) in `variable` for each category
+categories <- c(
+  aoa = "aoa|acquisition",
+  image = "imagine",         # semanticprimeR's name for imageability
+  concrete = "concr",
+  valence = "valence",
+  arousal = "arous",
+  familiar = "familiar"
+)
+
+# why a source does not count; NA = counts
+exclusion_reason <- function(file, variable) {
+  v <- tolower(variable)
+  other_languages <- paste0(
+    "english|afrikaans|catalan|danish|dutch|finnish|german|greek|hebrew|",
+    "hungarian|icelandic|irish|isixhosa|italian|lithuanian|luxembourgish|",
+    "maltese|polish|russian|serbian|slovak|swedish|turkish"
+  )
+  case_when(
+    grepl(other_languages, v)                   ~ "ratings of another language",
+    grepl("^translate_", v)                     ~ "ratings of the translation, not the word",
+    grepl("_lsa$|latent", v)                    ~ "estimated by a model, not rated",
+    grepl("agree|variability|matchimage", v)    ~ "picture agreement, not imageability"
+  )
+}
+
+# where the underlying norming datasets live
+datasets_path <- data_path("lab_data")
+
+# pull one variable column from one source file, averaged by word
+get_subjective_source <- function(file, word_column, variable) {
+  path <- file.path(datasets_path, file)
+  if (!file.exists(path)) return(NULL)
+
+  d <- rio::import(path)
+  if (!all(c(word_column, variable) %in% names(d))) return(NULL)
+
+  d <- tibble(word_key = stringi::stri_trans_nfc(tolower(trimws(as.character(d[[word_column]])))),
+              value = suppressWarnings(as.numeric(d[[variable]])))
+
+  d %>%
+    filter(!is.na(word_key), !is.na(value)) %>%
+    group_by(word_key) %>%
+    summarize(value = mean(value), .groups = "drop")
+}
+
+# every source for every category, with whether it counts and how many of our
+# words it covers -- written out at the end so the choices can be checked
+sources <- imap_dfr(categories, function(pattern, category) {
+  matches <- labData %>%
+    filter(grepl(pattern, variable, ignore.case = TRUE))
+
+  pmap_dfr(matches, function(file, word_column, variable) {
+    d <- get_subjective_source(file, word_column, variable)
+    tibble(
+      category = category,
+      file = file,
+      variable = variable,
+      excluded = if (is.null(d)) "file or column not found" else exclusion_reason(file, variable),
+      covered = if (is.null(d)) NA_integer_ else sum(stringi::stri_trans_nfc(tolower(DF$word)) %in% d$word_key),
+      data = list(d)
+    )
+  })
+})
+
+# one column per counted source, for one category
+combine_subjective <- function(category_name) {
+  use <- sources %>%
+    filter(category == category_name, is.na(excluded), covered > 0)
+
+  if (nrow(use) == 0) {
+    return(tibble(word_key = character()))
+  }
+
+  labels <- make.unique(paste0(category_name, "_", tools::file_path_sans_ext(use$file),
+                               "__", use$variable))
+
+  map2(use$data, labels, function(d, label) rename(d, !!label := value)) %>%
+    reduce(full_join, by = "word_key") %>%
+    filter(word_key %in% stringi::stri_trans_nfc(tolower(DF$word)))
+}
+
+add_subjective <- function(df, category_name) {
+  out <- df %>%
+    mutate(word_key = stringi::stri_trans_nfc(tolower(word))) %>%
+    left_join(combine_subjective(category_name), by = "word_key") %>%
+    select(-word_key)
+
+  cols <- out %>% select(starts_with(paste0(category_name, "_")))
+  message(category_name, ": ", ncol(cols), " sources, ",
+          sum(rowSums(!is.na(cols)) == 0), " of ", nrow(out), " words with no rating")
+  out
+}
 ```
 
-### AOA 
+### AOA
 
-- here take a note if they say which version 
-- mostly want the subjective ones
-
-- @Alonso2015
-  - Range = ... 
-  - Coverage =  1509
-  
- - @Alonso2016
-  - Range = ... 
-  - Coverage =  231 
-
- - @DiezAlamo2018
-  - Range = ... 
-  - Coverage =  1252
-
- - @Izura2005
-  - Range = ... 
-  - Coverage =  133  
-
- - @MorenoMartinez2014
-  - Range = ... 
-  - Coverage =  147    
-
-```{r}
-aoaData <- labData %>% 
-  filter(aoa == 1)
-
-#Alonso2015 <- import_lab("Alonso2015")
-Alonso2015 <- import(data_path("lab_data/Alonso2015.csv"))
-Alonso2015$word_spanish <- tolower(Alonso2015$word_spanish)
-#Alonso2016 <- import_lab("Alonso2016")
-Alonso2016 <- import(data_path("lab_data/Alonso2016.csv"))
-Alonso2016$word_spanish <- tolower(Alonso2016$word_spanish)
-#DiezAlamo2018 <- import_lab("Diez-Alamo2018")
-DiezAlamo2018 <- import(data_path("lab_data/Diez-Alamo2018.csv"))
-DiezAlamo2018$word_spanish <- tolower(DiezAlamo2018$word_spanish)
-#Izura2005 <- import_lab("Izura2005")
-Izura2005 <- import(data_path("lab_data/Izura2005.csv"))
-#MorenoMartinez2014 <- import_lab("Moreno-Martinez2014")
-MorenoMartinez2014 <- import(data_path("lab_data/Moreno-Martinez2014.csv"))
-
-
-
-# join together 
-aoaDF <- DF %>% 
-  left_join(Alonso2015 %>% 
-              select(word_spanish, aoa_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Alonso2015_M = aoa_M) %>%
-  left_join(Alonso2016 %>% 
-              select(word_spanish, aoa_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Alonso2016_M = aoa_M) %>%
-  left_join(DiezAlamo2018 %>% 
-              select(word_spanish, aoa_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(DiezAlamo2018_M = aoa_M) %>%
-  left_join(Izura2005 %>% 
-              select(word_spanish, aoa_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Izura2005_M = aoa_M) %>%
-  left_join(MorenoMartinez2014 %>% 
-              select(word_spanish, aoa_s_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(MorenoMartinez2014_M = aoa_s_M) ##Got Many-to-Many error 
-
-nrow(aoaDF) - sum(is.na(aoaDF$Alonso2015_M))  
-nrow(aoaDF) - sum(is.na(aoaDF$Alonso2016_M))  
-nrow(aoaDF) - sum(is.na(aoaDF$DiezAlamo2018_M))  
-nrow(aoaDF) - sum(is.na(aoaDF$Izura2005_M))  
-nrow(aoaDF) - sum(is.na(aoaDF$MorenoMartinez2014_M))  
-
+```{r aoa}
+DF <- add_subjective(DF, "aoa")
 ```
 
-### Imagine
+### Imageability
 
-- @Guasch2016
-  - Range = ... 
-  - Coverage = 399
-
-- @Izura2005
-  - Range = ... 
-  - Coverage = 133
-
-```{r}
-imageData <- labData %>% 
-  filter(imagine == 1) 
-
-#Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
-#Izura2005 <- import_lab("Izura2005")
-Izura2005 <- import(data_path("lab_data/Izura2005.csv"))
-
-
-# join together 
-imageDF <- DF %>% 
-  left_join(Guasch2016 %>% 
-              select(word_spanish, imagine_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Guasch2016_M = imagine_M) %>% 
-  left_join(Izura2005 %>% 
-              select(word_spanish, imagine_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Izura2005_M = imagine_M) 
-
-# coverage
-nrow(imageDF) - sum(is.na(imageDF$Guasch2016_M))
-nrow(imageDF) - sum(is.na(imageDF$Izura2005_M))
-
+```{r image}
+DF <- add_subjective(DF, "image")
 ```
 
 ### Concrete
 
-- @Guasch2016  
-  - Range = ... 
-  - Coverage =  380
-
-```{r}
-concreteData <- labData %>% 
-  filter(concrete == 1)
-
-#Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
-
-# join together 
-concreteDF <- DF %>% 
-  left_join(Guasch2016 %>% 
-              select(word_spanish, concrete_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Guasch2016_M = concrete_M) 
-
-# coverage
-nrow(concreteData) - sum(is.na(concreteDF$Guasch2016_M))
-
+```{r concrete}
+DF <- add_subjective(DF, "concrete")
 ```
-
-
 
 ### Valence
 
-- @Ferre2012: 
-  - Range = 
-  - Coverage = 94
-
-- @Guasch2016: 
-  - Range = 
-  - Coverage = 399
-
-- @StadthagenGonzalez2017: 
-  - Range = 
-  - Coverage = 1402
-
-```{r}
-valData <- labData %>% 
-  filter(valence == 1)
-
-#Ferre2012 <- import_lab("Ferre2012")
-Ferre2012 <- import(data_path("lab_data/Ferre2012.csv"))
-Ferre2012$word_spanish <- tolower(Ferre2012$word_spanish)
-#Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
-#StadthagenGonzalez2017 <- import_lab("Stadthagen-Gonzalez2017")
-StadthagenGonzalez2017 <- import(data_path("lab_data/Stadthagen-Gonzalez2017.csv"))
-
-# join together 
-valDF <- DF %>% 
-  left_join(Ferre2012 %>% 
-              select(word_spanish, valence_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Ferre2012_M = valence_M) %>% 
-  left_join(Guasch2016 %>% 
-              select(word_spanish, valence_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Guasch2016_M = valence_M) %>% 
-  left_join(StadthagenGonzalez2017 %>% 
-              select(word_spanish, valence_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(StadthagenGonzalez2017_M = valence_M) 
-
-
-# coverage
-nrow(valDF) - sum(is.na(valDF$Ferre2012_M))
-nrow(valDF) - sum(is.na(valDF$Guasch2016_M))
-nrow(valDF) - sum(is.na(valDF$StadthagenGonzalez2017_M))
-
+```{r valence}
+DF <- add_subjective(DF, "valence")
 ```
 
 ### Arousal
 
-- @Guasch2016
-  - Range = ... 
-  - Coverage =  399
-
-- @StadthagenGonzalez2017
-  - Range = ... 
-  - Coverage =  1402  
-
-```{r}
-arouData <- labData %>% 
-  filter(arousal == 1)
-
-#Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
-#StadthagenGonzalez2017 <- import_lab("Stadthagen-Gonzalez2017")
-StadthagenGonzalez2017 <- import(data_path("lab_data/Stadthagen-Gonzalez2017.csv"))
-
-# join together 
-arouDF <- DF %>% 
-  left_join(Guasch2016 %>% 
-              select(word_spanish, arousal_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Guasch2016_M = arousal_M) %>% 
-  left_join(StadthagenGonzalez2017 %>% 
-              select(word_spanish, arousal_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(StadthagenGonzalez2017_M = arousal_M) 
-
-# coverage
-nrow(arouDF) - sum(is.na(arouDF$Guasch2016))
-nrow(arouDF) - sum(is.na(arouDF$StadthagenGonzalez2017_M))
-
+```{r arousal}
+DF <- add_subjective(DF, "arousal")
 ```
 
-
-
-  
 ### Familiar
 
-- @Guasch2016  
-  - Range = ... 
-  - Coverage =  403
-
-- @Izura2005  
-  - Range = ... 
-  - Coverage =  134
-  
-- @MorenoMartinez2014  
-  - Range = ... 
-  - Coverage =  147  
-
-```{r}
-familiarData <- labData %>% 
-  filter(familiar == 1)
-
-#Guasch2016 <- import_lab("Guasch2016")
-Guasch2016 <- import(data_path("lab_data/Guasch2016.csv"))
-#Izura2005 <- import_lab("Izura2005")
-Izura2005 <- import(data_path("lab_data/Izura2005.csv"))
-#MorenoMartinez2014 <- import_lab("Moreno-Martinez2014")
-MorenoMartinez2014 <- import(data_path("lab_data/Moreno-Martinez2014.csv"))
-
-
-# join together 
-familiarDF <- DF %>% 
-  left_join(Guasch2016 %>% 
-              select(word_spanish, familiar_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Guasch2016_M = familiar_M) %>% 
-  left_join(Izura2005 %>% 
-              select(word_spanish, familiarity),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(Izura2005_M = familiarity) %>% 
-  left_join(MorenoMartinez2014 %>% 
-              select(word_spanish, familiar_M),
-            by = c("word" = "word_spanish")) %>% 
-  dplyr::rename(MorenoMartinez2014_M = familiar_M)
-
-nrow(familiarDF) - sum(is.na(familiarDF$Guasch2016_M))
-nrow(familiarDF) - sum(is.na(familiarDF$Izura2005_M))
-nrow(familiarDF) - sum(is.na(familiarDF$MorenoMartinez2014_M))
-
+```{r familiar}
+DF <- add_subjective(DF, "familiar")
 ```
-
 
 ## Similarity Statistics
 
@@ -341,18 +259,179 @@ nrow(familiarDF) - sum(is.na(familiarDF$MorenoMartinez2014_M))
 
 ### Human Prime
 
-```{r}
-es_prime <- import(spaml_output("priming_data/es_prime_summary.csv"))
+Spanish priming was collected in SPAML, one row per target.
 
-es_matched <- import("../../01-Translation/05_match_stimuli/matched_stimuli/es_trial_unique.csv")
+```{r human-prime}
+es_prime <- rio::import(spaml_output("priming_data/es_prime_summary.csv")) %>%
+  mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
+  group_by(word) %>%
+  summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
+            human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
+            .groups = "drop")
+
+DF <- DF %>%
+  left_join(es_prime, by = "word")
+
+sum(!is.na(DF$human_avgZ_prime))
 ```
 
 ### BERT Priming
 
+```{r bert-prime}
+# not ready yet
+```
+
 ## Embeddings
 
-## Combine
+Each pair is dropped into template sentences, and `get_embeddings()`/`embed_dataframe()` (from `functions.R`) pull a context-free (static) embedding for the target plus a contextual embedding of the target as it appears in each sentence. `cosine_related`/`cosine_unrelated` in the output are cue-target cosines from a separate model, LaBSE, which is built for comparing words across languages. The language model is the same one used for the other languages, so Spanish vectors are comparable with them. The template sentence is Spanish for "given the word ..., the next word is ...". `embed_dataframe()` assumes a GPT-2-style architecture (it reaches into `model$transformer$wte`).
 
-```{r}
+```{r embeddings}
+# same checkpoint as uk.Rmd and en.Rmd, for comparability across languages
+embed_model_name <- "ai-forever/mGPT"
 
+reticulate::py_require(c("transformers", "torch"))
+transformers <- reticulate::import("transformers")
+torch <- reticulate::import("torch")
+
+hf <- (function(model_name) {
+  tokzr <- transformers$AutoTokenizer$from_pretrained(model_name)
+  model <- transformers$AutoModelForCausalLM$from_pretrained(model_name)
+  model$eval()
+  list(tokzr = tokzr, model = model, name = model_name)
+})(embed_model_name)
+
+# target_word_unique carries a make.unique() suffix (e.g. "word.1") for the
+# targets that repeat across the 1,000 pairs -- kept as-is here since it's what
+# goes into the sentences and what embed_dataframe indexes on; `word` (suffix
+# stripped) is what's used later to join back onto DF
+llm_embed <- rio::import("../../01-Translation/05_match_stimuli/matched_stimuli/es_trial_unique.csv") %>%
+  mutate(
+    word = sub("\\.[0-9]+$", "", target_word_unique),
+    sentence_related = paste0("Dada la palabra ", cue_word_related, ", la siguiente palabra es ", target_word_unique),
+    sentence_unrelated = paste0("Dada la palabra ", cue_word_unrelated, ", la siguiente palabra es ", target_word_unique)
+  )
+
+embedded <- embed_dataframe(
+  llm_embed,
+  tokzr = hf$tokzr,
+  model = hf$model,
+  layer = NULL,          # NULL = last hidden layer
+  occurrence = "last",   # which occurrence of the target to use if it repeats in a sentence
+  word_col = "target_word_unique",
+  sent_rel_col = "sentence_related",
+  sent_unrel_col = "sentence_unrelated",
+  quiet = FALSE
+)
+
+# cue-target similarity from LaBSE, a multilingual embedding model built
+# for this kind of comparison
+labse_name <- "sentence-transformers/LaBSE"
+labse_tokzr <- transformers$AutoTokenizer$from_pretrained(labse_name)
+labse_model <- transformers$AutoModel$from_pretrained(labse_name)
+labse_model$eval()
+
+labse_embed <- function(words, batch_size = 64) {
+  words <- unique(words)
+  batches <- split(words, ceiling(seq_along(words) / batch_size))
+  vecs <- do.call(rbind, lapply(batches, function(b) {
+    enc <- labse_tokzr(as.list(b), padding = TRUE, return_tensors = "pt")
+    with(torch$no_grad(), {
+      out <- labse_model(input_ids = enc$input_ids,
+                         attention_mask = enc$attention_mask)
+    })
+    out$pooler_output$numpy()
+  }))
+  rownames(vecs) <- words
+  vecs
+}
+row_cosine <- function(a, b) rowSums(a * b) / (sqrt(rowSums(a^2)) * sqrt(rowSums(b^2)))
+
+labse_vecs <- labse_embed(c(llm_embed$cue_word_related,
+                            llm_embed$cue_word_unrelated,
+                            llm_embed$word))
+target_labse <- labse_vecs[llm_embed$word, ]
+
+# one row per pair (all 1,000 kept): cue-target cosines + static +
+# contextual-in-related + contextual-in-unrelated vectors, written out on
+# their own so we can decide what to do with the raw vectors later
+embeddings_DF <- bind_cols(
+  cue_related = llm_embed$cue_word_related,
+  cue_unrelated = llm_embed$cue_word_unrelated,
+  target = llm_embed$target_word_unique,
+  word = llm_embed$word,
+  cosine_related = row_cosine(labse_vecs[llm_embed$cue_word_related, ], target_labse),
+  cosine_unrelated = row_cosine(labse_vecs[llm_embed$cue_word_unrelated, ], target_labse),
+  as.data.frame(embedded$static)            %>% rename_with(~paste0("static_", .x)),
+  as.data.frame(embedded$context_related)   %>% rename_with(~paste0("context_related_", .x)),
+  as.data.frame(embedded$context_unrelated) %>% rename_with(~paste0("context_unrelated_", .x))
+)
+
+rio::export(embeddings_DF, "es_embeddings.csv.gz")
+```
+
+### Cue-Target Cosine Similarity
+
+For each pair, the cosine similarity between the target's contextual embedding in the related sentence and the unrelated sentence captures how much a related vs. unrelated prime shifts the model's representation of the target. `DF` has one row per word (not per pair), and a handful of targets show up in more than one pair, so those get averaged before the single `embedding_cosine` column is joined in.
+
+```{r embedding-cosine}
+cosine_sim <- function(a, b) {
+  if (anyNA(a) || anyNA(b)) return(NA_real_)
+  sum(a * b) / (sqrt(sum(a^2)) * sqrt(sum(b^2)))
+}
+
+embedding_cosine_DF <- tibble(
+  word = llm_embed$word,
+  embedding_cosine = vapply(
+    seq_len(nrow(llm_embed)),
+    function(i) cosine_sim(embedded$context_related[i, ], embedded$context_unrelated[i, ]),
+    numeric(1)
+  )
+) %>%
+  group_by(word) %>%
+  summarize(embedding_cosine = mean(embedding_cosine, na.rm = TRUE), .groups = "drop")
+
+DF <- DF %>%
+  left_join(embedding_cosine_DF, by = "word")
+```
+
+## Output Variable Match
+
+One TRUE/FALSE column per subjective category: TRUE means no counted source covered that word for that category (still needs norming), FALSE means at least one `{category}_*` source already has a value. This drives what goes out for collection in `03-Tasks` -- it's a plain CSV, so it's also fine to hand-edit if a word's status needs correcting outside this pipeline.
+
+```{r variable-match}
+# TRUE if every {prefix}* column is NA for that row (or there are no such
+# columns at all -- then everyone is TRUE)
+category_missing <- function(df, prefix) {
+  cols <- df %>% select(starts_with(prefix)) %>% names()
+  if (length(cols) == 0) return(rep(TRUE, nrow(df)))
+  apply(df[cols], 1, function(row) all(is.na(row)))
+}
+
+DF_var_match <- DF %>%
+  transmute(
+    word,
+    aoa = category_missing(DF, "aoa_"),
+    image = category_missing(DF, "image_"),
+    concrete = category_missing(DF, "concrete_"),
+    valence = category_missing(DF, "valence_"),
+    arousal = category_missing(DF, "arousal_"),
+    familiar = category_missing(DF, "familiar_")
+  )
+
+colSums(DF_var_match[, -1])
+
+rio::export(DF_var_match, "es_variables_normed.csv", row.names = F)
+
+# the calculated lexical variables only (no norms, priming or embeddings), one
+# row per word, to check that every word has a value
+rio::export(dplyr::select(DF, dplyr::any_of(c("word", "length", "unigram_freq", "phon",
+              "orthographic_neighbors", "orthographic_neighbors_freq", "bigram_freq_sum",
+              "bigram_freq_mean", "OLDk", "lev_min", "lev1_count", "PLDk", "phon_lev_min",
+              "phon_lev1_count", "semd", "prop", "extra_passages", "n_words"))),
+            "es_lexical.csv")
+
+sources %>%
+  select(-data) %>%
+  arrange(category, excluded, desc(covered)) %>%
+  rio::export("es_norm_sources.csv", row.names = F)
 ```

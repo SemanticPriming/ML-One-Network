@@ -75,7 +75,7 @@ DF <- DF %>%
   left_join(subs_DF, by = c("word" = "unigram"))
 
 # orthographic neighborhood, substituting Farsi letters
-alphabet_alphabet_letters <- strsplit("ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیءآأؤئةيك", "")[[1]]
+alphabet_letters <- strsplit("ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیءآأؤئةيك", "")[[1]]
 DF <- calc_neighbors(DF, subs_DF, alphabet = alphabet_letters)
 
 # bigram frequency
@@ -144,6 +144,7 @@ exclusion_reason <- function(file, variable) {
     grepl("_lsa$|latent", v)                    ~ "estimated by a model, not rated",
     grepl("agree|variability|matchimage", v)    ~ "picture agreement, not imageability",
     grepl("_l2$|_l2_", v)                       ~ "second-language learners",
+    grepl("certainty|confidence", v)             ~ "certainty of a rating, not the rating",
     grepl("extrapolated", v)                    ~ "estimated by a model, not rated",
     grepl("(19|20)[0-9]{2}$", v)                ~ "values from a different study"
   )
