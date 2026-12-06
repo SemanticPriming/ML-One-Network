@@ -510,8 +510,8 @@ colSums(is.na(DF))</code></pre>
 ##                           0                           0 
 ##                        semd                        prop 
 ##                           0                           0 
-##                     n_words 
-##                           0</code></pre>
+##              extra_passages                     n_words 
+##                           0                           0</code></pre>
 </div>
 <div id="subjective-data" class="section level2">
 <h2>Subjective Data</h2>
@@ -887,8 +887,13 @@ colSums(DF_var_match[, -1])</code></pre>
 ##     1869     1969     1969     1305     1969     1969</code></pre>
 <pre class="r"><code>rio::export(DF_var_match, &quot;cs_variables_normed.csv&quot;, row.names = F)
 
-# every calculated variable and existing norm, one row per word
-rio::export(DF, &quot;cs_lexical.csv&quot;)
+# the calculated lexical variables only (no norms, priming or embeddings), one
+# row per word, to check that every word has a value
+rio::export(dplyr::select(DF, dplyr::any_of(c(&quot;word&quot;, &quot;length&quot;, &quot;unigram_freq&quot;, &quot;phon&quot;,
+              &quot;orthographic_neighbors&quot;, &quot;orthographic_neighbors_freq&quot;, &quot;bigram_freq_sum&quot;,
+              &quot;bigram_freq_mean&quot;, &quot;OLDk&quot;, &quot;lev_min&quot;, &quot;lev1_count&quot;, &quot;PLDk&quot;, &quot;phon_lev_min&quot;,
+              &quot;phon_lev1_count&quot;, &quot;semd&quot;, &quot;prop&quot;, &quot;extra_passages&quot;, &quot;n_words&quot;))),
+            &quot;cs_lexical.csv&quot;)
 
 sources %&gt;%
   select(-data) %&gt;%
