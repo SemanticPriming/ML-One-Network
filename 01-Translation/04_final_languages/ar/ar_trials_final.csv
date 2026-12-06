@@ -304,7 +304,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 مفهوم,تعريف,related,word,word,0.311645024216666
 يحفز,يفعل,related,word,word,0.268585459589284
 تدرك,تفهم,related,word,word,0.672635167928263
-فحص,تقتيش,related,word,word,0.275602227165029
+فحص,تفتيش,related,word,word,0.275602227165029
 شجاعة,تقرير,related,word,word,0.0617311948861393
 طريقة,أسلوب,related,word,word,0.430096758625036
 الملاحظة,تقييم,related,word,word,0.272496657947103
@@ -961,7 +961,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 يدفع,يجذب,related,word,word,0.295225837822108
 محرم,يحظر,related,word,word,0.390248957376294
 رعب,خوف,related,word,word,0.526685446090613
-قل,يخبار,related,word,word,
+قل,إخبار,related,word,word,
 يبلغ,يخبر,related,word,word,0.335818140726953
 التغطية,يخفي,related,word,word,0.239545751408211
 كوكب,يدور في مدار,related,word,word,
@@ -1787,7 +1787,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 الإمبراطوري,يضحك,unrelated,word,word,0.106164053757933
 أعلى,امرأة,unrelated,word,word,0.136048352194361
 شاويش,بوضوح,unrelated,word,word,0.0866681471893395
-سلالة حاكمة,يخبار,unrelated,word,word,
+سلالة حاكمة,إخبار,unrelated,word,word,
 مهمة,يعرف,unrelated,word,word,0.129923282263395
 دي في دي,الذي,unrelated,word,word,
 الثالث,فعل,unrelated,word,word,0.101118581174469
@@ -2369,7 +2369,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine
 آيح,نفي,nonword,nonword,word,
 طرتم,قلعة,nonword,nonword,word,
 رؤ,يمشي,nonword,nonword,word,
-ضرور,يخبار,nonword,nonword,word,
+ضرور,إخبار,nonword,nonword,word,
 إهل,تحليل,nonword,nonword,word,
 قديب,الأمة,nonword,nonword,word,
 البطويس,الأصفر,nonword,nonword,word,
@@ -2455,7 +2455,7 @@ beم,ملك,nonword,nonword,word,
 الفيء,نووي,nonword,nonword,word,
 انكو,جهاز ضبط الوقت,nonword,nonword,word,
 طليد,جذب,nonword,nonword,word,
-الأطدق,تقتيش,nonword,nonword,word,
+الأطدق,تفتيش,nonword,nonword,word,
 وياوي,مسرح,nonword,nonword,word,
 الصيالي,بحيرة,nonword,nonword,word,
 الأفم,سيارة,nonword,nonword,word,
@@ -4875,7 +4875,7 @@ beم,تسلاي,nonword,nonword,nonword,
 مفجر,روما,unrelated,word,word,0.121688045162413
 جلد,ينفق,unrelated,word,word,0.119491158400319
 بطاطة,كاتب,unrelated,word,word,0.134881427425895
-إعصار,تقتيش,unrelated,word,word,0.0901810426377748
+إعصار,تفتيش,unrelated,word,word,0.0901810426377748
 يركض,فوق,unrelated,word,word,0.131241923328546
 ينظر,فاكهة,unrelated,word,word,0.0812745004550611
 جهل,كاهن,unrelated,word,word,0.114541427659158

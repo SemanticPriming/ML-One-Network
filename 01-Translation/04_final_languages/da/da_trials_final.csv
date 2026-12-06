@@ -331,7 +331,7 @@ højre,venstre,related,word,word,0.898861659097345
 holde,beholde,related,word,word,0.395242137403211
 honning,smør,related,word,word,0.462453818670672
 lytte,høre,related,word,word,0.518862124871334
-høring,rettsag,related,word,word,
+høring,retssag,related,word,word,
 hormon,adrenalin,related,word,word,0.486377015011334
 horn,fløjte,related,word,word,0.246130501210668
 hospital,klinik,related,word,word,0.534555025216187
@@ -613,7 +613,7 @@ officielt,officiel,related,word,word,0.74920383989872
 øge,reducere,related,word,word,0.46234773771727
 øje,øre,related,word,word,0.350476618866625
 okay,ja,related,word,word,0.703305028206851
-financielt,finansiering,related,word,word,0.52274269933128
+finansielt,finansiering,related,word,word,0.52274269933128
 ondskab,grusomhed,related,word,word,0.497640385432614
 onkel,far,related,word,word,0.545459153473933
 begær,ønske,related,word,word,0.273712970877351
@@ -1363,7 +1363,7 @@ støj,køkkenchef,unrelated,word,word,0.10680280655052
 lasagne,sti,unrelated,word,word,0.0987566848214547
 tale,vampyr,unrelated,word,word,0.0903681867533772
 ekspert,vodka,unrelated,word,word,0.125443860443324
-spilde,rettsag,unrelated,word,word,
+spilde,retssag,unrelated,word,word,
 berømthed,atlanterhavet,unrelated,word,word,0.0669232603210755
 perron,uansvarlig,unrelated,word,word,0.0798609265117861
 allerede,tomat,unrelated,word,word,0.0760287862773213
@@ -2517,7 +2517,7 @@ hurtisk,komme,nonword,nonword,word,
 ledsater,fuldstændig,nonword,nonword,word,
 resignakomst,numse,nonword,nonword,word,
 søspakt,statue,nonword,nonword,word,
-resulkælv,rettsag,nonword,nonword,word,
+resulkælv,retssag,nonword,nonword,word,
 undssal,medalje,nonword,nonword,word,
 charfærdig,modig,nonword,nonword,word,
 evase,væske,nonword,nonword,word,
@@ -3002,7 +3002,7 @@ klippesten,produkment,nonword,word,nonword,
 kommandør,sulkemad,nonword,word,nonword,
 kuvert,begistolthed,nonword,word,nonword,
 smag,skament,nonword,word,nonword,
-financielt,famik,nonword,word,nonword,
+finansielt,famik,nonword,word,nonword,
 dobbelt,halskativitet,nonword,word,nonword,
 kidnappe,skræmriode,nonword,word,nonword,
 romeo,stærek,nonword,word,nonword,
@@ -4923,7 +4923,7 @@ ubåd,tørst,unrelated,word,word,0.0330223818242425
 risiko,ding,unrelated,word,word,0.131811754514992
 risikabel,forfriske,unrelated,word,word,0.120111802329745
 fratrædelse,helbrede,unrelated,word,word,-0.0297631692797309
-financielt,kvinde,unrelated,word,word,0.141799069700669
+finansielt,kvinde,unrelated,word,word,0.141799069700669
 eksamensbevis,livsfarlig,unrelated,word,word,-0.00504967785371425
 kombination,tiltro,unrelated,word,word,0.0335311588337437
 kuvert,slagmark,unrelated,word,word,0.0690453677242207

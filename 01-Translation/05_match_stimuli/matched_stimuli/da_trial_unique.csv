@@ -216,7 +216,7 @@ fiasko,succesfiasko,brusebadfiasko,succes,brusebad
 film,pornofilm,troskabfilm,porno,troskab
 finansiel,bankvæsenfinansiel,legemefinansiel,bankvæsen,legeme
 finansiering,budgetfinansiering,klatrefinansiering,budget,klatre
-finansiering.1,financieltfinansiering,ørkenfinansiering,financielt,ørken
+finansiering.1,finansieltfinansiering,ørkenfinansiering,finansielt,ørken
 finde,søgefinde,washingtonfinde,søge,washington
 fingeraftryk,dnafingeraftryk,velsmagendefingeraftryk,dna,velsmagende
 firben,frøfirben,ritualfirben,frø,ritual
@@ -462,7 +462,7 @@ kunstig,naturligkunstig,sekretærkunstig,naturlig,sekretær
 kvalitet,kvantitetkvalitet,øjekvalitet,kvantitet,øje
 kvalme,diarrékvalme,populærkvalme,diarré,populær
 kvart,halvkvart,tvivlekvart,halv,tvivle
-kvinde,enkekvinde,financieltkvinde,enke,financielt
+kvinde,enkekvinde,finansieltkvinde,enke,finansielt
 kvinde.1,mandkvinde,smadrekvinde,mand,smadre
 kynisk,naivkynisk,tilladelsekynisk,naiv,tilladelse
 kyst,strandkyst,jazzkyst,strand,jazz
@@ -693,7 +693,7 @@ religion,filosofireligion,dødbringendereligion,filosofi,dødbringende
 reparere,fiksereparere,rævreparere,fikse,ræv
 restaurant,værtshusrestaurant,aidsrestaurant,værtshus,aids
 retfærdighed,hævnretfærdighed,tæpperetfærdighed,hævn,tæppe
-rettsag,høringrettsag,spilderettsag,høring,spilde
+retssag,høringretssag,spilderetssag,høring,spilde
 ride,køreride,chipride,køre,chip
 rig,fattigerig,edderkoprig,fattige,edderkop
 rigdom,skatrigdom,dekanrigdom,skat,dekan

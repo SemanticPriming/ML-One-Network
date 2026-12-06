@@ -271,7 +271,7 @@ final,ultimativ,related,word,word,0.299357759781483
 finanzen,investieren,related,word,word,0.25555309403676
 finanziell,finanzierung,related,word,word,0.525776103732396
 finger,daumen,related,word,word,0.578018619161059
-reparieren,reperatur,related,word,word,0.244523091998303
+reparieren,reparatur,related,word,word,0.244523091998303
 flagge,symbol,related,word,word,0.320591065072657
 fliehen,flucht,related,word,word,0.508398604294901
 fluch,hexe,related,word,word,0.449580673881853
@@ -1572,7 +1572,7 @@ vielleicht,machtlos,unrelated,word,word,0.135741788844308
 marke,großzügig,unrelated,word,word,0.0474201583394386
 dekan,reichtum,unrelated,word,word,0.0599730879135293
 anwalt,tanzen,unrelated,word,word,0.0858426947007525
-fuchs,reperatur,unrelated,word,word,0.0660936558995956
+fuchs,reparatur,unrelated,word,word,0.0660936558995956
 maus,fotograf,unrelated,word,word,0.0654480234368342
 generator,hinrichtung,unrelated,word,word,0.108343426647164
 gerade,hilfe,unrelated,word,word,0.142928436616442
@@ -2682,7 +2682,7 @@ sapermal,hamburger,nonword,nonword,word,
 spitznatürlich,psychologie,nonword,nonword,word,
 überrabracht,autobahn,nonword,nonword,word,
 beortachtung,staat,nonword,nonword,word,
-vöo,reperatur,nonword,nonword,word,
+vöo,reparatur,nonword,nonword,word,
 emwalt,sehr,nonword,nonword,word,
 umschrei,stil,nonword,nonword,word,
 unbemard,umlaufbahn,nonword,nonword,word,
