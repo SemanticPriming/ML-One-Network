@@ -9,7 +9,7 @@ This folder builds the word-level variables for each language and the word lists
 | 01 | `01_subs_count.rmd` | Downloads the OpenSubtitles2024 text for a language and counts the words | `LANG/LANG_unigram_frequency.csv.gz` |
 | 02 | `02_phonemizer.rmd` | Adds pronunciations to the counted words | `LANG/LANG_subs_phono.csv` |
 | 03 | `03_diversity.rmd` | Computes semantic diversity from the subtitle text; it can take a long time | `LANG/LANG_semantic_diversity.csv` |
-| 04 | `LANG/LANG.Rmd` | Combines the lexical variables, existing norms, priming and embeddings for one language | `LANG/LANG_variables_normed.csv` |
+| 04 | `LANG/LANG.Rmd` | Combines the lexical variables, existing norms, priming and embeddings for one language | `LANG/LANG_variables_normed.csv`, `LANG/LANG_lexical.csv` (calculated variables only) |
 | 05 | `05_create_stimuli.ipynb` | Builds rating lists from the words that have not been normed, and new lists after collection starts. Only needed for paid samples | `LANG/TASK/TASK_list_N.csv` |
 
 `LANG` stands for the language code, such as `en` or `uk`, and `TASK` for a rating task, such as `aoa` or `valence`.
@@ -25,19 +25,20 @@ Rscript 02-Stimuli/run_new_languages.R --check de fr es    # report only
 caffeinate -i Rscript 02-Stimuli/run_new_languages.R de fr es
 ```
 
-Finished steps are skipped on a rerun. If a step fails, the rest of that language is skipped and the next one starts (`--stop` stops everything instead). Logs and a summary go to `logs/`. Semantic diversity uses a sample of any corpus over 2.5 GB of text; the log says how much, and it should be reported.
+Finished steps are skipped on a rerun. If a step fails, the rest of that language is skipped and the next one starts (`--stop` stops everything instead). Logs and a summary go to `logs/`. Semantic diversity uses a 2 GB sample of any corpus larger than that; the log says how much, and it should be reported.
 
-### To do: semantic diversity sampling
+### Semantic diversity sampling and top-up
 
-Decided but not yet in the code (December 2026): sample the **same amount of text** in every language, about 2 GB, rather than the same percentage, and **top up rare words**.
+Every language gets about the same amount of text, 2 GB, so the same amount of text goes into each language's semantic space (December 2026).
 
-- Corpora smaller than 2 GB are used in full. Larger ones are sampled to an exact fraction, replacing the current whole-number "1 chunk in N".
-- Study words, including each word inside a phrase, with fewer than 5 passages in the sample get more passages from the rest of the corpus, until they have 5 or the text runs out.
+- A corpus smaller than 2 GB is used in full. A larger one is cut into 100,000-line chunks and sampled to exactly 2 GB, spread evenly through the file (the log says what share was kept).
+- Study words, including each word inside a phrase, with fewer than 5 passages in the sample get more passages from the rest of the corpus, until they have 5 or the text runs out. Each extra passage is up to 1,000 tokens around one occurrence, made the same way as the sampled ones, with at most one per word per chunk.
 - The extra passages are placed into the existing semantic space without rebuilding it, so other words' values don't change.
-- `prop` is calculated from the sample only. A new column records the number of extra passages per word.
+- `prop` is calculated from the sample only. The `extra_passages` column of `LANG_semantic_diversity.csv` records the number of extra passages per word.
 - A word with fewer than 2 passages anywhere keeps a blank `semd`, not 0.
+- `SPAML_TARGET_GB` changes the 2 GB, for testing only.
 
-Suggested methods wording, once built: "Semantic diversity was calculated from an approximately 2 GB random sample of each language's subtitle corpus. Study words appearing in fewer than 5 sampled passages were supplemented with passages from the remaining corpus."
+Suggested methods wording: "Semantic diversity was calculated from an approximately 2 GB random sample of each language's subtitle corpus (the whole corpus where it was smaller). Study words appearing in fewer than 5 sampled passages were supplemented with passages from the remaining corpus, placed in the same semantic space."
 
 ### What's in a language folder
 

@@ -229,6 +229,8 @@ build_context_space <- function(
   list(
     X            = X,
     context_vectors = context_vectors,
+    v            = sv$v,                 # terms x k, to place new passages in this space
+    w            = w,                    # per-term entropy weights
     vocab        = feat,                 # <-- use feat captured above
     context_ids  = ctx_ids               # <-- use ctx_ids captured above
   )
@@ -270,7 +272,8 @@ build_context_space <- function(
 
 # --------- 3) Parallel Hoffman SemD (+ prop across contexts) ---------
 compute_semd_hoffman_parallel <- function(
-  space, terms = NULL, max_contexts = 2000, n_workers = max(1L, parallel::detectCores(logical = TRUE) - 1)
+  space, terms = NULL, max_contexts = 2000, n_workers = max(1L, parallel::detectCores(logical = TRUE) - 1),
+  extra = NULL   # named list: lower-case term -> matrix of extra passage vectors (rows)
 ) {
   X     <- space$X                 # dgCMatrix (contexts x terms)
   Cvec  <- space$context_vectors   # matrix (contexts x k)
@@ -286,7 +289,8 @@ compute_semd_hoffman_parallel <- function(
     return(data.table::data.table(
       term = terms,
       semd = NA_real_,
-      prop = NA_real_
+      prop = NA_real_,
+      extra_passages = 0L
     ))
   }
 
@@ -297,21 +301,26 @@ compute_semd_hoffman_parallel <- function(
   worker <- function(j) {
     col_j <- map[j]
     idx <- which(X[, col_j] != 0)
-    prop <- length(idx) / nctx
-    if (length(idx) == 0) return(list(term = terms[j], semd = NA_real_, prop = prop))
+    prop <- length(idx) / nctx   # from the sample only
+    ex <- if (is.null(extra)) NULL else extra[[stringi::stri_trans_nfc(tolower(terms[j]))]]
+    n_ex <- if (is.null(ex)) 0L else nrow(ex)
+    # fewer than 2 passages anywhere: nothing to compare, semd stays blank
+    if (length(idx) + n_ex < 2) {
+      return(list(term = terms[j], semd = NA_real_, prop = prop, extra_passages = n_ex))
+    }
     if (length(idx) > max_contexts) {
       set.seed(1009 + j)
       idx <- sample(idx, max_contexts)
     }
-    A <- Cvec[idx, , drop = FALSE]
+    A <- rbind(Cvec[idx, , drop = FALSE], ex)
     mean_cos <- .fast_mean_pairwise_cosine(A, block_rows = 1500)
     semd <- if (is.na(mean_cos) || mean_cos <= 0) NA_real_ else -log(mean_cos)
-    list(term = terms[j], semd = semd, prop = prop)
+    list(term = terms[j], semd = semd, prop = prop, extra_passages = n_ex)
   }
 
   results <- vector("list", length(terms))
   for (j in setdiff(seq_along(terms), jobs)) {
-    results[[j]] <- list(term = terms[j], semd = NA_real_, prop = NA_real_)
+    results[[j]] <- list(term = terms[j], semd = NA_real_, prop = NA_real_, extra_passages = 0L)
   }
 
   os_is_windows <- tolower(Sys.info()[["sysname"]]) == "windows"
@@ -334,7 +343,7 @@ compute_semd_hoffman_parallel <- function(
   # fill any NULL slots (failed job or missing term) with NA rows
   null_idx <- which(vapply(results, is.null, logical(1)))
   if (length(null_idx)) {
-    for (j in null_idx) results[[j]] <- list(term = terms[j], semd = NA_real_, prop = NA_real_)
+    for (j in null_idx) results[[j]] <- list(term = terms[j], semd = NA_real_, prop = NA_real_, extra_passages = 0L)
   }
   
   # bind with fill=TRUE to handle any shape mismatches
@@ -344,10 +353,10 @@ compute_semd_hoffman_parallel <- function(
   )
   
   # guarantee expected columns exist
-  for (nm in c("term","semd","prop")) if (!nm %in% names(DT)) DT[, (nm) := NA_real_]
+  for (nm in c("term","semd","prop","extra_passages")) if (!nm %in% names(DT)) DT[, (nm) := NA_real_]
   
   # keep only the expected columns, in order
-  DT <- DT[, .(term, semd, prop)]
+  DT <- DT[, .(term, semd, prop, extra_passages)]
   DT
 }
 ```
@@ -359,19 +368,18 @@ compute_semd_hoffman_parallel <- function(
 language <- Sys.getenv("SPAML_LANG", "en")
 
 # How the corpus is split and how much of it is used.
-#   chunk_lines  lines per chunk file
-#   batch_files  chunk files tokenized together (chunk_lines * batch_files is
-#                what is held in memory at once: 400,000 lines either way)
-#   sample_every keep every n-th chunk, spread through the corpus; 1 = all of it
-# English is about 1.1 billion lines (Ukrainian: 15 million). 2,000-line chunks
-# would mean about 560,000 files, and the full corpus would build a context
-# matrix too large to hold, so it uses big chunks and 1 in 20 of them (about 55
-# million lines, nearly four times the Ukrainian corpus). Any other corpus over
-# 2.5 GB of text is sampled the same way, down to about 2 GB; report that.
-settings <- list(chunk_lines = 2000, batch_files = 200, sample_every = 1)
-if (language == "en") {
-  settings <- list(chunk_lines = 100000, batch_files = 4, sample_every = 20)
-}
+#   chunk_lines    lines per chunk file
+#   batch_files    chunk files tokenized together (chunk_lines * batch_files is
+#                  what is held in memory at once)
+#   keep_fraction  share of the chunks kept, spread evenly through the corpus
+# Every language gets about the same amount of text, target_gb (2 GB): a corpus
+# smaller than that is used in full (2,000-line chunks); a larger one is sampled
+# down to exactly that amount (100,000-line chunks, so there are enough of them
+# to spread the sample, and the same share of each corpus is kept). Words with
+# too few passages in the sample are topped up from the rest of the text, below.
+target_gb <- as.numeric(Sys.getenv("SPAML_TARGET_GB", "2"))   # the env variable is for testing
+min_passages <- 5L   # study words with fewer sampled passages are topped up
+settings <- list(chunk_lines = 2000, batch_files = 200, keep_fraction = 1)
 
 out_dir <- paste0(language, "/")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -393,19 +401,20 @@ path <- paste0(subs_root(), "/", language)
 # require holding the whole corpus in memory) and read those instead.
 raw_txt_path <- paste0(path, "/", language, ".txt")
 corpus_gb <- file.size(raw_txt_path) / 1e9
-if (language != "en" && isTRUE(corpus_gb > 2.5)) {
+if (isTRUE(corpus_gb > target_gb)) {
   settings <- list(chunk_lines = 100000, batch_files = 4,
-                   sample_every = as.integer(ceiling(corpus_gb / 2)))
+                   keep_fraction = target_gb / corpus_gb)
 }
+keep_chunk <- function(i, f = settings$keep_fraction) floor(i * f) > floor((i - 1) * f)
 # to stderr, so it also reaches the log of run_new_languages.R
-cat(sprintf("corpus %.2f GB, using 1 chunk in %d\n", corpus_gb,
-            as.integer(settings$sample_every)), file = stderr())
+cat(sprintf("corpus %.2f GB, using %.1f GB (%.1f%% of the chunks)\n", corpus_gb,
+            min(corpus_gb, target_gb), 100 * settings$keep_fraction), file = stderr())
 # non-default settings get their own folder, so old chunks are never reused by
 # mistake; the default keeps the plain "chunks" name already used for uk
-chunks_name <- if (settings$chunk_lines == 2000 && settings$sample_every == 1) {
+chunks_name <- if (settings$keep_fraction == 1) {
   "chunks"
 } else {
-  sprintf("chunks_%d_every%d", settings$chunk_lines, settings$sample_every)
+  sprintf("chunks_%d_sample%.4f", settings$chunk_lines, settings$keep_fraction)
 }
 chunks_dir <- paste0(path, "/", chunks_name, "/")
 done_flag <- paste0(chunks_dir, "complete")
@@ -426,7 +435,7 @@ if (split_needed) {
     lines <- readLines(con, n = settings$chunk_lines, encoding = "UTF-8")
     if (length(lines) == 0) break
     chunk_i <- chunk_i + 1L
-    if ((chunk_i - 1L) %% settings$sample_every == 0) {
+    if (keep_chunk(chunk_i)) {
       writeLines(lines, sprintf("%s%s_chunk_%06d.txt", chunks_dir, language, chunk_i),
                  useBytes = TRUE)
     }
@@ -476,11 +485,109 @@ ctx_space <- build_context_space(
   svd_k          = 300
 )
 
+# 2) Top up rare study words. A word with fewer than min_passages sampled
+# passages gets more from the part of the corpus that was not sampled, until it
+# has min_passages or the text runs out. Each extra passage is up to 1,000
+# tokens around one occurrence, made the same way as the sampled ones, and is
+# placed in the existing space (same weights, same SVD) without rebuilding it,
+# so no other word's value changes. At most one extra passage per word per chunk
+# keeps them from coming from one film. `prop` stays a sample-only figure.
+X0 <- methods::as(ctx_space$X, "CsparseMatrix")
+vocab <- ctx_space$vocab
+norm_term <- function(x) stringi::stri_trans_nfc(stringi::stri_trans_tolower(x))
+single <- unique(norm_term(my_keep)); single <- single[!grepl("\\s", single)]
+col <- match(single, vocab)
+n_have <- setNames(diff(X0@p)[col], single)   # sampled passages per word
+n_have <- n_have[!is.na(col)]
+need <- setNames(pmax(0L, min_passages - n_have), names(n_have))   # pmax drops the names
+need <- need[need > 0]
+cat(sprintf("%d of %d study words have fewer than %d sampled passages\n",
+            length(need), length(n_have), min_passages), file = stderr())
+
+sw <- tryCatch(stopwords::stopwords(language, source = "stopwords-iso"), error = function(e) character(0))
+sw <- setdiff(norm_term(sw), norm_term(my_keep))
+
+found <- list()
+if (length(need) && settings$keep_fraction < 1) {
+  plain_ok <- grepl("^[\\p{L}\\p{M}\\p{N}]+$", names(need), perl = TRUE)
+  stride <- 10L   # each round looks at every 10th unsampled chunk, so passages are spread out
+  for (offset in 0:(stride - 1L)) {
+    if (!any(need > 0)) break
+    cat(sprintf("%s top-up round %d of up to %d, %d words still short\n", format(Sys.time(), "%H:%M"),
+                offset + 1L, stride, sum(need > 0)), file = stderr())
+    con <- file(raw_txt_path, "rt", encoding = "UTF-8")
+    chunk_i <- 0L; unsampled_i <- 0L
+    repeat {
+      lines <- readLines(con, n = settings$chunk_lines, encoding = "UTF-8")
+      if (length(lines) == 0) break
+      chunk_i <- chunk_i + 1L
+      if (keep_chunk(chunk_i)) next
+      unsampled_i <- unsampled_i + 1L
+      if (unsampled_i %% stride != offset) next
+      low <- norm_term(lines)
+      open <- names(need)[need > 0]
+      plain <- open[plain_ok[match(open, names(need))]]
+      other <- setdiff(open, plain)
+      hits <- integer(0)   # first line of this chunk with each word
+      if (length(plain)) {
+        tk <- stringi::stri_split_regex(low, "[\\s\\p{P}\\p{S}]+", omit_empty = TRUE)
+        tok <- unlist(tk, use.names = FALSE)
+        ln <- rep.int(seq_along(tk), lengths(tk))
+        h <- tok %in% plain
+        first <- !duplicated(tok[h])
+        hits <- setNames(ln[h][first], tok[h][first])
+      }
+      for (w in other) {
+        l1 <- which(stringi::stri_detect_fixed(low, w))[1]
+        if (!is.na(l1)) hits[w] <- l1
+      }
+      for (w in names(hits)) {
+        win <- max(1L, hits[[w]] - 150L):min(length(low), hits[[w]] + 150L)
+        v <- as.character(quanteda::tokens(paste(low[win], collapse = " "),
+                                           what = "word", remove_punct = TRUE,
+                                           remove_symbols = TRUE, remove_numbers = TRUE)[[1]])
+        v <- v[!v %in% sw]
+        pos <- which(v == w)
+        if (!length(pos)) next   # only part of a longer token
+        if (length(v) > 1000) {
+          st <- max(1L, min(pos[1] - 500L, length(v) - 999L)); v <- v[st:(st + 999L)]
+        }
+        found[[w]] <- c(found[[w]], list(v))
+        need[w] <- need[w] - 1L
+      }
+      if (!any(need > 0)) break
+    }
+    close(con)
+  }
+}
+
+extra <- list()
+if (length(found)) {
+  psg <- unlist(found, recursive = FALSE, use.names = FALSE)
+  owner <- rep(names(found), lengths(found))
+  ij <- do.call(rbind, lapply(seq_along(psg), function(i) {
+    m <- match(psg[[i]], vocab); m <- m[!is.na(m)]
+    if (length(m)) cbind(i, m) else NULL
+  }))
+  Xn <- Matrix::sparseMatrix(i = ij[, 1], j = ij[, 2], x = 1, dims = c(length(psg), length(vocab)))
+  Xn@x <- log1p(Xn@x)
+  vecs <- as.matrix((Xn %*% Matrix::Diagonal(x = ctx_space$w)) %*% ctx_space$v)
+  extra <- lapply(split(seq_along(owner), owner), function(r) vecs[r, , drop = FALSE])
+}
+added <- vapply(extra, nrow, integer(1))
+total <- n_have[names(added)] + added
+cat(sprintf(paste0("top-up: %d passages added to %d words; %d reached %d passages, ",
+                   "%d are still short, %d have fewer than 2 passages in all of the text (semd stays blank)\n"),
+            sum(added), length(added), sum(total >= min_passages), min_passages,
+            sum(total < min_passages) + sum(!names(need) %in% names(added)),
+            sum(c(n_have[setdiff(names(n_have), names(added))], total) < 2)), file = stderr())
+
 sem_hoff <- compute_semd_hoffman_parallel(
   ctx_space,
   terms      = my_keep,           # or a character vector of terms
   max_contexts = 2000,         # Hoffman cap
-  n_workers   = 8              # tune for your machine
+  n_workers   = 8,             # tune for your machine
+  extra       = extra
 )
 
 write.csv(sem_hoff, paste0(out_dir, language, "_semantic_diversity.csv"))
