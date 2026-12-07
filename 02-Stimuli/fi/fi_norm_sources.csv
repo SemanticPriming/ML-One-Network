@@ -1,0 +1,33 @@
+category,file,variable,excluded,covered
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_english,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_italian,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_russian,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_spanish,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_turkish,ratings of another language,110
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_finnish,,110
+concrete,Eilola2010.csv,concrete_mean_english,ratings of another language,108
+concrete,Eilola2010.csv,concrete_mean_finnish,,108
+familiar,Eilola2010.csv,familiar_mean_english,ratings of another language,108
+familiar,Eilola2010.csv,familiar_mean_finnish,,108
+familiar,Torrance2018_fi.csv,familiar_mean,,103
+valence,Eilola2010.csv,valence_mean_english,ratings of another language,108
+valence,Eilola2010.csv,valence_mean_finnish,,108
