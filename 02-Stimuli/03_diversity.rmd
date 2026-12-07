@@ -320,7 +320,15 @@ compute_semd_hoffman_parallel <- function(
 
   results <- vector("list", length(terms))
   for (j in setdiff(seq_along(terms), jobs)) {
-    results[[j]] <- list(term = terms[j], semd = NA_real_, prop = NA_real_, extra_passages = 0L)
+    # not in the sample at all: the extra passages (if there are 2 or more) are all there is
+    ex <- if (is.null(extra)) NULL else extra[[stringi::stri_trans_nfc(tolower(terms[j]))]]
+    n_ex <- if (is.null(ex)) 0L else nrow(ex)
+    semd <- NA_real_
+    if (n_ex >= 2) {
+      mean_cos <- .fast_mean_pairwise_cosine(ex, block_rows = 1500)
+      if (!is.na(mean_cos) && mean_cos > 0) semd <- -log(mean_cos)
+    }
+    results[[j]] <- list(term = terms[j], semd = semd, prop = if (n_ex) 0 else NA_real_, extra_passages = n_ex)
   }
 
   os_is_windows <- tolower(Sys.info()[["sysname"]]) == "windows"
@@ -468,6 +476,12 @@ my_keep <- rio::import(paste0("../01-Translation/04_final_languages/",
 my_keep <- trimws(my_keep)
 phrases <- my_keep[grepl("\\s", my_keep)]
 my_keep <- unique(c(my_keep, unlist(strsplit(phrases, "\\s+"))))
+# a word whose spelling is not in the text may borrow another spelling's value
+# (<lang>/<lang>_stand_ins.csv: word, stand_in); the stand-in is measured too
+stand_in_file <- paste0(language, "/", language, "_stand_ins.csv")
+if (file.exists(stand_in_file)) {
+  my_keep <- unique(c(my_keep, trimws(rio::import(stand_in_file, encoding = "UTF-8")$stand_in)))
+}
 # Arabic words with vowel marks also need the unmarked spelling (see ar.Rmd)
 my_keep <- unique(c(my_keep, gsub("[\u064b-\u065f\u0670\u0640\u200c-\u200f]", "",
                                   stringi::stri_trans_nfkc(my_keep))))
@@ -560,6 +574,40 @@ if (length(need) && settings$keep_fraction < 1) {
     close(con)
   }
 }
+
+# 3) Second corpus. Words that still have fewer than 2 passages after the top-up
+# (too rare for the subtitles) get passages from <lang>_second_corpus.csv, made by
+# 04_second_corpus.py from Wikipedia, Wiktionary and Wikisource pages that contain
+# the word. They are tokenized and placed in the space the same way as the top-up
+# passages, and counted in `extra_passages`.
+second_file <- paste0(language, "/", language, "_second_corpus.csv")
+second_added <- 0L; second_words <- 0L
+if (file.exists(second_file)) {
+  sec <- rio::import(second_file, encoding = "UTF-8")
+  sec$word_n <- norm_term(sec$word)
+  n_now <- function(w) {
+    h <- n_have[w]; h[is.na(h)] <- 0L
+    h + vapply(w, function(x) length(found[[x]]), integer(1))
+  }
+  sec <- sec[n_now(sec$word_n) < 2L, , drop = FALSE]
+  for (w in unique(sec$word_n)) {
+    for (psg in sec$passage[sec$word_n == w]) {
+      v <- as.character(quanteda::tokens(norm_term(psg), what = "word", remove_punct = TRUE,
+                                         remove_symbols = TRUE, remove_numbers = TRUE)[[1]])
+      v <- v[!v %in% sw]
+      pos <- which(v == w)
+      if (!length(pos)) next
+      if (length(v) > 1000) {
+        st <- max(1L, min(pos[1] - 500L, length(v) - 999L)); v <- v[st:(st + 999L)]
+      }
+      found[[w]] <- c(found[[w]], list(v))
+      second_added <- second_added + 1L
+    }
+    second_words <- second_words + as.integer(length(found[[w]]) > 0)
+  }
+}
+cat(sprintf("second corpus: %d passages added to %d words (file %s)\n", second_added, second_words,
+            if (file.exists(second_file)) "found" else "not found"), file = stderr())
 
 extra <- list()
 if (length(found)) {

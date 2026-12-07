@@ -273,7 +273,11 @@ priming_finished <- FALSE
 prime_file <- spaml_output("priming_data/fa_prime_summary.csv")
 if (priming_finished && file.exists(prime_file)) {
   fa_prime <- rio::import(prime_file) %>%
-    mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
+    mutate(word = sub("\\.[0-9]+$", "", target_word_unique),
+           # SPAML showed these targets with punctuation, an emoji or stray marks; data goes with the cleaned word
+           word = recode(word, "تابش - تشعشع" = "تابش", "کپی 🀄" = "کپی",
+                         "باج \u200e\u200cگیری" = "باج\u200cگیری",
+                         "پناه\u200c گاه" = "پناه\u200cگاه", "همه\u200c گیری" = "همه\u200cگیری")) %>%
     group_by(word) %>%
     summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
               human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),

@@ -12,12 +12,12 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 آسمان,بهشتی,related,word,word,0.336691644661147
 آشوب,گیجی,related,word,word,0.202752911343266
 آلبوم,ترانه,related,word,word,0.398544938286038
-آلودگی,تابش - تشعشع,related,word,word,
+آلودگی,تابش,related,word,word,
 آماده,آماده کردن,related,word,word,
 آماده سازی,برنامه ریزی,related,word,word,
 آناتومی,روانشناسی,related,word,word,0.488895177800679
 آنفولانزا,بیماری,related,word,word,0.44389591815134
-آهسته. تدریجی,آهسته,related,word,word,
+آهسته,آهسته,related,word,word,
 آینده,گذشته,related,word,word,0.415083731920666
 ابدی,تا ابد,related,word,word,
 ابر,مه,related,word,word,0.274700874366921
@@ -56,7 +56,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 اشتیاق,شور,related,word,word,0.385344301959846
 اشک,بریدن,related,word,word,0.0984608128853613
 اصابت,ضربه,related,word,word,0.343473449220018
-اصل,کپی 🀄,related,word,word,
+اصل,کپی,related,word,word,
 اضافه,افزوده,related,word,word,0.346578921889036
 نظر,گفته,related,word,word,0.154520722207158
 اعتبار,وام,related,word,word,0.292960481245311
@@ -196,7 +196,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 ترکیدن,منفجر شدن,related,word,word,
 پل,تونل,related,word,word,0.356630517644084
 پمپ,شلنگ,related,word,word,0.369172023273916
-سرپناه,پناه‌ گاه,related,word,word,
+سرپناه,پناه‌گاه,related,word,word,
 پناهنده,فراری,related,word,word,0.252547761745682
 پنجره,در,related,word,word,0.222604952792198
 مدخل,دروازه,related,word,word,0.36595703892156
@@ -361,7 +361,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 خط مشی,سیاستمدار,related,word,word,
 خطا,اشتباه,related,word,word,0.374971055046584
 ریسک,خطر,related,word,word,0.476367827075563
-مخاطره‌ آمیز,خطرناک,related,word,word,
+مخاطره‌آمیز,خطرناک,related,word,word,
 خلیج,بندرگاه,related,word,word,0.348891440384896
 بخوان,بنویس,related,word,word,0.153790892143209
 خواندن,نوشتن,related,word,word,0.528051917022498
@@ -401,7 +401,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 درخشش,روشن,related,word,word,0.268604251123814
 به کار بردن,استفاده کردن,related,word,word,
 راست,چپ,related,word,word,0.681593658046367
-درست است، واقعی,واقعی,related,word,word,
+واقعی,واقعی,related,word,word,
 درمان,معالجه,related,word,word,0.533844905551964
 درمانده,بی نیرو,related,word,word,
 درهم کوبیدن,شکستن,related,word,word,
@@ -452,7 +452,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 رژ لب,عطر,related,word,word,
 رسما,رسمی,related,word,word,0.292328994427237
 رسیدن,آمدن,related,word,word,0.31454420682071
-رشوه,باج ‎‌گیری,related,word,word,
+رشوه,باج‌گیری,related,word,word,
 رعد,برق,related,word,word,0.699817572599582
 رقابت,قهرمانی,related,word,word,0.252550891848075
 رقصنده,رقص,related,word,word,0.463115187398547
@@ -601,7 +601,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 اقیانوس آرام,اقیانوس اطلس,related,word,word,
 صنعت,کسب و کار,related,word,word,
 ضمانت,قول,related,word,word,0.344093005910797
-طاعون,همه‌ گیری,related,word,word,
+طاعون,همه‌گیری,related,word,word,
 طبیعی,ساختگی,related,word,word,0.367735056263198
 طرح,برنامه,related,word,word,0.395196838534488
 برنامه,راهبرد,related,word,word,0.251993481063959
@@ -1085,7 +1085,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 شرارت,صبحانه,unrelated,word,word,0.0411074875878088
 رقصنده,زیست,unrelated,word,word,0.126791718899857
 ریسک,مرطوب,unrelated,word,word,0.0944244503432572
-مخاطره‌ آمیز,ادرار,unrelated,word,word,
+مخاطره‌آمیز,ادرار,unrelated,word,word,
 کور,شخصیت,unrelated,word,word,0.108518632061816
 پیروزی,چاقو,unrelated,word,word,0.0614377498262165
 محافظت,ساخت,unrelated,word,word,0.133523317183894
@@ -1140,7 +1140,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 توصیف کردن,لیسیدن,unrelated,word,word,
 وفادار,هسته ای,unrelated,word,word,
 واقعیت,درخت,unrelated,word,word,0.140187712127933
-آهسته. تدریجی,دولت,unrelated,word,word,
+آهسته,دولت,unrelated,word,word,
 پست,موسیقی,unrelated,word,word,0.0796503969072987
 مستعمره,مرد همجنس گرا,unrelated,word,word,
 گمان,فلز,unrelated,word,word,0.0970627515472003
@@ -1162,7 +1162,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 جمع کردن,سکوت,unrelated,word,word,
 به طور طبیعی,میلیارد,unrelated,word,word,
 پسران,مانیتور,unrelated,word,word,0.0596955418860092
-ملی,کپی 🀄,unrelated,word,word,
+ملی,کپی,unrelated,word,word,
 وارد شو,گردن,unrelated,word,word,
 مدیریت,نگه داشتن,unrelated,word,word,
 دیپلم,به ارث بردن,unrelated,word,word,
@@ -1181,7 +1181,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 وحشتناک,رهبر,unrelated,word,word,0.0481040506037575
 پمپ,یاری رساندن,unrelated,word,word,
 بزرگ,ناجی,unrelated,word,word,0.144204329375547
-کربن,پناه‌ گاه,unrelated,word,word,
+کربن,پناه‌گاه,unrelated,word,word,
 سود,نوشتن,unrelated,word,word,0.137108355111205
 اشاره کردن,رحم,unrelated,word,word,
 میراث,شهریور,unrelated,word,word,
@@ -1327,7 +1327,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 قهرمان,بسته,unrelated,word,word,0.0985475418487986
 خال کوبی,منهای,unrelated,word,word,
 تقویم,شاهزاده,unrelated,word,word,0.0639670420256746
-کلاس,تابش - تشعشع,unrelated,word,word,
+کلاس,تابش,unrelated,word,word,
 نابغه,گذشته,unrelated,word,word,0.130404149184355
 بی خطر,اتهام,unrelated,word,word,
 مجلس,یخ زدن,unrelated,word,word,
@@ -1611,7 +1611,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 پروتئین,دفن کردن,unrelated,word,word,
 نگاه کردن,احتمال دارد,unrelated,word,word,
 نامزدی,خارق العاده,unrelated,word,word,
-کشاورز,باج ‎‌گیری,unrelated,word,word,
+کشاورز,باج‌گیری,unrelated,word,word,
 دغدغه,جهش,unrelated,word,word,0.10437607511128
 پیر,میدان جنگ,unrelated,word,word,
 حوزه,کودک,unrelated,word,word,0.121225130002506
@@ -1663,7 +1663,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 کپسول,واقع بین,unrelated,word,word,
 روند,لاک پشت,unrelated,word,word,
 آدم ربا,برف,unrelated,word,word,
-درست است، واقعی,نشانی,unrelated,word,word,
+واقعی,نشانی,unrelated,word,word,
 در حقیقت,امن,unrelated,word,word,
 درست کردن,موزه,unrelated,word,word,
 مقاومت,شگفت انگیز,unrelated,word,word,
@@ -1766,7 +1766,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 اکنون,کشنده,unrelated,word,word,0.0791406944881289
 راست,فرانسوی,unrelated,word,word,0.110404136624247
 محل,مورفین,unrelated,word,word,0.143650355401371
-دیدن,همه‌ گیری,unrelated,word,word,
+دیدن,همه‌گیری,unrelated,word,word,
 یک,شکنجه,unrelated,word,word,0.10266185459547
 پی بردن,وزارتخانه,unrelated,word,word,
 نام مستعار,فروش,unrelated,word,word,
@@ -1854,7 +1854,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 مهلام,کشنده,nonword,nonword,word,
 اموشور,تامین مالی,nonword,nonword,word,
 امــلانس,اثر,nonword,nonword,word,
-امپريشوری,کپی 🀄,nonword,nonword,word,
+امپريشوری,کپی,nonword,nonword,word,
 امرياز,به ارث بردن,nonword,nonword,word,
 امينز,ماساژ,nonword,nonword,word,
 رونیت,تخت,nonword,nonword,word,
@@ -1943,7 +1943,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 بولي,روانشناختی,nonword,nonword,word,
 بیزنطر,بیماری,nonword,nonword,word,
 بیوودا,سیاه,nonword,nonword,word,
-بیپبدالتی,همه‌ گیری,nonword,nonword,word,
+بیپبدالتی,همه‌گیری,nonword,nonword,word,
 بیجیناه,شیر نر,nonword,nonword,word,
 هامارستان,آماده کردن,nonword,nonword,word,
 بیجوالمللی,تاریک,nonword,nonword,word,
@@ -1961,7 +1961,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 صفانسیل,چندش آور,nonword,nonword,word,
 غذو,ارتش,nonword,nonword,word,
 فتتن,کامل,nonword,nonword,word,
-پدفيبزرگ,تابش - تشعشع,nonword,nonword,word,
+پدفيبزرگ,تابش,nonword,nonword,word,
 ولیده,اسب,nonword,nonword,word,
 پذنهش,مثلث,nonword,nonword,word,
 پركش,کمک کردن,nonword,nonword,word,
@@ -2165,7 +2165,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 دااسد,طناب,nonword,nonword,word,
 دازش,معذور داشتن,nonword,nonword,word,
 مشن ماز,همراهی کردن,nonword,nonword,word,
-دانشجیه,پناه‌ گاه,nonword,nonword,word,
+دانشجیه,پناه‌گاه,nonword,nonword,word,
 داوطنج,فروش,nonword,nonword,word,
 داتیه,توت فرنگی,nonword,nonword,word,
 دبیرخامنشی,نبرد,nonword,nonword,word,
@@ -2737,7 +2737,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 شخار,متاهل,nonword,nonword,word,
 اجدار,بزرگراه,nonword,nonword,word,
 طرخ,عاشق,nonword,nonword,word,
-کوکار,باج ‎‌گیری,nonword,nonword,word,
+کوکار,باج‌گیری,nonword,nonword,word,
 همنده,گزینه,nonword,nonword,word,
 تلر,سوراخ,nonword,nonword,word,
 لبرمند,رقص,nonword,nonword,word,
@@ -2787,7 +2787,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 جلو,راجران,nonword,word,nonword,
 تهاجم,دموکراگو,nonword,word,nonword,
 غذا,موقصین,nonword,word,nonword,
-آهسته. تدریجی,کنمانی,nonword,word,nonword,
+آهسته,کنمانی,nonword,word,nonword,
 انتقام,گیزو,nonword,word,nonword,
 تابستان,ردانه,nonword,word,nonword,
 دزد دریایی,تابش- تشبر,nonword,word,nonword,
@@ -3004,7 +3004,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 بحرانی,لیمونمن,nonword,word,nonword,
 تپانچه,زيام,nonword,word,nonword,
 زندگی کردن,صوص,nonword,word,nonword,
-مخاطره‌ آمیز,بازايتیابی,nonword,word,nonword,
+مخاطره‌آمیز,بازايتیابی,nonword,word,nonword,
 بررسی,سلحش,nonword,word,nonword,
 ریاست,جزه,nonword,word,nonword,
 قدرت,باردگان,nonword,word,nonword,
@@ -3705,7 +3705,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 جاز,نگيت,nonword,word,nonword,
 دلسوز,لیق,nonword,word,nonword,
 لانه,تزر,nonword,word,nonword,
-درست است، واقعی,نشاندزادن,nonword,word,nonword,
+واقعی,نشاندزادن,nonword,word,nonword,
 مجرد,تماشفوکردن,nonword,word,nonword,
 ورود,عصشت,nonword,word,nonword,
 به طور تصادفی,نگراکيبودن,nonword,word,nonword,

@@ -82,7 +82,7 @@ Other files come from the translation teams or are used to create the final tria
 
 ### Corrections to words SPAML ran
 
-[word_corrections.csv](word_corrections.csv) lists words that SPAML showed one way and that are spelled or entered differently here, for the next SPAML data release. When `carry_over_spaml_data` is `TRUE`, the old SPAML data belongs with the corrected word. When it is `FALSE`, the old data should not be attached to the corrected word. Ukrainian replacements are different words and are described above.
+[word_corrections.csv](word_corrections.csv) lists words that SPAML showed one way and that are spelled or entered differently here, for the next SPAML data release. When `carry_over_spaml_data` is `TRUE`, the old SPAML data belongs with the corrected word. When it is `FALSE`, the old data should not be attached to the corrected word. The Hebrew entry `פראנורמלית` is a respelling to the standard form made on 2026-12-07; its collected data goes with the new spelling. Ukrainian replacements of other kinds are different words and are described above.
 
 ## 05_match_stimuli
 

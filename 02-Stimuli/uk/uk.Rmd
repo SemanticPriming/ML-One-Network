@@ -78,6 +78,26 @@ if (file.exists("uk_semantic_diversity.csv")) {
   message("uk_semantic_diversity.csv not found yet (03_diversity.rmd still running) -- skipping for now")
 }
 
+# a word shown in a spelling the subtitles do not have takes its semantic
+# diversity from the standard spelling (uk_stand_ins.csv); only blanks are filled
+if (file.exists("uk_stand_ins.csv") && "semd" %in% names(DF)) {
+  stand_in <- rio::import("uk_stand_ins.csv", encoding = "UTF-8")
+  sd_all <- rio::import("uk_semantic_diversity.csv")
+  for (i in seq_len(nrow(stand_in))) {
+    to <- which(DF$word == stand_in$word[i] & is.na(DF$semd))
+    from <- sd_all[sd_all$term == stand_in$stand_in[i], ]
+    if (length(to) && nrow(from) == 1) {
+      DF$semd[to] <- from$semd
+      DF$prop[to] <- from$prop
+      DF$extra_passages[to] <- from$extra_passages
+    }
+  }
+}
+
+# items of more than one word get the average over their words
+DF <- average_phrase_lexical(DF, subs_DF, "uk_semantic_diversity.csv",
+                             alphabet = ukrainian_letters)
+
 # check out the NAs
 ```
 
@@ -336,4 +356,14 @@ DF_var_match <- DF %>%
   )
 
 rio::export(DF_var_match, "uk_variables_normed.csv", row.names = F)
+```
+
+# the calculated lexical variables only (no norms, priming or embeddings), one
+# row per word, to check that every word has a value
+```{r lexical-export}
+rio::export(dplyr::select(DF, dplyr::any_of(c("word", "length", "unigram_freq", "phon",
+              "orthographic_neighbors", "orthographic_neighbors_freq", "bigram_freq_sum",
+              "bigram_freq_mean", "OLDk", "lev_min", "lev1_count", "PLDk", "phon_lev_min",
+              "phon_lev1_count", "semd", "prop", "extra_passages", "n_words"))),
+            "uk_lexical.csv")
 ```

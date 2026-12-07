@@ -333,7 +333,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 επιτρέπω,προμηθεύω,related,word,word,0.267801230016297
 διορισμός,επιτροπή,related,word,word,0.28543352314209
 επιτυχία,αποτυχία,related,word,word,0.620745224156629
-λειτουργικός,πρακτικός ,related,word,word,
+λειτουργικός,πρακτικός,related,word,word,
 ερασιτέχνης,επαγγελματίας,related,word,word,0.62750798212138
 εργαλείο,όργανο,related,word,word,0.492588521754265
 εργαστήρι,γκαράζ,related,word,word,0.230639538479564
@@ -346,7 +346,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 ερώτηση,ρωτάω,related,word,word,0.461219022521081
 εσωτερικός,εξωτερικός,related,word,word,0.858014704467901
 εταιρεία,πρακτορείο,related,word,word,0.444694567936445
-εταιρία,επιχείρηση ,related,word,word,
+εταιρία,επιχείρηση,related,word,word,
 έτοιμος,προετοιμάζω,related,word,word,0.347603299198931
 ευγενής,γενναίος,related,word,word,0.554234183762159
 ευγενικός,φιλικός,related,word,word,0.705756543177419
@@ -458,7 +458,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 κέτσαπ,μαγιονέζα,related,word,word,0.543904194680088
 κεφάλαιο,πόλη,related,word,word,0.0653735860704327
 κιλό,γραμμάριο,related,word,word,0.630355656488645
-ρίσκο ,κίνδυνος,related,word,word,
+ρίσκο,κίνδυνος,related,word,word,
 κινηματογράφος,θέατρο,related,word,word,0.500517981284176
 κίνηση,μεταφορα,related,word,word,0.215511527999921
 κίνητρο,άλλοθι,related,word,word,0.515843021821881
@@ -513,9 +513,9 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 λάσπη,άμμος,related,word,word,0.499979498577191
 λεγεώνας,στρατός,related,word,word,0.350668965534665
 λεία,αρπακτικός,related,word,word,0.37397690445949
-εγχειρίζω ,χειρουργική επέμβαση,related,word,word,
+εγχειρίζω,χειρουργική επέμβαση,related,word,word,
 λεμονάδα,σόδα,related,word,word,0.651441652855314
-λένε,διηγούμαι ,related,word,word,
+λένε,διηγούμαι,related,word,word,
 λέξη,πρόταση,related,word,word,0.331920097317527
 λεξικό,φράση,related,word,word,0.346154499594556
 λεπτός,ευαίσθητος,related,word,word,0.523170731100327
@@ -573,14 +573,14 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 μόλις,πρόσφατα,related,word,word,0.370153642038534
 μόλυνση,ακτινοβολία,related,word,word,0.471478098408705
 μονάδα,διαίρεση,related,word,word,0.188446887705253
-ανύπαντρος ,παντρεμένος,related,word,word,
+ανύπαντρος,παντρεμένος,related,word,word,
 μόνος,μοναχικός,related,word,word,0.424509525600809
 μοντέλο,πρωτότυπο,related,word,word,0.383896294904767
 μοντέρνο,παραδοσιακός,related,word,word,0.365096105125921
 αίτηση,υπογράφω,related,word,word,0.294328399354828
 μπανάνα,φράουλα,related,word,word,0.610267576167525
 μπάσκετ,ποδόσφαιρο,related,word,word,0.739048349934783
-κορυφή,πάτος ,related,word,word,
+κορυφή,πάτος,related,word,word,
 μπορεί,πιθανώς,related,word,word,0.42671137458929
 μπότα,παπούτσι,related,word,word,0.588332468546176
 μπράβο,άλφα,related,word,word,0.370847632249962
@@ -1087,7 +1087,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 φαντασία,στόλος,unrelated,word,word,0.148005425317551
 τέρας,παρεκκλήσι,unrelated,word,word,0.12328083979295
 χορεύτρια,βιολογία,unrelated,word,word,0.104273877134547
-ρίσκο ,βρεγμένος,unrelated,word,word,
+ρίσκο,βρεγμένος,unrelated,word,word,
 κινδυνώδης,ούρο,unrelated,word,word,
 νίκη,μαχαίρι,unrelated,word,word,0.0308044557996765
 προστατεύω,δομή,unrelated,word,word,0.109213380660285
@@ -1208,7 +1208,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 υπηρεσία,επαληθεύω,unrelated,word,word,0.148178654746499
 πυξίδα,εγκυμοσύνη,unrelated,word,word,0.138206120094074
 διαζύγιο,επικίνδυνος,unrelated,word,word,0.112396216299661
-ανύπαντρος ,θέση,unrelated,word,word,
+ανύπαντρος,θέση,unrelated,word,word,
 γιόγκα,σήραγγα,unrelated,word,word,0.0931913955618977
 σερίφης,σχεδίαση,unrelated,word,word,1.79451809740063e-05
 φαγητό,επίτροπος,unrelated,word,word,0.0879508727731064
@@ -1336,14 +1336,14 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 αρκετά,έθνος,unrelated,word,word,0.0886989415826026
 προτείνω,γραμμάριο,unrelated,word,word,0.0780750385527035
 σάββατο,προϊόν,unrelated,word,word,0.11719061366615
-εγχειρίζω ,δρόμος,unrelated,word,word,
+εγχειρίζω,δρόμος,unrelated,word,word,
 πνίγω,μάγος,unrelated,word,word,0.0780674062546964
 δυνητικός,μπράτσο,unrelated,word,word,0.127256236503921
 μέθοδος,περιοδικό,unrelated,word,word,0.0445154835049717
-θερμότητα,επιχείρηση ,unrelated,word,word,
+θερμότητα,επιχείρηση,unrelated,word,word,
 στέμμα,εβδομαδιαίος,unrelated,word,word,0.108930792307983
 αστραπή,προμηθεύω,unrelated,word,word,0.0818170191284832
-όνομα,πρακτικός ,unrelated,word,word,
+όνομα,πρακτικός,unrelated,word,word,
 κουβέρτα,δικαιοσύνη,unrelated,word,word,0.0790505081435739
 κατάσκοπος,μεσημέρι,unrelated,word,word,0.140151487500512
 κίνηση,πούρο,unrelated,word,word,0.0129183607018551
@@ -1550,7 +1550,7 @@ ufo,νεροχύτης,unrelated,word,word,-0.000485815461544304
 ειδικός,αυτοπεποίθηση,unrelated,word,word,0.0454404481709773
 κάτω,παιχνίδι,unrelated,word,word,0.116563613952718
 κανονικά,όνειρο,unrelated,word,word,0.132849460948869
-έλεγχος,πάτος ,unrelated,word,word,
+έλεγχος,πάτος,unrelated,word,word,
 πρωτεΐνη,θάβω,unrelated,word,word,0.0495188699565865
 κοίτα,πιθανός,unrelated,word,word,0.0534893986316997
 αρραβώνες,φανταστικός,unrelated,word,word,0.10062425268621
@@ -1706,7 +1706,7 @@ oυάσιγκτoν,βιολογικός,unrelated,word,word,
 αυτοκρατορικός,γέλιο,unrelated,word,word,0.0348570546024205
 κορυφή,γυναίκα,unrelated,word,word,0.111451567871256
 λοχίας,προφανώς,unrelated,word,word,0.0920690183935812
-δυναστεία,διηγούμαι ,unrelated,word,word,
+δυναστεία,διηγούμαι,unrelated,word,word,
 dvd,ότι,unrelated,word,word,0.131083366580897
 τρίτος,κάνω,unrelated,word,word,0.108559505764037
 ύεντ,κάνω,nonword,nonword,word,
@@ -1770,7 +1770,7 @@ dvd,ότι,unrelated,word,word,0.131083366580897
 ανίζυχος,κληρονομώ,nonword,nonword,word,
 άνθρακωθ,μπάντα,nonword,nonword,word,
 άνειτος,λεωφορείο,nonword,nonword,word,
-όμοιγμα,διηγούμαι ,nonword,nonword,word,
+όμοιγμα,διηγούμαι,nonword,nonword,word,
 αννάξε,αδύναμος,nonword,nonword,word,
 άνναξη,φωτογραφία,nonword,nonword,word,
 αντανονισμός,φυγάς,nonword,nonword,word,
@@ -1870,7 +1870,7 @@ joίξη,δομή,nonword,nonword,word,
 γαιδαρνή,αυτοκρατορία,nonword,nonword,word,
 υέλα,στέλνω,nonword,nonword,word,
 ταμπρός,παιδί,nonword,nonword,word,
-γέλοφυς,επιχείρηση ,nonword,nonword,word,
+γέλοφυς,επιχείρηση,nonword,nonword,word,
 νονικός,δήμαρχος,nonword,nonword,word,
 ψέννηση,υπαινίσομαι,nonword,nonword,word,
 γεοφήτρια,εκατοστόμετρο,nonword,nonword,word,
@@ -1898,7 +1898,7 @@ reχτυλό,επιστήμη,nonword,nonword,word,
 δέυλα,ατύχημα,nonword,nonword,word,
 δέυταλα,συναίσθημα,nonword,nonword,word,
 δέυτερψεων,απαγορεύω,nonword,nonword,word,
-δέλφερος,πάτος ,nonword,nonword,word,
+δέλφερος,πάτος,nonword,nonword,word,
 κιλητήριο,μυστήριο,nonword,nonword,word,
 δημιουοψία,δύναμη,nonword,nonword,word,
 δημιουοτώ,φρούτο,nonword,nonword,word,
@@ -2280,7 +2280,7 @@ chτρικός,κοιλάδα,nonword,nonword,word,
 μνσπείο,άλμα,nonword,nonword,word,
 μόους,έθνος,nonword,nonword,word,
 μοσία,ζώνη,nonword,nonword,word,
-ρέλις,πρακτικός ,nonword,nonword,word,
+ρέλις,πρακτικός,nonword,nonword,word,
 μόκενση,κονιάκ,nonword,nonword,word,
 τανάδα,τιμή,nonword,nonword,word,
 μονότσινο,ιός του aids,nonword,nonword,word,
@@ -2846,7 +2846,7 @@ dvd,τιτιότητα,nonword,word,nonword,
 λέξη,εκριά,nonword,word,nonword,
 άδεια,κόμινχα,nonword,word,nonword,
 κλήση,βατανιστήριο,nonword,word,nonword,
-εγχειρίζω ,κεντρικααοραφεία,nonword,word,nonword,
+εγχειρίζω,κεντρικααοραφεία,nonword,word,nonword,
 τέχνη,βόστρεος,nonword,word,nonword,
 δαχτυλίδι,βάελλειο,nonword,word,nonword,
 εκδίκηση,βάσιλιππ,nonword,word,nonword,
@@ -3000,7 +3000,7 @@ dvd,τιτιότητα,nonword,word,nonword,
 κλοπή,κμανίως,nonword,word,nonword,
 μετρώ,όρισιος,nonword,word,nonword,
 πεισματάρης,σήμαυτα,nonword,word,nonword,
-ρίσκο ,ένεκκιο,nonword,word,nonword,
+ρίσκο,ένεκκιο,nonword,word,nonword,
 φωτιά,σπιτοναςκοκύρης,nonword,word,nonword,
 διατηρώ,παράλφαφος,nonword,word,nonword,
 πραγματικότητα,διέγσθηση,nonword,word,nonword,
@@ -3270,7 +3270,7 @@ dvd,τιτιότητα,nonword,word,nonword,
 προσωπικός,καοφός,nonword,word,nonword,
 φτώχεια,έβδοποδα,nonword,word,nonword,
 βελόνα,πάγορας,nonword,word,nonword,
-ανύπαντρος ,αρλητέκτονας,nonword,word,nonword,
+ανύπαντρος,αρλητέκτονας,nonword,word,nonword,
 αναρχία,εθιχύς,nonword,word,nonword,
 σιωπηλός,μάκριο,nonword,word,nonword,
 γοητεία,βυλώ,nonword,word,nonword,

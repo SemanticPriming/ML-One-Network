@@ -800,7 +800,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine
 עין,אוזן,related,word,word,0.4583348880158
 עכביש,חרק,related,word,word,0.494984005272796
 עכשיו,לדעת,related,word,word,0.359804595929716
-על טבעי,פראנורמלית,related,word,word,
+על טבעי,פאראנורמלית,related,word,word,
 עצב,שריר,related,word,word,0.392162276718253
 עצם,גולגולת,related,word,word,0.381012167676693
 עצוב,טרגי,related,word,word,0.495940861320509
@@ -1695,7 +1695,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine
 להכין,משרת,unrelated,word,word,0.133959374898218
 קן,אחרון,unrelated,word,word,0.136956885600376
 קרוב,שמפנייה,unrelated,word,word,0.0459590245349342
-אמא,פראנורמלית,unrelated,word,word,
+אמא,פאראנורמלית,unrelated,word,word,
 חרדה,להאמין,unrelated,word,word,0.141649491522525
 ימי,מגבת,unrelated,word,word,0.0882414634842978
 להמיס,גדר,unrelated,word,word,0.0473743355378116
@@ -2101,7 +2101,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine
 מודקי,לגבי,nonword,nonword,word,
 מעוהים,פין,nonword,nonword,word,
 שוף,שמאל,nonword,nonword,word,
-מרוף,פראנורמלית,nonword,nonword,word,
+מרוף,פאראנורמלית,nonword,nonword,word,
 טין,רבע,nonword,nonword,word,
 סשר,מתנקש,nonword,nonword,word,
 תקגלית,עיתון,nonword,nonword,word,
