@@ -40,6 +40,10 @@ Every language gets about the same amount of text, 2 GB, so the same amount of t
 
 Suggested methods wording: "Semantic diversity was calculated from an approximately 2 GB random sample of each language's subtitle corpus (the whole corpus where it was smaller). Study words appearing in fewer than 5 sampled passages were supplemented with passages from the remaining corpus, placed in the same semantic space."
 
+### Hindi uses web text, not subtitles
+
+The OPUS OpenSubtitles v2024 Hindi file is corrupted upstream: the vowel signs ा ि ी ो are mostly missing, so common words are misspelled (our download is byte-identical to the server's file). Hindi is therefore counted, phonemized and semantically modelled from CC-100 web text (`cc100/hi/hi.txt` in the shared data folder, <https://data.statmt.org/cc-100/hi.txt.xz>, downloaded 2026-12-07). `paths.R` `corpus_dir()` is the one place that picks the corpus per language, and all three steps use it. Frequencies and diversity for Hindi therefore describe web text (news, forums, Wikipedia-like prose), not spoken-style subtitle language, and should be described that way in methods. The sampling rules above apply unchanged. `run_new_languages.R` defines its own `corpus_dir()` that only knows `open_subs`; for Hindi, run the three steps directly with `SPAML_LANG=hi`.
+
 ### What's in a language folder
 
 A finished language folder should contain:

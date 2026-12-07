@@ -48,7 +48,7 @@ aine,hiukkanen,related,word,word,0.426080112949746
 ekspertti,asiantuntija,related,word,word,0.567228754467748
 aspiriini,morfiini,related,word,word,0.507210437003547
 astronautti,lentäjä,related,word,word,0.457693313661987
-atomi-,ydin,related,word,word,
+atomi,ydin,related,word,word,
 auringonlasku,aamunkoitto,related,word,word,0.466303374738358
 auttaa,avustaa,related,word,word,0.504281938683204
 autografi,valokuvaaja,related,word,word,
@@ -1211,7 +1211,7 @@ maa,kuvaus,unrelated,word,word,0.122915173074296
 kurkku,kapteeni,unrelated,word,word,0.0972412451711749
 huolestunut,korkeus,unrelated,word,word,0.112326287337721
 terve,tekosyy,unrelated,word,word,0.143384941189661
-atomi-,laakso,unrelated,word,word,
+atomi,laakso,unrelated,word,word,
 meri,episodi,unrelated,word,word,0.12832893031629
 syyskuu,näkökulma,unrelated,word,word,0.0978620954759091
 vastaanotto,teräs,unrelated,word,word,0.116278725718473
@@ -3616,7 +3616,7 @@ laukaus,teso,nonword,word,nonword,
 taksi,suotranenkuja,nonword,word,nonword,
 kaasu,tuoprata,nonword,word,nonword,
 ambulanssi,keyttää,nonword,word,nonword,
-atomi-,kahtumaraiva,nonword,word,nonword,
+atomi,kahtumaraiva,nonword,word,nonword,
 neuvo,tuosilymmen,nonword,word,nonword,
 kunnollinen,sauton,nonword,word,nonword,
 klubi,paruollas,nonword,word,nonword,

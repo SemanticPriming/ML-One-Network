@@ -63,6 +63,9 @@ Needs `hu_subs_phono.csv` in this folder, made by `01_subs_count.rmd` and then `
 # keep the spelling in the trials for later joins
 trial_word <- DF$word
 DF$word <- tolower(DF$word)
+# a word shown with a hyphen at its edge (a combining form such as "agyi-") is looked up
+# without the hyphen; its original form is restored afterwards
+DF$word <- sub("^-+|-+$", "", DF$word)
 
 # length
 DF$length <- nchar(DF$word)
@@ -94,19 +97,26 @@ DF$word <- trial_word
 # rather than erroring) if that file isn't ready yet; rerun this chunk once
 # hu_semantic_diversity.csv exists to backfill the real values
 if (file.exists("hu_semantic_diversity.csv")) {
+  DF$lookup <- sub("^-+|-+$", "", DF$word)
   DF <- DF %>%
     left_join(
       rio::import("hu_semantic_diversity.csv") %>%
         select(-V1),
-      by = c("word" = "term")
+      by = c("lookup" = "term")
     )
 } else {
   message("hu_semantic_diversity.csv not found yet -- skipping for now")
 }
 
+DF$lookup <- NULL
+
+# the word without a hyphen at its edge: what goes out for norming (priming keeps the
+# hyphenated form participants saw)
+DF$norm_word <- sub("^-+|-+$", "", DF$word)
+
 # items of more than one word get the average over their words
 DF <- average_phrase_lexical(DF, subs_DF, "hu_semantic_diversity.csv",
-                             alphabet = alphabet_letters)
+                             alphabet = alphabet_letters, language = "hu")
 
 # check out the NAs
 colSums(is.na(DF))
@@ -183,7 +193,7 @@ sources <- imap_dfr(categories, function(pattern, category) {
       file = file,
       variable = variable,
       excluded = if (is.null(d)) "file or column not found" else exclusion_reason(file, variable),
-      covered = if (is.null(d)) NA_integer_ else sum(stringi::stri_trans_nfc(tolower(DF$word)) %in% d$word_key),
+      covered = if (is.null(d)) NA_integer_ else sum(stringi::stri_trans_nfc(sub("^-+|-+$", "", tolower(DF$word))) %in% d$word_key),
       data = list(d)
     )
   })
@@ -208,12 +218,12 @@ combine_subjective <- function(category_name) {
 
   map2(use$data, labels, function(d, label) rename(d, !!label := value)) %>%
     reduce(full_join, by = "word_key") %>%
-    filter(word_key %in% stringi::stri_trans_nfc(tolower(DF$word)))
+    filter(word_key %in% stringi::stri_trans_nfc(sub("^-+|-+$", "", tolower(DF$word))))
 }
 
 add_subjective <- function(df, category_name) {
   out <- df %>%
-    mutate(word_key = stringi::stri_trans_nfc(tolower(word))) %>%
+    mutate(word_key = stringi::stri_trans_nfc(sub("^-+|-+$", "", tolower(word)))) %>%
     left_join(combine_subjective(category_name), by = "word_key") %>%
     select(-word_key)
 
@@ -416,7 +426,7 @@ category_missing <- function(df, prefix) {
 
 DF_var_match <- DF %>%
   transmute(
-    word,
+    word = norm_word,
     aoa = category_missing(DF, "aoa_"),
     image = category_missing(DF, "image_"),
     concrete = category_missing(DF, "concrete_"),
@@ -424,6 +434,8 @@ DF_var_match <- DF %>%
     arousal = category_missing(DF, "arousal_"),
     familiar = category_missing(DF, "familiar_")
   )
+
+DF_var_match <- distinct(DF_var_match, word, .keep_all = TRUE)
 
 colSums(DF_var_match[, -1])
 
@@ -434,7 +446,7 @@ rio::export(DF_var_match, "hu_variables_normed.csv", row.names = F)
 rio::export(dplyr::select(DF, dplyr::any_of(c("word", "length", "unigram_freq", "phon",
               "orthographic_neighbors", "orthographic_neighbors_freq", "bigram_freq_sum",
               "bigram_freq_mean", "OLDk", "lev_min", "lev1_count", "PLDk", "phon_lev_min",
-              "phon_lev1_count", "semd", "prop", "extra_passages", "n_words"))),
+              "phon_lev1_count", "semd", "prop", "extra_passages", "n_words", "norm_word"))),
             "hu_lexical.csv")
 
 sources %>%

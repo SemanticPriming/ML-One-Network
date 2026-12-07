@@ -63,6 +63,9 @@ Needs `fi_subs_phono.csv` in this folder, made by `01_subs_count.rmd` and then `
 # keep the spelling in the trials for later joins
 trial_word <- DF$word
 DF$word <- tolower(DF$word)
+# a word shown with a hyphen at its edge (a combining form such as "agyi-") is looked up
+# without the hyphen; its original form is restored afterwards
+DF$word <- sub("^-+|-+$", "", DF$word)
 
 # length
 DF$length <- nchar(DF$word)
@@ -94,19 +97,22 @@ DF$word <- trial_word
 # rather than erroring) if that file isn't ready yet; rerun this chunk once
 # fi_semantic_diversity.csv exists to backfill the real values
 if (file.exists("fi_semantic_diversity.csv")) {
+  DF$lookup <- sub("^-+|-+$", "", DF$word)
   DF <- DF %>%
     left_join(
       rio::import("fi_semantic_diversity.csv") %>%
         select(-V1),
-      by = c("word" = "term")
+      by = c("lookup" = "term")
     )
 } else {
   message("fi_semantic_diversity.csv not found yet -- skipping for now")
 }
 
+DF$lookup <- NULL
+
 # items of more than one word get the average over their words
 DF <- average_phrase_lexical(DF, subs_DF, "fi_semantic_diversity.csv",
-                             alphabet = alphabet_letters)
+                             alphabet = alphabet_letters, language = "fi")
 
 # check out the NAs
 colSums(is.na(DF))

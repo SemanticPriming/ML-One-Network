@@ -36,7 +36,7 @@ lang_code <- Sys.getenv("SPAML_LANG", "en")
 if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
 source("paths.R")  # subs_root(): shared data folder if RESEARCH_DATA_DIR is set, else ./open_subs
 
-subs_dir <- paste0(subs_root(), "/", lang_code, "/")
+subs_dir <- paste0(corpus_dir(lang_code), "/")  # cc100 for hi (see paths.R), else open_subs
 lang_dir <- paste0(lang_code, "/")
 dir.create(subs_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(lang_dir, recursive = TRUE, showWarnings = FALSE)
@@ -53,12 +53,12 @@ OPUS hosts OpenSubtitles2024 as one monolingual file per language (one subtitle 
 ```{r download}
 subs_url <- paste0("https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2024/mono/", lang_code, ".txt.gz")
 
-if (!file.exists(gz_path)) {
+if (!file.exists(gz_path) && !file.exists(txt_path)) {
   message("Downloading ", subs_url)
   download.file(subs_url, destfile = gz_path, mode = "wb")
 }
 
-file.info(gz_path)$size / 1e6  # size in MB, sanity check it's not an error page
+if (file.exists(gz_path)) file.info(gz_path)$size / 1e6  # size in MB, sanity check it's not an error page
 ```
 
 ## Decompress

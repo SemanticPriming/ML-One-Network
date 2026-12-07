@@ -604,8 +604,18 @@ embed_dataframe <- function(df,
 #   key        spelling used to count letters and as a fallback frequency lookup
 #   semd_file  <lang>_semantic_diversity.csv, which needs the individual words
 #              (03_diversity.rmd adds them)
+#   language   language code. When given, the averages (everything except length and
+#              phon) use the content words of an item, leaving out function words
+#              (stopwords-iso list, the same one 03_diversity.rmd drops from its
+#              passages); an item made only of function words averages all of them
 average_phrase_lexical <- function(DF, subs_DF, semd_file, alphabet = letters,
-                                   key = identity) {
+                                   key = identity, language = NULL) {
+  function_words <- character(0)
+  if (!is.null(language)) {
+    function_words <- tryCatch(stopwords::stopwords(language, source = "stopwords-iso"),
+                               error = function(e) character(0))
+    function_words <- stringi::stri_trans_nfc(stringr::str_to_lower(function_words))
+  }
   pieces <- stringr::str_split(stringr::str_trim(DF$word), "\\s+")
   DF$n_words <- lengths(pieces)
   multi <- which(DF$n_words > 1)
@@ -643,9 +653,13 @@ average_phrase_lexical <- function(DF, subs_DF, semd_file, alphabet = letters,
   for (i in multi) {
     words <- pieces[[i]]
     at <- match(stringr::str_to_lower(words), P$word)
-    for (m in setdiff(measures, c("semd", "prop"))) DF[[m]][i] <- mean(P[[m]][at])
+    # the averages use the content words when the item has any
+    content <- !stringi::stri_trans_nfc(stringr::str_to_lower(words)) %in% function_words
+    used <- if (any(content)) words[content] else words
+    at_used <- match(stringr::str_to_lower(used), P$word)
+    for (m in setdiff(measures, c("semd", "prop"))) DF[[m]][i] <- mean(P[[m]][at_used])
     if (!is.null(semd)) {
-      s <- match(ifelse(words %in% subs_DF$unigram, words, key(words)), semd$term)
+      s <- match(ifelse(used %in% subs_DF$unigram, used, key(used)), semd$term)
       DF$semd[i] <- mean(semd$semd[s])
       DF$prop[i] <- mean(semd$prop[s])
     }

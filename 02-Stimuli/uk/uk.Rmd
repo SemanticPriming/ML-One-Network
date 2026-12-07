@@ -96,7 +96,7 @@ if (file.exists("uk_stand_ins.csv") && "semd" %in% names(DF)) {
 
 # items of more than one word get the average over their words
 DF <- average_phrase_lexical(DF, subs_DF, "uk_semantic_diversity.csv",
-                             alphabet = ukrainian_letters)
+                             alphabet = ukrainian_letters, language = "uk")
 
 # check out the NAs
 ```

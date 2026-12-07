@@ -2,7 +2,7 @@ target_word_unique,word_combo_related,cue_word_related,word_combo_unrelated,cue_
 aksentti,ääniaksentti,ääni,erittäinaksentti,erittäin
 varallisuus,aarrevarallisuus,aarre,dekaanivarallisuus,dekaani
 hevonen,aasihevonen,aasi,budjettihevonen,budjetti
-laakso,aavikkolaakso,aavikko,atomi-laakso,atomi-
+laakso,aavikkolaakso,aavikko,atomilaakso,atomi
 amerikka,afrikkaamerikka,afrikka,ankkuriamerikka,ankkuri
 etsivä,agenttietsivä,agentti,kirjaimellisestietsivä,kirjaimellisesti
 hiv,aidshiv,aids,kärsivällisyyshiv,kärsivällisyys
@@ -48,7 +48,7 @@ hiukkanen,ainehiukkanen,aine,illallinenhiukkanen,illallinen
 asiantuntija,eksperttiasiantuntija,ekspertti,ansaitsevaasiantuntija,ansaitseva
 morfiini,aspiriinimorfiini,aspiriini,temppumorfiini,temppu
 lentäjä,astronauttilentäjä,astronautti,caesarlentäjä,caesar
-ydin,atomi-ydin,atomi-,lojaaliydin,lojaali
+ydin,atomiydin,atomi,lojaaliydin,lojaali
 aamunkoitto,auringonlaskuaamunkoitto,auringonlasku,välipalaaamunkoitto,välipala
 avustaa,auttaaavustaa,auttaa,pumppuavustaa,pumppu
 valokuvaaja,autografivalokuvaaja,autografi,mutavalokuvaaja,muta

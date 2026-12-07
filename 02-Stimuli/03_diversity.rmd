@@ -69,7 +69,7 @@ build_context_space <- function(
 ) {
   .lang_from_path <- function(path) {
     parts <- strsplit(path, "/|\\\\")[[1]]
-    hit <- which(parts == "open_subs")
+    hit <- which(parts %in% c("open_subs", "cc100"))  # cc100: Hindi web text, see paths.R
     if (length(hit) && length(parts) >= hit + 1) parts[hit + 1] else NA_character_
   }
   .read_clean <- function(p) {
@@ -398,7 +398,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # .Renviron sits at the project root, so load it if this session didn't
 if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
 source("paths.R")
-path <- paste0(subs_root(), "/", language)
+path <- corpus_dir(language)  # cc100 for hi (see paths.R), else open_subs
 
 # OpenSubtitles2024 ships as one monolithic file per language (see
 # 01_subs_count.rmd), but build_context_space() batches file-by-file and
@@ -476,6 +476,8 @@ my_keep <- rio::import(paste0("../01-Translation/04_final_languages/",
 my_keep <- trimws(my_keep)
 phrases <- my_keep[grepl("\\s", my_keep)]
 my_keep <- unique(c(my_keep, unlist(strsplit(phrases, "\\s+"))))
+# words shown with a hyphen at the edge ("agyi-") are measured without it too
+my_keep <- unique(c(my_keep, sub("^-+|-+$", "", my_keep)))
 # a word whose spelling is not in the text may borrow another spelling's value
 # (<lang>/<lang>_stand_ins.csv: word, stand_in); the stand-in is measured too
 stand_in_file <- paste0(language, "/", language, "_stand_ins.csv")

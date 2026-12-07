@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-06" />
+<meta name="date" content="2026-12-07" />
 
 <title>German Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">German Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-06</h4>
+<h4 class="date">2026-12-07</h4>
 
 </div>
 
@@ -490,7 +490,7 @@ if (file.exists(&quot;de_semantic_diversity.csv&quot;)) {
 
 # items of more than one word get the average over their words
 DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;de_semantic_diversity.csv&quot;,
-                             alphabet = german_letters)
+                             alphabet = german_letters, language = &quot;de&quot;)
 
 # check out the NAs
 colSums(is.na(DF))</code></pre>

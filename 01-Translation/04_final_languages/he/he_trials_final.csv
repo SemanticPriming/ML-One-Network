@@ -160,7 +160,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine
 גירושים,נישואים,related,word,word,0.585679987157981
 גנרל,אלוף משנה,related,word,word,
 גשר,מנהרה,related,word,word,0.384740935094838
-די. אן. אי.,טביעת אצבע,related,word,word,
+"דנ""א",טביעת אצבע,related,word,word,
 תקליטור,סרטון,related,word,word,0.255542310731691
 דק,עבה,related,word,word,0.525473287647315
 דרישה,בקשה,related,word,word,0.492895211593212
@@ -1149,7 +1149,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine
 דוחה,רעם,unrelated,word,word,-0.00172134372864112
 מבחינה כספית,איכות,unrelated,word,word,
 לחפש,חמאה,unrelated,word,word,0.0749161501864086
-די. אן. אי.,סקנדל,unrelated,word,word,
+"דנ""א",סקנדל,unrelated,word,word,
 כריש,סיסמה,unrelated,word,word,0.114238777015214
 ציד,התמוטטות,unrelated,word,word,0.131429884575756
 צמח,הסכם,unrelated,word,word,0.0908957080254401
@@ -3315,7 +3315,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine
 התעניינות,אימפת,nonword,word,nonword,
 לשלוט,צור פתימה,nonword,word,nonword,
 שלישי,גלוצה,nonword,word,nonword,
-די. אן. אי.,טוץ,nonword,word,nonword,
+"דנ""א",טוץ,nonword,word,nonword,
 גידול,לזכון,nonword,word,nonword,
 להחזיק,יך,nonword,word,nonword,
 לשמור,ויק,nonword,word,nonword,

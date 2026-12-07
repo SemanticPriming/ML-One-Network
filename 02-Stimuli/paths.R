@@ -39,3 +39,19 @@ data_path <- function(...) {
 # spaml_output("priming_data/ar_prime_summary.csv"). Files are flat inside
 # item_data/, priming_data/, full_data/, participant_data/, trial_data/.
 spaml_output <- function(...) data_path("spaml", "data_processing", "output_data", ...)
+
+# Languages whose text is NOT the OpenSubtitles dump. The OPUS v2024 Hindi
+# subtitle file is corrupted upstream (the vowel signs ा ि ी ो are mostly
+# dropped), so Hindi uses CC-100 web text instead: <root>/cc100/hi/hi.txt
+# (source https://data.statmt.org/cc-100/hi.txt.xz). Everything else is
+# unchanged. corpus_dir("hi") is used by 01_subs_count, 02_phonemizer and
+# 03_diversity so all three read the same text.
+web_text_corpus <- c(hi = "cc100")
+
+corpus_dir <- function(lang) {
+  d <- research_data_dir()
+  if (!is.null(d) && lang %in% names(web_text_corpus)) {
+    return(file.path(d, web_text_corpus[[lang]], lang))
+  }
+  file.path(subs_root(), lang)
+}

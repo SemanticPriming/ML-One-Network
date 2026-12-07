@@ -89,6 +89,13 @@ if (file.exists(trials_path)) {
   marked <- unmarked != study_words
   study_words <- unique(c(study_words[!marked], unmarked,
                           study_words[marked & !unmarked %in% subs_DF$unigram]))
+  # spellings the study words are looked up under instead (<lang>_stand_ins.csv),
+  # and hyphenated stems ("agyi-") without the hyphen
+  stand_ins <- file.path(lang_code, paste0(lang_code, "_stand_ins.csv"))
+  if (file.exists(stand_ins)) {
+    study_words <- c(study_words, tolower(trimws(rio::import(stand_ins, encoding = "UTF-8")$stand_in)))
+  }
+  study_words <- unique(c(study_words, sub("^-+|-+$", "", study_words)))
 }
 
 # the word counts split at hyphens, so a hyphenated study word (German
@@ -105,7 +112,7 @@ if (length(hyphenated)) {
                      one_hyphen(hyphenated),
                      "\\E(?![\\p{L}\\p{M}\\p{N}])(?!-[\\p{L}\\p{N}])")
   counts <- numeric(length(hyphenated))
-  con <- file(file.path(subs_root(), lang_code, paste0(lang_code, ".txt")), "rt", encoding = "UTF-8")
+  con <- file(file.path(corpus_dir(lang_code), paste0(lang_code, ".txt")), "rt", encoding = "UTF-8")
   repeat {
     lines <- readLines(con, n = 500000, encoding = "UTF-8")
     if (!length(lines)) break

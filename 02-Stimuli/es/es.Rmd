@@ -106,7 +106,7 @@ if (file.exists("es_semantic_diversity.csv")) {
 
 # items of more than one word get the average over their words
 DF <- average_phrase_lexical(DF, subs_DF, "es_semantic_diversity.csv",
-                             alphabet = spanish_letters)
+                             alphabet = spanish_letters, language = "es")
 
 # check out the NAs
 colSums(is.na(DF))
