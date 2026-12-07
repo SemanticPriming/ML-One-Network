@@ -1,0 +1,130 @@
+category,file,variable,excluded,covered
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_english,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_finnish,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_russian,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_turkish,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_italian,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,94
+aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,94
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,94
+aoa,Prior2007_es_pairs.csv,translate_aoa_mean,"ratings of the translation, not the word",237
+aoa,Alonso2015.csv,aoa_mean,,1514
+aoa,Diez-Alamo2018.csv,aoa_mean,,1252
+aoa,Prior2007_es_pairs.csv,word_aoa_mean,,406
+aoa,Prior2007_es.csv,aoa_mean,,404
+aoa,Alonso2016.csv,aoa_mean,,231
+aoa,Davies2016a_es.csv,aoa_mean,,206
+aoa,Hinojosa2016b.csv,aoa_subjective_mean,,200
+aoa,Hinojosa2016b.csv,aoa_subjective_mean_female,,200
+aoa,Hinojosa2016b.csv,aoa_subjective_mean_male,,200
+aoa,Moreno-Martinez2014.csv,aoa_subjective_mean,,142
+aoa,Izura2005.csv,aoa_mean,,132
+aoa,Alvarez2007.csv,aoa_mean,,121
+aoa,Manoiloff2010.csv,aoa_mean,,107
+aoa,Luniewska2016.csv,aoa_mean_spanish,,103
+aoa,Moreno-Martinez2012.csv,aoa_mean,,78
+aoa,Cuetos1999.csv,aoa_mean,,70
+aoa,Cuetos2003.csv,aoa_mean,,28
+aoa,Alario1999.csv,aoa_mean,,4
+arousal,Stadthagen-Gonzalez2017.csv,arousal_mean,,1740
+arousal,Stadthagen-Gonzalez2017a.csv,arousal_mean,,872
+arousal,Redondo2007.csv,arousal_mean_all,,404
+arousal,Redondo2007.csv,arousal_mean_female,,404
+arousal,Redondo2007.csv,arousal_mean_male,,404
+arousal,Sarli2022.csv,arousal_mean_all,,404
+arousal,Sarli2022.csv,arousal_mean_female,,404
+arousal,Sarli2022.csv,arousal_mean_male,,404
+arousal,Guasch2016.csv,arousal_mean,,399
+arousal,Hinojosa2016a.csv,arousal_mean,,200
+arousal,Ferre2012.csv,arousal_mean,,94
+arousal,Soler2017.csv,arousal_mean,,86
+arousal,Soares2012.csv,arousal_mean,,8
+arousal,Soares2012.csv,arousal_mean_men,,8
+arousal,Soares2012.csv,arousal_mean_women,,8
+concrete,Prior2007_es_pairs.csv,translate_concrete_mean,"ratings of the translation, not the word",395
+concrete,Davis2005a.csv,concrete_mean,,1348
+concrete,Duchon2013.csv,concrete_mean,,1272
+concrete,Sarli2022.csv,concrete_mean_all,,404
+concrete,Guasch2016.csv,concrete_mean,,399
+concrete,Prior2007_es_pairs.csv,word_concrete_mean,,391
+concrete,Prior2007_es.csv,concrete_mean,,389
+concrete,Redondo2007.csv,concrete_mean,,325
+concrete,Hinojosa2016a.csv,concrete_mean,,200
+concrete,Diez-Alamo2018a.csv,concrete_mean,,182
+concrete,Ferre2012.csv,concrete_mean,,94
+concrete,Moldovan2015.csv,concrete_mean,,51
+concrete,Moldovan2015.csv,concrete_mean_less_similar_word,,51
+concrete,Moldovan2015.csv,concrete_mean_similar_word,,51
+familiar,Sanfeliu1996.csv,familiar_mean_english,ratings of another language,98
+familiar,Prior2007_es_pairs.csv,translate_familiar_mean,"ratings of the translation, not the word",395
+familiar,Duchon2013.csv,familiar_mean,,1359
+familiar,Davis2005a.csv,familiar_mean,,1345
+familiar,Sarli2022.csv,familiar_mean_all,,404
+familiar,Guasch2016.csv,familiar_mean,,399
+familiar,Prior2007_es_pairs.csv,word_familiar_mean,,391
+familiar,Prior2007_es.csv,familiar_mean,,389
+familiar,Redondo2007.csv,familiar_mean,,325
+familiar,Hinojosa2016b.csv,familiar_mean,,200
+familiar,Hinojosa2016b.csv,familiar_mean_female,,200
+familiar,Hinojosa2016b.csv,familiar_mean_male,,200
+familiar,Moreno-Martinez2014.csv,familiar_mean,,142
+familiar,Izura2005.csv,familiar_mean,,132
+familiar,Manoiloff2010.csv,familiar_mean,,107
+familiar,Torrance2018_es.csv,familiar_mean,,102
+familiar,Sanfeliu1996.csv,familiar_mean_spanish,,98
+familiar,Ferre2012.csv,familiar_mean,,94
+familiar,Soler2017.csv,familiar_mean,,86
+familiar,Moreno-Martinez2012.csv,familiar_mean,,78
+familiar,Cuetos1999.csv,familiar_mean,,70
+familiar,Dasi2004.csv,familiar_mean,,57
+familiar,Moldovan2015.csv,familiar_mean,,51
+familiar,Moldovan2015.csv,familiar_mean_less_similar_word,,51
+familiar,Moldovan2015.csv,familiar_mean_similar_word,,51
+familiar,Marques2004.csv,familiar_mean_meaning,,37
+familiar,Cuetos2003.csv,familiar_mean,,25
+familiar,Marques2004.csv,familiar_mean_reference,,20
+familiar,Alario1999.csv,familiar_mean,,4
+image,Prior2007_es_pairs.csv,translate_imagine_mean,"ratings of the translation, not the word",396
+image,Duchon2013.csv,imagine_mean,,1350
+image,Davis2005a.csv,imagine_mean,,1288
+image,Sarli2022.csv,imagine_mean_all,,404
+image,Guasch2016.csv,imagine_mean,,399
+image,Prior2007_es_pairs.csv,word_imagine_mean,,381
+image,Prior2007_es.csv,imagine_mean,,379
+image,Redondo2007.csv,imagine_mean,,316
+image,Davies2016a_es.csv,imagine_mean,,206
+image,Diez-Alamo2018a.csv,imagine_mean,,178
+image,Izura2005.csv,imagine_mean,,132
+image,Manoiloff2010.csv,imagine_mean,,107
+image,Cuetos2003.csv,imagine_mean,,25
+valence,Stadthagen-Gonzalez2017.csv,valence_mean,,1740
+valence,Stadthagen-Gonzalez2017a.csv,valence_mean,,872
+valence,Redondo2007.csv,valence_mean_all,,404
+valence,Redondo2007.csv,valence_mean_female,,404
+valence,Redondo2007.csv,valence_mean_male,,404
+valence,Sarli2022.csv,valence_mean_all,,404
+valence,Sarli2022.csv,valence_mean_female,,404
+valence,Sarli2022.csv,valence_mean_male,,404
+valence,Guasch2016.csv,valence_mean,,399
+valence,Hinojosa2016a.csv,valence_mean,,200
+valence,Ferre2012.csv,valence_mean,,94
+valence,Soler2017.csv,valence_mean,,86
+valence,Soares2012.csv,valence_mean,,8
+valence,Soares2012.csv,valence_mean_men,,8
+valence,Soares2012.csv,valence_mean_women,,8
