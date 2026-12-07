@@ -1,0 +1,28 @@
+category,file,variable,excluded,covered
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_english,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_finnish,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_italian,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_russian,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_spanish,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,65
+aoa,Luniewska2016.csv,aoa_mean_turkish,ratings of another language,65
+aoa,Dimitripoulou2009.csv,aoa_subjective_mean,,108
+aoa,Luniewska2016.csv,aoa_mean_greek,,65
+familiar,Torrance2018_el.csv,familiar_mean,,108
