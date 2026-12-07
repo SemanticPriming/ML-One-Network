@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-10-18" />
+<meta name="date" content="2026-12-06" />
 
 <title>Ukrainian Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Ukrainian Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-10-18</h4>
+<h4 class="date">2026-12-06</h4>
 
 </div>
 
@@ -392,8 +392,7 @@ library(rio)</code></pre>
 <pre><code>## The following object is masked from &#39;package:rio&#39;:
 ## 
 ##     convert</code></pre>
-<pre><code>## pangoling version 1.0.3The package needs some python dependencies, to install them use `install_py_pangoling()`
-## 
+<pre><code>## pangoling version 1.0.3
 ## An introduction to the package can be found in https://docs.ropensci.org/pangoling/articles/
 ## Notice that pretrained models and tokenizers are downloaded from https://huggingface.co/ the first time they are used.
 ## For changing the cache folder use:
@@ -411,7 +410,7 @@ the regression equation.</p>
 <h2>Item Data</h2>
 <pre class="r"><code># load translation
 # convert to item data format
-DF &lt;- rio::import(&quot;../../01-Translation/05_final_languages/uk/uk_trials_final.csv&quot;) %&gt;%
+DF &lt;- rio::import(&quot;../../01-Translation/04_final_languages/uk/uk_trials_final.csv&quot;) %&gt;%
   filter(type == &quot;related&quot;) %&gt;%
   select(uk_cue, uk_target) %&gt;%
   pivot_longer(cols = everything(),
@@ -431,8 +430,9 @@ subs_DF &lt;- rio::import(&quot;uk_subs_phono.csv&quot;) %&gt;%
 DF &lt;- DF %&gt;% 
   left_join(subs_DF, by = c(&quot;word&quot; = &quot;unigram&quot;))
 
-# orthographic neighborhood
-DF &lt;- calc_neighbors(DF, subs_DF)
+# orthographic neighborhood, substituting Ukrainian letters
+ukrainian_letters &lt;- strsplit(&quot;абвгґдеєжзиіїйклмнопрстуфхцчшщьюя&quot;, &quot;&quot;)[[1]]
+DF &lt;- calc_neighbors(DF, subs_DF, alphabet = ukrainian_letters)
 
 # bigram frequency
 DF &lt;- add_bigram_frequency(DF, subs_DF, weight = &quot;unigram_freq&quot;)
@@ -531,7 +531,7 @@ combine_subjective &lt;- function(labData, pattern, category) {
 <div id="imageability" class="section level3">
 <h3>Imageability</h3>
 <pre class="r"><code>DF &lt;- DF %&gt;%
-  left_join(combine_subjective(labData, &quot;image&quot;, &quot;image&quot;), by = &quot;word&quot;)</code></pre>
+  left_join(combine_subjective(labData, &quot;imagine&quot;, &quot;image&quot;), by = &quot;word&quot;)</code></pre>
 </div>
 <div id="concrete" class="section level3">
 <h3>Concrete</h3>
@@ -606,7 +606,7 @@ hf &lt;- (function(model_name) {
 # handful of targets that repeat across the 1,000 pairs -- kept as-is here
 # since it&#39;s what goes into the sentences and what embed_dataframe indexes
 # on; `word` (suffix stripped) is what&#39;s used later to join back onto DF
-llm_embed &lt;- rio::import(&quot;../../01-Translation/03_match_stimuli/matched_stimuli/uk_trial_unique.csv&quot;) %&gt;%
+llm_embed &lt;- rio::import(&quot;../../01-Translation/05_match_stimuli/matched_stimuli/uk_trial_unique.csv&quot;) %&gt;%
   mutate(
     word = sub(&quot;\\.[0-9]+$&quot;, &quot;&quot;, target_word_unique),
     sentence_related = paste0(&quot;Дано слово &quot;, cue_word_related, &quot;, наступне слово - &quot;, target_word_unique),
@@ -657,14 +657,14 @@ labse_model$eval()</code></pre>
 ##     (word_embeddings): Embedding(501153, 768, padding_idx=0)
 ##     (position_embeddings): Embedding(512, 768)
 ##     (token_type_embeddings): Embedding(2, 768)
-##     (LayerNorm): LayerNorm((768,), eps=1e-12, elementwise_affine=True, bias=True)
+##     (LayerNorm): LayerNorm((768,), eps=1e-12, elementwise_affine=True)
 ##     (dropout): Dropout(p=0.1, inplace=False)
 ##   )
 ##   (encoder): BertEncoder(
 ##     (layer): ModuleList(
 ##       (0-11): 12 x BertLayer(
 ##         (attention): BertAttention(
-##           (self): BertSelfAttention(
+##           (self): BertSdpaSelfAttention(
 ##             (query): Linear(in_features=768, out_features=768, bias=True)
 ##             (key): Linear(in_features=768, out_features=768, bias=True)
 ##             (value): Linear(in_features=768, out_features=768, bias=True)
@@ -672,7 +672,7 @@ labse_model$eval()</code></pre>
 ##           )
 ##           (output): BertSelfOutput(
 ##             (dense): Linear(in_features=768, out_features=768, bias=True)
-##             (LayerNorm): LayerNorm((768,), eps=1e-12, elementwise_affine=True, bias=True)
+##             (LayerNorm): LayerNorm((768,), eps=1e-12, elementwise_affine=True)
 ##             (dropout): Dropout(p=0.1, inplace=False)
 ##           )
 ##         )
@@ -682,7 +682,7 @@ labse_model$eval()</code></pre>
 ##         )
 ##         (output): BertOutput(
 ##           (dense): Linear(in_features=3072, out_features=768, bias=True)
-##           (LayerNorm): LayerNorm((768,), eps=1e-12, elementwise_affine=True, bias=True)
+##           (LayerNorm): LayerNorm((768,), eps=1e-12, elementwise_affine=True)
 ##           (dropout): Dropout(p=0.1, inplace=False)
 ##         )
 ##       )
