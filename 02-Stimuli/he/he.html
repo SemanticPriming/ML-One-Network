@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-06" />
+<meta name="date" content="2026-12-08" />
 
 <title>Hebrew Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Hebrew Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-06</h4>
+<h4 class="date">2026-12-08</h4>
 
 </div>
 
@@ -448,6 +448,13 @@ restored afterwards.</p>
 trial_word &lt;- DF$word
 DF$word &lt;- tolower(DF$word)
 
+# words looked up under another spelling (he_stand_ins.csv: word, stand_in): the
+# vowel-marked forms and the abbreviation DNA, which the subtitles spell differently.
+# The word as shown is restored after the phrase averaging below.
+stand_in &lt;- rio::import(&quot;he_stand_ins.csv&quot;, encoding = &quot;UTF-8&quot;)
+i &lt;- match(DF$word, stand_in$word)
+DF$word[!is.na(i)] &lt;- stand_in$stand_in[i[!is.na(i)]]
+
 # length
 DF$length &lt;- nchar(DF$word)
 
@@ -471,7 +478,6 @@ DF &lt;- add_orthographic_levenshtein(DF, subs_DF, k = 20, max_len_diff = 3)
 # phonographic Levenshtein
 DF &lt;- add_phonographic_levenshtein(DF, k = 20, max_len_diff = 3)
 
-DF$word &lt;- trial_word
 
 # semantic diversity -- 03_diversity.rmd can take a long time to run over the
 # full subtitle corpus, so this join is skipped (leaving no semdiv columns,
@@ -490,14 +496,16 @@ if (file.exists(&quot;he_semantic_diversity.csv&quot;)) {
 
 # items of more than one word get the average over their words
 DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;he_semantic_diversity.csv&quot;,
-                             alphabet = alphabet_letters)
+                             alphabet = alphabet_letters, language = &quot;he&quot;)
+
+DF$word &lt;- trial_word
 
 # check out the NAs
 colSums(is.na(DF))</code></pre>
 <pre><code>##                        word                      length 
 ##                           0                           0 
 ##                unigram_freq                        phon 
-##                           3                           3 
+##                           1                           1 
 ##      orthographic_neighbors orthographic_neighbors_freq 
 ##                           0                           0 
 ##             bigram_freq_sum            bigram_freq_mean 
@@ -505,13 +513,13 @@ colSums(is.na(DF))</code></pre>
 ##                        OLDk                     lev_min 
 ##                           0                           0 
 ##                  lev1_count                        PLDk 
-##                           0                           3 
+##                           0                           1 
 ##                phon_lev_min             phon_lev1_count 
-##                           3                           3 
+##                           1                           1 
 ##                        semd                        prop 
-##                           4                           0 
+##                           1                           1 
 ##              extra_passages                     n_words 
-##                           0                           0</code></pre>
+##                           1                           0</code></pre>
 </div>
 <div id="subjective-data" class="section level2">
 <h2>Subjective Data</h2>
@@ -679,7 +687,9 @@ priming is not joined here yet. Set
 prime_file &lt;- spaml_output(&quot;priming_data/he_prime_summary.csv&quot;)
 if (priming_finished &amp;&amp; file.exists(prime_file)) {
   he_prime &lt;- rio::import(prime_file) %&gt;%
-    mutate(word = sub(&quot;\\.[0-9]+$&quot;, &quot;&quot;, target_word_unique)) %&gt;%
+    mutate(word = sub(&quot;\\.[0-9]+$&quot;, &quot;&quot;, target_word_unique),
+           # SPAML showed this target with the old spelling; its data goes with the corrected word
+           word = recode(word, &quot;פראנורמלית&quot; = &quot;פאראנורמלית&quot;)) %&gt;%
     group_by(word) %&gt;%
     summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
               human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),

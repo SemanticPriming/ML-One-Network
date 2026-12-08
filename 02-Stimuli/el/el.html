@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-07" />
+<meta name="date" content="2026-12-08" />
 
 <title>Greek Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Greek Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-07</h4>
+<h4 class="date">2026-12-08</h4>
 
 </div>
 
@@ -434,7 +434,7 @@ DF &lt;- rio::import(&quot;../../01-Translation/04_final_languages/el/el_trials_
   distinct()
 
 nrow(DF)</code></pre>
-<pre><code>## [1] 1923</code></pre>
+<pre><code>## [1] 1922</code></pre>
 </div>
 <div id="lexical-data" class="section level2">
 <h2>Lexical Data</h2>
@@ -490,14 +490,14 @@ if (file.exists(&quot;el_semantic_diversity.csv&quot;)) {
 
 # items of more than one word get the average over their words
 DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;el_semantic_diversity.csv&quot;,
-                             alphabet = greek_letters)
+                             alphabet = greek_letters, language = &quot;el&quot;)
 
 # check out the NAs
 colSums(is.na(DF))</code></pre>
 <pre><code>##                        word                      length 
 ##                           0                           0 
 ##                unigram_freq                        phon 
-##                          10                          10 
+##                           3                           3 
 ##      orthographic_neighbors orthographic_neighbors_freq 
 ##                           0                           0 
 ##             bigram_freq_sum            bigram_freq_mean 
@@ -505,11 +505,11 @@ colSums(is.na(DF))</code></pre>
 ##                        OLDk                     lev_min 
 ##                           0                           0 
 ##                  lev1_count                        PLDk 
-##                           0                           9 
+##                           0                           3 
 ##                phon_lev_min             phon_lev1_count 
-##                           9                           9 
+##                           3                           3 
 ##                        semd                        prop 
-##                          12                           0 
+##                           3                           0 
 ##              extra_passages                     n_words 
 ##                           0                           0</code></pre>
 </div>
@@ -627,32 +627,32 @@ add_subjective &lt;- function(df, category_name) {
 <div id="aoa" class="section level3">
 <h3>AOA</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;aoa&quot;)</code></pre>
-<pre><code>## aoa: 2 sources, 1808 of 1923 words with no rating</code></pre>
+<pre><code>## aoa: 2 sources, 1807 of 1922 words with no rating</code></pre>
 </div>
 <div id="imageability" class="section level3">
 <h3>Imageability</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;image&quot;)</code></pre>
-<pre><code>## image: 0 sources, 1923 of 1923 words with no rating</code></pre>
+<pre><code>## image: 0 sources, 1922 of 1922 words with no rating</code></pre>
 </div>
 <div id="concrete" class="section level3">
 <h3>Concrete</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;concrete&quot;)</code></pre>
-<pre><code>## concrete: 0 sources, 1923 of 1923 words with no rating</code></pre>
+<pre><code>## concrete: 0 sources, 1922 of 1922 words with no rating</code></pre>
 </div>
 <div id="valence" class="section level3">
 <h3>Valence</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;valence&quot;)</code></pre>
-<pre><code>## valence: 0 sources, 1923 of 1923 words with no rating</code></pre>
+<pre><code>## valence: 0 sources, 1922 of 1922 words with no rating</code></pre>
 </div>
 <div id="arousal" class="section level3">
 <h3>Arousal</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;arousal&quot;)</code></pre>
-<pre><code>## arousal: 0 sources, 1923 of 1923 words with no rating</code></pre>
+<pre><code>## arousal: 0 sources, 1922 of 1922 words with no rating</code></pre>
 </div>
 <div id="familiar" class="section level3">
 <h3>Familiar</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;familiar&quot;)</code></pre>
-<pre><code>## familiar: 1 sources, 1815 of 1923 words with no rating</code></pre>
+<pre><code>## familiar: 1 sources, 1814 of 1922 words with no rating</code></pre>
 </div>
 </div>
 <div id="similarity-statistics" class="section level2">
@@ -674,7 +674,7 @@ DF &lt;- DF %&gt;%
   left_join(el_prime, by = &quot;word&quot;)
 
 sum(!is.na(DF$human_avgZ_prime))</code></pre>
-<pre><code>## [1] 979</code></pre>
+<pre><code>## [1] 975</code></pre>
 </div>
 <div id="bert-priming" class="section level3">
 <h3>BERT Priming</h3>
@@ -893,7 +893,7 @@ DF_var_match &lt;- DF %&gt;%
 
 colSums(DF_var_match[, -1])</code></pre>
 <pre><code>##      aoa    image concrete  valence  arousal familiar 
-##     1808     1923     1923     1923     1923     1815</code></pre>
+##     1807     1922     1922     1922     1922     1814</code></pre>
 <pre class="r"><code>rio::export(DF_var_match, &quot;el_variables_normed.csv&quot;, row.names = F)
 
 # the calculated lexical variables only (no norms, priming or embeddings), one

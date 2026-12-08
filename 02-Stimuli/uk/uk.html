@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-06" />
+<meta name="date" content="2026-12-08" />
 
 <title>Ukrainian Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Ukrainian Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-06</h4>
+<h4 class="date">2026-12-08</h4>
 
 </div>
 
@@ -457,6 +457,26 @@ if (file.exists(&quot;uk_semantic_diversity.csv&quot;)) {
 } else {
   message(&quot;uk_semantic_diversity.csv not found yet (03_diversity.rmd still running) -- skipping for now&quot;)
 }
+
+# a word shown in a spelling the subtitles do not have takes its semantic
+# diversity from the standard spelling (uk_stand_ins.csv); only blanks are filled
+if (file.exists(&quot;uk_stand_ins.csv&quot;) &amp;&amp; &quot;semd&quot; %in% names(DF)) {
+  stand_in &lt;- rio::import(&quot;uk_stand_ins.csv&quot;, encoding = &quot;UTF-8&quot;)
+  sd_all &lt;- rio::import(&quot;uk_semantic_diversity.csv&quot;)
+  for (i in seq_len(nrow(stand_in))) {
+    to &lt;- which(DF$word == stand_in$word[i] &amp; is.na(DF$semd))
+    from &lt;- sd_all[sd_all$term == stand_in$stand_in[i], ]
+    if (length(to) &amp;&amp; nrow(from) == 1) {
+      DF$semd[to] &lt;- from$semd
+      DF$prop[to] &lt;- from$prop
+      DF$extra_passages[to] &lt;- from$extra_passages
+    }
+  }
+}
+
+# items of more than one word get the average over their words
+DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;uk_semantic_diversity.csv&quot;,
+                             alphabet = ukrainian_letters, language = &quot;uk&quot;)
 
 # check out the NAs</code></pre>
 </div>
@@ -790,6 +810,18 @@ DF_var_match &lt;- DF %&gt;%
 
 rio::export(DF_var_match, &quot;uk_variables_normed.csv&quot;, row.names = F)</code></pre>
 </div>
+</div>
+<div id="the-calculated-lexical-variables-only-no-norms-priming-or-embeddings-one" class="section level1">
+<h1>the calculated lexical variables only (no norms, priming or
+embeddings), one</h1>
+</div>
+<div id="row-per-word-to-check-that-every-word-has-a-value" class="section level1">
+<h1>row per word, to check that every word has a value</h1>
+<pre class="r"><code>rio::export(dplyr::select(DF, dplyr::any_of(c(&quot;word&quot;, &quot;length&quot;, &quot;unigram_freq&quot;, &quot;phon&quot;,
+              &quot;orthographic_neighbors&quot;, &quot;orthographic_neighbors_freq&quot;, &quot;bigram_freq_sum&quot;,
+              &quot;bigram_freq_mean&quot;, &quot;OLDk&quot;, &quot;lev_min&quot;, &quot;lev1_count&quot;, &quot;PLDk&quot;, &quot;phon_lev_min&quot;,
+              &quot;phon_lev1_count&quot;, &quot;semd&quot;, &quot;prop&quot;, &quot;extra_passages&quot;, &quot;n_words&quot;))),
+            &quot;uk_lexical.csv&quot;)</code></pre>
 </div>
 
 
