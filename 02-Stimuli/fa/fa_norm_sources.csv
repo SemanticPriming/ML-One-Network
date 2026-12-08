@@ -3,7 +3,7 @@ aoa,Ghasisin2015.csv,aoa_mean_elderly,,124
 aoa,Ghasisin2015.csv,aoa_mean_middle_age,,124
 aoa,Bakhtiar2013.csv,aoa_mean,,88
 aoa,Luniewska2019_fa.csv,aoa_mean,,88
-arousal,Nemati2026.csv,arousal_mean_extrapolated,"estimated by a model, not rated",1683
+arousal,Nemati2026.csv,arousal_mean_extrapolated,"estimated by a model, not rated",1684
 arousal,Mahjoubnavaz2024.csv,arousal_mean_english,ratings of another language,219
 arousal,Mahjoubnavaz2024.csv,arousal_mean_english_female,ratings of another language,219
 arousal,Mahjoubnavaz2024.csv,arousal_mean_english_male,ratings of another language,219
@@ -11,7 +11,7 @@ arousal,Nemati2026.csv,arousal_mean_bw,,783
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian,,219
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_female,,219
 arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_male,,219
-concrete,Nemati2026.csv,concrete_mean_extrapolated,"estimated by a model, not rated",1683
+concrete,Nemati2026.csv,concrete_mean_extrapolated,"estimated by a model, not rated",1684
 concrete,Nemati2026.csv,concrete_mean_bw,,783
 familiar,Mahjoubnavaz2024.csv,familiar_mean_persian,,219
 familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_female,,219
@@ -20,7 +20,7 @@ familiar,Ghasisin2015.csv,familiar_mean_elderly,,124
 familiar,Ghasisin2015.csv,familiar_mean_middle_age,,124
 familiar,Bakhtiar2013.csv,familiar_mean,,88
 image,Bakhtiar2013.csv,imagine_mean,,88
-valence,Nemati2026.csv,valence_mean_extrapolated,"estimated by a model, not rated",1683
+valence,Nemati2026.csv,valence_mean_extrapolated,"estimated by a model, not rated",1684
 valence,Mahjoubnavaz2024.csv,valence_mean_english,ratings of another language,219
 valence,Mahjoubnavaz2024.csv,valence_mean_english_female,ratings of another language,219
 valence,Mahjoubnavaz2024.csv,valence_mean_english_male,ratings of another language,219

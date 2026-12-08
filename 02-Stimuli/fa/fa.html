@@ -448,6 +448,12 @@ restored afterwards.</p>
 trial_word &lt;- DF$word
 DF$word &lt;- tolower(DF$word)
 
+# words looked up under another spelling (fa_stand_ins.csv: word, stand_in).
+# The word as shown is restored after the phrase averaging below.
+stand_in &lt;- rio::import(&quot;fa_stand_ins.csv&quot;, encoding = &quot;UTF-8&quot;)
+i &lt;- match(DF$word, stand_in$word)
+DF$word[!is.na(i)] &lt;- stand_in$stand_in[i[!is.na(i)]]
+
 # length
 DF$length &lt;- nchar(DF$word)
 
@@ -471,7 +477,6 @@ DF &lt;- add_orthographic_levenshtein(DF, subs_DF, k = 20, max_len_diff = 3)
 # phonographic Levenshtein
 DF &lt;- add_phonographic_levenshtein(DF, k = 20, max_len_diff = 3)
 
-DF$word &lt;- trial_word
 
 # semantic diversity -- 03_diversity.rmd can take a long time to run over the
 # full subtitle corpus, so this join is skipped (leaving no semdiv columns,
@@ -492,12 +497,14 @@ if (file.exists(&quot;fa_semantic_diversity.csv&quot;)) {
 DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;fa_semantic_diversity.csv&quot;,
                              alphabet = alphabet_letters, language = &quot;fa&quot;)
 
+DF$word &lt;- trial_word
+
 # check out the NAs
 colSums(is.na(DF))</code></pre>
 <pre><code>##                        word                      length 
 ##                           0                           0 
 ##                unigram_freq                        phon 
-##                           2                           2 
+##                           0                           0 
 ##      orthographic_neighbors orthographic_neighbors_freq 
 ##                           0                           0 
 ##             bigram_freq_sum            bigram_freq_mean 
@@ -505,11 +512,11 @@ colSums(is.na(DF))</code></pre>
 ##                        OLDk                     lev_min 
 ##                           0                           0 
 ##                  lev1_count                        PLDk 
-##                           0                           2 
+##                           0                           0 
 ##                phon_lev_min             phon_lev1_count 
-##                           2                           2 
+##                           0                           0 
 ##                        semd                        prop 
-##                           1                           0 
+##                           0                           0 
 ##              extra_passages                     n_words 
 ##                           0                           0</code></pre>
 </div>
@@ -697,11 +704,14 @@ if (priming_finished &amp;&amp; file.exists(prime_file)) {
            word = recode(word, &quot;تابش - تشعشع&quot; = &quot;تابش&quot;, &quot;کپی 🀄&quot; = &quot;کپی&quot;,
                          &quot;باج \u200e\u200cگیری&quot; = &quot;باج\u200cگیری&quot;,
                          &quot;پناه\u200c گاه&quot; = &quot;پناه\u200cگاه&quot;, &quot;همه\u200c گیری&quot; = &quot;همه\u200cگیری&quot;)) %&gt;%
+    mutate(word = tolower(word)) %&gt;%
     group_by(word) %&gt;%
     summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
               human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
               .groups = &quot;drop&quot;)
-  DF &lt;- DF %&gt;% left_join(fa_prime, by = &quot;word&quot;)
+  DF &lt;- DF %&gt;% mutate(word_key = tolower(word)) %&gt;%
+  left_join(rename(fa_prime, word_key = word), by = &quot;word_key&quot;) %&gt;%
+  select(-word_key)
   print(sum(!is.na(DF$human_avgZ_prime)))
 } else {
   message(&quot;no SPAML priming file for fa yet -- skipping&quot;)

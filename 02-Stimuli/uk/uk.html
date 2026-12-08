@@ -420,7 +420,12 @@ DF &lt;- rio::import(&quot;../../01-Translation/04_final_languages/uk/uk_trials_
 </div>
 <div id="lexical-data" class="section level2">
 <h2>Lexical Data</h2>
-<pre class="r"><code># length
+<pre class="r"><code># the counts are lowercase, so capitalised words (НЛО) are lowercased for the
+# lexical measures; the spelling in the trials is restored before the joins on it
+trial_word &lt;- DF$word
+DF$word &lt;- tolower(DF$word)
+
+# length
 DF$length &lt;- nchar(DF$word)
 
 # frequency processed with phonemes
@@ -442,6 +447,8 @@ DF &lt;- add_orthographic_levenshtein(DF, subs_DF, k = 20, max_len_diff = 3)
 
 # phonographic Levenshtein
 DF &lt;- add_phonographic_levenshtein(DF, k = 20, max_len_diff = 3)
+
+DF$word &lt;- trial_word
 
 # semantic diversity -- 03_diversity.rmd can take a long time to run over the
 # full subtitle corpus, so this join is skipped (leaving no semdiv columns,
@@ -510,7 +517,7 @@ get_subjective_source &lt;- function(file, word_column, variable) {
   rio::import(path) %&gt;%
     select(word = all_of(word_column), value = all_of(variable)) %&gt;%
     filter(!is.na(word)) %&gt;%
-    mutate(value = as.numeric(value)) %&gt;%
+    mutate(word = tolower(word), value = as.numeric(value)) %&gt;%
     group_by(word) %&gt;%
     summarize(value = mean(value, na.rm = TRUE), .groups = &quot;drop&quot;)
 }
@@ -545,7 +552,9 @@ combine_subjective &lt;- function(labData, pattern, category) {
 }</code></pre>
 <div id="aoa" class="section level3">
 <h3>AOA</h3>
-<pre class="r"><code>DF &lt;- DF %&gt;%
+<pre class="r"><code># norms are matched lowercase; the trial spelling is restored after the last one
+DF$word &lt;- tolower(DF$word)
+DF &lt;- DF %&gt;%
   left_join(combine_subjective(labData, &quot;aoa&quot;, &quot;aoa&quot;), by = &quot;word&quot;)</code></pre>
 </div>
 <div id="imageability" class="section level3">
@@ -571,7 +580,8 @@ combine_subjective &lt;- function(labData, pattern, category) {
 <div id="familiar" class="section level3">
 <h3>Familiar</h3>
 <pre class="r"><code>DF &lt;- DF %&gt;%
-  left_join(combine_subjective(labData, &quot;familiar&quot;, &quot;familiar&quot;), by = &quot;word&quot;)</code></pre>
+  left_join(combine_subjective(labData, &quot;familiar&quot;, &quot;familiar&quot;), by = &quot;word&quot;)
+DF$word &lt;- trial_word</code></pre>
 </div>
 </div>
 <div id="similarity-statistics" class="section level2">

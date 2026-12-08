@@ -14,6 +14,30 @@ The `archive` folder holds older material (`translate_stimuli.ipynb`, `en_words.
 
 `LANG` stands for the language code, such as `cs` or `uk`.
 
+## Changes to the stimuli for this round
+
+Some word lists are different from the lists used in the first round (SPAML). We found errors by checking dictionaries, subtitle text and how people answered in the first round. We corrected these errors for this round. We do not change the first round's files here. Its corrections will be in its next data release.
+
+**All changes are in [word_corrections.csv](word_corrections.csv).** For each change it shows the language, version 1, the old item (`spaml_word`), version 2, the new item (`corrected_word`), the reason, and whether the old answers are also used for version 2 (`carry_over_spaml_data`: `TRUE` = yes, `FALSE` = no). Changes to the Ukrainian words in October 2026 are in [uk_stimulus_fixes.md](04_final_languages/uk/uk_stimulus_fixes.md).
+
+**We may not collect data for all of the new items.** For some languages, the priming study was already finished in the first round. If you plan a new study with these stimuli, we suggest that you use version 2.
+
+Types of changes:
+
+- **Spelling mistakes**, including extra spaces and wrong or hidden characters. The meaning is the same, so we also use the old answers for version 2.
+- **Wrong words.** For example, the Ukrainian list had дна ("of the bottom") but needed ДНК ("DNA"). We replaced these words and do not use the old answers for version 2.
+- **Capital letters.** Names are now in lowercase (Spanish, Czech, Slovene), so that a capital letter does not give a clue about the item. Abbreviations keep capital letters (ADN, SIDA, VIH, NLP, ДНК, НЛО).
+- **Nonwords.** We replaced some nonwords that had wrong characters or were real words. Priming scores use only pairs of real words, so these changes do not change the scores.
+
+**Not decided yet:** [spaml_nonwords_under50.csv](spaml_nonwords_under50.csv) lists nonwords from the first round where fewer than half of the people answered "nonword". The column `real_word` shows the items that seem to be real words. The column `replace` shows the items we suggest to change. Speakers of these languages have not checked these columns, and we have not changed these nonwords yet.
+
+**Study tracking:** an old item is not an error or a surprise. It is version 1 of an item we know about.
+
+**When we process the data again** (this code is not written yet):
+
+- If the old answers are **not** used for version 2 (`FALSE`), keep both items in the data. Mark them `version_1` and `version_2`. This is for words and nonwords.
+- If the old answers **are** used for version 2 (`TRUE`), keep one item, with the new spelling.
+
 ## 01_stimuli_selection
 
 -   `stimuli_creation.Rmd`: shows how the stimuli were originally generated, as described in our pre-print. The process is also drawn in `selection_flowchart.drawio` and `selection_flowchart.png`.
