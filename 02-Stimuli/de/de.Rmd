@@ -275,13 +275,16 @@ de_prime <- rio::import(spaml_output("priming_data/de_prime_summary.csv")) %>%
   mutate(word = sub("\\.[0-9]+$", "", target_word_unique),
          # SPAML showed this target misspelled; its data goes with the correct word
          word = recode(word, reperatur = "reparatur")) %>%
+  mutate(word = tolower(word)) %>%
   group_by(word) %>%
   summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
             human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
             .groups = "drop")
 
 DF <- DF %>%
-  left_join(de_prime, by = "word")
+  mutate(word_key = tolower(word)) %>%
+  left_join(rename(de_prime, word_key = word), by = "word_key") %>%
+  select(-word_key)
 
 sum(!is.na(DF$human_avgZ_prime))
 ```

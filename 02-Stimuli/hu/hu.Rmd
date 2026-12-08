@@ -283,13 +283,16 @@ hu_prime <- rio::import(spaml_output("priming_data/hu_prime_summary.csv")) %>%
   mutate(word = sub("\\.[0-9]+$", "", target_word_unique),
          # shown as two words in SPAML; the data goes with the one kept
          word = recode(word, "játszma, meccs" = "meccs")) %>%
+  mutate(word = tolower(word)) %>%
   group_by(word) %>%
   summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
             human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
             .groups = "drop")
 
 DF <- DF %>%
-  left_join(hu_prime, by = "word")
+  mutate(word_key = tolower(word)) %>%
+  left_join(rename(hu_prime, word_key = word), by = "word_key") %>%
+  select(-word_key)
 
 sum(!is.na(DF$human_avgZ_prime))
 ```

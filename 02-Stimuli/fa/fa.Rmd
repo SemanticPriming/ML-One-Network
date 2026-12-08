@@ -298,11 +298,14 @@ if (priming_finished && file.exists(prime_file)) {
            word = recode(word, "تابش - تشعشع" = "تابش", "کپی 🀄" = "کپی",
                          "باج \u200e\u200cگیری" = "باج\u200cگیری",
                          "پناه\u200c گاه" = "پناه\u200cگاه", "همه\u200c گیری" = "همه\u200cگیری")) %>%
+    mutate(word = tolower(word)) %>%
     group_by(word) %>%
     summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
               human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
               .groups = "drop")
-  DF <- DF %>% left_join(fa_prime, by = "word")
+  DF <- DF %>% mutate(word_key = tolower(word)) %>%
+  left_join(rename(fa_prime, word_key = word), by = "word_key") %>%
+  select(-word_key)
   print(sum(!is.na(DF$human_avgZ_prime)))
 } else {
   message("no SPAML priming file for fa yet -- skipping")

@@ -280,11 +280,14 @@ prime_file <- spaml_output("priming_data/fi_prime_summary.csv")
 if (priming_finished && file.exists(prime_file)) {
   fi_prime <- rio::import(prime_file) %>%
     mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
+    mutate(word = tolower(word)) %>%
     group_by(word) %>%
     summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
               human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
               .groups = "drop")
-  DF <- DF %>% left_join(fi_prime, by = "word")
+  DF <- DF %>% mutate(word_key = tolower(word)) %>%
+  left_join(rename(fi_prime, word_key = word), by = "word_key") %>%
+  select(-word_key)
   print(sum(!is.na(DF$human_avgZ_prime)))
 } else {
   message("no SPAML priming file for fi yet -- skipping")

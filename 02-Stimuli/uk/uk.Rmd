@@ -127,7 +127,7 @@ get_subjective_source <- function(file, word_column, variable) {
   rio::import(path) %>%
     select(word = all_of(word_column), value = all_of(variable)) %>%
     filter(!is.na(word)) %>%
-    mutate(value = as.numeric(value)) %>%
+    mutate(word = tolower(word), value = as.numeric(value)) %>%
     group_by(word) %>%
     summarize(value = mean(value, na.rm = TRUE), .groups = "drop")
 }
@@ -165,6 +165,8 @@ combine_subjective <- function(labData, pattern, category) {
 ### AOA
 
 ```{r}
+# norms are matched lowercase; the trial spelling is restored after the last one
+DF$word <- tolower(DF$word)
 DF <- DF %>%
   left_join(combine_subjective(labData, "aoa", "aoa"), by = "word")
 ```
@@ -202,6 +204,7 @@ DF <- DF %>%
 ```{r}
 DF <- DF %>%
   left_join(combine_subjective(labData, "familiar", "familiar"), by = "word")
+DF$word <- trial_word
 ```
 
 ## Similarity Statistics

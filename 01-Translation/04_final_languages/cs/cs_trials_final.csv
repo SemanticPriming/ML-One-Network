@@ -61,7 +61,7 @@ brýle,víčko,related,word,word,0.357014609852601
 budoucnost,minulost,related,word,word,0.606336729537248
 bůh,božský,related,word,word,0.354647962780343
 buňka,vězení,related,word,word,0.116608612873257
-César,řím,related,word,word,
+césar,řím,related,word,word,
 celkový,úplný,related,word,word,0.416497119105418
 cement,plast,related,word,word,0.462005459561411
 cenný,důležité,related,word,word,0.418146466541841
@@ -448,7 +448,7 @@ nízký,vysoký,related,word,word,0.578462296110376
 noc,večer,related,word,word,0.530422350541248
 noční můra,sen,related,word,word,
 normálně,obvykle,related,word,word,0.566885005788827
-Nobelova,cena,related,word,word,
+nobelova,cena,related,word,word,
 nyní,znát,related,word,word,0.112657913383694
 obálka,balík,related,word,word,0.333851512721416
 občas,zřídka,related,word,word,0.462330540225378
@@ -664,7 +664,7 @@ robot,stroj,related,word,word,0.543283313109021
 rodeo,kovboj,related,word,word,0.40270998342843
 roh,alej,related,word,word,0.205852497362933
 roh,pískat,related,word,word,0.156957800600806
-romeo,Jůlie,related,word,word,
+romeo,jůlie,related,word,word,
 rostlina,květina,related,word,word,0.643760177526209
 roztříštit,rozbít,related,word,word,0.615484412809851
 rozbuška,časovač,related,word,word,0.530783990015609
@@ -1268,7 +1268,7 @@ princezna,shromáždit,unrelated,word,word,0.111269542218239
 buňka,zastavit,unrelated,word,word,0.119157834381504
 rukojmí,vyrobit,unrelated,word,word,0.00182432327351707
 soukromý,krysa,unrelated,word,word,0.10277446512854
-Nobelova,tkáň,unrelated,word,word,0
+nobelova,tkáň,unrelated,word,word,0
 potíž,senátor,unrelated,word,word,0.0443775276469197
 továrna,ráno,unrelated,word,word,0.0598790325208827
 amatér,zadní,unrelated,word,word,0.0446026716419352
@@ -1538,7 +1538,7 @@ myš,fotograf,unrelated,word,word,0.0028603387433581
 generátor,poprava,unrelated,word,word,0.108316957880706
 zapomenout,stříkačka,unrelated,word,word,0.126751604697754
 eliminovat,pracovník,unrelated,word,word,0.138346820270721
-César,pilot,unrelated,word,word,0
+césar,pilot,unrelated,word,word,0
 polévka,vstup,unrelated,word,word,-0.00563756263514906
 osvobození,odstřelovač,unrelated,word,word,0.110950624353871
 zvolit,hodnocení,unrelated,word,word,0.0943542785131273
@@ -1660,7 +1660,7 @@ rameno,krása,unrelated,word,word,0.0980916769122969
 meč,individuální,unrelated,word,word,0.0130878629886923
 kredit,pohřeb,unrelated,word,word,0.148434602970827
 milenka,částice,unrelated,word,word,0.0996970696774255
-hotel,Jůlie,unrelated,word,word,0
+hotel,jůlie,unrelated,word,word,0
 anatomie,vyšetřovat,unrelated,word,word,0.123302301067206
 pomalu,stát,unrelated,word,word,0.0856317904876869
 krém,večer,unrelated,word,word,0.125236425889752
@@ -1896,7 +1896,7 @@ dygustin,událost,nonword,nonword,word,
 džáť,shromáždit,nonword,nonword,word,
 pranik,úplný,nonword,nonword,word,
 teně,osobnost,nonword,nonword,word,
-speciavitel,Jůlie,nonword,nonword,word,
+speciavitel,jůlie,nonword,nonword,word,
 tentor,pilulka,nonword,nonword,word,
 fahrozný,vděk,nonword,nonword,word,
 zvuze,elegantní,nonword,nonword,word,
@@ -3121,7 +3121,7 @@ dna,návlastnictvo,nonword,word,nonword,
 průmysl,sust,nonword,word,nonword,
 strýc,dřebi,nonword,word,nonword,
 ven,udák,nonword,word,nonword,
-César,intefrastruktuální,nonword,word,nonword,
+césar,intefrastruktuální,nonword,word,nonword,
 dvd,vezná,nonword,word,nonword,
 monument,užiha,nonword,word,nonword,
 konečně,játvěk,nonword,word,nonword,
@@ -3436,7 +3436,7 @@ odmítnout,harbý,nonword,word,nonword,
 chuť,ženadech,nonword,word,nonword,
 rum,kryster,nonword,word,nonword,
 ovládat,emotém,nonword,word,nonword,
-Nobelova,tanze,nonword,word,nonword,
+nobelova,tanze,nonword,word,nonword,
 dávka,bojla,nonword,word,nonword,
 žurnalistika,láxid,nonword,word,nonword,
 naivní,vapouška,nonword,word,nonword,

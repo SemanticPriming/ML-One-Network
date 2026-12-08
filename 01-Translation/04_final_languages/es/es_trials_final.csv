@@ -48,7 +48,7 @@ dócil,dulce,related,word,word,0.400365902158463
 atardecer,amanecer,related,word,word,0.762589640657012
 amante,enamorado,related,word,word,0.399443624000999
 rojo,amarillo,related,word,word,0.790445010328218
-África,América,related,word,word,
+áfrica,américa,related,word,word,
 colega,amigo,related,word,word,0.722339101421907
 relación,amistad,related,word,word,0.580304386307248
 amable,amistoso,related,word,word,0.553636596498474
@@ -83,7 +83,7 @@ sucio,asqueroso,related,word,word,0.733508264042649
 desagradable,repugnante,related,word,word,0.710033065463657
 espantar,asustar,related,word,word,0.699594209881096
 invasión,ataque,related,word,word,0.494280400720248
-Pacífico,Atlántico,related,word,word,
+pacífico,atlántico,related,word,word,
 ambiente,atmósfera,related,word,word,0.551888365487038
 atención,atraer,related,word,word,0.500265587157988
 tomar,atrapar,related,word,word,0.207186786975435
@@ -114,7 +114,7 @@ papel,bolígrafo,related,word,word,0.447785275322872
 caja,bolsa,related,word,word,0.569150023163845
 sobrio,borracho,related,word,word,0.622144152010722
 selva,bosque,related,word,word,0.589306502324384
-Washington,Boston,related,word,word,
+washington,boston,related,word,word,
 submarino,barco,related,word,word,0.661267796050965
 vidrio,botella,related,word,word,0.307324396937402
 mano,brazo,related,word,word,0.564797217630015
@@ -497,7 +497,7 @@ cocaína,heroína,related,word,word,0.779102610903118
 carbón,hidrógeno,related,word,word,0.435794544074322
 riñón,hígado,related,word,word,0.714956125632946
 hija,hijo,related,word,word,0.709929438396854
-Superman,Batman,related,word,word,
+superman,batman,related,word,word,
 lealtad,honestidad,related,word,word,0.56599089675227
 bueno,honesto,related,word,word,0.214539322044633
 privilegio,honor,related,word,word,0.604315231526316
@@ -559,7 +559,7 @@ juzgado,juez,related,word,word,0.564964103013003
 entrenador,jugador,related,word,word,0.574242286104982
 leche,limonada,related,word,word,0.566866688006188
 muñeca,juguete,related,word,word,0.409619227126273
-Romeo,Julieta,related,word,word,
+romeo,julieta,related,word,word,
 sénior,júnior,related,word,word,0.335125496293106
 jurar,promesa,related,word,word,0.461735910804377
 venganza,justicia,related,word,word,0.534303118325095
@@ -770,7 +770,7 @@ oportunidad,posibilidad,related,word,word,0.562064920322659
 status,posición,related,word,word,0.389887201498038
 literalmente,prácticamente,related,word,word,0.547962981805454
 valor,precio,related,word,word,0.407718776151718
-Nobel,premio,related,word,word,
+nobel,premio,related,word,word,
 botón,pulsar,related,word,word,0.703543275241068
 preocupación,inquietud,related,word,word,0.639302727300378
 listo,preparado,related,word,word,0.740970527021878
@@ -849,7 +849,7 @@ hurtar,robar,related,word,word,0.661880834345614
 hurto,robo,related,word,word,0.683603072610906
 roca,piedra,related,word,word,0.707892254389646
 hombro,rodilla,related,word,word,0.575016720174254
-César,Roma,related,word,word,
+césar,roma,related,word,word,
 dramático,romántico,related,word,word,0.529341122602336
 ahora,saber,related,word,word,0.286871855398711
 espionaje,sabotaje,related,word,word,0.528055229272531
@@ -982,7 +982,7 @@ distancia,velocidad,related,word,word,0.470862164477978
 comprar,vender,related,word,word,0.718030610030642
 llegar,venir,related,word,word,0.362986102229928
 válvula,ventilación,related,word,word,0.500560501266408
-Marte,Venus,related,word,word,
+marte,venus,related,word,word,
 cierto,verdadero,related,word,word,0.264788458040861
 comprobar,verificar,related,word,word,0.826739096796274
 falda,vestido,related,word,word,0.566319565233628
@@ -995,7 +995,7 @@ voluntario,voluntariamente,related,word,word,0.59685166883902
 candidato,votante,related,word,word,0.55254968889646
 mayoría,voto,related,word,word,0.236745756811885
 aterrizaje,vuelo,related,word,word,0.479589544017956
-Sherlock,Watson,related,word,word,
+sherlock,watson,related,word,word,
 internet,web,related,word,word,0.750493261408004
 bota,zapato,related,word,word,0.614654266581305
 área,zona,related,word,word,0.828923248320491
@@ -1028,7 +1028,7 @@ caja,cardenal,unrelated,word,word,0.0980087120165761
 ducha,fracaso,unrelated,word,word,0.0996022802644593
 regimiento,sentarse,unrelated,word,word,0.0737576492353072
 arena,enseñar,unrelated,word,word,0.0518142169692679
-pelo,Watson,unrelated,word,word,
+pelo,watson,unrelated,word,word,
 habitación,amistad,unrelated,word,word,0.0762078315271046
 millón,pato,unrelated,word,word,0.126712294282926
 soborno,niñas,unrelated,word,word,0.104228705012717
@@ -1195,7 +1195,7 @@ reportero,nadar,unrelated,word,word,0.074841656585855
 placer,local,unrelated,word,word,0.103657379917079
 juzgado,sustituir,unrelated,word,word,0.122839128999488
 leche,declaración,unrelated,word,word,0.128613546802274
-Romeo,contenido,unrelated,word,word,
+romeo,contenido,unrelated,word,word,
 junio,crueldad,unrelated,word,word,0.0787734252809158
 escalada,fondos,unrelated,word,word,0.0914680515999458
 venganza,algodón,unrelated,word,word,0.0568181095713645
@@ -1289,7 +1289,7 @@ princesa,juntar,unrelated,word,word,0.0681611282701723
 celda,detener,unrelated,word,word,0.113513751379902
 rehén,producir,unrelated,word,word,0.0377219459536699
 privacidad,rata,unrelated,word,word,0.0967184793932224
-Nobel,tejido,unrelated,word,word,
+nobel,tejido,unrelated,word,word,
 fábrica,amanecer,unrelated,word,word,0.110674390999706
 aficionado,trasera,unrelated,word,word,0.0512611402809536
 regla,condesa,unrelated,word,word,0.0803461926867648
@@ -1317,7 +1317,7 @@ cadena,determinación,unrelated,word,word,0.146165197477323
 girar,patrulla,unrelated,word,word,0.135842640667368
 espionaje,negro,unrelated,word,word,0.10783161163103
 seguridad,sencillo,unrelated,word,word,0.0853765273159543
-ancla,América,unrelated,word,word,
+ancla,américa,unrelated,word,word,
 pirata,protocolo,unrelated,word,word,0.122234293616045
 pensión,confirmar,unrelated,word,word,0.082706166399962
 subasta,teoría,unrelated,word,word,0.0582873529882201
@@ -1352,7 +1352,7 @@ charlar,vampiro,unrelated,word,word,0.0767019120279386
 experto,vodka,unrelated,word,word,0.0695096659887352
 derrochar,juicio,unrelated,word,word,0.0701945028208249
 pasatiempo,cerebral,unrelated,word,word,0.141118462608264
-celebridad,Atlántico,unrelated,word,word,
+celebridad,atlántico,unrelated,word,word,
 federal,cebo,unrelated,word,word,0.129741589775157
 plataforma,irresponsable,unrelated,word,word,0.12368504513261
 roca,poema,unrelated,word,word,0.113615145603772
@@ -1385,7 +1385,7 @@ pollo,aconsejar,unrelated,word,word,0.0894883101084208
 caracol,ataque,unrelated,word,word,0.113849731212961
 desagradable,presión,unrelated,word,word,0.0999596854033546
 final,talento,unrelated,word,word,0.143493785785452
-repentino,Boston,unrelated,word,word,
+repentino,boston,unrelated,word,word,
 insignia,conocía,unrelated,word,word,0.102671213595071
 anónimo,cáncer,unrelated,word,word,0.0998936691842807
 incómodo,niño,unrelated,word,word,0.141804199087816
@@ -1399,7 +1399,7 @@ whisky,salto,unrelated,word,word,0.0701273138888299
 candidato,agradable,unrelated,word,word,0.0921090755564455
 bolsillo,extraterrestre,unrelated,word,word,0.066525895406391
 limpiar,erección,unrelated,word,word,0.0893236758226885
-Sherlock,batalla,unrelated,word,word,
+sherlock,batalla,unrelated,word,word,
 fuerte,superficie,unrelated,word,word,0.111404112382109
 pistola,global,unrelated,word,word,0.090817213063637
 diario,donación,unrelated,word,word,0.076155039970246
@@ -1572,14 +1572,14 @@ generador,ejecución,unrelated,word,word,0.133639656973713
 apenas,asistencia,unrelated,word,word,0.133408796740121
 olvidar,jeringa,unrelated,word,word,0.056291166912567
 eliminar,trabajador,unrelated,word,word,0.109500827963769
-César,piloto,unrelated,word,word,
+césar,piloto,unrelated,word,word,
 rescatar,francotirador,unrelated,word,word,0.0699937829256196
 traer,legal,unrelated,word,word,0.119158126437512
 esclavo,tornado,unrelated,word,word,0.0874415067695787
 frecuencia,calmo,unrelated,word,word,0.111110550914303
 silencioso,pesca,unrelated,word,word,0.125307772741923
 hueso,sobre,unrelated,word,word,0.05214193456442
-descansar,Batman,unrelated,word,word,
+descansar,batman,unrelated,word,word,
 cemento,bruja,unrelated,word,word,0.0729492872919837
 viento,generalmente,unrelated,word,word,0.127509793377696
 horno,jugador,unrelated,word,word,0.0961619446027018
@@ -1606,7 +1606,7 @@ uña,política,unrelated,word,word,0.111577401250932
 huracán,molestar,unrelated,word,word,0.0553875371085667
 puente,intencionalmente,unrelated,word,word,0.128558715674451
 incapacidad,misil,unrelated,word,word,0.102745884404924
-Marte,estupendo,unrelated,word,word,
+marte,estupendo,unrelated,word,word,
 proteína,enterrar,unrelated,word,word,0.0363120617867992
 voluntario,deporte,unrelated,word,word,0.106412928517636
 correr,festival,unrelated,word,word,-0.000349525266801408
@@ -1620,7 +1620,7 @@ contrato,pedir,unrelated,word,word,0.137603819973676
 admirar,teléfono,unrelated,word,word,0.0914348443921865
 castigar,carrera,unrelated,word,word,0.0810500843312726
 ignorancia,alarma,unrelated,word,word,0.117258270445077
-Pacífico,constitución,unrelated,word,word,
+pacífico,constitución,unrelated,word,word,
 tostada,ejército,unrelated,word,word,0.0807819314174198
 química,solicitar,unrelated,word,word,0.0941397118111473
 postre,dueño,unrelated,word,word,0.0633398043145524
@@ -1670,7 +1670,7 @@ cierto,dirección,unrelated,word,word,0.142705473012756
 realmente,sano,unrelated,word,word,0.131261127428063
 atrás,ministro,unrelated,word,word,0.0284754290108831
 chisme,prisionero,unrelated,word,word,0.0650878042384633
-testarudo,Roma,unrelated,word,word,
+testarudo,roma,unrelated,word,word,
 ritmo,depredador,unrelated,word,word,0.0983916493188669
 adolescencia,emocionado,unrelated,word,word,0.135345940550583
 idea,espejo,unrelated,word,word,0.0431966196828614
@@ -1679,9 +1679,9 @@ antídoto,octubre,unrelated,word,word,0.0447915090020777
 perdedor,senado,unrelated,word,word,0.0924411403523035
 deseo,festividad,unrelated,word,word,0.122270266842895
 extra,pintor,unrelated,word,word,0.0507070757400283
-África,oxígeno,unrelated,word,word,
+áfrica,oxígeno,unrelated,word,word,
 celoso,sermón,unrelated,word,word,0.0665146281925695
-Washington,biológico,unrelated,word,word,
+washington,biológico,unrelated,word,word,
 tren,triángulo,unrelated,word,word,0.138285705642065
 lámpara,voto,unrelated,word,word,0.0417039330670953
 caos,compañero,unrelated,word,word,0.110789427414224
@@ -1700,7 +1700,7 @@ hombro,belleza,unrelated,word,word,0.123278494512876
 espada,individuo,unrelated,word,word,0.0991483913883106
 crédito,funeral,unrelated,word,word,0.133101782586941
 física,caminar,unrelated,word,word,0.108430973689657
-hotel,Julieta,unrelated,word,word,
+hotel,julieta,unrelated,word,word,
 anatomía,investigar,unrelated,word,word,0.105403230525208
 lentamente,estado,unrelated,word,word,0.132925714989993
 barro,vitamina,unrelated,word,word,0.112178082320427
@@ -1741,7 +1741,7 @@ pirámide,compasión,unrelated,word,word,0.00167872821682231
 vivo,embarcación,unrelated,word,word,0.0545241736836073
 cena,miseria,unrelated,word,word,0.117940642509394
 lesbiana,ubicación,unrelated,word,word,0.0824648122903084
-técnico,Venus,unrelated,word,word,
+técnico,venus,unrelated,word,word,
 nacimiento,todavía,unrelated,word,word,0.0526259368417889
 hambre,científico,unrelated,word,word,0.0503743380626469
 moderno,plato,unrelated,word,word,0.133598382467926
@@ -1754,7 +1754,7 @@ ocasional,inyección,unrelated,word,word,0.0191021884168475
 formulario,valiente,unrelated,word,word,0.0178910923042152
 plan,amistoso,unrelated,word,word,0.141675504966998
 orquesta,lagarto,unrelated,word,word,0.082399018823343
-Superman,notable,unrelated,word,word,
+superman,notable,unrelated,word,word,
 brillar,máquina,unrelated,word,word,0.0595787230161857
 millonario,elemento,unrelated,word,word,0.114067951281301
 baloncesto,ceremonia,unrelated,word,word,0.117090316605566
@@ -1829,7 +1829,7 @@ guda,gorra,nonword,nonword,word,
 setu,canción,nonword,nonword,word,
 utro,bolsa,nonword,nonword,word,
 acou,adicional,nonword,nonword,word,
-sindear,América,nonword,nonword,word,
+sindear,américa,nonword,nonword,word,
 mapristad,promesa,nonword,nonword,word,
 pemi,honestidad,nonword,nonword,word,
 esdijismo,disputa,nonword,nonword,word,
@@ -1837,7 +1837,7 @@ fécil,toalla,nonword,nonword,word,
 afildecer,pez,nonword,nonword,word,
 arinte,desafío,nonword,nonword,word,
 romu,chaqueta,nonword,nonword,word,
-Allica,energía,nonword,nonword,word,
+allica,energía,nonword,nonword,word,
 codaga,hogar,nonword,nonword,word,
 nilación,martillo,nonword,nonword,word,
 apoble,banda,nonword,nonword,word,
@@ -1871,8 +1871,8 @@ ducretario,constitución,nonword,nonword,word,
 sunia,barba,nonword,nonword,word,
 desatridable,fuerza,nonword,nonword,word,
 limpantar,cáncer,nonword,nonword,word,
-inmusión,Roma,nonword,nonword,word,
-Parúfico,músculo,nonword,nonword,word,
+inmusión,roma,nonword,nonword,word,
+parúfico,músculo,nonword,nonword,word,
 amponte,gratitud,nonword,nonword,word,
 aminción,atrapar,nonword,nonword,word,
 todir,extraterrestre,nonword,nonword,word,
@@ -1903,7 +1903,7 @@ pabil,morir,nonword,nonword,word,
 cafin,convento,nonword,nonword,word,
 soblia,importancia,nonword,nonword,word,
 selfa,pulgar,nonword,nonword,word,
-Waperton,atardecer,nonword,nonword,word,
+waperton,atardecer,nonword,nonword,word,
 sublinrino,fruta,nonword,nonword,word,
 audrio,donación,nonword,nonword,word,
 prusno,oficina,nonword,nonword,word,
@@ -2077,7 +2077,7 @@ acánimo,valiente,nonword,nonword,word,
 pínfil,oficial,nonword,nonword,word,
 deplio,sueño,nonword,nonword,word,
 desacuertunado,rata,nonword,nonword,word,
-nucesmo,Atlántico,nonword,nonword,word,
+nucesmo,atlántico,nonword,nonword,word,
 rejelcia,VIH,nonword,nonword,word,
 famuelidad,importante,nonword,nonword,word,
 ploación,festividad,nonword,nonword,word,
@@ -2124,7 +2124,7 @@ cambiña,autobús,nonword,nonword,word,
 colonte,monasterio,nonword,nonword,word,
 charnético,sano,nonword,nonword,word,
 mojiano,francés,nonword,nonword,word,
-filtor,Batman,nonword,nonword,word,
+filtor,batman,nonword,nonword,word,
 bage,clínica,nonword,nonword,word,
 lapulación,huella,nonword,nonword,word,
 urboncia,teléfono,nonword,nonword,word,
@@ -2228,7 +2228,7 @@ hercionario,vampiro,nonword,nonword,word,
 dolpiración,caballo,nonword,nonword,word,
 bañorna,corporación,nonword,nonword,word,
 plólido,lobo,nonword,nonword,word,
-cagrente,Venus,nonword,nonword,word,
+cagrente,venus,nonword,nonword,word,
 jonzana,mundo,nonword,nonword,word,
 fuejan,león,nonword,nonword,word,
 pesabal,frase,nonword,nonword,word,
@@ -2257,8 +2257,8 @@ tiusrioso,duro,nonword,nonword,word,
 adyunistración,ayer,nonword,nonword,word,
 piuno,exposición,nonword,nonword,word,
 fintes,siempre,nonword,nonword,word,
-Regisflan,alegría,nonword,nonword,word,
-Apludecido,acompañar,nonword,nonword,word,
+regisflan,alegría,nonword,nonword,word,
+apludecido,acompañar,nonword,nonword,word,
 indunioso,carta,nonword,nonword,word,
 diyelma,visión,nonword,nonword,word,
 zalo,vaquero,nonword,nonword,word,
@@ -2268,16 +2268,16 @@ roleino,músico,nonword,nonword,word,
 delfirdo,premio,nonword,nonword,word,
 pandifón,dirección,nonword,nonword,word,
 solbindo,patrón,nonword,nonword,word,
-Lleno,progenitor,nonword,nonword,word,
+llemo,progenitor,nonword,nonword,word,
 delbitación,comité,nonword,nonword,word,
 núciro,mal,nonword,nonword,word,
 hierlar,azul,nonword,nonword,word,
 ahonas,pasear,nonword,nonword,word,
 lienlizar,lago,nonword,nonword,word,
 canquido,asistente,nonword,nonword,word,
-Rionwich,conocía,nonword,nonword,word,
+rionwich,conocía,nonword,nonword,word,
 grale,mecánico,nonword,nonword,word,
-ampelancia,Julieta,nonword,nonword,word,
+ampelancia,julieta,nonword,nonword,word,
 lurencia,cristiano,nonword,nonword,word,
 arego,masticar,nonword,nonword,word,
 talmana,combustible,nonword,nonword,word,
@@ -2286,7 +2286,7 @@ cotroína,júnior,nonword,nonword,word,
 cartín,década,nonword,nonword,word,
 riyer,compasión,nonword,nonword,word,
 gaija,completo,nonword,nonword,word,
-Sufirman,animal,nonword,nonword,word,
+sufirman,animal,nonword,nonword,word,
 leristad,plástico,nonword,nonword,word,
 buecu,consecuencia,nonword,nonword,word,
 bovilegio,pegar,nonword,nonword,word,
@@ -2340,7 +2340,7 @@ imonía,primario,nonword,nonword,word,
 incecional,limusina,nonword,nonword,word,
 corecha,pasión,nonword,nonword,word,
 emtijar,desnudo,nonword,nonword,word,
-aceja,Boston,nonword,nonword,word,
+aceja,boston,nonword,nonword,word,
 dajo,religión,nonword,nonword,word,
 suemante,luz,nonword,nonword,word,
 zigar,reino,nonword,nonword,word,
@@ -2348,7 +2348,7 @@ juzcredo,calidad,nonword,nonword,word,
 envinador,izquierda,nonword,nonword,word,
 fruche,ceremonia,nonword,nonword,word,
 sañeca,fiebre,nonword,nonword,word,
-Bameo,comunista,nonword,nonword,word,
+bameo,comunista,nonword,nonword,word,
 rinior,hidrógeno,nonword,nonword,word,
 berar,poema,nonword,nonword,word,
 langanza,clave,nonword,nonword,word,
@@ -2444,7 +2444,7 @@ sarterna,allí,nonword,nonword,word,
 meños,sonda,nonword,nonword,word,
 duvo,invierno,nonword,nonword,word,
 maspelino,sobrino,nonword,nonword,word,
-boida,Watson,nonword,nonword,word,
+boida,watson,nonword,nonword,word,
 internafenal,sustituir,nonword,nonword,word,
 nersia,superior,nonword,nonword,word,
 hablioteca,olfato,nonword,nonword,word,
@@ -2559,7 +2559,7 @@ oporchinidad,voto,nonword,nonword,word,
 stalo,descripción,nonword,nonword,word,
 litejemente,armario,nonword,nonword,word,
 bilor,financiero,nonword,nonword,word,
-Lesbel,senado,nonword,nonword,word,
+lesbel,senado,nonword,nonword,word,
 rutón,efecto,nonword,nonword,word,
 preojipación,periodista,nonword,nonword,word,
 lisme,medallón,nonword,nonword,word,
@@ -2771,7 +2771,7 @@ dispencia,mezcla,nonword,nonword,word,
 lurprar,triunfar,nonword,nonword,word,
 frogar,acero,nonword,nonword,word,
 válchila,dólar,nonword,nonword,word,
-Marku,manifestación,nonword,nonword,word,
+marku,manifestación,nonword,nonword,word,
 cierlu,infierno,nonword,nonword,word,
 luprobar,cigarro,nonword,nonword,word,
 falni,copia,nonword,nonword,word,
@@ -2784,7 +2784,7 @@ volunperio,confianza,nonword,nonword,word,
 candimeto,samurai,nonword,nonword,word,
 machiría,amistad,nonword,nonword,word,
 atesozaje,bosque,nonword,nonword,word,
-Gislock,casado,nonword,nonword,word,
+gislock,casado,nonword,nonword,word,
 inbunet,encantador,nonword,nonword,word,
 bosi,atmósfera,nonword,nonword,word,
 áfia,intentar,nonword,nonword,word,
@@ -2795,7 +2795,7 @@ orquesta,abrató,nonword,word,nonword,
 efectivo,abterdo,nonword,word,nonword,
 proteger,abuesa,nonword,word,nonword,
 resultado,actedente,nonword,word,nonword,
-Nobel,aninto,nonword,word,nonword,
+nobel,aninto,nonword,word,nonword,
 ingenioso,anixtar,nonword,word,nonword,
 escoltar,adero,nonword,word,nonword,
 glorioso,amazpañar,nonword,word,nonword,
@@ -2837,7 +2837,7 @@ continuar,palce,nonword,word,nonword,
 asistir,aninecer,nonword,word,nonword,
 vendedor,enafirado,nonword,word,nonword,
 advertencia,amarife,nonword,word,nonword,
-suelo,Alórica,nonword,word,nonword,
+suelo,alórica,nonword,word,nonword,
 siglo,acigo,nonword,word,nonword,
 sandwich,asintad,nonword,word,nonword,
 gas,asostoso,nonword,word,nonword,
@@ -2872,7 +2872,7 @@ proponer,astiroso,nonword,word,nonword,
 dios,refregnante,nonword,word,nonword,
 construcción,acuntar,nonword,word,nonword,
 elección,atadro,nonword,word,nonword,
-inútil,Afántico,nonword,word,nonword,
+inútil,afántico,nonword,word,nonword,
 pastilla,atlísfera,nonword,word,nonword,
 red,acrier,nonword,word,nonword,
 planeta,ablipar,nonword,word,nonword,
@@ -2903,7 +2903,7 @@ gusano,botúgrafo,nonword,word,nonword,
 telegrama,bulsa,nonword,word,nonword,
 caridad,botrecho,nonword,word,nonword,
 escalada,bulque,nonword,word,nonword,
-datos,Cauton,nonword,word,nonword,
+datos,cauton,nonword,word,nonword,
 tormento,lerco,nonword,word,nonword,
 oficialmente,tatella,nonword,word,nonword,
 pesado,brajo,nonword,word,nonword,
@@ -2956,7 +2956,7 @@ carácter,cerchiza,nonword,word,nonword,
 pollo,flispán,nonword,word,nonword,
 casa,chandeje,nonword,word,nonword,
 valor,chafiota,nonword,word,nonword,
-Romeo,niflo,nonword,word,nonword,
+romeo,niflo,nonword,word,nonword,
 terminar,pracolate,nonword,word,nonword,
 capital,cicañor,nonword,word,nonword,
 imperial,cuescia,nonword,word,nonword,
@@ -3104,7 +3104,7 @@ doble,docuvinto,nonword,word,nonword,
 jazz,banlar,nonword,word,nonword,
 muñeca,vanlor,nonword,word,nonword,
 canciller,domasgo,nonword,word,nonword,
-Marte,donaciad,nonword,word,nonword,
+marte,donaciad,nonword,word,nonword,
 cisterna,felmir,nonword,word,nonword,
 vivo,ploga,nonword,word,nonword,
 profesión,produztario,nonword,word,nonword,
@@ -3275,8 +3275,8 @@ describir,gonblar,nonword,word,nonword,
 papi,junciente,nonword,word,nonword,
 fuera,hamier,nonword,word,nonword,
 excitante,plembriento,nonword,word,nonword,
-gratuito,Hampinguesa,nonword,word,nonword,
-Superman,hacona,nonword,word,nonword,
+gratuito,hampinguesa,nonword,word,nonword,
+superman,hacona,nonword,word,nonword,
 potencial,helinéstero,nonword,word,nonword,
 abogado,naredar,nonword,word,nonword,
 diarrea,combuñero,nonword,word,nonword,
@@ -3286,7 +3286,7 @@ piel,heromena,nonword,word,nonword,
 voz,hiflégeno,nonword,word,nonword,
 celebridad,miolgado,nonword,word,nonword,
 alimento,gaijo,nonword,word,nonword,
-accidentalmente,Jusman,nonword,word,nonword,
+accidentalmente,jusman,nonword,word,nonword,
 secuestrador,hogintidad,nonword,word,nonword,
 naturalmente,hoganto,nonword,word,nonword,
 médico,gunor,nonword,word,nonword,
@@ -3348,7 +3348,7 @@ merecer,juay,nonword,word,nonword,
 olvidar,zigador,nonword,word,nonword,
 cultura,esmonada,nonword,word,nonword,
 meridional,naguete,nonword,word,nonword,
-sangre,Malieta,nonword,word,nonword,
+sangre,malieta,nonword,word,nonword,
 compromiso,juvo,nonword,word,nonword,
 barro,bumesa,nonword,word,nonword,
 mano,jusbocia,nonword,word,nonword,
@@ -3375,7 +3375,7 @@ progreso,literazora,nonword,word,nonword,
 ocasional,fabo,nonword,word,nonword,
 anillo,vacal,nonword,word,nonword,
 lectura,bico,nonword,word,nonword,
-África,fingitud,nonword,word,nonword,
+áfrica,fingitud,nonword,word,nonword,
 repentino,fis,nonword,word,nonword,
 derretir,hechidaro,nonword,word,nonword,
 estrecho,sachila,nonword,word,nonword,
@@ -3402,7 +3402,7 @@ abuelo,fetemática,nonword,word,nonword,
 brutal,fetrimonio,nonword,word,nonword,
 administración,peximo,nonword,word,nonword,
 reflejo,maplunesa,nonword,word,nonword,
-Sherlock,mefrenico,nonword,word,nonword,
+sherlock,mefrenico,nonword,word,nonword,
 juzgado,sovalla,nonword,word,nonword,
 unir,sevallón,nonword,word,nonword,
 oso,cridico,nonword,word,nonword,
@@ -3555,7 +3555,7 @@ nervio,privoriento,nonword,word,nonword,
 ruta,posir,nonword,word,nonword,
 cemento,caume,nonword,word,nonword,
 conducir,puergu,nonword,word,nonword,
-Pacífico,potrobilidad,nonword,word,nonword,
+pacífico,potrobilidad,nonword,word,nonword,
 oscuridad,frisición,nonword,word,nonword,
 plataforma,prácticaseste,nonword,word,nonword,
 pólvora,fricio,nonword,word,nonword,
@@ -3719,7 +3719,7 @@ azúcar,temdosano,nonword,word,nonword,
 objeto,danedor,nonword,word,nonword,
 frecuencia,baniente,nonword,word,nonword,
 seguir,terat,nonword,word,nonword,
-Washington,teobea,nonword,word,nonword,
+washington,teobea,nonword,word,nonword,
 envenenar,decladoción,nonword,word,nonword,
 lograr,tienvo,nonword,word,nonword,
 sobre,timtra,nonword,word,nonword,
@@ -3735,7 +3735,7 @@ sénior,tordira,nonword,word,nonword,
 felicitación,tradejador,nonword,word,nonword,
 combate,tradejo,nonword,word,nonword,
 vino,trabecional,nonword,word,nonword,
-César,tráseco,nonword,word,nonword,
+césar,tráseco,nonword,word,nonword,
 agradable,triacus,nonword,word,nonword,
 audiencia,prenmo,nonword,word,nonword,
 apertura,tisferir,nonword,word,nonword,
@@ -3771,7 +3771,7 @@ relación,vefrucidad,nonword,word,nonword,
 colega,misder,nonword,word,nonword,
 telescopio,lunir,nonword,word,nonword,
 insultar,firtilación,nonword,word,nonword,
-revelación,Funus,nonword,word,nonword,
+revelación,funus,nonword,word,nonword,
 manta,verñudero,nonword,word,nonword,
 burro,vemaficar,nonword,word,nonword,
 conspiración,rutido,nonword,word,nonword,
@@ -3784,7 +3784,7 @@ idea,voritariamente,nonword,word,nonword,
 tarea,voruste,nonword,word,nonword,
 ninja,jufto,nonword,word,nonword,
 tripulación,vuechir,nonword,word,nonword,
-método,Watfru,nonword,word,nonword,
+método,watfru,nonword,word,nonword,
 abeja,clob,nonword,word,nonword,
 radio,zaluto,nonword,word,nonword,
 bocina,zolu,nonword,word,nonword,
@@ -3811,7 +3811,7 @@ anademía,viorda,nonword,nonword,nonword,
 saeldo,econto,nonword,nonword,nonword,
 senfedo,logodón,nonword,nonword,nonword,
 levorcio,abmocir,nonword,nonword,nonword,
-Lleno,miubal,nonword,nonword,nonword,
+llemo,miubal,nonword,nonword,nonword,
 casicol,chendamento,nonword,nonword,nonword,
 melucer,dopiente,nonword,nonword,nonword,
 fenir,supotación,nonword,nonword,nonword,
@@ -3899,7 +3899,7 @@ micre,dizajar,nonword,nonword,nonword,
 briema,suznidad,nonword,nonword,nonword,
 congrasión,pílmura,nonword,nonword,nonword,
 musitivo,pefre,nonword,nonword,nonword,
-Waperton,zasblo,nonword,nonword,nonword,
+waperton,zasblo,nonword,nonword,nonword,
 bena,asfa,nonword,nonword,nonword,
 triez,projusa,nonword,nonword,nonword,
 cufira,rotul,nonword,nonword,nonword,
@@ -4008,7 +4008,7 @@ convertución,inmintigar,nonword,nonword,nonword,
 repatencia,triacus,nonword,nonword,nonword,
 nuvar,dimpeonato,nonword,nonword,nonword,
 osmor,acnividad,nonword,nonword,nonword,
-nerre,Hampinguesa,nonword,nonword,nonword,
+nerre,hampinguesa,nonword,nonword,nonword,
 boida,bulsa,nonword,nonword,nonword,
 cologro,dequietive,nonword,nonword,nonword,
 osmaridad,imónico,nonword,nonword,nonword,
@@ -4098,7 +4098,7 @@ monstrit,ingesmar,nonword,nonword,nonword,
 munal,mefrenico,nonword,nonword,nonword,
 aroda,potrobilidad,nonword,nonword,nonword,
 soblia,vacal,nonword,nonword,nonword,
-Apludecido,seronal,nonword,nonword,nonword,
+apludecido,seronal,nonword,nonword,nonword,
 mabio,heromena,nonword,nonword,nonword,
 bosja,recorgio,nonword,nonword,nonword,
 riyáculo,ránculo,nonword,nonword,nonword,
@@ -4169,7 +4169,7 @@ honmilar,catonar,nonword,nonword,nonword,
 pregripuesto,laiber,nonword,nonword,nonword,
 romodo,fermisor,nonword,nonword,nonword,
 desierchu,esmonada,nonword,nonword,nonword,
-mifa,Cauton,nonword,nonword,nonword,
+mifa,cauton,nonword,nonword,nonword,
 flanrro,flolea,nonword,nonword,nonword,
 blicidio,jozta,nonword,nonword,nonword,
 lato,octufi,nonword,nonword,nonword,
@@ -4235,7 +4235,7 @@ inspimor,naredar,nonword,nonword,nonword,
 vidoterreno,blima,nonword,nonword,nonword,
 polítipas,pásica,nonword,nonword,nonword,
 mispear,keinilla,nonword,nonword,nonword,
-Bameo,apedejo,nonword,nonword,nonword,
+bameo,apedejo,nonword,nonword,nonword,
 bacucesto,confugriar,nonword,nonword,nonword,
 mofícil,axtual,nonword,nonword,nonword,
 sotrás,salfidor,nonword,nonword,nonword,
@@ -4250,19 +4250,19 @@ rechilectar,cielza,nonword,nonword,nonword,
 rejelcia,cizdad,nonword,nonword,nonword,
 efostivo,eportualmente,nonword,nonword,nonword,
 arconal,clob,nonword,nonword,nonword,
-saza,Jusman,nonword,nonword,nonword,
+saza,jusman,nonword,nonword,nonword,
 esdira,cigallad,nonword,nonword,nonword,
 rubé,sirro,nonword,nonword,nonword,
 kecket,jufto,nonword,nonword,nonword,
 ilerim,fulio,nonword,nonword,nonword,
-nilación,Malieta,nonword,nonword,nonword,
+nilación,malieta,nonword,nonword,nonword,
 inscurtor,hinero,nonword,nonword,nonword,
 nelpitalidad,gonblar,nonword,nonword,nonword,
 infonioso,murbar,nonword,nonword,nonword,
 evolutran,jolceramente,nonword,nonword,nonword,
-Lesbel,jibitual,nonword,nonword,nonword,
+lesbel,jibitual,nonword,nonword,nonword,
 remolzue,setudor,nonword,nonword,nonword,
-Gislock,abrató,nonword,nonword,nonword,
+gislock,abrató,nonword,nonword,nonword,
 cotridante,amadicer,nonword,nonword,nonword,
 bluguir,escido,nonword,nonword,nonword,
 bron,susdatuir,nonword,nonword,nonword,
@@ -4280,7 +4280,7 @@ carácmon,trasevial,nonword,nonword,nonword,
 etotar,puerda,nonword,nonword,nonword,
 desbonsar,dentequilla,nonword,nonword,nonword,
 ostural,manimistación,nonword,nonword,nonword,
-Allica,talmano,nonword,nonword,nonword,
+allica,talmano,nonword,nonword,nonword,
 alducil,plucias,nonword,nonword,nonword,
 preojipación,vachen,nonword,nonword,nonword,
 esñona,anixtar,nonword,nonword,nonword,
@@ -4317,7 +4317,7 @@ aufroncia,atlísfera,nonword,nonword,nonword,
 opinzon,diluntamente,nonword,nonword,nonword,
 sosparo,asamal,nonword,nonword,nonword,
 detacado,canatalismo,nonword,nonword,nonword,
-yunteger,Afántico,nonword,nonword,nonword,
+yunteger,afántico,nonword,nonword,nonword,
 auderal,prus,nonword,nonword,nonword,
 ri,invalnificante,nonword,nonword,nonword,
 agrisortor,prácticaseste,nonword,nonword,nonword,
@@ -4329,7 +4329,7 @@ tefrir,murseguir,nonword,nonword,nonword,
 resunal,resfite,nonword,nonword,nonword,
 reladuos,ceteria,nonword,nonword,nonword,
 arego,alisma,nonword,nonword,nonword,
-leristad,Alórica,nonword,nonword,nonword,
+leristad,alórica,nonword,nonword,nonword,
 ñad,nimes,nonword,nonword,nonword,
 sengocional,soltis,nonword,nonword,nonword,
 flinología,migracopio,nonword,nonword,nonword,
@@ -4371,7 +4371,7 @@ adeltivo,fivar,nonword,nonword,nonword,
 opequicional,caume,nonword,nonword,nonword,
 incoluoto,rutido,nonword,nonword,nonword,
 ruzmo,chandeje,nonword,nonword,nonword,
-Sufirman,yusado,nonword,nonword,nonword,
+sufirman,yusado,nonword,nonword,nonword,
 diplestía,debrinición,nonword,nonword,nonword,
 bosulto,zatación,nonword,nonword,nonword,
 apuscar,engolmedad,nonword,nonword,nonword,
@@ -4511,7 +4511,7 @@ drico,artisiría,nonword,nonword,nonword,
 mescultad,sevido,nonword,nonword,nonword,
 espaptar,gresmo,nonword,nonword,nonword,
 inogunte,obstrumento,nonword,nonword,nonword,
-Regisflan,agradevor,nonword,nonword,nonword,
+regisflan,agradevor,nonword,nonword,nonword,
 fezón,ubimición,nonword,nonword,nonword,
 adrello,evancicio,nonword,nonword,nonword,
 diales,osmitente,nonword,nonword,nonword,
@@ -4559,7 +4559,7 @@ alisinto,preparagu,nonword,nonword,nonword,
 nuerra,peximo,nonword,nonword,nonword,
 chibilitar,disgrenta,nonword,nonword,nonword,
 blápico,conmirencia,nonword,nonword,nonword,
-Marku,brenchador,nonword,nonword,nonword,
+marku,brenchador,nonword,nonword,nonword,
 grasta,produztario,nonword,nonword,nonword,
 selui,pilohu,nonword,nonword,nonword,
 teru,nitar,nonword,nonword,nonword,
@@ -4597,7 +4597,7 @@ ranasta,calnelar,nonword,nonword,nonword,
 poñita,pofredo,nonword,nonword,nonword,
 tedar,espadiati,nonword,nonword,nonword,
 procaner,badi,nonword,nonword,nonword,
-mafina,Watfru,nonword,nonword,nonword,
+mafina,watfru,nonword,nonword,nonword,
 dalso,tradejo,nonword,nonword,nonword,
 hilt,ransaje,nonword,nonword,nonword,
 deplichar,inspleración,nonword,nonword,nonword,
@@ -4625,7 +4625,7 @@ empital,tinvenio,nonword,nonword,nonword,
 ruibe,miolgado,nonword,nonword,nonword,
 fradianoche,donda,nonword,nonword,nonword,
 gorre,marcis,nonword,nonword,nonword,
-Rionwich,perleme,nonword,nonword,nonword,
+rionwich,perleme,nonword,nonword,nonword,
 sefidario,lefida,nonword,nonword,nonword,
 inmusión,mevera,nonword,nonword,nonword,
 cinca,resterio,nonword,nonword,nonword,
@@ -4723,7 +4723,7 @@ intarior,himana,nonword,nonword,nonword,
 cabuna,guecinro,nonword,nonword,nonword,
 gillor,tersaparición,nonword,nonword,nonword,
 ablonder,combuñero,nonword,nonword,nonword,
-Parúfico,sapoda,nonword,nonword,nonword,
+parúfico,sapoda,nonword,nonword,nonword,
 plutal,íncazo,nonword,nonword,nonword,
 ploación,bléstico,nonword,nonword,nonword,
 todir,desaleno,nonword,nonword,nonword,
@@ -4763,7 +4763,7 @@ vuo,fuoto,nonword,nonword,nonword,
 ingedioro,izterda,nonword,nonword,nonword,
 glerar,flomen,nonword,nonword,nonword,
 nersia,pital,nonword,nonword,nonword,
-diperto,Funus,nonword,nonword,nonword,
+diperto,funus,nonword,nonword,nonword,
 ducretario,bragenitor,nonword,nonword,nonword,
 dicurto,dracantil,nonword,nonword,nonword,
 confrocto,mezpru,nonword,nonword,nonword,

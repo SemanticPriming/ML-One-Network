@@ -1,5 +1,5 @@
 target_word_unique,word_combo_related,word_combo_unrelated,cue_word_related,cue_word_unrelated
-Jůlie,romeoJůlie,hotelJůlie,romeo,hotel
+jůlie,romeojůlie,hoteljůlie,romeo,hotel
 absence,přítomnostabsence,drakabsence,přítomnost,drak
 absolvovat,diplomabsolvovat,arzenálabsolvovat,diplom,arzenál
 absurdní,směšnýabsurdní,dataabsurdní,směšný,data
@@ -60,7 +60,7 @@ báseň,textbáseň,dvdbáseň,text,dvd
 bída,chudobabída,klubbída,chudoba,klub
 břišní,páteřníbřišní,špinavýbřišní,páteřní,špinavý
 cena,hodnotacena,kostelcena,hodnota,kostel
-cena.1,Nobelovacena,královskýcena,Nobelova,královský
+cena.1,nobelovacena,královskýcena,nobelova,královský
 centimetr,mílecentimetr,naživucentimetr,míle,naživu
 cesta,trasacesta,lasagněcesta,trasa,lasagně
 chladný,teplýchladný,artefaktchladný,teplý,artefakt
@@ -491,7 +491,7 @@ peněženka,kapsapeněženka,dostpeněženka,kapsa,dost
 perfektní,ideálperfektní,kolegaperfektní,ideál,kolega
 pero,papírpero,mariňákpero,papír,mariňák
 perspektiva,výhledperspektiva,záříperspektiva,výhled,září
-pilot,astronautpilot,Césarpilot,astronaut,César
+pilot,astronautpilot,césarpilot,astronaut,césar
 pilulka,tabletapilulka,odpuštěnípilulka,tableta,odpuštění
 pistole,puškapistole,trpětpistole,puška,trpět
 pivo,pítpivo,táborpivo,pít,tábor
@@ -763,7 +763,7 @@ teplota,teploteplota,pinkteplota,teplo,pink
 tepna,žílatepna,mládítepna,žíla,mládí
 test,experimenttest,keřtest,experiment,keř
 titul,názevtitul,experimenttitul,název,experiment
-tkáň,kůžetkáň,Nobelovatkáň,kůže,Nobelova
+tkáň,kůžetkáň,nobelovatkáň,kůže,nobelova
 tlak,pulstlak,nechutnýtlak,puls,nechutný
 tlustý,tenkýtlustý,dramatlustý,tenký,drama
 to,coto,kompasto,co,kompas
@@ -971,7 +971,7 @@ zůstat,pobytzůstat,zlatýzůstat,pobyt,zlatý
 ředitel,výrobceředitel,červenéředitel,výrobce,červené
 řidič,cestujícířidič,bílýřidič,cestující,bílý
 říjen,záříříjen,protijedříjen,září,protijed
-řím,Césarřím,získatřím,César,získat
+řím,césarřím,získatřím,césar,získat
 říše,dynastieříše,občasříše,dynastie,občas
 šampaňské,vínošampaňské,blízkošampaňské,víno,blízko
 šaty,sukněšaty,odejítšaty,sukně,odejít

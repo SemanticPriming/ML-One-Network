@@ -287,7 +287,7 @@ hraniti,jesti,related,word,word,0.493100441440526
 ledvica,jetra,related,word,word,0.604841045204655
 ljubosumen,jezen,related,word,word,0.583387506591297
 reka,jezero,related,word,word,0.42175827372687
-Romeo,Julija,related,word,word,
+romeo,julija,related,word,word,
 junij,julij,related,word,word,0.6586619039817
 plezati,skakati,related,word,word,0.569244943732879
 količina,kakovost,related,word,word,0.423183844935309
@@ -1186,7 +1186,7 @@ diamant,čuden,unrelated,word,word,0.147584195472812
 trik,namigovati,unrelated,word,word,0.113800316812435
 poročevalec,plavati,unrelated,word,word,0.0830152171039679
 sodišče,nadomestiti,unrelated,word,word,0.0840665003945386
-Romeo,vsebina,unrelated,word,word,
+romeo,vsebina,unrelated,word,word,
 junij,krutost,unrelated,word,word,0.146736898890363
 maščevanje,bombaž,unrelated,word,word,0.0957042010743895
 zastrupiti,izjava,unrelated,word,word,0.136040470758388
@@ -1658,7 +1658,7 @@ topiti se,ograja,unrelated,word,word,
 pameten,nezgoda,unrelated,word,word,0.149362570162101
 ljubica,delec,unrelated,word,word,0.0331175655770826
 fizika,sprehod,unrelated,word,word,0.100594733725132
-hotel,Julija,unrelated,word,word,
+hotel,julija,unrelated,word,word,
 počasno,država,unrelated,word,word,0.0797856146882502
 krema,večer,unrelated,word,word,0.134925029555136
 raziskava,morilec,unrelated,word,word,0.0844804611463588
@@ -1810,7 +1810,7 @@ ognjevilegij,varnost,nonword,nonword,word,
 blesen,strokovnjak,nonword,nonword,word,
 obodnost,bitka,nonword,nonword,word,
 občeskovati,grd,nonword,nonword,word,
-milosa,Julija,nonword,nonword,word,
+milosa,julija,nonword,nonword,word,
 protisaljon,matematika,nonword,nonword,word,
 mosluhni,neumen,nonword,nonword,word,
 voderski,četrtina,nonword,nonword,word,
@@ -2992,7 +2992,7 @@ prekletstvo,inšprava,nonword,word,nonword,
 afrika,instrušnja,nonword,word,nonword,
 vozilo,inteligeniten,nonword,word,nonword,
 veter,intimenjen,nonword,word,nonword,
-Romeo,rastlicija,nonword,word,nonword,
+romeo,rastlicija,nonword,word,nonword,
 nočna mora,inveskati,nonword,word,nonword,
 slika,investisk,nonword,word,nonword,
 osel,odliničen,nonword,word,nonword,
