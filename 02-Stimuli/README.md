@@ -35,14 +35,10 @@ Every language gets about the same amount of text, 2 GB, so the same amount of t
 - Study words, including each word inside a phrase, with fewer than 5 passages in the sample get more passages from the rest of the corpus, until they have 5 or the text runs out. Each extra passage is up to 1,000 tokens around one occurrence, made the same way as the sampled ones, with at most one per word per chunk.
 - The extra passages are placed into the existing semantic space without rebuilding it, so other words' values don't change.
 - `context_prop` is the proportion of sampled passages that contain the word, calculated from the sample only. The `extra_passages` column of `LANG_semantic_diversity.csv` records the number of extra passages per word.
-- A word with fewer than 2 passages anywhere keeps a blank `semd`, not 0.
-- `SPAML_TARGET_GB` changes the 2 GB, for testing only.
-
-Suggested methods wording: "Semantic diversity was calculated from an approximately 2 GB random sample of each language's subtitle corpus (the whole corpus where it was smaller). Study words appearing in fewer than 5 sampled passages were supplemented with passages from the remaining corpus, placed in the same semantic space."
 
 ### Backup text for rare words
 
-If a word still has fewer than 2 subtitle passages after the top-up, `03_diversity.rmd` adds passages from `LANG/LANG_second_corpus.csv` and places them in the same semantic space. `04_second_corpus.py` collects them from Wikipedia, Wiktionary and Wikisource. `05_cc100_passages.py` uses CC-100 web text for words those do not have. Up to 5 passages per word. The file records the source of every passage, and can also hold words that ended up not needing it.
+If a word still has fewer than 2 subtitle passages after the top-up, `03_diversity.rmd` adds passages from `LANG/LANG_second_corpus.csv` and places them in the same semantic space. `04_second_corpus.py` collects them from Wikipedia, Wiktionary, Wikisource, or CC-100 web text (`05_cc100_passages.py`). The file records the source of every passage, and can also hold words that ended up not needing it.
 
 These study words use backup text for `semd` (December 2026):
 
@@ -60,8 +56,6 @@ These study words use backup text for `semd` (December 2026):
 | Ukrainian | кесар | 1 | Wikipedia |
 
 Their frequency and `context_prop` still come from the subtitles only. Values based on backup text describe more formal writing than the others, so check whether results change without these words.
-
-Suggested methods wording: "For the few words with fewer than two passages in the subtitle corpus, semantic diversity used passages from Wikipedia, Wiktionary, Wikisource or CC-100 web text, placed in the same semantic space."
 
 ### Words that borrow from a standard spelling
 
@@ -90,10 +84,42 @@ A finished language folder should contain:
 | `LANG_subs_phono.csv` | 02 | The counted words with pronunciations |
 | `LANG_semantic_diversity.csv` | 03 | Semantic diversity values |
 | `LANG_variables_normed.csv` | 04 | One row per word, with a TRUE/FALSE column for each rating task (`aoa`, `image`, `concrete`, `valence`, `arousal`, `familiar`). TRUE means no existing norm covers the word, so it still needs ratings. Step 05 reads this file |
+| `LANG_lexical.csv` | 04 | One row per word with only the values we calculated: length, frequency, pronunciation, neighbors, semantic diversity |
 | `LANG_embeddings.csv.gz` | 04 | Embeddings and related and unrelated cue-target cosines |
 | `LANG_norm_sources.csv` | 04 | The existing norm datasets considered for each rating task, their coverage and whether they were excluded |
 | `TASK/TASK_list_N.csv` | 05 | Rating lists, in one folder per task (paid samples only) |
 | `LANG_completion_summary.csv` | `spaml2-private` | Progress of rating collection, which step 05 reads when making new lists |
+
+Some folders also have:
+
+| File | Made by | Contents |
+|---|---|---|
+| `LANG_second_corpus.csv` | `04_second_corpus.py`, `05_cc100_passages.py` | Backup text for rare words, with the source of each passage (see "Backup text for rare words") |
+| `LANG_stand_ins.csv` | by hand | Words that take their values from a standard spelling, and why |
+
+## Getting a language ready for the tasks
+
+Do these in order before building studies in `03-Tasks`.
+
+**In `01-Translation`:**
+
+- `LANG_trials_final.csv` and `LANG_practice_trials.csv` are the final lists. Make corrections directly in these files, and record them in `word_corrections.csv`.
+- If a real word changes, also change it in the `05_match_stimuli` files.
+- `LANG_experiment.csv` (the text people see in the study) is needed to build any study. It is made in `03_translate_experiment`.
+- **Do not run `02_finalize_stimuli.Rmd` again for a language with corrections.** It builds the trial lists from the translators' first files, so the corrections would be lost.
+
+**In this folder:**
+
+| Step | Run it again when | Time |
+|---|---|---|
+| `01_subs_count.rmd` | The subtitle text changes | |
+| `02_phonemizer.rmd` | A real word changes | about 10 minutes |
+| `03_diversity.rmd` | A real word changes | 1 to 2 hours |
+| `04_second_corpus.py` or `05_cc100_passages.py`, then step 03 | A word has no `semd` value | |
+| `LANG/LANG.Rmd` | After any step above | about 10 minutes |
+| `05_create_stimuli.ipynb` | Only for paid samples | |
+
+A change to a nonword needs none of these steps, because they use only the pairs of real words.
 
 ## Other files
 

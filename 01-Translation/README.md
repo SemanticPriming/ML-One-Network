@@ -10,15 +10,13 @@ This folder takes the stimuli from selection to finalized word pairs in each lan
 | [04_final_languages](04_final_languages/) | One folder per language with its translation files and final lists | |
 | [05_match_stimuli](05_match_stimuli/) | Line up stimuli across languages | `matched_stimuli.csv`, `LANG_trial_unique.csv` |
 
-The `archive` folder holds older material (`translate_stimuli.ipynb`, `en_words.csv`).
-
 `LANG` stands for the language code, such as `cs` or `uk`.
 
 ## Changes to the stimuli for this round
 
 Some word lists are different from the lists used in the first round (SPAML). We found errors by checking dictionaries, subtitle text and how people answered in the first round. We corrected these errors for this round. We do not change the first round's files here. Its corrections will be in its next data release.
 
-**All changes are in [word_corrections.csv](word_corrections.csv).** For each change it shows the language, version 1, the old item (`spaml_word`), version 2, the new item (`corrected_word`), the reason, and whether the old answers are also used for version 2 (`carry_over_spaml_data`: `TRUE` = yes, `FALSE` = no). The first round did not include Ukrainian. For Ukrainian, version 1 is an earlier list from this round. In October 2026 we replaced six Ukrainian words that few people recognised, and also changed замок (from "lock" to "castle", so "lock" is now засув). The new words match the Russian list of the first round. Two other words, мера and черевний, also had low scores (about 57-59% correct) but we did not change them.
+**All changes are in [word_corrections.csv](word_corrections.csv).** For each change it shows the language, version 1, the old item (`spaml_word`), version 2, the new item (`corrected_word`), the reason, and whether the old answers are also used for version 2 (`carry_over_spaml_data`: `TRUE` = yes, `FALSE` = no). The first round did not include Ukrainian. For Ukrainian, version 1 is an earlier list from this round. In October 2026 we replaced some Ukrainian words that few people recognised.
 
 **We may not collect data for all of the new items.** For some languages, the priming study was already finished in the first round. If you plan a new study with these stimuli, we suggest that you use version 2.
 
@@ -27,11 +25,7 @@ Types of changes:
 - **Spelling mistakes**, including extra spaces and wrong or hidden characters. The meaning is the same, so we also use the old answers for version 2.
 - **Wrong words.** For example, the Ukrainian list had дна ("of the bottom") but needed ДНК ("DNA"). We replaced these words and do not use the old answers for version 2.
 - **Capital letters.** Names are now in lowercase (Spanish, Czech, Slovene), so that a capital letter does not give a clue about the item. Abbreviations keep capital letters (ADN, SIDA, VIH, NLP, ДНК, НЛО).
-- **Nonwords.** We replaced some nonwords that had wrong characters or were real words. Priming scores use only pairs of real words, so these changes do not change the scores.
-
-**Not decided yet:** [spaml_nonwords_under50.csv](spaml_nonwords_under50.csv) lists nonwords from the first round where fewer than half of the people answered "nonword". The column `real_word` shows the items that seem to be real words. The column `replace` shows the items we suggest to change. Speakers of these languages have not checked these columns, and we have not changed these nonwords yet.
-
-**Study tracking:** an old item is not an error or a surprise. It is version 1 of an item we know about.
+- **Nonwords.** We replaced some nonwords that had weird characters or were real words. Priming scores use only pairs of real words, so these changes do not change the scores.
 
 **When we process the data again** (this code is not written yet):
 
@@ -109,7 +103,7 @@ Other files come from the translation teams or are used to create the final tria
 
 ### Corrections to words SPAML ran
 
-[word_corrections.csv](word_corrections.csv) lists words that SPAML showed one way and that are spelled or entered differently here, for the next SPAML data release. Its `uk` rows are not for SPAML, which did not run Ukrainian. When `carry_over_spaml_data` is `TRUE`, the old SPAML data belongs with the corrected word. When it is `FALSE`, the old data should not be attached to the corrected word. The Hebrew entry `פראנורמלית` is a respelling to the standard form made on 2026-12-07; its collected data goes with the new spelling. Ukrainian replacements of other kinds are different words and are described above.
+[word_corrections.csv](word_corrections.csv) lists words that SPAML showed one way and that are spelled or entered differently here, for the next SPAML data release. Its `uk` are for changes in Ukranian as we found errors when running the study in this project. When `carry_over_spaml_data` is `TRUE`, the old SPAML data belongs with the corrected word. When it is `FALSE`, the old data should not be attached to the corrected word. 
 
 ## 05_match_stimuli
 
