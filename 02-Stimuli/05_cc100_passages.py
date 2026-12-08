@@ -16,6 +16,11 @@ import csv, os, re, sys, unicodedata
 MAX_PASSAGES = 5
 WINDOW = 1000
 
+def whole(text, m):
+    # \w leaves out vowel signs, so also check no mark touches the match
+    near = text[max(0, m.start() - 1):m.start()] + text[m.end():m.end() + 1]
+    return not any(unicodedata.category(c)[0] == "M" for c in near)
+
 lang, words = sys.argv[1], sys.argv[2:]
 dest = f"{lang}/{lang}_second_corpus.csv"
 rows = list(csv.DictReader(open(dest, encoding="utf-8"))) if os.path.exists(dest) else []
@@ -33,10 +38,11 @@ for line in sys.stdin:
     for w in words:
         if w.lower() not in low:
             continue
-        m = pats[w].search(low)
-        if not m:
+        hits = [m for m in pats[w].finditer(low) if whole(low, m)]
+        if not hits:
             continue
-        count[w] += len(pats[w].findall(low))
+        m = hits[0]
+        count[w] += len(hits)
         if len(got[w]) < MAX_PASSAGES:
             text = re.sub(r"\s+", " ", low[max(0, m.start() - WINDOW):m.end() + WINDOW]).strip()
             if (w, text) not in seen:

@@ -64,6 +64,12 @@ Needs `fa_subs_phono.csv` in this folder, made by `01_subs_count.rmd` and then `
 trial_word <- DF$word
 DF$word <- tolower(DF$word)
 
+# words looked up under another spelling (fa_stand_ins.csv: word, stand_in).
+# The word as shown is restored after the phrase averaging below.
+stand_in <- rio::import("fa_stand_ins.csv", encoding = "UTF-8")
+i <- match(DF$word, stand_in$word)
+DF$word[!is.na(i)] <- stand_in$stand_in[i[!is.na(i)]]
+
 # length
 DF$length <- nchar(DF$word)
 
@@ -87,7 +93,6 @@ DF <- add_orthographic_levenshtein(DF, subs_DF, k = 20, max_len_diff = 3)
 # phonographic Levenshtein
 DF <- add_phonographic_levenshtein(DF, k = 20, max_len_diff = 3)
 
-DF$word <- trial_word
 
 # semantic diversity -- 03_diversity.rmd can take a long time to run over the
 # full subtitle corpus, so this join is skipped (leaving no semdiv columns,
@@ -107,6 +112,8 @@ if (file.exists("fa_semantic_diversity.csv")) {
 # items of more than one word get the average over their words
 DF <- average_phrase_lexical(DF, subs_DF, "fa_semantic_diversity.csv",
                              alphabet = alphabet_letters, language = "fa")
+
+DF$word <- trial_word
 
 # check out the NAs
 colSums(is.na(DF))

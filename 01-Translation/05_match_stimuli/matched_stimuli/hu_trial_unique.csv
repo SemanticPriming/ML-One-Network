@@ -392,7 +392,7 @@ junior,idősebbjunior,tényezőjunior,idősebb,tényező
 jutalom,bónuszjutalom,helyettesítjutalom,bónusz,helyettesít
 járvány,pestisjárvány,látjárvány,pestis,lát
 járőr,őrjárőr,fordulatjárőr,őr,fordulat
-"játszma, meccs","játékjátszma, meccs","lejátszma, meccs",játék,le
+meccs,"játékjátszma, meccs","lejátszma, meccs",játék,le
 játék,babajáték,konzervatívjáték,baba,konzervatív
 játékos,edzőjátékos,megerősítésjátékos,edző,megerősítés
 jólét,kincsjólét,dékánjólét,kincs,dékán
@@ -813,7 +813,7 @@ teljes.1,üresteljes,hamuteljes,üres,hamu
 teljesítmény,előadásteljesítmény,rasszistateljesítmény,előadás,rasszista
 temetés,koporsótemetés,mérettemetés,koporsó,méret
 temető,sírtemető,alkalmaztemető,sír,alkalmaz
-tengerpart,strandtengerpart,dzsezztengerpart,strand,dzsezz
+tengerpart,strandtengerpart,dzsezztengerpart,strand,dzsessz
 tengerész,kalóztengerész,előadástengerész,kalóz,előadás
 tenisz,golftenisz,ürestenisz,golf,üres
 teremtmény,szörnyetegteremtmény,túrateremtmény,szörnyeteg,túra
@@ -927,7 +927,7 @@ völgy,sivatagvölgy,kapszulavölgy,sivatag,kapszula
 watson,sherlockwatson,anyagwatson,sherlock,anyag
 webes,internetwebes,klánwebes,internet,klán
 zavar,káoszzavar,mennyiségzavar,káosz,mennyiség
-zene,dzsezzzene,borítékzene,dzsezz,boríték
+zene,dzsezzzene,borítékzene,dzsessz,boríték
 zenekar,orkesztrazenekar,kiválózenekar,orkesztra,kiváló
 zenész,énekeszenész,esikzenész,énekes,esik
 zsarolás,megvesztegetzsarolás,gazdazsarolás,megveszteget,gazda

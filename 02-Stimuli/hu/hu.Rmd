@@ -280,7 +280,9 @@ Hungarian priming was collected in SPAML, one row per target.
 
 ```{r human-prime}
 hu_prime <- rio::import(spaml_output("priming_data/hu_prime_summary.csv")) %>%
-  mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
+  mutate(word = sub("\\.[0-9]+$", "", target_word_unique),
+         # shown as two words in SPAML; the data goes with the one kept
+         word = recode(word, "játszma, meccs" = "meccs")) %>%
   group_by(word) %>%
   summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
             human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),

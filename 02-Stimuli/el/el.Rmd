@@ -263,7 +263,12 @@ Greek priming was collected in SPAML, one row per target.
 
 ```{r human-prime}
 el_prime <- rio::import(spaml_output("priming_data/el_prime_summary.csv")) %>%
-  mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
+  mutate(word = sub("\\.[0-9]+$", "", target_word_unique),
+         # SPAML's spellings that are corrected here: non-breaking spaces at the
+         # edges, and two misspelled words whose data goes with the correct one
+         word = gsub("^[\u00a0 ]+|[\u00a0 ]+$", "", word),
+         word = recode(word, "συναίσθηματικός" = "συναισθηματικός",
+                       "συγχαιρώ" = "συγχαίρω")) %>%
   group_by(word) %>%
   summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
             human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),

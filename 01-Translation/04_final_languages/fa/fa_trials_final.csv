@@ -165,7 +165,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 بوسه,بغل,related,word,word,0.295130070591463
 بی خطر,امن,related,word,word,
 بی صدا,سکوت,related,word,word,
-بی عدالتی,صفنانه,related,word,word,
+بی عدالتی,ناعادلانه,related,word,word,
 بی گناه,گناهکار,related,word,word,
 بیمارستان,درمانگاه,related,word,word,0.50170032717765
 بین المللی,جهان,related,word,word,
@@ -1757,7 +1757,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 مایه تاسف,چیزی,unrelated,word,word,
 فن آوری,ظالم,unrelated,word,word,
 دانشکده,چمدان,unrelated,word,word,0.124099000867471
-سپر,صفنانه,unrelated,word,word,
+سپر,ناعادلانه,unrelated,word,word,
 وفاداری,روزنامه,unrelated,word,word,0.134178515176458
 پناهنده,بالا,unrelated,word,word,0.129176768423795
 ترسناک,به اطلاع رساندن,unrelated,word,word,
@@ -1979,7 +1979,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 اخجره,شخصیت,nonword,nonword,word,
 خدلم,کشیش,nonword,nonword,word,
 پواوو,دکتر,nonword,nonword,word,
-پوده,صفنانه,nonword,nonword,word,
+پوده,ناعادلانه,nonword,nonword,word,
 پوجمش,تک تیرانداز,nonword,nonword,word,
 لوم خشد,نور,nonword,nonword,word,
 ابند,چالش,nonword,nonword,word,

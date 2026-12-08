@@ -51,7 +51,7 @@ astronautti,lentäjä,related,word,word,0.457693313661987
 atomi,ydin,related,word,word,
 auringonlasku,aamunkoitto,related,word,word,0.466303374738358
 auttaa,avustaa,related,word,word,0.504281938683204
-autografi,valokuvaaja,related,word,word,
+nimikirjoitus,valokuvaaja,related,word,word,
 avaaminen,sulkeminen,related,word,word,0.754674552142214
 avain,lukko,related,word,word,0.487412664227679
 avata,sulkea,related,word,word,0.632773622077709
@@ -1225,7 +1225,7 @@ aikuinen,keisari,unrelated,word,word,0.145003590629685
 innostus,käyttää,unrelated,word,word,0.111256105279664
 säde,otaksua,unrelated,word,word,0.10343872798703
 kuva,vety,unrelated,word,word,0.127673733844943
-autografi,tekijä,unrelated,word,word,
+nimikirjoitus,tekijä,unrelated,word,word,
 seksuaalinen,tapahtua,unrelated,word,word,0.0861939318391932
 lehmä,kirjallisuus,unrelated,word,word,0.118246143925172
 tabletti,polttoaine,unrelated,word,word,0.144982169062717
@@ -2870,7 +2870,7 @@ noutaa,nontus,nonword,word,nonword,
 teksti,liovi,nonword,word,nonword,
 ampuja,kielosta,nonword,word,nonword,
 keskiyö,asure,nonword,word,nonword,
-autografi,kesma,nonword,word,nonword,
+nimikirjoitus,kesma,nonword,word,nonword,
 edistyminen,aseellitiikka,nonword,word,nonword,
 nimi,lanti,nonword,word,nonword,
 sallimus,lioma,nonword,word,nonword,

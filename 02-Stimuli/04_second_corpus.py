@@ -10,7 +10,7 @@ the same semantic space as the subtitle passages (flagged by the `extra_passages
 
 Run from this folder. Needs only the Python standard library.
 """
-import csv, json, os, re, sys, time, urllib.parse, urllib.request
+import csv, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
 MAX_PASSAGES = 5      # per word
 WINDOW = 1000         # characters on each side of the hit
@@ -31,6 +31,16 @@ def api(lang, site, **params):
             time.sleep(5 * (attempt + 1))
     return None
 
+def is_word(w):
+    # letters and their vowel signs or marks (isalpha() rejects the marks, which
+    # dropped Hindi and other words), with hyphens, apostrophes and joiners
+    return bool(w) and all(unicodedata.category(c)[0] in "LM" or c in "-'\u2019\u200c\"" for c in w)
+
+def whole(text, m):
+    # \w leaves out vowel signs, so also check no mark touches the match
+    near = text[max(0, m.start() - 1):m.start()] + text[m.end():m.end() + 1]
+    return not any(unicodedata.category(c)[0] == "M" for c in near)
+
 def passages_for(lang, word):
     pat = re.compile(r"(?<!\w)" + re.escape(word) + r"(?!\w)", re.I)
     found, seen = [], set()
@@ -48,7 +58,7 @@ def passages_for(lang, word):
             if "query" not in p: continue
             page = next(iter(p["query"]["pages"].values()))
             text = page.get("extract", "")
-            m = pat.search(text)
+            m = next((m for m in pat.finditer(text) if whole(text, m)), None)
             if not m: continue
             a, b = max(0, m.start() - WINDOW), min(len(text), m.end() + WINDOW)
             found.append(dict(word=word, source=site, title=t,
@@ -62,7 +72,7 @@ if __name__ == "__main__":
         rows = list(csv.DictReader(open(src, encoding="utf-8-sig")))
         words = sorted({r["term"].replace("\xa0", " ").strip() for r in rows
                         if r["semd"] in ("", "NA") and " " not in r["term"].replace("\xa0", " ").strip()
-                        and r["term"].strip("\xa0 ").replace("-", "").isalpha()})
+                        and is_word(r["term"].strip("\xa0 "))})
         # keep the passages already collected: a word that got its value from them
         # is no longer blank, and would otherwise lose them on the next run
         dest = f"{lang}/{lang}_second_corpus.csv"

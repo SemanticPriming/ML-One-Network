@@ -593,7 +593,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 дядько,папа,related,word,word,0.271657859994598,FALSE
 розділ,параграф,related,word,word,0.408912885778211,FALSE
 вибір,параметр,related,word,word,0.314741713830205,FALSE
-надприродливий,паранормальний,related,word,word,0,FALSE
+надприродний,паранормальний,related,word,word,0,FALSE
 стіна,паркан,related,word,word,0.410099177505548,FALSE
 кодекс,пароль,related,word,word,0.201671873018208,FALSE
 прийом,партія,related,word,word,0.162002668511257,FALSE
@@ -695,7 +695,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 зручний,приємний,related,word,word,0.354710113953228,FALSE
 нова,приз,related,word,word,0.202309906998207,FALSE
 відмовляти,приймати,related,word,word,0.460097202128659,FALSE
-попряма,приклад,related,word,word,0,FALSE
+дупа,приклад,related,word,word,0,FALSE
 чіп,прилад,related,word,word,0.393773709326824,FALSE
 пастка,приманка,related,word,word,0.479903171800999,FALSE
 висновок,припущення,related,word,word,0.429513523590407,FALSE
@@ -735,7 +735,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 туалет,раковина,related,word,word,0.333749744399023,FALSE
 пізно,рано,related,word,word,0.492787102255884,FALSE
 завтра,ранок,related,word,word,0.28431287584064,FALSE
-білка,раноподібний,related,word,word,0,FALSE
+білка,єнот,related,word,word,0,FALSE
 генератор,реактор,related,word,word,0.489564332594137,FALSE
 оптимістичний,реалістичний,related,word,word,0.678758603822431,FALSE
 справжній,реальний,related,word,word,0.42179027055712,FALSE
@@ -1693,7 +1693,7 @@ maга,дуже,nonword,nonword,word,,FALSE
 корори,валіза,nonword,nonword,word,,FALSE
 віакти,вітамін,nonword,nonword,word,,FALSE
 кіучний,тарілка,nonword,nonword,word,,FALSE
-ноое,раноподібний,nonword,nonword,word,,FALSE
+ноое,єнот,nonword,nonword,word,,FALSE
 відмістити,сидіти,nonword,nonword,word,,FALSE
 попріда,мити,nonword,nonword,word,,FALSE
 скп,продавати,nonword,nonword,word,,FALSE
@@ -2425,7 +2425,7 @@ roкціон,черевний,nonword,nonword,word,,FALSE
 просто,атля,nonword,word,nonword,,FALSE
 заручення,куртац,nonword,word,nonword,,FALSE
 чемпіон,бoв,nonword,word,nonword,,FALSE
-попряма,легеица,nonword,word,nonword,,FALSE
+дупа,легеица,nonword,word,nonword,,FALSE
 сорочка,легков,nonword,word,nonword,,FALSE
 готель,легков,nonword,word,nonword,,FALSE
 золотий,лесл,nonword,word,nonword,,FALSE
@@ -2676,7 +2676,7 @@ roкціон,черевний,nonword,nonword,word,,FALSE
 кетчуп,поездор,nonword,word,nonword,,FALSE
 диплом,поначник,nonword,word,nonword,,FALSE
 маля,поратяа,nonword,word,nonword,,FALSE
-надприродливий,побідок,nonword,word,nonword,,FALSE
+надприродний,побідок,nonword,word,nonword,,FALSE
 фермер,постання,nonword,word,nonword,,FALSE
 нормально,потвортай,nonword,word,nonword,,FALSE
 пасажирський,потрожа,nonword,word,nonword,,FALSE
@@ -4821,7 +4821,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 смішний,ванна кімната,unrelated,word,word,0,FALSE
 пам'ятник,розвал,unrelated,word,word,0,FALSE
 волосся,лекція,unrelated,word,word,0.0710260081942523,FALSE
-надприродливий,пістолет,unrelated,word,word,0,FALSE
+надприродний,пістолет,unrelated,word,word,0,FALSE
 чарівність,штаб-квартира,unrelated,word,word,0,FALSE
 гарантія,темний,unrelated,word,word,0.104376395375734,FALSE
 дівчина,від'їзд,unrelated,word,word,0,FALSE
@@ -4896,7 +4896,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 весна,негативний,unrelated,word,word,0.0778237977934456,FALSE
 оптимістичний,нос,unrelated,word,word,0.130564391485478,FALSE
 рік,абсурдний,unrelated,word,word,0.124119341907537,FALSE
-бідний,раноподібний,unrelated,word,word,0,FALSE
+бідний,єнот,unrelated,word,word,0,FALSE
 місячний,всередині,unrelated,word,word,0.0937979795770976,FALSE
 герой,скорочувати,unrelated,word,word,0.122111634313864,FALSE
 англійська мова,первинний,unrelated,word,word,0,FALSE
@@ -4907,7 +4907,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 нездоровий,затвердження,unrelated,word,word,0.0759176465985139,FALSE
 капітал,моторошний,unrelated,word,word,0.105186920269902,FALSE
 деінде,офіційний,unrelated,word,word,0.121041678981143,FALSE
-попряма,поганий,unrelated,word,word,0,FALSE
+дупа,поганий,unrelated,word,word,0,FALSE
 хобі,політик,unrelated,word,word,0.0475758584554466,FALSE
 продукти,самотній,unrelated,word,word,0.0626415753679786,FALSE
 знаменитість,сміття,unrelated,word,word,0.0894474385021673,FALSE

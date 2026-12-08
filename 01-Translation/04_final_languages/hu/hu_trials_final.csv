@@ -148,7 +148,7 @@ drága,olcsó,related,word,word,0.480551400422996
 dráma,komédia,related,word,word,0.436979000033289
 drámai,romantikus,related,word,word,0.45108473656121
 dvd,videó-,related,word,word,
-dzsezz,zene,related,word,word,
+dzsessz,zene,related,word,word,
 dzsip,kamion,related,word,word,0.547993511420406
 dzsungel,erdő,related,word,word,0.546390072630337
 éber,riasztás,related,word,word,0.26720631485279
@@ -375,7 +375,7 @@ itt,ott,related,word,word,0.707080412108036
 izgalmas,érdekes,related,word,word,0.653497615664783
 ízletes,finom,related,word,word,0.624287305190487
 jármű,autó,related,word,word,0.674558082746847
-játék,"játszma, meccs",related,word,word,
+játék,meccs,related,word,word,
 ajánl,javasol,related,word,word,0.523358561667918
 javít,javítás,related,word,word,0.544043461275235
 jegy,útlevél,related,word,word,0.449454422527864
@@ -1217,7 +1217,7 @@ képernyő,korai,unrelated,word,word,-0.00436797349621031
 aszpirin,pálya,unrelated,word,word,0.0807619290652866
 magaslat,reaktor,unrelated,word,word,0.138716635358361
 ideg,ezüst,unrelated,word,word,0.118359849410876
-dzsezz,tengerpart,unrelated,word,word,
+dzsessz,tengerpart,unrelated,word,word,
 evolúció,unokatestvér,unrelated,word,word,0.130975842462761
 titok,civilizáció,unrelated,word,word,0.14323485452465
 ország,leírás,unrelated,word,word,0.0950384756001031
@@ -1521,7 +1521,7 @@ burgonya,bűnös,unrelated,word,word,0.0876329499538437
 hurrikán,megzavar,unrelated,word,word,0.143074001241473
 híd,szándékosan,unrelated,word,word,0.0938173028982846
 képtelenség,lövedék,unrelated,word,word,0.129337576362315
-le,"játszma, meccs",unrelated,word,word,
+le,meccs,unrelated,word,word,
 normálisan,álom,unrelated,word,word,0.129889026597988
 mars,nagy,unrelated,word,word,0.148424906491927
 fehérje,eltemet,unrelated,word,word,0.0860087389441315
@@ -2446,7 +2446,7 @@ sáp,megtalálja,nonword,nonword,word,
 gérkány,hangsúly,nonword,nonword,word,
 saitk,szék,nonword,nonword,word,
 õbb,hajnal,nonword,nonword,word,
-semesz,"játszma, meccs",nonword,nonword,word,
+semesz,meccs,nonword,nonword,word,
 segítsök,próba,nonword,nonword,word,
 dekka,görög,nonword,nonword,word,
 selyog,nedves,nonword,nonword,word,
@@ -3183,7 +3183,7 @@ főiskola,légkic,nonword,word,nonword,
 ingatlan,veg,nonword,word,nonword,
 rodeó,trog,nonword,word,nonword,
 déli,futbsol,nonword,word,nonword,
-dzsezz,nyulkendu,nonword,word,nonword,
+dzsessz,nyulkendu,nonword,word,nonword,
 vér,üldörgs,nonword,word,nonword,
 találat,feóvevés,nonword,word,nonword,
 hirtelen,nossze,nonword,word,nonword,
