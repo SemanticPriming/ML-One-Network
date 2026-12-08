@@ -186,7 +186,7 @@ build_context_space <- function(
   keep_norm <- unique(stringi::stri_trans_nfc(tolower(keep_always)))
   final_feats <- union(top_pick, keep_norm)
   # matched against the untrimmed counts, so rare study words keep theirs; only
-  # words that never occur get an empty column (prop 0)
+  # words that never occur get an empty column (context_prop 0)
   C <- quanteda::dfm_match(C_all, features = final_feats)
   rm(C_all)
   # C is your contexts x terms dfm after dfm_trim + dfm_match
@@ -270,7 +270,7 @@ build_context_space <- function(
   total_sum / total_pairs
 }
 
-# --------- 3) Parallel Hoffman SemD (+ prop across contexts) ---------
+# --------- 3) Parallel Hoffman SemD (+ context_prop across contexts) ---------
 compute_semd_hoffman_parallel <- function(
   space, terms = NULL, max_contexts = 2000, n_workers = max(1L, parallel::detectCores(logical = TRUE) - 1),
   extra = NULL   # named list: lower-case term -> matrix of extra passage vectors (rows)
@@ -289,7 +289,7 @@ compute_semd_hoffman_parallel <- function(
     return(data.table::data.table(
       term = terms,
       semd = NA_real_,
-      prop = NA_real_,
+      context_prop = NA_real_,
       extra_passages = 0L
     ))
   }
@@ -301,12 +301,12 @@ compute_semd_hoffman_parallel <- function(
   worker <- function(j) {
     col_j <- map[j]
     idx <- which(X[, col_j] != 0)
-    prop <- length(idx) / nctx   # from the sample only
+    context_prop <- length(idx) / nctx   # from the sample only
     ex <- if (is.null(extra)) NULL else extra[[stringi::stri_trans_nfc(tolower(terms[j]))]]
     n_ex <- if (is.null(ex)) 0L else nrow(ex)
     # fewer than 2 passages anywhere: nothing to compare, semd stays blank
     if (length(idx) + n_ex < 2) {
-      return(list(term = terms[j], semd = NA_real_, prop = prop, extra_passages = n_ex))
+      return(list(term = terms[j], semd = NA_real_, context_prop = context_prop, extra_passages = n_ex))
     }
     if (length(idx) > max_contexts) {
       set.seed(1009 + j)
@@ -315,7 +315,7 @@ compute_semd_hoffman_parallel <- function(
     A <- rbind(Cvec[idx, , drop = FALSE], ex)
     mean_cos <- .fast_mean_pairwise_cosine(A, block_rows = 1500)
     semd <- if (is.na(mean_cos) || mean_cos <= 0) NA_real_ else -log(mean_cos)
-    list(term = terms[j], semd = semd, prop = prop, extra_passages = n_ex)
+    list(term = terms[j], semd = semd, context_prop = context_prop, extra_passages = n_ex)
   }
 
   results <- vector("list", length(terms))
@@ -328,7 +328,7 @@ compute_semd_hoffman_parallel <- function(
       mean_cos <- .fast_mean_pairwise_cosine(ex, block_rows = 1500)
       if (!is.na(mean_cos) && mean_cos > 0) semd <- -log(mean_cos)
     }
-    results[[j]] <- list(term = terms[j], semd = semd, prop = if (n_ex) 0 else NA_real_, extra_passages = n_ex)
+    results[[j]] <- list(term = terms[j], semd = semd, context_prop = if (n_ex) 0 else NA_real_, extra_passages = n_ex)
   }
 
   os_is_windows <- tolower(Sys.info()[["sysname"]]) == "windows"
@@ -351,7 +351,7 @@ compute_semd_hoffman_parallel <- function(
   # fill any NULL slots (failed job or missing term) with NA rows
   null_idx <- which(vapply(results, is.null, logical(1)))
   if (length(null_idx)) {
-    for (j in null_idx) results[[j]] <- list(term = terms[j], semd = NA_real_, prop = NA_real_, extra_passages = 0L)
+    for (j in null_idx) results[[j]] <- list(term = terms[j], semd = NA_real_, context_prop = NA_real_, extra_passages = 0L)
   }
   
   # bind with fill=TRUE to handle any shape mismatches
@@ -361,10 +361,10 @@ compute_semd_hoffman_parallel <- function(
   )
   
   # guarantee expected columns exist
-  for (nm in c("term","semd","prop","extra_passages")) if (!nm %in% names(DT)) DT[, (nm) := NA_real_]
+  for (nm in c("term","semd","context_prop","extra_passages")) if (!nm %in% names(DT)) DT[, (nm) := NA_real_]
   
   # keep only the expected columns, in order
-  DT <- DT[, .(term, semd, prop, extra_passages)]
+  DT <- DT[, .(term, semd, context_prop, extra_passages)]
   DT
 }
 ```
@@ -507,7 +507,7 @@ ctx_space <- build_context_space(
 # tokens around one occurrence, made the same way as the sampled ones, and is
 # placed in the existing space (same weights, same SVD) without rebuilding it,
 # so no other word's value changes. At most one extra passage per word per chunk
-# keeps them from coming from one film. `prop` stays a sample-only figure.
+# keeps them from coming from one film. `context_prop` stays a sample-only figure.
 X0 <- methods::as(ctx_space$X, "CsparseMatrix")
 vocab <- ctx_space$vocab
 norm_term <- function(x) stringi::stri_trans_nfc(stringi::stri_trans_tolower(x))

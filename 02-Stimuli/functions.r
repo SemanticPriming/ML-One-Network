@@ -258,7 +258,7 @@ add_phonographic_levenshtein <- function(DF, k = 20, max_len_diff = 3,
     dplyr::select(-`.tmp_pld`)
 }
 
-# ---------- 2) Hoffman SemD per word + prop across contexts ----------
+# ---------- 2) Hoffman SemD per word + context_prop across contexts ----------
 # SemD(word) = -log( mean_{(i<j) in contexts(word)} cosine(ctx_i, ctx_j) ), cap contexts at 2000
 # A: m x k context embeddings for a single word's contexts
 # returns mean of off-diagonal cosines without storing the full m x m Gram
@@ -335,8 +335,8 @@ compute_semd_hoffman_parallel <- function(
     col_j <- map[j]
     # context indices where term occurs (nonzero in column col_j)
     idx <- which(X[, col_j] != 0)
-    prop <- length(idx) / ndocs
-    if (length(idx) == 0) return(list(term = terms[j], semd = NA_real_, prop = prop))
+    context_prop <- length(idx) / ndocs
+    if (length(idx) == 0) return(list(term = terms[j], semd = NA_real_, context_prop = context_prop))
     
     if (length(idx) > max_contexts) {
       # deterministic sample for reproducibility across workers
@@ -346,13 +346,13 @@ compute_semd_hoffman_parallel <- function(
     A <- Cvec[idx, , drop = FALSE]
     mean_cos <- .fast_mean_pairwise_cosine(A, block_rows = 1500)
     semd <- if (is.na(mean_cos) || mean_cos <= 0) NA_real_ else -log(mean_cos)
-    list(term = terms[j], semd = semd, prop = prop)
+    list(term = terms[j], semd = semd, context_prop = context_prop)
   }
   
   results <- vector("list", length(terms))
   # serial fill for missing terms (kept NA)
   for (j in setdiff(seq_along(terms), jobs)) {
-    results[[j]] <- list(term = terms[j], semd = NA_real_, prop = NA_real_)
+    results[[j]] <- list(term = terms[j], semd = NA_real_, context_prop = NA_real_)
   }
   
   # parallel over jobs
@@ -390,7 +390,7 @@ compute_semd_hoffman_parallel <- function(
   
   # bind
   DT <- data.table::rbindlist(lapply(results, as.data.frame))
-  data.table::setDT(DT)[, .(term, semd, prop)]
+  data.table::setDT(DT)[, .(term, semd, context_prop)]
 }
 
 # Compute surprisal of the *last word* in each sentence, conditioned on its left context.
@@ -652,7 +652,7 @@ average_phrase_lexical <- function(DF, subs_DF, semd_file, alphabet = letters,
   measures <- intersect(c("unigram_freq", "orthographic_neighbors",
                           "orthographic_neighbors_freq", "bigram_freq_sum",
                           "bigram_freq_mean", "OLDk", "lev_min", "lev1_count",
-                          "PLDk", "phon_lev_min", "phon_lev1_count", "semd", "prop"),
+                          "PLDk", "phon_lev_min", "phon_lev1_count", "semd", "context_prop"),
                         names(DF))
   DF[measures] <- lapply(DF[measures], as.numeric)
   for (i in multi) {
@@ -662,14 +662,26 @@ average_phrase_lexical <- function(DF, subs_DF, semd_file, alphabet = letters,
     content <- !stringi::stri_trans_nfc(stringr::str_to_lower(words)) %in% function_words
     used <- if (any(content)) words[content] else words
     at_used <- match(stringr::str_to_lower(used), P$word)
-    for (m in setdiff(measures, c("semd", "prop"))) DF[[m]][i] <- mean(P[[m]][at_used])
+    for (m in setdiff(measures, c("semd", "context_prop"))) DF[[m]][i] <- mean(P[[m]][at_used])
     if (!is.null(semd)) {
       s <- match(ifelse(used %in% subs_DF$unigram, used, key(used)), semd$term)
       DF$semd[i] <- mean(semd$semd[s])
-      DF$prop[i] <- mean(semd$prop[s])
+      DF$context_prop[i] <- mean(semd$context_prop[s])
     }
     DF$phon[i] <- if (anyNA(P$phon[at])) NA_character_ else paste(P$phon[at], collapse = " ")
     DF$length[i] <- sum(nchar(key(words)))
   }
+  DF
+}
+
+# Frequency per million words. corpus_tokens is every word counted in the corpus,
+# the sum of the whole count table (the newest one in the language folder).
+add_freq_per_million <- function(DF, lang_dir = ".") {
+  files <- list.files(lang_dir, "_unigram_frequency\\.csv(\\.gz)?$", full.names = TRUE)
+  stopifnot(length(files) > 0)
+  count_file <- files[which.max(file.mtime(files))]
+  counts <- data.table::fread(count_file, select = "unigram_freq")
+  DF$corpus_tokens <- sum(as.numeric(counts$unigram_freq))
+  DF$freq_per_million <- DF$unigram_freq / DF$corpus_tokens * 1e6
   DF
 }

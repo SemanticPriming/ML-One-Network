@@ -34,11 +34,19 @@ Every language gets about the same amount of text, 2 GB, so the same amount of t
 - A corpus smaller than 2 GB is used in full. A larger one is cut into 100,000-line chunks and sampled to exactly 2 GB, spread evenly through the file (the log says what share was kept).
 - Study words, including each word inside a phrase, with fewer than 5 passages in the sample get more passages from the rest of the corpus, until they have 5 or the text runs out. Each extra passage is up to 1,000 tokens around one occurrence, made the same way as the sampled ones, with at most one per word per chunk.
 - The extra passages are placed into the existing semantic space without rebuilding it, so other words' values don't change.
-- `prop` is calculated from the sample only. The `extra_passages` column of `LANG_semantic_diversity.csv` records the number of extra passages per word.
+- `context_prop` is the proportion of sampled passages that contain the word, calculated from the sample only. The `extra_passages` column of `LANG_semantic_diversity.csv` records the number of extra passages per word.
 - A word with fewer than 2 passages anywhere keeps a blank `semd`, not 0.
 - `SPAML_TARGET_GB` changes the 2 GB, for testing only.
 
 Suggested methods wording: "Semantic diversity was calculated from an approximately 2 GB random sample of each language's subtitle corpus (the whole corpus where it was smaller). Study words appearing in fewer than 5 sampled passages were supplemented with passages from the remaining corpus, placed in the same semantic space."
+
+### Word frequency
+
+In `LANG_lexical.csv`:
+
+- `unigram_freq` is the raw count of the word in the corpus.
+- `corpus_tokens` is the total number of words counted in the whole corpus (tokens with at least one letter), not the 2 GB sample used for diversity.
+- `freq_per_million` is `unigram_freq / corpus_tokens * 1,000,000`. Use this to compare languages.
 
 ### Hindi uses web text, not subtitles
 
