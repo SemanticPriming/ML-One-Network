@@ -625,7 +625,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 عسل,کره,related,word,word,0.255919621882893
 عصب,ماهیچه,related,word,word,0.359092767150085
 عضو,رهبر,related,word,word,0.366508206257547
-عالی جناب,حضرت,related,word,word,
+عالیجناب,حضرت,related,word,word,
 علامت بیماری,سندرم,related,word,word,
 شیمی,زیست,related,word,word,0.476684389723832
 عمل کردن,عمل جراحي,related,word,word,
@@ -647,7 +647,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 غیر معمول,عجیب,related,word,word,
 غیر ممکن,آسان,related,word,word,
 غیر منطقی,وظیفه نشناس,related,word,word,
-دست سازه,گردن بند,related,word,word,
+دست سازه,گردنبند,related,word,word,
 دوره,مرحله,related,word,word,0.391984909963834
 مسافت,سرعت,related,word,word,0.388078006523752
 پرونده,مدرک,related,word,word,0.342193196300204
@@ -873,7 +873,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 مغز,مخ,related,word,word,0.317943544506653
 مغناطیسی,برقی,related,word,word,0.431438957395959
 مفهوم,تعریف,related,word,word,0.13053484213677
-مفید,تاثير گذار,related,word,word,
+مفید,تاثیرگذار,related,word,word,
 مقاله,روزنامه,related,word,word,0.53636531881027
 مقاومت,مقاومت کردن,related,word,word,
 ارزش,قیمت,related,word,word,0.350754827399856
@@ -1174,7 +1174,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 پارچه,سه‌شنبه,unrelated,word,word,
 کلاه ایمنی,میوه,unrelated,word,word,
 کم,اعتراف کردن,unrelated,word,word,
-عالی جناب,انگشت شست,unrelated,word,word,
+عالیجناب,انگشت شست,unrelated,word,word,
 جاده,کردار,unrelated,word,word,0.108230697319941
 ترک,روانشناسی,unrelated,word,word,0.079786508142694
 نجیب,دستگاه,unrelated,word,word,0.0856503225702497
@@ -1641,7 +1641,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 هرگز,دستگیری,unrelated,word,word,0.0976827074326115
 محبوب,مخبر,unrelated,word,word,0.137592292195928
 نر,سپیده دم,unrelated,word,word,
-بانکداری,گردن بند,unrelated,word,word,
+بانکداری,گردنبند,unrelated,word,word,
 شوخ,نظامی,unrelated,word,word,0.139458972442909
 دلسوز,نقاشی کشیدن,unrelated,word,word,
 پوشاندن,دیوانه,unrelated,word,word,0.066768393150409
@@ -1719,7 +1719,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 غلات,کنایه آمیز,unrelated,word,word,
 قاشق,نیت,unrelated,word,word,0.0665855958508671
 زباله,معمولی,unrelated,word,word,0.129489598793659
-خسته,تاثير گذار,unrelated,word,word,
+خسته,تاثیرگذار,unrelated,word,word,
 ویروس,مراجع,unrelated,word,word,0.121983436843021
 دلنشین,قضاوت کردن,unrelated,word,word,
 مسابقات,کشیدن,unrelated,word,word,0.0312120553145124
@@ -2509,7 +2509,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 کالولش,رستوران,nonword,nonword,word,
 کايتا,اغراق کردن,nonword,nonword,word,
 کاناشي,مرده,nonword,nonword,word,
-کامپل,گردن بند,nonword,nonword,word,
+کامپل,گردنبند,nonword,nonword,word,
 وصسول,بحث,nonword,nonword,word,
 راقن,اثر انگشت,nonword,nonword,word,
 کتچرخانه,آدم کشی,nonword,nonword,word,
@@ -2544,7 +2544,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 تولو,کهکشان,nonword,nonword,word,
 اسلومتر,خلاقیت,nonword,nonword,word,
 يپرسون,روزنامه,nonword,nonword,word,
-شيز,تاثير گذار,nonword,nonword,word,
+شيز,تاثیرگذار,nonword,nonword,word,
 گاپای,معلم,nonword,nonword,word,
 هگی,به سرعت,nonword,nonword,word,
 گايت,توافق,nonword,nonword,word,
@@ -3185,7 +3185,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine
 مرگبار,ستکتن,nonword,word,nonword,
 هتل,دروغزاو,nonword,word,nonword,
 پیانو,خافهی,nonword,word,nonword,
-عالی جناب,اقزينوس,nonword,word,nonword,
+عالیجناب,اقزينوس,nonword,word,nonword,
 سرانجام,نایتان,nonword,word,nonword,
 عروسک,نیروفشدریایی,nonword,word,nonword,
 عمل کردن,سهایی,nonword,word,nonword,

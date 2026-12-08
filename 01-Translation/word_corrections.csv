@@ -69,3 +69,6 @@
 "hi","ग्रहकक्ष","परिक्रमा",FALSE,"replaced by a single, commoner word; the old word was rare or two-form. Not yet checked by a Hindi speaker"
 "hi","छांदना","जकड़ना",FALSE,"replaced by a single, commoner word; the old word was rare or two-form. Not yet checked by a Hindi speaker"
 "hi","प्रसिद्ध अभिनेता/अभिनेत्री","सितारा",FALSE,"replaced by a single, commoner word; the old word was rare or two-form. Not yet checked by a Hindi speaker"
+"fa","تاثير گذار","تاثیرگذار",TRUE,"same word entered twice, with and without a space; the one-word spelling is the one counted in the corpus. Not checked by a Farsi speaker"
+"fa","گردن بند","گردنبند",TRUE,"same word entered twice, with and without a space; the one-word spelling is the one counted in the corpus. Not checked by a Farsi speaker"
+"fa","عالی جناب","عالیجناب",TRUE,"same word entered twice, with and without a space; the one-word spelling is the one counted in the corpus. Not checked by a Farsi speaker"

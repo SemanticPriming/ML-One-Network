@@ -153,6 +153,14 @@ exclusion_reason <- function(file, variable) {
 # where the underlying norming datasets live
 datasets_path <- data_path("lab_data")
 
+# the key words are matched on: lower case, composed form, and with spaces,
+# hyphens and apostrophes ignored, so "base-ball" and "là bas" match "baseball"
+# and "là-bas". Accents are kept: they separate different words (risqué/risque)
+match_key <- function(x) {
+  x <- stringi::stri_trans_nfc(tolower(trimws(as.character(x))))
+  gsub("[\\s'\u2019\\-\u2010\u2011]", "", x, perl = TRUE)
+}
+
 # pull one variable column from one source file, averaged by word
 get_subjective_source <- function(file, word_column, variable) {
   path <- file.path(datasets_path, file)
@@ -161,7 +169,7 @@ get_subjective_source <- function(file, word_column, variable) {
   d <- rio::import(path)
   if (!all(c(word_column, variable) %in% names(d))) return(NULL)
 
-  d <- tibble(word_key = stringi::stri_trans_nfc(tolower(trimws(as.character(d[[word_column]])))),
+  d <- tibble(word_key = match_key(d[[word_column]]),
               value = suppressWarnings(as.numeric(d[[variable]])))
 
   d %>%
@@ -183,7 +191,7 @@ sources <- imap_dfr(categories, function(pattern, category) {
       file = file,
       variable = variable,
       excluded = if (is.null(d)) "file or column not found" else exclusion_reason(file, variable),
-      covered = if (is.null(d)) NA_integer_ else sum(stringi::stri_trans_nfc(tolower(DF$word)) %in% d$word_key),
+      covered = if (is.null(d)) NA_integer_ else sum(match_key(DF$word) %in% d$word_key),
       data = list(d)
     )
   })
@@ -208,12 +216,12 @@ combine_subjective <- function(category_name) {
 
   map2(use$data, labels, function(d, label) rename(d, !!label := value)) %>%
     reduce(full_join, by = "word_key") %>%
-    filter(word_key %in% stringi::stri_trans_nfc(tolower(DF$word)))
+    filter(word_key %in% match_key(DF$word))
 }
 
 add_subjective <- function(df, category_name) {
   out <- df %>%
-    mutate(word_key = stringi::stri_trans_nfc(tolower(word))) %>%
+    mutate(word_key = match_key(word)) %>%
     left_join(combine_subjective(category_name), by = "word_key") %>%
     select(-word_key)
 

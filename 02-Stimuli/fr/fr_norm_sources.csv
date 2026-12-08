@@ -4,6 +4,7 @@ aoa,Cannard2008.csv,aoa_mean_chalard2003,values from a different study,64
 aoa,Bonin2011.csv,aoa_mean,,385
 aoa,Ferrand2008.csv,aoa_mean,,385
 aoa,Lachaud2007.csv,aoa_mean,,182
+aoa,Alario1999.csv,aoa_mean,,125
 aoa,Bonin2003.csv,aoa_mean,,63
 aoa,Cannard2008.csv,aoa_mean,,63
 aoa,Schwitter2004.csv,aoa_mean,,27
@@ -30,6 +31,7 @@ concrete,Bonin2018.csv,concrete_mean,,448
 concrete,Quadflieg2014.csv,concrete_mean,,79
 familiar,Chedid2019.csv,familiar_mean_conceptual,,701
 familiar,Lachaud2007.csv,familiar_mean,,182
+familiar,Alario1999.csv,familiar_mean,,125
 familiar,Torrance2018_fr.csv,familiar_mean,,107
 familiar,Quadflieg2014.csv,familiar_mean,,79
 familiar,Bonin2003.csv,familiar_mean,,63
@@ -37,7 +39,6 @@ familiar,Schwitter2004.csv,familiar_mean,,27
 familiar,Bonin2021.csv,familiar_mean,,12
 familiar,Cordier2005.csv,familiar_mean,,2
 image,Desrochers2009.csv,imagine_mean,,702
-image,Desrochers2010.csv,imagine_mean,,702
 image,Monnier2014.csv,imagine_mean,,389
 image,Monnier2017.csv,imagine_mean,,389
 image,Bonin2011.csv,imagine_mean,,385

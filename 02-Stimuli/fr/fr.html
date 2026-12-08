@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-06" />
+<meta name="date" content="2026-12-08" />
 
 <title>French Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">French Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-06</h4>
+<h4 class="date">2026-12-08</h4>
 
 </div>
 
@@ -490,7 +490,7 @@ if (file.exists(&quot;fr_semantic_diversity.csv&quot;)) {
 
 # items of more than one word get the average over their words
 DF &lt;- average_phrase_lexical(DF, subs_DF, &quot;fr_semantic_diversity.csv&quot;,
-                             alphabet = alphabet_letters)
+                             alphabet = alphabet_letters, language = &quot;fr&quot;)
 
 # check out the NAs
 colSums(is.na(DF))</code></pre>
@@ -636,12 +636,12 @@ add_subjective &lt;- function(df, category_name) {
 <div id="aoa" class="section level3">
 <h3>AOA</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;aoa&quot;)</code></pre>
-<pre><code>## aoa: 7 sources, 1413 of 1936 words with no rating</code></pre>
+<pre><code>## aoa: 8 sources, 1379 of 1936 words with no rating</code></pre>
 </div>
 <div id="imageability" class="section level3">
 <h3>Imageability</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;image&quot;)</code></pre>
-<pre><code>## image: 11 sources, 863 of 1936 words with no rating</code></pre>
+<pre><code>## image: 10 sources, 863 of 1936 words with no rating</code></pre>
 </div>
 <div id="concrete" class="section level3">
 <h3>Concrete</h3>
@@ -661,7 +661,7 @@ add_subjective &lt;- function(df, category_name) {
 <div id="familiar" class="section level3">
 <h3>Familiar</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;familiar&quot;)</code></pre>
-<pre><code>## familiar: 8 sources, 981 of 1936 words with no rating</code></pre>
+<pre><code>## familiar: 9 sources, 974 of 1936 words with no rating</code></pre>
 </div>
 </div>
 <div id="similarity-statistics" class="section level2">
@@ -903,7 +903,7 @@ DF_var_match &lt;- DF %&gt;%
 
 colSums(DF_var_match[, -1])</code></pre>
 <pre><code>##      aoa    image concrete  valence  arousal familiar 
-##     1413      863     1427      511      724      981</code></pre>
+##     1379      863     1427      511      724      974</code></pre>
 <pre class="r"><code>rio::export(DF_var_match, &quot;fr_variables_normed.csv&quot;, row.names = F)
 
 # the calculated lexical variables only (no norms, priming or embeddings), one

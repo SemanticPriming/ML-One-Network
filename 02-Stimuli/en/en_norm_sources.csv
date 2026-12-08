@@ -43,8 +43,8 @@ aoa,Schock2012.csv,aoa_mean,,602
 aoa,Brysbaert2017_2.csv,aoa_mean_cort_lemma,,586
 aoa,Cortese2008.csv,aoa_subjective_mean,,582
 aoa,Gilhooly1980a.csv,aoa_mean,,551
+aoa,Fearnley1997.csv,aoa_mean,,549
 aoa,Coltheart1981.csv,aoa_mean,,547
-aoa,Fearnley1997.csv,aoa_mean,,547
 aoa,Davies2016a_en.csv,aoa_mean,,425
 aoa,Prior2007_en.csv,aoa_mean,,365
 aoa,Stadthagen-Gonzalez2006.csv,aoa_mean_100_700,,340
@@ -119,8 +119,8 @@ concrete,Brysbaert2014.csv,concrete_mean,,1973
 concrete,Scott2017.csv,concrete_mean,,1261
 concrete,Scott2019.csv,concrete_mean,,1261
 concrete,Nelson2004.csv,concrete_mean,,1201
+concrete,Fearnley1997.csv,concrete_mean,,1110
 concrete,Coltheart1981.csv,concrete_mean,,1106
-concrete,Fearnley1997.csv,concrete_mean,,1106
 concrete,Perry2018.csv,concrete_mean,,823
 concrete,Toglia1978.csv,concrete_mean,,780
 concrete,Pexman2017.csv,concrete_mean,,632
@@ -157,8 +157,8 @@ familiar,Wang2020_en.csv,familiar_mean_english_l2,second-language raters,854
 familiar,Allen2014.csv,familiar_mean_english_l2,second-language raters,96
 familiar,Scott2017.csv,familiar_mean,,1261
 familiar,Scott2019.csv,familiar_mean,,1261
+familiar,Fearnley1997.csv,familiar_mean,,1222
 familiar,Coltheart1981.csv,familiar_mean,,1217
-familiar,Fearnley1997.csv,familiar_mean,,1217
 familiar,Chang2007.csv,familiar_mean,,1129
 familiar,Toglia1978.csv,familiar_mean,,675
 familiar,Gilhooly1980a.csv,familiar_mean,,551
@@ -212,8 +212,8 @@ image,Prior2007_en_pairs.csv,translate_imagine_mean,rating of the translation wo
 image,Fear1997.csv,imagine_mean_welsh,ratings of another language,237
 image,Scott2017.csv,imagine_mean,,1261
 image,Scott2019.csv,imagine_mean,,1261
+image,Fearnley1997.csv,imagine_mean,,1215
 image,Coltheart1981.csv,imagine_mean,,1210
-image,Fearnley1997.csv,imagine_mean,,1210
 image,Toglia1978.csv,imagine_mean,,780
 image,Schock2011.csv,imagine_mean,,602
 image,Cortese2004.csv,imagine_mean,,582

@@ -153,6 +153,19 @@ exclusion_reason <- function(file, variable) {
 # where the underlying norming datasets live
 datasets_path <- data_path("lab_data")
 
+# the key words are matched on: lower case, composed form, and with the spelling
+# differences that don't make a different word removed -- spaces, half-spaces
+# (ZWNJ) and other joiners or direction marks, punctuation, vowel and tanvin
+# marks, and the Arabic letters ي ى ك written for Persian ی ک. The alef with madda
+# (آ) and the hamza forms are kept, because they separate different words
+# (e.g. آبله "smallpox" and ابله "fool"); 162 study words match a source only this way
+match_key <- function(x) {
+  x <- stringi::stri_trans_nfkc(tolower(trimws(as.character(x))))
+  x <- gsub("[\\x{064b}-\\x{0652}\\x{0670}\\x{0640}\\x{200c}-\\x{200f}\\x{202a}-\\x{202e}]", "", x, perl = TRUE)
+  x <- chartr("\u064a\u0649\u0643", "\u06cc\u06cc\u06a9", x)
+  gsub("[^\\p{L}\\p{M}\\p{N}]", "", x, perl = TRUE)
+}
+
 # pull one variable column from one source file, averaged by word
 get_subjective_source <- function(file, word_column, variable) {
   path <- file.path(datasets_path, file)
@@ -161,7 +174,7 @@ get_subjective_source <- function(file, word_column, variable) {
   d <- rio::import(path)
   if (!all(c(word_column, variable) %in% names(d))) return(NULL)
 
-  d <- tibble(word_key = stringi::stri_trans_nfc(tolower(trimws(as.character(d[[word_column]])))),
+  d <- tibble(word_key = match_key(d[[word_column]]),
               value = suppressWarnings(as.numeric(d[[variable]])))
 
   d %>%
@@ -183,7 +196,7 @@ sources <- imap_dfr(categories, function(pattern, category) {
       file = file,
       variable = variable,
       excluded = if (is.null(d)) "file or column not found" else exclusion_reason(file, variable),
-      covered = if (is.null(d)) NA_integer_ else sum(stringi::stri_trans_nfc(tolower(DF$word)) %in% d$word_key),
+      covered = if (is.null(d)) NA_integer_ else sum(match_key(DF$word) %in% d$word_key),
       data = list(d)
     )
   })
@@ -208,12 +221,12 @@ combine_subjective <- function(category_name) {
 
   map2(use$data, labels, function(d, label) rename(d, !!label := value)) %>%
     reduce(full_join, by = "word_key") %>%
-    filter(word_key %in% stringi::stri_trans_nfc(tolower(DF$word)))
+    filter(word_key %in% match_key(DF$word))
 }
 
 add_subjective <- function(df, category_name) {
   out <- df %>%
-    mutate(word_key = stringi::stri_trans_nfc(tolower(word))) %>%
+    mutate(word_key = match_key(word)) %>%
     left_join(combine_subjective(category_name), by = "word_key") %>%
     select(-word_key)
 
