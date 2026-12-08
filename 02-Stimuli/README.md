@@ -38,7 +38,7 @@ Every language gets about the same amount of text, 2 GB, so the same amount of t
 
 ### Backup text for rare words
 
-If a word still has fewer than 2 subtitle passages after the top-up, `03_diversity.rmd` adds passages from `LANG/LANG_second_corpus.csv` and places them in the same semantic space. `04_second_corpus.py` collects them from Wikipedia, Wiktionary, Wikisource, or CC-100 web text (`05_cc100_passages.py`). The file records the source of every passage, and can also hold words that ended up not needing it.
+If a word still has fewer than 2 subtitle passages after the top-up, `03_diversity.rmd` adds passages from `LANG/LANG_second_corpus.csv` and places them in the same semantic space. Step 03 runs `03_second_corpus.py` itself to collect them from Wikipedia, Wiktionary, and Wikisource. For that then still need more examples for diversity calculation, `03_cc100_passages.py` takes passages from CC-100 web text. Run it by hand, only when needed, and then run step 03 again. The file records the source of every passage, and can also hold words that ended up not needing it.
 
 These study words use backup text for `semd` (December 2026):
 
@@ -94,7 +94,7 @@ Some folders also have:
 
 | File | Made by | Contents |
 |---|---|---|
-| `LANG_second_corpus.csv` | `04_second_corpus.py`, `05_cc100_passages.py` | Backup text for rare words, with the source of each passage (see "Backup text for rare words") |
+| `LANG_second_corpus.csv` | `03_second_corpus.py`, `03_cc100_passages.py` | Backup text for rare words, with the source of each passage (see "Backup text for rare words") |
 | `LANG_stand_ins.csv` | by hand | Words that take their values from a standard spelling, and why |
 
 ## Getting a language ready for the tasks
@@ -115,7 +115,7 @@ Do these in order before building studies in `03-Tasks`.
 | `01_subs_count.rmd` | The subtitle text changes | |
 | `02_phonemizer.rmd` | A real word changes | about 10 minutes |
 | `03_diversity.rmd` | A real word changes | 1 to 2 hours |
-| `04_second_corpus.py` or `05_cc100_passages.py`, then step 03 | A word has no `semd` value | |
+| `03_cc100_passages.py` by hand, then step 03 | A word still has no `semd` value after step 03 | |
 | `LANG/LANG.Rmd` | After any step above | about 10 minutes |
 | `05_create_stimuli.ipynb` | Only for paid samples | |
 

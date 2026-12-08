@@ -578,19 +578,30 @@ if (length(need) && settings$keep_fraction < 1) {
 }
 
 # 3) Second corpus. Words that still have fewer than 2 passages after the top-up
-# (too rare for the subtitles) get passages from <lang>_second_corpus.csv, made by
-# 04_second_corpus.py from Wikipedia, Wiktionary and Wikisource pages that contain
-# the word. They are tokenized and placed in the space the same way as the top-up
+# (too rare for the subtitles) get passages from <lang>_second_corpus.csv.
+# 03_second_corpus.py is run here to add Wikipedia, Wiktionary and Wikisource pages
+# for any such word not already in the file (needs the internet; passages already
+# there are kept). They are tokenized and placed in the space the same way as the top-up
 # passages, and counted in `extra_passages`.
 second_file <- paste0(language, "/", language, "_second_corpus.csv")
 second_added <- 0L; second_words <- 0L
+n_now <- function(w) {   # passages so far: sampled plus found
+  h <- n_have[w]; h[is.na(h)] <- 0L
+  unname(h) + vapply(w, function(x) length(found[[x]]), integer(1), USE.NAMES = FALSE)
+}
+rare <- single[n_now(single) < 2L]
+if (length(rare)) {
+  words_file <- tempfile(fileext = ".txt")
+  writeLines(enc2utf8(rare), words_file, useBytes = TRUE)
+  status <- system2("python3", c("03_second_corpus.py", language, "--words", shQuote(words_file)))
+  if (status != 0) warning("03_second_corpus.py failed; only passages already in ", second_file, " are used")
+}
+# for words those sites do not have, there is also 03_cc100_passages.py (CC-100 web
+# text). It is NOT run from here: run it by hand only when needed, then run this
+# file again. The log names the words that still need it.
 if (file.exists(second_file)) {
   sec <- rio::import(second_file, encoding = "UTF-8")
   sec$word_n <- norm_term(sec$word)
-  n_now <- function(w) {
-    h <- n_have[w]; h[is.na(h)] <- 0L
-    h + vapply(w, function(x) length(found[[x]]), integer(1))
-  }
   sec <- sec[n_now(sec$word_n) < 2L, , drop = FALSE]
   for (w in unique(sec$word_n)) {
     for (psg in sec$passage[sec$word_n == w]) {
@@ -610,6 +621,11 @@ if (file.exists(second_file)) {
 }
 cat(sprintf("second corpus: %d passages added to %d words (file %s)\n", second_added, second_words,
             if (file.exists(second_file)) "found" else "not found"), file = stderr())
+still <- single[n_now(single) < 2L]
+if (length(still)) {
+  cat("fewer than 2 passages, semd stays blank (see 03_cc100_passages.py):",
+      paste(still, collapse = ", "), "\n", file = stderr())
+}
 
 extra <- list()
 if (length(found)) {

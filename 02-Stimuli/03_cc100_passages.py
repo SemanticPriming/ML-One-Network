@@ -1,10 +1,12 @@
 """Passages from CC-100 web text for words no other source had.
 
-Last step of the rare-word supplement, after the subtitles and 04_second_corpus.py.
+Last step of the rare-word supplement, after the subtitles and 03_second_corpus.py. Run by
+hand, only when 03_diversity.rmd reports words that still have fewer than 2 passages; then run
+03_diversity.rmd again.
 Reads CC-100 text on standard input, so the (large) file need not be kept:
 
     curl -sS https://data.statmt.org/cc-100/el.txt.xz | xz -dc | \
-        python3 05_cc100_passages.py el word1 word2 ...
+        python3 03_cc100_passages.py el word1 word2 ...
 
 Adds up to 5 passages per word (the paragraph around the hit, cut to 1,000
 characters each side) to <lang>/<lang>_second_corpus.csv with source "cc100",

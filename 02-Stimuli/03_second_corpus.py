@@ -1,12 +1,13 @@
 """Second-corpus passages for words that have fewer than 2 passages in the subtitle text.
 
-Reads the words with a blank `semd` from <lang>_semantic_diversity.csv, looks each one up in
-Wikipedia, Wiktionary and Wikisource (full-text search through their public API), keeps the
+03_diversity.rmd runs this itself, giving it the words that need passages. Each word is looked
+up in Wikipedia, Wiktionary and Wikisource (full-text search through their public API), keeps the
 pages where the word really appears as a token, and writes up to 5 passages per word to
 <lang>/<lang>_second_corpus.csv. 03_diversity.rmd reads that file and places the passages in
 the same semantic space as the subtitle passages (flagged by the `extra_passages` column).
 
-    python3 04_second_corpus.py uk el fi
+    python3 03_second_corpus.py uk --words words.txt   # one word per line (what 03_diversity does)
+    python3 03_second_corpus.py uk el fi               # words with a blank semd in the last results
 
 Run from this folder. Needs only the Python standard library.
 """
@@ -67,23 +68,35 @@ def passages_for(lang, word):
     return found
 
 if __name__ == "__main__":
-    for lang in sys.argv[1:]:
-        src = f"{lang}/{lang}_semantic_diversity.csv"
-        rows = list(csv.DictReader(open(src, encoding="utf-8-sig")))
-        words = sorted({r["term"].replace("\xa0", " ").strip() for r in rows
-                        if r["semd"] in ("", "NA") and " " not in r["term"].replace("\xa0", " ").strip()
-                        and is_word(r["term"].strip("\xa0 "))})
+    args, words_file = sys.argv[1:], None
+    if "--words" in args:
+        i = args.index("--words")
+        words_file = args[i + 1]
+        del args[i:i + 2]
+    clean = lambda w: w.replace("\xa0", " ").strip()
+    key = lambda w: unicodedata.normalize("NFC", w).casefold()
+    for lang in args:
+        if words_file:
+            terms = open(words_file, encoding="utf-8").read().splitlines()
+        else:
+            src = f"{lang}/{lang}_semantic_diversity.csv"
+            terms = [r["term"] for r in csv.DictReader(open(src, encoding="utf-8-sig"))
+                     if r["semd"] in ("", "NA")]
+        words = sorted({clean(w) for w in terms if " " not in clean(w) and is_word(clean(w))})
         # keep the passages already collected: a word that got its value from them
         # is no longer blank, and would otherwise lose them on the next run
         dest = f"{lang}/{lang}_second_corpus.csv"
         out = []
         if os.path.exists(dest):
             out = list(csv.DictReader(open(dest, encoding="utf-8")))
-        have = {r["word"] for r in out}
-        for w in (w for w in words if w not in have):
+        have = {key(r["word"]) for r in out}
+        new = []
+        for w in (w for w in words if key(w) not in have):
             got = passages_for(lang, w)
             print(lang, w, len(got), flush=True)
-            out += got
-        with open(f"{lang}/{lang}_second_corpus.csv", "w", newline="", encoding="utf-8") as f:
+            new += got
+        if not new:
+            continue
+        with open(dest, "w", newline="", encoding="utf-8") as f:
             wr = csv.DictWriter(f, fieldnames=["word", "source", "title", "url", "passage"])
-            wr.writeheader(); wr.writerows(out)
+            wr.writeheader(); wr.writerows(out + new)
