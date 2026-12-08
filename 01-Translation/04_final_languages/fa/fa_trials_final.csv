@@ -196,7 +196,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine_original
 ترکیدن,منفجر شدن,related,word,word,
 پل,تونل,related,word,word,0.356630517644084
 پمپ,شلنگ,related,word,word,0.369172023273916
-سرپناه,پناه‌گاه,related,word,word,
+سرپناه,پناهگاه,related,word,word,
 پناهنده,فراری,related,word,word,0.252547761745682
 پنجره,در,related,word,word,0.222604952792198
 مدخل,دروازه,related,word,word,0.36595703892156
@@ -1181,7 +1181,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine_original
 وحشتناک,رهبر,unrelated,word,word,0.0481040506037575
 پمپ,یاری رساندن,unrelated,word,word,
 بزرگ,ناجی,unrelated,word,word,0.144204329375547
-کربن,پناه‌گاه,unrelated,word,word,
+کربن,پناهگاه,unrelated,word,word,
 سود,نوشتن,unrelated,word,word,0.137108355111205
 اشاره کردن,رحم,unrelated,word,word,
 میراث,شهریور,unrelated,word,word,
@@ -2165,7 +2165,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine_original
 دااسد,طناب,nonword,nonword,word,
 دازش,معذور داشتن,nonword,nonword,word,
 مشن ماز,همراهی کردن,nonword,nonword,word,
-دانشجیه,پناه‌گاه,nonword,nonword,word,
+دانشجیه,پناهگاه,nonword,nonword,word,
 داوطنج,فروش,nonword,nonword,word,
 داتیه,توت فرنگی,nonword,nonword,word,
 دبیرخامنشی,نبرد,nonword,nonword,word,

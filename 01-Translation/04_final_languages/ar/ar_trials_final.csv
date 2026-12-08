@@ -937,7 +937,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 ملف,وثيقة,related,word,word,0.305052397094309
 غذاء,وجبة,related,word,word,0.410252726861913
 وجبة عشاء,وجبة افطار,related,word,word,
-يلهم,الهام,related,word,word,
+يلهم,إلهام,related,word,word,
 وحده,وحيدا,related,word,word,0.536851875687223
 أهلا,وداعا,related,word,word,0.395651736666985
 مؤدب,ودود,related,word,word,0.431376183359501
@@ -1722,7 +1722,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 مخ,علامة,unrelated,word,word,0.026873820678926
 منافسة,حلف,unrelated,word,word,0.142027124396545
 طاه,طاقة,unrelated,word,word,0.127101643480241
-رضيع,الهام,unrelated,word,word,
+رضيع,إلهام,unrelated,word,word,
 تبغ,ملك,unrelated,word,word,0.0859689203144394
 يصل,غير سارة,unrelated,word,word,
 دراما,سميك,unrelated,word,word,0.103895827184985
@@ -2506,7 +2506,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 راطي,الشيوعي,nonword,nonword,word,
 الكدس,متوفى,nonword,nonword,word,
 وذج,رسالة,nonword,nonword,word,
-غيش,الهام,nonword,nonword,word,
+غيش,إلهام,nonword,nonword,word,
 راضك,شيء غامض,nonword,nonword,word,
 ورويمل,الحضارة,nonword,nonword,word,
 همر,حبل,nonword,nonword,word,
