@@ -1,30 +1,30 @@
 category,file,variable,excluded,covered
-aoa,Ghasisin2015.csv,aoa_mean_elderly,,121
-aoa,Ghasisin2015.csv,aoa_mean_middle_age,,121
-aoa,Bakhtiar2013.csv,aoa_mean,,87
-aoa,Luniewska2019_fa.csv,aoa_mean,,86
-arousal,Nemati2026.csv,arousal_mean_extrapolated,"estimated by a model, not rated",1511
-arousal,Mahjoubnavaz2024.csv,arousal_mean_english,ratings of another language,214
-arousal,Mahjoubnavaz2024.csv,arousal_mean_english_female,ratings of another language,214
-arousal,Mahjoubnavaz2024.csv,arousal_mean_english_male,ratings of another language,214
-arousal,Nemati2026.csv,arousal_mean_bw,,772
-arousal,Mahjoubnavaz2024.csv,arousal_mean_persian,,214
-arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_female,,214
-arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_male,,214
-concrete,Nemati2026.csv,concrete_mean_extrapolated,"estimated by a model, not rated",1511
-concrete,Nemati2026.csv,concrete_mean_bw,,772
-familiar,Mahjoubnavaz2024.csv,familiar_mean_persian,,214
-familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_female,,214
-familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_male,,214
-familiar,Ghasisin2015.csv,familiar_mean_elderly,,121
-familiar,Ghasisin2015.csv,familiar_mean_middle_age,,121
-familiar,Bakhtiar2013.csv,familiar_mean,,87
-image,Bakhtiar2013.csv,imagine_mean,,87
-valence,Nemati2026.csv,valence_mean_extrapolated,"estimated by a model, not rated",1511
-valence,Mahjoubnavaz2024.csv,valence_mean_english,ratings of another language,214
-valence,Mahjoubnavaz2024.csv,valence_mean_english_female,ratings of another language,214
-valence,Mahjoubnavaz2024.csv,valence_mean_english_male,ratings of another language,214
-valence,Nemati2026.csv,valence_mean_bw,,772
-valence,Mahjoubnavaz2024.csv,valence_mean_persian,,214
-valence,Mahjoubnavaz2024.csv,valence_mean_persian_female,,214
-valence,Mahjoubnavaz2024.csv,valence_mean_persian_male,,214
+aoa,Ghasisin2015.csv,aoa_mean_elderly,,124
+aoa,Ghasisin2015.csv,aoa_mean_middle_age,,124
+aoa,Bakhtiar2013.csv,aoa_mean,,88
+aoa,Luniewska2019_fa.csv,aoa_mean,,88
+arousal,Nemati2026.csv,arousal_mean_extrapolated,"estimated by a model, not rated",1683
+arousal,Mahjoubnavaz2024.csv,arousal_mean_english,ratings of another language,219
+arousal,Mahjoubnavaz2024.csv,arousal_mean_english_female,ratings of another language,219
+arousal,Mahjoubnavaz2024.csv,arousal_mean_english_male,ratings of another language,219
+arousal,Nemati2026.csv,arousal_mean_bw,,783
+arousal,Mahjoubnavaz2024.csv,arousal_mean_persian,,219
+arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_female,,219
+arousal,Mahjoubnavaz2024.csv,arousal_mean_persian_male,,219
+concrete,Nemati2026.csv,concrete_mean_extrapolated,"estimated by a model, not rated",1683
+concrete,Nemati2026.csv,concrete_mean_bw,,783
+familiar,Mahjoubnavaz2024.csv,familiar_mean_persian,,219
+familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_female,,219
+familiar,Mahjoubnavaz2024.csv,familiar_mean_persian_male,,219
+familiar,Ghasisin2015.csv,familiar_mean_elderly,,124
+familiar,Ghasisin2015.csv,familiar_mean_middle_age,,124
+familiar,Bakhtiar2013.csv,familiar_mean,,88
+image,Bakhtiar2013.csv,imagine_mean,,88
+valence,Nemati2026.csv,valence_mean_extrapolated,"estimated by a model, not rated",1683
+valence,Mahjoubnavaz2024.csv,valence_mean_english,ratings of another language,219
+valence,Mahjoubnavaz2024.csv,valence_mean_english_female,ratings of another language,219
+valence,Mahjoubnavaz2024.csv,valence_mean_english_male,ratings of another language,219
+valence,Nemati2026.csv,valence_mean_bw,,783
+valence,Mahjoubnavaz2024.csv,valence_mean_persian,,219
+valence,Mahjoubnavaz2024.csv,valence_mean_persian_female,,219
+valence,Mahjoubnavaz2024.csv,valence_mean_persian_male,,219

@@ -4,18 +4,18 @@ aoa,Cannard2008.csv,aoa_mean_chalard2003,values from a different study,64
 aoa,Bonin2011.csv,aoa_mean,,385
 aoa,Ferrand2008.csv,aoa_mean,,385
 aoa,Lachaud2007.csv,aoa_mean,,182
-aoa,Alario1999.csv,aoa_mean,,125
+aoa,Alario1999.csv,aoa_mean,,126
 aoa,Bonin2003.csv,aoa_mean,,63
 aoa,Cannard2008.csv,aoa_mean,,63
 aoa,Schwitter2004.csv,aoa_mean,,27
-aoa,Bonin2021.csv,aoa_mean,,12
+aoa,Bonin2021.csv,aoa_mean,,13
 arousal,Leveau2012.csv,arousal_mean_leleu_1987,values from a different study,648
 arousal,Leveau2012.csv,arousal_mean_vo_al_2009,values from a different study,337
 arousal,Leveau2012.csv,arousal_mean_redondo_etal_2007,values from a different study,152
 arousal,Leveau2012.csv,arousal_mean_bradley_lang_1999,values from a different study,148
 arousal,Leveau2012.csv,arousal_mean_eilola_havelka_2007,values from a different study,33
 arousal,Leveau2012.csv,arousal_mean,,948
-arousal,Bonin2018.csv,arousal_mean,,446
+arousal,Bonin2018.csv,arousal_mean,,447
 arousal,Monnier2014.csv,arousal_mean_all,,403
 arousal,Monnier2014.csv,arousal_mean_female,,403
 arousal,Monnier2014.csv,arousal_mean_male,,403
@@ -27,16 +27,16 @@ arousal,Ballot2022.csv,arousal_mean_59,,132
 arousal,Ballot2022.csv,arousal_mean_60plus,,132
 arousal,Ballot2022.csv,arousal_mean_all,,132
 arousal,Ballot2022.csv,arousal_mean_39,,131
-concrete,Bonin2018.csv,concrete_mean,,448
+concrete,Bonin2018.csv,concrete_mean,,449
 concrete,Quadflieg2014.csv,concrete_mean,,79
 familiar,Chedid2019.csv,familiar_mean_conceptual,,701
 familiar,Lachaud2007.csv,familiar_mean,,182
-familiar,Alario1999.csv,familiar_mean,,125
+familiar,Alario1999.csv,familiar_mean,,126
 familiar,Torrance2018_fr.csv,familiar_mean,,107
 familiar,Quadflieg2014.csv,familiar_mean,,79
 familiar,Bonin2003.csv,familiar_mean,,63
 familiar,Schwitter2004.csv,familiar_mean,,27
-familiar,Bonin2021.csv,familiar_mean,,12
+familiar,Bonin2021.csv,familiar_mean,,13
 familiar,Cordier2005.csv,familiar_mean,,2
 image,Desrochers2009.csv,imagine_mean,,702
 image,Monnier2014.csv,imagine_mean,,389
@@ -47,21 +47,21 @@ image,Ballot2022.csv,imagine_mean_39,,132
 image,Ballot2022.csv,imagine_mean_59,,132
 image,Ballot2022.csv,imagine_mean_60plus,,132
 image,Ballot2022.csv,imagine_mean_all,,132
-image,Bonin2021.csv,imagine_mean,,12
+image,Bonin2021.csv,imagine_mean,,13
 valence,Leveau2012.csv,valence_mean_leleu_1987,values from a different study,774
-valence,Leveau2012.csv,valence_mean_painchaud_2005,values from a different study,663
+valence,Leveau2012.csv,valence_mean_painchaud_2005,values from a different study,664
 valence,Leveau2012.csv,valence_mean_vo_al_2009,values from a different study,460
 valence,Leveau2012.csv,valence_mean_messina_etal_1989,values from a different study,376
 valence,Leveau2012.csv,valence_mean_syssau_font_2005,values from a different study,316
 valence,Leveau2012.csv,valence_mean_bradley_lang_1999,values from a different study,265
 valence,Leveau2012.csv,valence_mean_redondo_etal_2007,values from a different study,256
 valence,Leveau2012.csv,valence_mean_vikis_freiberg_1976,values from a different study,199
-valence,Leveau2012.csv,valence_mean_bonin_etal_2003,values from a different study,183
+valence,Leveau2012.csv,valence_mean_bonin_etal_2003,values from a different study,184
 valence,Leveau2012.csv,valence_mean_eilola_havelka_2007,values from a different study,46
 valence,Leveau2012.csv,valence_mean_niedenthal_etal_2004,values from a different study,29
 valence,Leveau2012.csv,valence_mean_zammuner_1998,values from a different study,23
-valence,Leveau2012.csv,valence_mean,,1304
-valence,Bonin2018.csv,valence_mean,,448
+valence,Leveau2012.csv,valence_mean,,1306
+valence,Bonin2018.csv,valence_mean,,449
 valence,Monnier2014.csv,valence_mean_all,,403
 valence,Monnier2014.csv,valence_mean_female,,403
 valence,Monnier2014.csv,valence_mean_male,,403

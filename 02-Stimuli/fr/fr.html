@@ -564,6 +564,14 @@ exclusion_reason &lt;- function(file, variable) {
 # where the underlying norming datasets live
 datasets_path &lt;- data_path(&quot;lab_data&quot;)
 
+# the key words are matched on: lower case, composed form, and with spaces,
+# hyphens and apostrophes ignored, so &quot;base-ball&quot; and &quot;là bas&quot; match &quot;baseball&quot;
+# and &quot;là-bas&quot;. Accents are kept: they separate different words (risqué/risque)
+match_key &lt;- function(x) {
+  x &lt;- stringi::stri_trans_nfc(tolower(trimws(as.character(x))))
+  gsub(&quot;[\\s&#39;\u2019\\-\u2010\u2011]&quot;, &quot;&quot;, x, perl = TRUE)
+}
+
 # pull one variable column from one source file, averaged by word
 get_subjective_source &lt;- function(file, word_column, variable) {
   path &lt;- file.path(datasets_path, file)
@@ -572,7 +580,7 @@ get_subjective_source &lt;- function(file, word_column, variable) {
   d &lt;- rio::import(path)
   if (!all(c(word_column, variable) %in% names(d))) return(NULL)
 
-  d &lt;- tibble(word_key = stringi::stri_trans_nfc(tolower(trimws(as.character(d[[word_column]])))),
+  d &lt;- tibble(word_key = match_key(d[[word_column]]),
               value = suppressWarnings(as.numeric(d[[variable]])))
 
   d %&gt;%
@@ -594,7 +602,7 @@ sources &lt;- imap_dfr(categories, function(pattern, category) {
       file = file,
       variable = variable,
       excluded = if (is.null(d)) &quot;file or column not found&quot; else exclusion_reason(file, variable),
-      covered = if (is.null(d)) NA_integer_ else sum(stringi::stri_trans_nfc(tolower(DF$word)) %in% d$word_key),
+      covered = if (is.null(d)) NA_integer_ else sum(match_key(DF$word) %in% d$word_key),
       data = list(d)
     )
   })
@@ -619,12 +627,12 @@ combine_subjective &lt;- function(category_name) {
 
   map2(use$data, labels, function(d, label) rename(d, !!label := value)) %&gt;%
     reduce(full_join, by = &quot;word_key&quot;) %&gt;%
-    filter(word_key %in% stringi::stri_trans_nfc(tolower(DF$word)))
+    filter(word_key %in% match_key(DF$word))
 }
 
 add_subjective &lt;- function(df, category_name) {
   out &lt;- df %&gt;%
-    mutate(word_key = stringi::stri_trans_nfc(tolower(word))) %&gt;%
+    mutate(word_key = match_key(word)) %&gt;%
     left_join(combine_subjective(category_name), by = &quot;word_key&quot;) %&gt;%
     select(-word_key)
 
@@ -636,32 +644,32 @@ add_subjective &lt;- function(df, category_name) {
 <div id="aoa" class="section level3">
 <h3>AOA</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;aoa&quot;)</code></pre>
-<pre><code>## aoa: 8 sources, 1379 of 1936 words with no rating</code></pre>
+<pre><code>## aoa: 8 sources, 1377 of 1936 words with no rating</code></pre>
 </div>
 <div id="imageability" class="section level3">
 <h3>Imageability</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;image&quot;)</code></pre>
-<pre><code>## image: 10 sources, 863 of 1936 words with no rating</code></pre>
+<pre><code>## image: 10 sources, 862 of 1936 words with no rating</code></pre>
 </div>
 <div id="concrete" class="section level3">
 <h3>Concrete</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;concrete&quot;)</code></pre>
-<pre><code>## concrete: 2 sources, 1427 of 1936 words with no rating</code></pre>
+<pre><code>## concrete: 2 sources, 1426 of 1936 words with no rating</code></pre>
 </div>
 <div id="valence" class="section level3">
 <h3>Valence</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;valence&quot;)</code></pre>
-<pre><code>## valence: 16 sources, 511 of 1936 words with no rating</code></pre>
+<pre><code>## valence: 16 sources, 509 of 1936 words with no rating</code></pre>
 </div>
 <div id="arousal" class="section level3">
 <h3>Arousal</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;arousal&quot;)</code></pre>
-<pre><code>## arousal: 13 sources, 724 of 1936 words with no rating</code></pre>
+<pre><code>## arousal: 13 sources, 723 of 1936 words with no rating</code></pre>
 </div>
 <div id="familiar" class="section level3">
 <h3>Familiar</h3>
 <pre class="r"><code>DF &lt;- add_subjective(DF, &quot;familiar&quot;)</code></pre>
-<pre><code>## familiar: 9 sources, 974 of 1936 words with no rating</code></pre>
+<pre><code>## familiar: 9 sources, 973 of 1936 words with no rating</code></pre>
 </div>
 </div>
 <div id="similarity-statistics" class="section level2">
@@ -903,7 +911,7 @@ DF_var_match &lt;- DF %&gt;%
 
 colSums(DF_var_match[, -1])</code></pre>
 <pre><code>##      aoa    image concrete  valence  arousal familiar 
-##     1379      863     1427      511      724      974</code></pre>
+##     1377      862     1426      509      723      973</code></pre>
 <pre class="r"><code>rio::export(DF_var_match, &quot;fr_variables_normed.csv&quot;, row.names = F)
 
 # the calculated lexical variables only (no norms, priming or embeddings), one
