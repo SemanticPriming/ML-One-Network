@@ -116,7 +116,7 @@
     function slugifyWord(word) {
       const normalized = String(word || "")
         .toLowerCase()
-        .normalize("NFKD");
+        .normalize("NFC");
       const slug = normalized
         .replace(/[^\p{L}\p{N}]+/gu, "_")
         .replace(/^_+|_+$/g, "");
@@ -226,6 +226,12 @@
 
       return {
         type: jsPsychSurvey,
+        // the exact word behind each answer: field names lose accents and vowel signs
+        data: {
+          word_map: Object.fromEntries(
+            wordFields.map((f) => [f.unknownName.replace(/_unknown$/, ""), f.word]),
+          ),
+        },
         survey_json: surveyJson,
         survey_function: function (survey) {
           survey.onAfterRenderQuestion.add(function (_, options) {
