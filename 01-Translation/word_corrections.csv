@@ -82,3 +82,8 @@
 "uk","надприродливий","надприродний",TRUE,"garbled form of 'supernatural'; its collected data goes with the standard word. Not checked by a Ukrainian speaker"
 "uk","попряма","дупа",FALSE,"not a word (machine translation of 'ass'). Old responses are carried only for the unrelated pair with target поганий; the related pair with target приклад is collected again. Not checked by a Ukrainian speaker"
 "uk","раноподібний","єнот",FALSE,"mistranslation of 'raccoon' (reads as 'wound-like'); its responses are not carried over. Not checked by a Ukrainian speaker"
+"uk","якор","якір",TRUE,"Misspelling of якір (anchor)."
+"uk","наємник","найманець",TRUE,"Russian-style form; usual Ukrainian word for mercenary is найманець."
+"uk","дна","ДНК",FALSE,"дна (of the bottom) was used for DNA; Ukrainian is ДНК."
+"uk","сиріт","сиротинець",TRUE,"сиріт is 'of orphans'; orphanage is сиротинець."
+"uk","посла","посол",TRUE,"посла is 'of the ambassador'; dictionary form is посол."

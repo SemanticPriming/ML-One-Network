@@ -79,7 +79,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 шерлок,ватсон,related,word,word,0.434646368498481,FALSE
 самогубство,вбивство,related,word,word,0.567117677949045,FALSE
 убивця,вбивця,related,word,word,0.837067965390118,FALSE
-наємник,вбивця,related,word,word,0,FALSE
+найманець,вбивця,related,word,word,0,FALSE
 внизу,вгору,related,word,word,0.312660686188669,FALSE
 відмінний,великий,related,word,word,0.430280127180003,FALSE
 палець,великий палець,related,word,word,0,FALSE
@@ -126,7 +126,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 двері,вихід,related,word,word,0.230025612180182,FALSE
 понеділок,вівторок,related,word,word,0.626776698703865,FALSE
 прибуття,від'їзд,related,word,word,0,FALSE
-дна,відбиток пальця,related,word,word,0,FALSE
+ДНК,відбиток пальця,related,word,word,0,FALSE
 вірність,відданість,related,word,word,0.670296685290429,FALSE
 двійник,відеоролик,related,word,word,0.374028112081513,FALSE
 залишати,відмовлятися,related,word,word,0.509472007894921,FALSE
@@ -141,7 +141,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 довіра,вірити,related,word,word,0.295180376766577,FALSE
 лояльний,вірний,related,word,word,0.466902895530537,FALSE
 білок,вітамін,related,word,word,0.388754967221121,FALSE
-якор,вітрило,related,word,word,0,FALSE
+якір,вітрило,related,word,word,0,FALSE
 точка,вказувати,related,word,word,0.130600045577471,FALSE
 юрисдикція,влада,related,word,word,0.399961875652679,FALSE
 майно,власник,related,word,word,0.192915883034734,FALSE
@@ -485,7 +485,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 камеру,мікрофон,related,word,word,0.376923071457895,FALSE
 мільйон,мільярд,related,word,word,0.595320415954873,FALSE
 посольство,міністерство,related,word,word,0.480023286304695,FALSE
-посла,міністр,related,word,word,0.311402250046133,FALSE
+посол,міністр,related,word,word,0.311402250046133,FALSE
 плюс,мінус,related,word,word,0.441623845939867,FALSE
 завдання,місія,related,word,word,0.254177208857059,FALSE
 капітал,місто,related,word,word,0.196450864691244,FALSE
@@ -497,7 +497,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
 старий,молодий,related,word,word,0.387470250391607,FALSE
 старший,молодший,related,word,word,0.647513244835038,FALSE
 палиця,молоток,related,word,word,0.428609109551664,FALSE
-сиріт,монастир,related,word,word,0.238358835614584,FALSE
+сиротинець,монастир,related,word,word,0.238358835614584,FALSE
 храм,монастир,related,word,word,0.421233017240672,FALSE
 екран,монітор,related,word,word,0.354733948058321,FALSE
 оргазм,монтаж,related,word,word,0.231246556437092,FALSE
@@ -2203,7 +2203,7 @@ roкціон,черевний,nonword,nonword,word,,FALSE
 призначення,демократьт,nonword,word,nonword,,FALSE
 ураган,демонстревія,nonword,word,nonword,,FALSE
 оголений,дегресує,nonword,word,nonword,,FALSE
-якор,деребя,nonword,word,nonword,,FALSE
+якір,деребя,nonword,word,nonword,,FALSE
 підтримка,держзла,nonword,word,nonword,,FALSE
 відмінний,делб,nonword,word,nonword,,FALSE
 помада,десяейліття,nonword,word,nonword,,FALSE
@@ -2236,7 +2236,7 @@ roкціон,черевний,nonword,nonword,word,,FALSE
 чувак,доабр,nonword,word,nonword,,FALSE
 довіра,доличи,nonword,word,nonword,,FALSE
 палиця,рiля,nonword,word,nonword,,FALSE
-посла,доподдгати,nonword,word,nonword,,FALSE
+посол,доподдгати,nonword,word,nonword,,FALSE
 суп,допомонт,nonword,word,nonword,,FALSE
 фатум,ндріжка,nonword,word,nonword,,FALSE
 весна,досконпpий,nonword,word,nonword,,FALSE
@@ -2502,7 +2502,7 @@ roкціон,черевний,nonword,nonword,word,,FALSE
 модний,моніжкр,nonword,word,nonword,,FALSE
 об'єкт,монтлa,nonword,word,nonword,,FALSE
 знаменитість,модіін,nonword,word,nonword,,FALSE
-дна,мойкль,nonword,word,nonword,,FALSE
+ДНК,мойкль,nonword,word,nonword,,FALSE
 поет,моторобаий,nonword,word,nonword,,FALSE
 метелик,мотуиса,nonword,word,nonword,,FALSE
 літній,мрди,nonword,word,nonword,,FALSE
@@ -2524,7 +2524,7 @@ roкціон,черевний,nonword,nonword,word,,FALSE
 хапати,настр,nonword,word,nonword,,FALSE
 західний,написакся,nonword,word,nonword,,FALSE
 банда,насмчена,nonword,word,nonword,,FALSE
-сиріт,налад,nonword,word,nonword,,FALSE
+сиротинець,налад,nonword,word,nonword,,FALSE
 уява,тородження,nonword,word,nonword,,FALSE
 всесвіт,наспівати,nonword,word,nonword,,FALSE
 місце,навпнення,nonword,word,nonword,,FALSE
@@ -2757,7 +2757,7 @@ roкціон,черевний,nonword,nonword,word,,FALSE
 портал,розняв,nonword,word,nonword,,FALSE
 запитання,роззвимо,nonword,word,nonword,,FALSE
 завжди,роззван,nonword,word,nonword,,FALSE
-наємник,розтворити,nonword,word,nonword,,FALSE
+найманець,розтворити,nonword,word,nonword,,FALSE
 міць,роздавивати,nonword,word,nonword,,FALSE
 блискавка,розвойовувати,nonword,word,nonword,,FALSE
 диван,роззвести,nonword,word,nonword,,FALSE
@@ -4006,7 +4006,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 ручний,жарт,unrelated,word,word,0.14991993964018,FALSE
 легіон,крутити,unrelated,word,word,0.0272149977251611,FALSE
 кавалерія,акцент,unrelated,word,word,0.0319975342302816,FALSE
-наємник,пісок,unrelated,word,word,0,FALSE
+найманець,пісок,unrelated,word,word,0,FALSE
 душ,провал,unrelated,word,word,0.120080093113906,FALSE
 полк,сидіти,unrelated,word,word,0.0939455331193538,FALSE
 арена,навчати,unrelated,word,word,0.0645413414822292,FALSE
@@ -4033,7 +4033,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 завжди,комп'ютер,unrelated,word,word,0,FALSE
 закон,дитинство,unrelated,word,word,0.112932619042712,FALSE
 містити,президент,unrelated,word,word,0.0893243799595011,FALSE
-сиріт,причина,unrelated,word,word,0.148425473999543,FALSE
+сиротинець,причина,unrelated,word,word,0.148425473999543,FALSE
 уява,флот,unrelated,word,word,0.120911165636295,FALSE
 монстр,каплиця,unrelated,word,word,0.130532913476042,FALSE
 зло,сніданок,unrelated,word,word,0.0983645855317896,FALSE
@@ -4059,7 +4059,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 колонія,гей,unrelated,word,word,0.0904661248112335,FALSE
 карнавал,гідний,unrelated,word,word,0.146936674062265,FALSE
 пошук,масло,unrelated,word,word,0.126891660564237,FALSE
-дна,скандал,unrelated,word,word,0.1259821034616,FALSE
+ДНК,скандал,unrelated,word,word,0.1259821034616,FALSE
 рослина,угоду,unrelated,word,word,0.131190946168139,FALSE
 земля,стиль,unrelated,word,word,0.0987842236528835,FALSE
 міць,кава,unrelated,word,word,0.0716874874484789,FALSE
@@ -4185,7 +4185,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 штраф,східний,unrelated,word,word,0.053577284561138,FALSE
 консервативний,іграшка,unrelated,word,word,0.146144551614542,FALSE
 заповідник,мера,unrelated,word,word,0.111549223106239,FALSE
-посла,комаха,unrelated,word,word,0.121134614405829,FALSE
+посол,комаха,unrelated,word,word,0.121134614405829,FALSE
 посольство,гармонія,unrelated,word,word,0.0604717557390416,FALSE
 кільце,зарозумілість,unrelated,word,word,0.138125345269584,FALSE
 онук,автобус,unrelated,word,word,0.147795841692451,FALSE
@@ -4855,7 +4855,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 вічний,до побачення,unrelated,word,word,0,FALSE
 нирка,елегантний,unrelated,word,word,0.0873484937615098,FALSE
 кілограм,америка,unrelated,word,word,0.089359837205831,FALSE
-якор,покупець,unrelated,word,word,0,FALSE
+якір,покупець,unrelated,word,word,0,FALSE
 відмінний,обов'язок,unrelated,word,word,0,FALSE
 шутер,пеніс,unrelated,word,word,0.12539777473483,FALSE
 невинний,м'яз,unrelated,word,word,0,FALSE
