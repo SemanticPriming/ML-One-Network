@@ -258,7 +258,7 @@ tapply(en_final$en_cosine, en_final$type, max, na.rm = T)
 
 en_final$ok <- NULL
 
-export(en_final, paste0(out_path, "/en/en_trials_final.csv"))
+export(dplyr::rename_with(en_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/en/en_trials_final.csv"))
 ```
 
 ## ru Russian 
@@ -327,7 +327,7 @@ for (i in 1:nrow(ru_unrelated)){
 }
 
 ru_trials <- rbind(ru_trials,
-                   ru_unrelated %>% select(-en_cosine) %>% 
+                   ru_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("ru_cue" = "en_cue", 
                             "ru_target" = "en_target"), 
                    data.frame(ru_cue = ru$ru_fake_cue,
@@ -463,7 +463,7 @@ tapply(ru_final$ru_cosine, ru_final$type, max, na.rm = T)
 
 ru_final$ok <- NULL
 
-export(ru_final, paste0(out_path, "/ru/ru_trials_final.csv"))
+export(dplyr::rename_with(ru_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/ru/ru_trials_final.csv"))
 ```
 
 ## tr Turkish
@@ -532,7 +532,7 @@ for (i in 1:nrow(tr_unrelated)){
 }
 
 tr_trials <- rbind(tr_trials,
-                   tr_unrelated %>% select(-en_cosine) %>% 
+                   tr_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("tr_cue" = "en_cue", 
                             "tr_target" = "en_target"), 
                    data.frame(tr_cue = tr$tr_fake_cue,
@@ -668,7 +668,7 @@ tapply(tr_final$tr_cosine, tr_final$type, max, na.rm = T)
 
 tr_final$ok <- NULL
 
-export(tr_final, paste0(out_path, "/tr/tr_trials_final.csv"))
+export(dplyr::rename_with(tr_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/tr/tr_trials_final.csv"))
 ```
 
 ## ko Korean
@@ -741,7 +741,7 @@ for (i in 1:nrow(ko_unrelated)){
 }
 
 ko_trials <- rbind(ko_trials,
-                   ko_unrelated %>% select(-en_cosine) %>% 
+                   ko_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("ko_cue" = "en_cue", 
                             "ko_target" = "en_target"), 
                    data.frame(ko_cue = ko$ko_fake_cue,
@@ -882,7 +882,7 @@ tapply(ko_final$ko_cosine, ko_final$type, max, na.rm = T)
 
 ko_final$ok <- NULL
 
-export(ko_final, paste0(out_path, "/ko/ko_trials_final.csv"))
+export(dplyr::rename_with(ko_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/ko/ko_trials_final.csv"))
 ```
 
 ## cs Czech
@@ -970,7 +970,7 @@ for (i in 1:nrow(cs_unrelated)){
 }
 
 cs_trials <- rbind(cs_trials,
-                   cs_unrelated %>% select(-en_cosine) %>% 
+                   cs_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("cs_cue" = "en_cue", 
                             "cs_target" = "en_target"), 
                    data.frame(cs_cue = cs$cs_fake_cue,
@@ -1109,7 +1109,7 @@ tapply(cs_final$cs_cosine, cs_final$type, max, na.rm = T)
 
 cs_final$ok <- NULL
 
-export(cs_final, paste0(out_path, "/cs/cs_trials_final.csv"))
+export(dplyr::rename_with(cs_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/cs/cs_trials_final.csv"))
 ```
 
 ## ja Japanese
@@ -1146,7 +1146,7 @@ for (i in 1:nrow(ja_unrelated)){
 }
 
 ja_trials <- rbind(ja_trials,
-                   ja_unrelated %>% select(-en_cosine) %>% 
+                   ja_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("ja_cue" = "en_cue", 
                             "ja_target" = "en_target"), 
                    data.frame(ja_cue = ja$ja_fake_cue,
@@ -1247,7 +1247,7 @@ tapply(ja_final$ja_cosine, ja_final$type, max, na.rm = T)
 
 ja_final$ok <- NULL
 
-export(ja_final, paste0(out_path, "/ja/ja_trials_final.csv"))
+export(dplyr::rename_with(ja_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/ja/ja_trials_final.csv"))
 ```
 
 ## da Danish
@@ -1316,7 +1316,7 @@ for (i in 1:nrow(da_unrelated)){
 }
 
 da_trials <- rbind(da_trials,
-                   da_unrelated %>% select(-en_cosine) %>% 
+                   da_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("da_cue" = "en_cue", 
                             "da_target" = "en_target"), 
                    data.frame(da_cue = da$da_fake_cue,
@@ -1474,7 +1474,7 @@ table(da_final$type, da_final$cue_type, da_final$target_type)
 
 da_final$ok <- NULL
 
-export(da_final, paste0(out_path, "/da/da_trials_final.csv"))
+export(dplyr::rename_with(da_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/da/da_trials_final.csv"))
 ```
 
 ## de German
@@ -1549,7 +1549,7 @@ for (i in 1:nrow(de_unrelated)){
 }
 
 de_trials <- rbind(de_trials,
-                   de_unrelated %>% select(-en_cosine) %>% 
+                   de_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("de_cue" = "en_cue", 
                             "de_target" = "en_target"), 
                    data.frame(de_cue = de$de_fake_cue,
@@ -1707,7 +1707,7 @@ table(de_final$type, de_final$cue_type, de_final$target_type)
 
 de_final$ok <- NULL
 
-export(de_final, paste0(out_path, "/de/de_trials_final.csv"))
+export(dplyr::rename_with(de_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/de/de_trials_final.csv"))
 ```
 
 ## ar Arabic
@@ -1781,7 +1781,7 @@ for (i in 1:nrow(ar_unrelated)){
 }
 
 ar_trials <- rbind(ar_trials,
-                   ar_unrelated %>% select(-en_cosine) %>% 
+                   ar_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("ar_cue" = "en_cue", 
                             "ar_target" = "en_target"), 
                    data.frame(ar_cue = ar$ar_fake_cue,
@@ -1939,7 +1939,7 @@ table(ar_final$type, ar_final$cue_type, ar_final$target_type)
 
 ar_final$ok <- NULL
 
-export(ar_final, paste0(out_path, "/ar/ar_trials_final.csv"))
+export(dplyr::rename_with(ar_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/ar/ar_trials_final.csv"))
 ```
 
 ## fa Farsi
@@ -2009,7 +2009,7 @@ for (i in 1:nrow(fa_unrelated)){
 }
 
 fa_trials <- rbind(fa_trials,
-                   fa_unrelated %>% select(-en_cosine) %>% 
+                   fa_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("fa_cue" = "en_cue", 
                             "fa_target" = "en_target"), 
                    data.frame(fa_cue = fa$fa_fake_cue,
@@ -2188,7 +2188,7 @@ table(fa_final$type, fa_final$cue_type, fa_final$target_type)
 
 fa_final$ok <- NULL
 
-export(fa_final, paste0(out_path, "/fa/fa_trials_final.csv"))
+export(dplyr::rename_with(fa_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/fa/fa_trials_final.csv"))
 ```
 
 ## fi Finnish
@@ -2258,7 +2258,7 @@ for (i in 1:nrow(fi_unrelated)){
 }
 
 fi_trials <- rbind(fi_trials,
-                   fi_unrelated %>% select(-en_cosine) %>% 
+                   fi_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("fi_cue" = "en_cue", 
                             "fi_target" = "en_target"), 
                    data.frame(fi_cue = fi$fi_fake_cue,
@@ -2416,7 +2416,7 @@ table(fi_final$type, fi_final$cue_type, fi_final$target_type)
 
 fi_final$ok <- NULL
 
-export(fi_final, paste0(out_path, "/fi/fi_trials_final.csv"))
+export(dplyr::rename_with(fi_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/fi/fi_trials_final.csv"))
 ```
 
 ## fr French 
@@ -2453,7 +2453,7 @@ for (i in 1:nrow(fr_unrelated)){
 }
 
 fr_trials <- rbind(fr_trials,
-                   fr_unrelated %>% select(-en_cosine) %>% 
+                   fr_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("fr_cue" = "en_cue", 
                             "fr_target" = "en_target"), 
                    data.frame(fr_cue = fr$fr_fake_cue,
@@ -2611,7 +2611,7 @@ table(fr_final$type, fr_final$cue_type, fr_final$target_type)
 
 fr_final$ok <- NULL
 
-export(fr_final, paste0(out_path, "/fr/fr_trials_final.csv"))
+export(dplyr::rename_with(fr_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/fr/fr_trials_final.csv"))
 ```
 
 ## el Greek
@@ -2681,7 +2681,7 @@ for (i in 1:nrow(el_unrelated)){
 }
 
 el_trials <- rbind(el_trials,
-                   el_unrelated %>% select(-en_cosine) %>% 
+                   el_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("el_cue" = "en_cue", 
                             "el_target" = "en_target"), 
                    data.frame(el_cue = el$el_fake_cue,
@@ -2839,7 +2839,7 @@ table(el_final$type, el_final$cue_type, el_final$target_type)
 
 el_final$ok <- NULL
 
-export(el_final, paste0(out_path, "/el/el_trials_final.csv"))
+export(dplyr::rename_with(el_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/el/el_trials_final.csv"))
 ```
 
 ## he Hebrew
@@ -2900,7 +2900,7 @@ for (i in 1:nrow(he_unrelated)){
 }
 
 he_trials <- rbind(he_trials,
-                   he_unrelated %>% select(-en_cosine) %>% 
+                   he_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("he_cue" = "en_cue", 
                             "he_target" = "en_target"), 
                    data.frame(he_cue = he$he_fake_cue,
@@ -3058,7 +3058,7 @@ table(he_final$type, he_final$cue_type, he_final$target_type)
 
 he_final$ok <- NULL
 
-export(he_final, paste0(out_path, "/he/he_trials_final.csv"))
+export(dplyr::rename_with(he_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/he/he_trials_final.csv"))
 ```
 
 ## hu Hungarian
@@ -3128,7 +3128,7 @@ for (i in 1:nrow(hu_unrelated)){
 }
 
 hu_trials <- rbind(hu_trials,
-                   hu_unrelated %>% select(-en_cosine) %>% 
+                   hu_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("hu_cue" = "en_cue", 
                             "hu_target" = "en_target"), 
                    data.frame(hu_cue = hu$hu_fake_cue,
@@ -3286,7 +3286,7 @@ table(hu_final$type, hu_final$cue_type, hu_final$target_type)
 
 hu_final$ok <- NULL
 
-export(hu_final, paste0(out_path, "/hu/hu_trials_final.csv"))
+export(dplyr::rename_with(hu_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/hu/hu_trials_final.csv"))
 ```
 
 ## zh Simplified Chinese
@@ -3331,7 +3331,7 @@ for (i in 1:nrow(zh_unrelated)){
 }
 
 zh_trials <- rbind(zh_trials,
-                   zh_unrelated %>% select(-en_cosine) %>% 
+                   zh_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("zh_cue" = "en_cue", 
                             "zh_target" = "en_target"), 
                    data.frame(zh_cue = zh$zh_fake_cue,
@@ -3489,7 +3489,7 @@ table(zh_final$type, zh_final$cue_type, zh_final$target_type)
 
 zh_final$ok <- NULL
 
-export(zh_final, paste0(out_path, "/zh/zh_trials_final.csv"))
+export(dplyr::rename_with(zh_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/zh/zh_trials_final.csv"))
 ```
 
 ## zh_hk Traditional Chinese
@@ -3530,7 +3530,7 @@ for (i in 1:nrow(zh_hk_unrelated)){
 }
 
 zh_hk_trials <- rbind(zh_hk_trials,
-                   zh_hk_unrelated %>% select(-en_cosine) %>% 
+                   zh_hk_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("zh_hk_cue" = "en_cue", 
                             "zh_hk_target" = "en_target"), 
                    data.frame(zh_hk_cue = zh_hk$zh_hk_fake_cue,
@@ -3634,7 +3634,7 @@ table(zh_hk_final$type, zh_hk_final$cue_type, zh_hk_final$target_type)
 
 zh_hk_final$ok <- NULL
 
-export(zh_hk_final, paste0(out_path, "/zh/traditional/zh_hk_trials_final.csv"))
+export(dplyr::rename_with(zh_hk_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/zh/traditional/zh_hk_trials_final.csv"))
 ```
 
 ## pt Portuguese 
@@ -3704,7 +3704,7 @@ for (i in 1:nrow(pt_unrelated)){
 }
 
 pt_trials <- rbind(pt_trials,
-                   pt_unrelated %>% select(-en_cosine) %>% 
+                   pt_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("pt_cue" = "en_cue", 
                             "pt_target" = "en_target"), 
                    data.frame(pt_cue = pt$pt_fake_cue,
@@ -3862,7 +3862,7 @@ table(pt_final$type, pt_final$cue_type, pt_final$target_type)
 
 pt_final$ok <- NULL
 
-export(pt_final, paste0(out_path, "/pt/pt_trials_final.csv"))
+export(dplyr::rename_with(pt_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/pt/pt_trials_final.csv"))
 ```
 
 ## pt_br Brazilian Portuguese
@@ -3932,7 +3932,7 @@ for (i in 1:nrow(pt_br_unrelated)){
 }
 
 pt_br_trials <- rbind(pt_br_trials,
-                   pt_br_unrelated %>% select(-en_cosine) %>% 
+                   pt_br_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("pt_cue" = "en_cue", 
                             "pt_target" = "en_target"), 
                    data.frame(pt_cue = pt_br$pt_fake_cue,
@@ -4089,7 +4089,7 @@ table(pt_br_final$type, pt_br_final$cue_type, pt_br_final$target_type)
 
 pt_br_final$ok <- NULL
 
-export(pt_br_final, paste0(out_path, "/pt/br_pt/br_pt_trials_final.csv"))
+export(dplyr::rename_with(pt_br_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/pt/br_pt/br_pt_trials_final.csv"))
 ```
 
 ### pt Portuguese Match
@@ -4154,7 +4154,7 @@ for (i in 1:nrow(sr_unrelated)){
 }
 
 sr_trials <- rbind(sr_trials,
-                   sr_unrelated %>% select(-en_cosine) %>% 
+                   sr_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("sr_cue" = "en_cue", 
                             "sr_target" = "en_target"), 
                    data.frame(sr_cue = sr$sr_fake_cue,
@@ -4315,7 +4315,7 @@ table(sr_final$type, sr_final$cue_type, sr_final$target_type)
 
 sr_final$ok <- NULL
 
-export(sr_final, paste0(out_path, "/sr/sr_trials_final.csv"))
+export(dplyr::rename_with(sr_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/sr/sr_trials_final.csv"))
 ```
 
 ## es Spanish
@@ -4355,7 +4355,7 @@ for (i in 1:nrow(es_unrelated)){
 }
 
 es_trials <- rbind(es_trials,
-                   es_unrelated %>% select(-en_cosine) %>% 
+                   es_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("es_cue" = "en_cue", 
                             "es_target" = "en_target"), 
                    data.frame(es_cue = es$es_fake_cue,
@@ -4513,7 +4513,7 @@ table(es_final$type, es_final$cue_type, es_final$target_type)
 
 es_final$ok <- NULL
 
-export(es_final, paste0(out_path, "/es/es_trials_final.csv"))
+export(dplyr::rename_with(es_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/es/es_trials_final.csv"))
 ```
 
 ## no Norweigan
@@ -4583,7 +4583,7 @@ for (i in 1:nrow(no_unrelated)){
 }
 
 no_trials <- rbind(no_trials,
-                   no_unrelated %>% select(-en_cosine) %>% 
+                   no_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("no_cue" = "en_cue", 
                             "no_target" = "en_target"), 
                    data.frame(no_cue = no$no_fake_cue,
@@ -4741,7 +4741,7 @@ table(no_final$type, no_final$cue_type, no_final$target_type)
 
 no_final$ok <- NULL
 
-export(no_final, paste0(out_path, "/no/no_trials_final.csv"))
+export(dplyr::rename_with(no_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/no/no_trials_final.csv"))
 ```
 
 ## it Italian 
@@ -4811,7 +4811,7 @@ for (i in 1:nrow(it_unrelated)){
 }
 
 it_trials <- rbind(it_trials,
-                   it_unrelated %>% select(-en_cosine) %>% 
+                   it_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("it_cue" = "en_cue", 
                             "it_target" = "en_target"), 
                    data.frame(it_cue = it$it_fake_cue,
@@ -4969,7 +4969,7 @@ table(it_final$type, it_final$cue_type, it_final$target_type)
 
 it_final$ok <- NULL
 
-export(it_final, paste0(out_path, "/it/it_trials_final.csv"))
+export(dplyr::rename_with(it_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/it/it_trials_final.csv"))
 ```
 
 ## ur Urdu
@@ -5044,7 +5044,7 @@ for (i in 1:nrow(ur_unrelated)){
 }
 
 ur_trials <- rbind(ur_trials,
-                   ur_unrelated %>% select(-en_cosine) %>% 
+                   ur_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("ur_cue" = "en_cue", 
                             "ur_target" = "en_target"), 
                    data.frame(ur_cue = ur$ur_fake_cue,
@@ -5206,7 +5206,7 @@ table(ur_final$type, ur_final$cue_type, ur_final$target_type)
 
 ur_final$ok <- NULL
 
-export(ur_final, paste0(out_path, "/ur/ur_trials_final.csv"))
+export(dplyr::rename_with(ur_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/ur/ur_trials_final.csv"))
 ```
 
 ## pl Polish
@@ -5276,7 +5276,7 @@ for (i in 1:nrow(pl_unrelated)){
 }
 
 pl_trials <- rbind(pl_trials,
-                   pl_unrelated %>% select(-en_cosine) %>% 
+                   pl_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("pl_cue" = "en_cue", 
                             "pl_target" = "en_target"), 
                    data.frame(pl_cue = pl$pl_fake_cue,
@@ -5434,7 +5434,7 @@ table(pl_final$type, pl_final$cue_type, pl_final$target_type)
 
 pl_final$ok <- NULL
 
-export(pl_final, paste0(out_path, "/pl/pl_trials_final.csv"))
+export(dplyr::rename_with(pl_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/pl/pl_trials_final.csv"))
 ```
 
 ## ro Romanian 
@@ -5479,7 +5479,7 @@ for (i in 1:nrow(ro_unrelated)){
 }
 
 ro_trials <- rbind(ro_trials,
-                   ro_unrelated %>% select(-en_cosine) %>% 
+                   ro_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("ro_cue" = "en_cue", 
                             "ro_target" = "en_target"), 
                    data.frame(ro_cue = ro$ro_fake_cue,
@@ -5641,7 +5641,7 @@ table(ro_final$type, ro_final$cue_type, ro_final$target_type)
 
 ro_final$ok <- NULL
 
-export(ro_final, paste0(out_path, "/ro/ro_trials_final.csv"))
+export(dplyr::rename_with(ro_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/ro/ro_trials_final.csv"))
 ```
 
 ## nl Dutch
@@ -5711,7 +5711,7 @@ for (i in 1:nrow(nl_unrelated)){
 }
 
 nl_trials <- rbind(nl_trials,
-                   nl_unrelated %>% select(-en_cosine) %>% 
+                   nl_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("nl_cue" = "en_cue", 
                             "nl_target" = "en_target"), 
                    data.frame(nl_cue = nl$nl_fake_cue,
@@ -5869,7 +5869,7 @@ table(nl_final$type, nl_final$cue_type, nl_final$target_type)
 
 nl_final$ok <- NULL
 
-export(nl_final, paste0(out_path, "/nl/nl_trials_final.csv"))
+export(dplyr::rename_with(nl_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/nl/nl_trials_final.csv"))
 ```
 
 ## sk Slovak
@@ -5942,7 +5942,7 @@ for (i in 1:nrow(sk_unrelated)){
 }
 
 sk_trials <- rbind(sk_trials,
-                   sk_unrelated %>% select(-en_cosine) %>% 
+                   sk_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("sk_cue" = "en_cue", 
                             "sk_target" = "en_target"), 
                    data.frame(sk_cue = sk$sk_fake_cue,
@@ -6100,7 +6100,7 @@ table(sk_final$type, sk_final$cue_type, sk_final$target_type)
 
 sk_final$ok <- NULL
 
-export(sk_final, paste0(out_path, "/sk/sk_trials_final.csv"))
+export(dplyr::rename_with(sk_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/sk/sk_trials_final.csv"))
 ```
 
 ## th Thai
@@ -6148,7 +6148,7 @@ for (i in 1:nrow(th_unrelated)){
 }
 
 th_trials <- rbind(th_trials,
-                   th_unrelated %>% select(-en_cosine) %>% 
+                   th_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("th_cue" = "en_cue", 
                             "th_target" = "en_target"), 
                    data.frame(th_cue = th$th_fake_cue,
@@ -6306,7 +6306,7 @@ table(th_final$type, th_final$cue_type, th_final$target_type)
 
 th_final$ok <- NULL
 
-export(th_final, paste0(out_path, "/th/th_trials_final.csv"))
+export(dplyr::rename_with(th_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/th/th_trials_final.csv"))
 ```
 
 ## sl Slovenian
@@ -6348,7 +6348,7 @@ for (i in 1:nrow(sl_unrelated)){
 }
 
 sl_trials <- rbind(sl_trials,
-                   sl_unrelated %>% select(-en_cosine) %>% 
+                   sl_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("sl_cue" = "en_cue", 
                             "sl_target" = "en_target"), 
                    data.frame(sl_cue = sl$sl_fake_cue,
@@ -6506,7 +6506,7 @@ table(sl_final$type, sl_final$cue_type, sl_final$target_type)
 
 sl_final$ok <- NULL
 
-export(sl_final, paste0(out_path, "/sl/sl_trials_final.csv"))
+export(dplyr::rename_with(sl_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/sl/sl_trials_final.csv"))
 ```
 
 ## hi Hindi
@@ -6546,7 +6546,7 @@ for (i in 1:nrow(hi_unrelated)){
 }
 
 hi_trials <- rbind(hi_trials,
-                   hi_unrelated %>% select(-en_cosine) %>% 
+                   hi_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("hi_cue" = "en_cue", 
                             "hi_target" = "en_target"), 
                    data.frame(hi_cue = hi$hi_fake_cue,
@@ -6706,7 +6706,7 @@ table(hi_final$type, hi_final$cue_type, hi_final$target_type)
 
 hi_final$ok <- NULL
 
-export(hi_final, paste0(out_path, "/hi/hi_trials_final.csv"))
+export(dplyr::rename_with(hi_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/hi/hi_trials_final.csv"))
 ```
 
 ## uk Ukranian
@@ -6751,7 +6751,7 @@ for (i in 1:nrow(uk_unrelated)){
 }
 
 uk_trials <- rbind(uk_trials,
-                   uk_unrelated %>% select(-en_cosine) %>% 
+                   uk_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
                      rename("uk_cue" = "en_cue", 
                             "uk_target" = "en_target"), 
                    data.frame(uk_cue = uk$uk_fake_cue,
@@ -6956,6 +6956,6 @@ table(uk_final$type, uk_final$cue_type, uk_final$target_type)
 
 uk_final$ok <- NULL
 
-export(uk_final, paste0(out_path, "/uk/uk_trials_final.csv"))
+export(dplyr::rename_with(uk_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/uk/uk_trials_final.csv"))
 ```
 

@@ -1,4 +1,4 @@
-ja_cue,ja_target,type,cue_type,target_type,ja_cosine
+ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 九月,十月,related,word,word,0.574635386602959
 十一月,十二月,related,word,word,0.931393489866599
 六月,七月,related,word,word,0.917404786450424

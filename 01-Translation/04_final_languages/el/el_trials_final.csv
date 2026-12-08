@@ -1,4 +1,4 @@
-el_cue,el_target,type,cue_type,target_type,el_cosine
+el_cue,el_target,type,cue_type,target_type,el_cosine_original
 dvd,βίντεο,related,word,word,0.505184096904713
 νίντζα,σαμουράι,related,word,word,0.435772740478587
 ufo,εξωγήινο,related,word,word,0.432122856644264

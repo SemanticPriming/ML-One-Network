@@ -1,4 +1,4 @@
-sr_cue,sr_target,type,cue_type,target_type,sr_cosine
+sr_cue,sr_target,type,cue_type,target_type,sr_cosine_original
 фирма,агенција,related,word,word,0.584710982607377
 управљање,административни,related,word,word,0.486397258970655
 хормон,адреналин,related,word,word,0.601239949317918

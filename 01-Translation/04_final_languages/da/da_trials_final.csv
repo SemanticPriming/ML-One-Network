@@ -1,4 +1,4 @@
-da_cue,da_target,type,cue_type,target_type,da_cosine
+da_cue,da_target,type,cue_type,target_type,da_cosine_original
 abe,gorilla,related,word,word,0.440923447789986
 åbne,lukke,related,word,word,0.590805095320462
 åbenbaring,vision,related,word,word,0.33272759521138

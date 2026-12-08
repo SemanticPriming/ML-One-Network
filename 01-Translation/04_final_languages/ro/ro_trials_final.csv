@@ -1,4 +1,4 @@
-ro_cue,ro_target,type,cue_type,target_type,ro_cosine
+ro_cue,ro_target,type,cue_type,target_type,ro_cosine_original
 absolut,complet,related,word,word,0.545900582507094
 accidental,intentionat,related,word,word,0.434401362487372
 activ,activitate,related,word,word,0.471967126219208

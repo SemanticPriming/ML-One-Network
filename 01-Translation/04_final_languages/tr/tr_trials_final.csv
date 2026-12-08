@@ -1,4 +1,4 @@
-tr_cue,tr_target,type,cue_type,target_type,tr_cosine
+tr_cue,tr_target,type,cue_type,target_type,tr_cosine_original
 azımsamak,abartmak,related,word,word,
 abla,abi,related,word,word,0.617457162133019
 saçma,absürt,related,word,word,0.522781089059453

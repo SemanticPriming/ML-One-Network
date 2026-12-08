@@ -1,4 +1,4 @@
-nl_cue,nl_target,type,cue_type,target_type,nl_cosine
+nl_cue,nl_target,type,cue_type,target_type,nl_cosine_original
 advocaat,aanklager,related,word,word,0.598104278472254
 conclusie,aanname,related,word,word,0.488352688591076
 uitleg,aannemelijk,related,word,word,0.323524603629385

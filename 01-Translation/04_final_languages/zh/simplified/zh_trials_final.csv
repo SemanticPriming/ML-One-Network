@@ -1,4 +1,4 @@
-zh_cue,zh_target,type,cue_type,target_type,zh_cosine
+zh_cue,zh_target,type,cue_type,target_type,zh_cosine_original
 实际,真的,related,word,word,0.549328823975712
 钦佩,欣赏,related,word,word,0.893933682137328
 特工,侦探,related,word,word,0.889838031816502

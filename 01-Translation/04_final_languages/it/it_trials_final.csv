@@ -1,4 +1,4 @@
-it_cue,it_target,type,cue_type,target_type,it_cosine
+it_cue,it_target,type,cue_type,target_type,it_cosine_original
 partire,abbandonare,related,word,word,0.371519988438188
 bacio,abbraccio,related,word,word,0.643114993133446
 verificarsi,accadere,related,word,word,0.477782633805561

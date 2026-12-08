@@ -1,4 +1,4 @@
-pl_cue,pl_target,type,cue_type,target_type,pl_cosine
+pl_cue,pl_target,type,cue_type,target_type,pl_cosine_original
 dyplom,absolwent,related,word,word,0.460102233353829
 niedorzeczny,absurdalny,related,word,word,0.719795001002952
 kierownictwo,administracyjny,related,word,word,0.401107851969667

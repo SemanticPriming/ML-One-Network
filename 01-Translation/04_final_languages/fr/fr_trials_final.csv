@@ -1,4 +1,4 @@
-fr_cue,fr_target,type,cue_type,target_type,fr_cosine
+fr_cue,fr_target,type,cue_type,target_type,fr_cosine_original
 confortable,agréable,related,word,word,0.56153841185006
 extérieur,intérieur,related,word,word,0.767217017049474
 chic,élégant,related,word,word,0.618089647621719

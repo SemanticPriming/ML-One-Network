@@ -1,4 +1,4 @@
-ar_cue,ar_target,type,cue_type,target_type,ar_cosine
+ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 إنسان آلي,آلة,related,word,word,
 سر,شيء غامض,related,word,word,
 صديق,أخ,related,word,word,0.523142703895937

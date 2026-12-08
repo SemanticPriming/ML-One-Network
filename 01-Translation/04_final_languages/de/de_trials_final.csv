@@ -1,4 +1,4 @@
-de_cue,de_target,type,cue_type,target_type,de_cosine
+de_cue,de_target,type,cue_type,target_type,de_cosine_original
 abendessen,frühstück,related,word,word,0.712240680802583
 abfall,ausgeben,related,word,word,0.175651579912036
 absolut,vollständig,related,word,word,0.277507285163315

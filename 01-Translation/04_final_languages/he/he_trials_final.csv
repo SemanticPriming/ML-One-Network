@@ -1,4 +1,4 @@
-he_cue,he_target,type,cue_type,target_type,he_cosine
+he_cue,he_target,type,cue_type,target_type,he_cosine_original
 בעל,אישה,related,word,word,0.283971666599649
 הסתכל,הבט,related,word,word,0.63855438521439
 כוס,קפה,related,word,word,0.46732268776083

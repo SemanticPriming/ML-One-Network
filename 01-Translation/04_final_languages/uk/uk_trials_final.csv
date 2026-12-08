@@ -1,4 +1,4 @@
-uk_cue,uk_target,type,cue_type,target_type,uk_cosine,still_over_threshold
+uk_cue,uk_target,type,cue_type,target_type,uk_cosine_original,still_over_threshold
 смішний,абсурдний,related,word,word,0.686082954803078,FALSE
 інцидент,аварія,related,word,word,0.298643576192395,FALSE
 потяг,автобус,related,word,word,0.304825581987445,FALSE

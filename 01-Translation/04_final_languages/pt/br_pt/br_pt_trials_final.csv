@@ -1,4 +1,4 @@
-pt_cue,pt_target,type,cue_type,target_type,pt_br_cosine
+pt_cue,pt_target,type,cue_type,target_type,pt_br_cosine_original
 suave,gentil,related,word,word,0.455271159821994
 sair,abandono,related,word,word,0.181585262711095
 espinal,abdominal,related,word,word,0.608998896386838

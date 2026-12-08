@@ -1,4 +1,4 @@
-es_cue,es_target,type,cue_type,target_type,es_cosine
+es_cue,es_target,type,cue_type,target_type,es_cosine_original
 lenguado,abadejo,related,word,word,0.571221047475255
 dejar,abandonar,related,word,word,0.541813387890484
 espalda,abdomen,related,word,word,0.425147217784776

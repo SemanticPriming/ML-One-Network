@@ -1,4 +1,4 @@
-fi_cue,fi_target,type,cue_type,target_type,fi_cosine
+fi_cue,fi_target,type,cue_type,target_type,fi_cosine_original
 ääni,aksentti,related,word,word,0.392289289274302
 aarre,varallisuus,related,word,word,0.290802084749973
 aasi,hevonen,related,word,word,0.327280927220987

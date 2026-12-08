@@ -1,4 +1,4 @@
-sk_cue,sk_target,type,cue_type,target_type,sk_cosine
+sk_cue,sk_target,type,cue_type,target_type,sk_cosine_original
 diplom,absolvent,related,word,word,0.352399195970562
 nezmyselný,absurdný,related,word,word,0.544639711637347
 manažment,administratíva,related,word,word,0.265436839808206

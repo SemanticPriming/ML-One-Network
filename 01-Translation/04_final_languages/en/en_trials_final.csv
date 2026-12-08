@@ -1,4 +1,4 @@
-en_cue,en_target,type,cue_type,target_type,en_cosine
+en_cue,en_target,type,cue_type,target_type,en_cosine_original
 leave,abandon,related,word,word,0.542610126494458
 spinal,abdominal,related,word,word,0.504819409643462
 kidnap,abduct,related,word,word,0.746008330250351

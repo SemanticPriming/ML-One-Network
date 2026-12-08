@@ -1,4 +1,4 @@
-ko_cue,ko_target,type,cue_type,target_type,ko_cosine
+ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 여기,저기,related,word,word,0.228671884092077
 건설,짓다,related,word,word,
 거짓말하다,거짓말 쟁이,related,word,word,

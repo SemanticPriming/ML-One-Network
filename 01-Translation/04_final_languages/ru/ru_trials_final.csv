@@ -1,4 +1,4 @@
-ru_cue,ru_target,type,cue_type,target_type,ru_cosine
+ru_cue,ru_target,type,cue_type,target_type,ru_cosine_original
 позвоночный,брюшной,related,word,word,0.524445123573039
 нелепый,абсурдный,related,word,word,0.614233540440178
 инцидент,несчастный случай,related,word,word,

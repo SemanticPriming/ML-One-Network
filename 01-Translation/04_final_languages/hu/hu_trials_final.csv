@@ -1,4 +1,4 @@
-hu_cue,hu_target,type,cue_type,target_type,hu_cosine
+hu_cue,hu_target,type,cue_type,target_type,hu_cosine_original
 ablak,ajtó,related,word,word,0.690399156917064
 adat,információ,related,word,word,0.617065466551895
 adminisztráció,kormány,related,word,word,0.397800972769549
