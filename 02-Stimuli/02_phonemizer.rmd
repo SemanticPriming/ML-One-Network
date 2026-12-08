@@ -52,7 +52,8 @@ dir.create(lang_dir, recursive = TRUE, showWarnings = FALSE)
 count_path <- paste0(lang_dir, lang_code, "_unigram_frequency.csv.gz")
 # languages counted earlier have an uncompressed file
 if (!file.exists(count_path)) count_path <- sub("\\.gz$", "", count_path)
-subs_DF <- rio::import(count_path)
+source("paths.R")  # import_words()
+subs_DF <- import_words(count_path)
 subs_DF <- subs_DF %>%
   # lower case
   # trim white space
@@ -78,7 +79,7 @@ study_words <- character()
 trials_path <- paste0("../01-Translation/04_final_languages/", lang_code, "/",
                       lang_code, "_trials_final.csv")
 if (file.exists(trials_path)) {
-  trials <- rio::import(trials_path) %>%
+  trials <- import_words(trials_path) %>%
     filter(type == "related")
   study_words <- unlist(trials[paste0(lang_code, c("_cue", "_target"))])
   study_words <- unlist(strsplit(trimws(tolower(study_words)), "\\s+"))
@@ -93,43 +94,44 @@ if (file.exists(trials_path)) {
   # and hyphenated stems ("agyi-") without the hyphen
   stand_ins <- file.path(lang_code, paste0(lang_code, "_stand_ins.csv"))
   if (file.exists(stand_ins)) {
-    study_words <- c(study_words, tolower(trimws(rio::import(stand_ins, encoding = "UTF-8")$stand_in)))
+    study_words <- c(study_words, tolower(trimws(import_words(stand_ins, encoding = "UTF-8")$stand_in)))
   }
   study_words <- unique(c(study_words, sub("^-+|-+$", "", study_words)))
 }
 
-# the word counts split at hyphens, so a hyphenated study word (German
-# "e-mail") is never counted as one word. Count those spellings directly in the
-# subtitle text; all other counts stay as they are
-hyphenated <- study_words[grepl("\\p{L}\\p{M}*[-\u2010\u2011]\\p{L}", study_words, perl = TRUE)]
-hyphenated <- setdiff(hyphenated, subs_DF$unigram)
-if (length(hyphenated)) {
+# A study word that is not in the counts is counted directly in the text, so that
+# it gets either its real frequency or a true 0, and a pronunciation. The word
+# counts split at hyphens, so a hyphenated word (German "e-mail") is never
+# counted as one word. All other counts stay as they are. Entries holding other
+# punctuation ("játszma," from a two-form entry) are list problems and stay blank
+uncounted <- study_words[grepl("^\\p{L}[\\p{L}\\p{M}\\x{200c}'\\x{2019}\"\\-\\x{2010}\\x{2011}]*$",
+                               study_words, perl = TRUE)]
+uncounted <- setdiff(uncounted, subs_DF$unigram)
+if (length(uncounted)) {
   if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
   source("paths.R")
   one_hyphen <- function(x) stringi::stri_replace_all_regex(x, "[\u2010\u2011]", "-")
   # not inside a longer word or compound; a dialogue dash next to it is fine
   patterns <- paste0("(?<![\\p{L}\\p{M}\\p{N}])(?<![\\p{L}\\p{M}]-)\\Q",
-                     one_hyphen(hyphenated),
+                     one_hyphen(uncounted),
                      "\\E(?![\\p{L}\\p{M}\\p{N}])(?!-[\\p{L}\\p{N}])")
-  counts <- numeric(length(hyphenated))
+  counts <- numeric(length(uncounted))
   con <- file(file.path(corpus_dir(lang_code), paste0(lang_code, ".txt")), "rt", encoding = "UTF-8")
   repeat {
     lines <- readLines(con, n = 500000, encoding = "UTF-8")
     if (!length(lines)) break
-    lines <- lines[stringi::stri_detect_regex(lines, "\\p{L}[-\u2010\u2011]\\p{L}")]
-    if (!length(lines)) next
     lines <- one_hyphen(stringi::stri_trans_tolower(lines))
     for (i in seq_along(patterns)) {
-      hit <- lines[stringi::stri_detect_fixed(lines, one_hyphen(hyphenated[i]))]
+      hit <- lines[stringi::stri_detect_fixed(lines, one_hyphen(uncounted[i]))]
       if (length(hit)) counts[i] <- counts[i] + sum(stringi::stri_count_regex(hit, patterns[i]))
     }
   }
   close(con)
-  found <- data.frame(unigram = hyphenated, unigram_freq = counts)
-  message("hyphenated study words counted from the text: ",
+  found <- data.frame(unigram = uncounted, unigram_freq = counts)
+  message("study words counted from the text: ",
           paste(found$unigram, found$unigram_freq, collapse = ", "))
-  # one never seen stays out, so it is not treated as an existing word
-  subs_DF <- bind_rows(subs_DF, filter(found, unigram_freq > 0))
+  # rows with 0 are kept out of the neighbourhood lexicons in functions.r
+  subs_DF <- bind_rows(subs_DF, found)
 }
 
 # filter all words at or above that cutoff, plus the study words

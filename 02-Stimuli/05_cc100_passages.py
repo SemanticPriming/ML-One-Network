@@ -1,0 +1,54 @@
+"""Passages from CC-100 web text for words no other source had.
+
+Last step of the rare-word supplement, after the subtitles and 04_second_corpus.py.
+Reads CC-100 text on standard input, so the (large) file need not be kept:
+
+    curl -sS https://data.statmt.org/cc-100/el.txt.xz | xz -dc | \
+        python3 05_cc100_passages.py el word1 word2 ...
+
+Adds up to 5 passages per word (the paragraph around the hit, cut to 1,000
+characters each side) to <lang>/<lang>_second_corpus.csv with source "cc100",
+which 03_diversity.rmd reads. Words that already have passages there are skipped.
+Prints how often each word occurred.
+"""
+import csv, os, re, sys, unicodedata
+
+MAX_PASSAGES = 5
+WINDOW = 1000
+
+lang, words = sys.argv[1], sys.argv[2:]
+dest = f"{lang}/{lang}_second_corpus.csv"
+rows = list(csv.DictReader(open(dest, encoding="utf-8"))) if os.path.exists(dest) else []
+have = {r["word"] for r in rows}
+nfc = lambda s: unicodedata.normalize("NFC", s)
+words = [nfc(w) for w in words if nfc(w) not in have]
+pats = {w: re.compile(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)") for w in words}
+count = dict.fromkeys(words, 0)
+got = {w: [] for w in words}
+seen = set()
+n = 0
+for line in sys.stdin:
+    n += 1
+    low = nfc(line).lower()
+    for w in words:
+        if w.lower() not in low:
+            continue
+        m = pats[w].search(low)
+        if not m:
+            continue
+        count[w] += len(pats[w].findall(low))
+        if len(got[w]) < MAX_PASSAGES:
+            text = re.sub(r"\s+", " ", low[max(0, m.start() - WINDOW):m.end() + WINDOW]).strip()
+            if (w, text) not in seen:
+                seen.add((w, text))
+                got[w].append(dict(word=w, source="cc100", title=f"line {n}",
+                                   url=f"https://data.statmt.org/cc-100/{lang}.txt.xz", passage=text))
+
+for w in words:
+    rows += got[w]
+    print(w, "occurrences:", count[w], "passages:", len(got[w]))
+print("lines read:", n)
+with open(dest, "w", newline="", encoding="utf-8") as f:
+    wr = csv.DictWriter(f, fieldnames=["word", "source", "title", "url", "passage"])
+    wr.writeheader()
+    wr.writerows(rows)

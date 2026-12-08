@@ -461,7 +461,7 @@ file_list <- list.files(path = chunks_dir,
 # read the word list straight from the finalized trials rather than a
 # separate item_data intermediate -- keeps this in sync with whatever
 # uk.Rmd (and its per-language equivalents) actually use as the item set
-my_keep <- rio::import(paste0("../01-Translation/04_final_languages/",
+my_keep <- import_words(paste0("../01-Translation/04_final_languages/",
                               language, "/", language, "_trials_final.csv")) %>%
   filter(type == "related") %>%
   select(all_of(c(paste0(language, "_cue"), paste0(language, "_target")))) %>%
@@ -482,7 +482,7 @@ my_keep <- unique(c(my_keep, sub("^-+|-+$", "", my_keep)))
 # (<lang>/<lang>_stand_ins.csv: word, stand_in); the stand-in is measured too
 stand_in_file <- paste0(language, "/", language, "_stand_ins.csv")
 if (file.exists(stand_in_file)) {
-  my_keep <- unique(c(my_keep, trimws(rio::import(stand_in_file, encoding = "UTF-8")$stand_in)))
+  my_keep <- unique(c(my_keep, trimws(import_words(stand_in_file, encoding = "UTF-8")$stand_in)))
 }
 # Arabic words with vowel marks also need the unmarked spelling (see ar.Rmd)
 my_keep <- unique(c(my_keep, gsub("[\u064b-\u065f\u0670\u0640\u200c-\u200f]", "",

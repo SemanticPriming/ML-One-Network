@@ -72,3 +72,5 @@
 "fa","تاثير گذار","تاثیرگذار",TRUE,"same word entered twice, with and without a space; the one-word spelling is the one counted in the corpus. Not checked by a Farsi speaker"
 "fa","گردن بند","گردنبند",TRUE,"same word entered twice, with and without a space; the one-word spelling is the one counted in the corpus. Not checked by a Farsi speaker"
 "fa","عالی جناب","عالیجناب",TRUE,"same word entered twice, with and without a space; the one-word spelling is the one counted in the corpus. Not checked by a Farsi speaker"
+"el","συναίσθηματικός","συναισθηματικός",TRUE,"typo with two accents; its collected data goes with the correct spelling"
+"el","συγχαιρώ","συγχαίρω",TRUE,"accent on the wrong syllable (not found in any corpus); its collected data goes with the standard spelling. Not checked by a Greek speaker"

@@ -43,7 +43,7 @@ The words are the cues and targets of the related pairs in the final Hebrew tria
 ```{r item-data}
 # load translation
 # convert to item data format
-DF <- rio::import("../../01-Translation/04_final_languages/he/he_trials_final.csv") %>%
+DF <- import_words("../../01-Translation/04_final_languages/he/he_trials_final.csv") %>%
   filter(type == "related") %>%
   select(he_cue, he_target) %>%
   pivot_longer(cols = everything(),
@@ -67,7 +67,7 @@ DF$word <- tolower(DF$word)
 # words looked up under another spelling (he_stand_ins.csv: word, stand_in): the
 # vowel-marked forms and the abbreviation DNA, which the subtitles spell differently.
 # The word as shown is restored after the phrase averaging below.
-stand_in <- rio::import("he_stand_ins.csv", encoding = "UTF-8")
+stand_in <- import_words("he_stand_ins.csv", encoding = "UTF-8")
 i <- match(DF$word, stand_in$word)
 DF$word[!is.na(i)] <- stand_in$stand_in[i[!is.na(i)]]
 
@@ -75,7 +75,7 @@ DF$word[!is.na(i)] <- stand_in$stand_in[i[!is.na(i)]]
 DF$length <- nchar(DF$word)
 
 # frequency processed with phonemes
-subs_DF <- rio::import("he_subs_phono.csv") %>%
+subs_DF <- import_words("he_subs_phono.csv") %>%
   unique()
 
 DF <- DF %>%
@@ -102,7 +102,7 @@ DF <- add_phonographic_levenshtein(DF, k = 20, max_len_diff = 3)
 if (file.exists("he_semantic_diversity.csv")) {
   DF <- DF %>%
     left_join(
-      rio::import("he_semantic_diversity.csv") %>%
+      import_words("he_semantic_diversity.csv") %>%
         select(-V1),
       by = c("word" = "term")
     )
@@ -280,7 +280,7 @@ Hebrew data collection did not finish by the official rules, so its priming is n
 priming_finished <- FALSE
 prime_file <- spaml_output("priming_data/he_prime_summary.csv")
 if (priming_finished && file.exists(prime_file)) {
-  he_prime <- rio::import(prime_file) %>%
+  he_prime <- import_words(prime_file) %>%
     mutate(word = sub("\\.[0-9]+$", "", target_word_unique),
            # SPAML showed this target with the old spelling; its data goes with the corrected word
            word = recode(word, "פראנורמלית" = "פאראנורמלית")) %>%
@@ -324,7 +324,7 @@ hf <- (function(model_name) {
 # targets that repeat across the 1,000 pairs -- kept as-is here since it's what
 # goes into the sentences and what embed_dataframe indexes on; `word` (suffix
 # stripped) is what's used later to join back onto DF
-llm_embed <- rio::import("../../01-Translation/05_match_stimuli/matched_stimuli/he_trial_unique.csv") %>%
+llm_embed <- import_words("../../01-Translation/05_match_stimuli/matched_stimuli/he_trial_unique.csv") %>%
   mutate(
     word = sub("\\.[0-9]+$", "", target_word_unique),
     sentence_related = paste0("בהינתן המילה ", cue_word_related, ", המילה הבאה היא ", target_word_unique),

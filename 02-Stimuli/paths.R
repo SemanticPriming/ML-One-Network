@@ -55,3 +55,13 @@ corpus_dir <- function(lang) {
   }
   file.path(subs_root(), lang)
 }
+
+# rio::import() (data.table::fread) leaves a quote inside a quoted CSV field
+# doubled, so Hebrew דנ"א comes back as דנ""א and matches nothing. Use this for
+# files that hold words.
+import_words <- function(...) {
+  d <- rio::import(...)
+  chr <- vapply(d, is.character, logical(1))
+  d[chr] <- lapply(d[chr], gsub, pattern = '""', replacement = '"', fixed = TRUE)
+  d
+}

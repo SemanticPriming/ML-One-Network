@@ -10,7 +10,7 @@ the same semantic space as the subtitle passages (flagged by the `extra_passages
 
 Run from this folder. Needs only the Python standard library.
 """
-import csv, json, re, sys, time, urllib.parse, urllib.request
+import csv, json, os, re, sys, time, urllib.parse, urllib.request
 
 MAX_PASSAGES = 5      # per word
 WINDOW = 1000         # characters on each side of the hit
@@ -63,8 +63,14 @@ if __name__ == "__main__":
         words = sorted({r["term"].replace("\xa0", " ").strip() for r in rows
                         if r["semd"] in ("", "NA") and " " not in r["term"].replace("\xa0", " ").strip()
                         and r["term"].strip("\xa0 ").replace("-", "").isalpha()})
+        # keep the passages already collected: a word that got its value from them
+        # is no longer blank, and would otherwise lose them on the next run
+        dest = f"{lang}/{lang}_second_corpus.csv"
         out = []
-        for w in words:
+        if os.path.exists(dest):
+            out = list(csv.DictReader(open(dest, encoding="utf-8")))
+        have = {r["word"] for r in out}
+        for w in (w for w in words if w not in have):
             got = passages_for(lang, w)
             print(lang, w, len(got), flush=True)
             out += got

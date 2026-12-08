@@ -16,7 +16,10 @@ calc_neighbors <- function(DF, subs_DF, alphabet = letters) {
       len = nchar(unigram)
     ) %>%
     group_by(unigram) %>%
-    summarise(freq = sum(unigram_freq), .groups = "drop")
+    summarise(freq = sum(unigram_freq), .groups = "drop") %>%
+    # study words never seen in the text have a row with 0; they are not
+    # neighbours of anything
+    filter(freq > 0)
   
   lex_words <- lex$unigram
   lex_len   <- setNames(nchar(lex_words), lex_words)
@@ -141,6 +144,8 @@ add_bigram_frequency <- function(DF, subs_DF, weight = c("unigram_freq", "count"
 add_orthographic_levenshtein <- function(DF, subs_DF, k = 20, max_len_diff = 3) {
   # --- Prep lexicon ---
   lex <- subs_DF %>%
+    # words never seen in the text (frequency 0) are not neighbours
+    filter(!"unigram_freq" %in% names(subs_DF) | unigram_freq > 0) %>%
     transmute(
       unigram = str_to_lower(str_trim(unigram))
     ) %>%

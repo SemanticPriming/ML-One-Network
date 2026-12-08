@@ -205,7 +205,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 διαμαρτυρία,διαδήλωση,related,word,word,0.658344934297146
 διαμέτρημα,σφαίρα,related,word,word,0.445527047837239
 διαμονή,παραμένει,related,word,word,0.216017690390738
-διανοητικός,συναίσθηματικός,related,word,word,0.653684000087894
+διανοητικός,συναισθηματικός,related,word,word,0.653684000087894
 διάρροια,ναυτία,related,word,word,0.564789011378726
 διασημότητα,αστέρι,related,word,word,0.324611363912221
 διάσκεψη,συνάντηση,related,word,word,0.631143916451164
@@ -817,7 +817,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 συγγραφέας,ηθοποιός,related,word,word,0.607519562505463
 συγκεντρώνω,συγκεντρώνομαι,related,word,word,0.859331449812184
 σύγκρουση,διαμάχη,related,word,word,0.539854306891081
-συγχαιρώ,χαιρετώ,related,word,word,
+συγχαίρω,χαιρετώ,related,word,word,
 συγχώρεση,έλεος,related,word,word,0.545998837510615
 συγχωρώ,δικαιολογία,related,word,word,0.187927862813772
 σύζυγος,γυναίκα,related,word,word,0.586717602030404
@@ -1331,7 +1331,7 @@ oυάσιγκτoν,βοστώνη,related,word,word,
 μπανάνα,οργή,unrelated,word,word,0.118362772588722
 λεωφόρος,καπιταλισμός,unrelated,word,word,0.136791826476673
 υπνάκο,σαμποτάζ,unrelated,word,word,-0.00859590467358058
-σταθερά,συναίσθηματικός,unrelated,word,word,0.127377066812088
+σταθερά,συναισθηματικός,unrelated,word,word,0.127377066812088
 αντικαθιστώ,πέος,unrelated,word,word,0.119280816911066
 αρκετά,έθνος,unrelated,word,word,0.0886989415826026
 προτείνω,γραμμάριο,unrelated,word,word,0.0780750385527035
@@ -1454,7 +1454,7 @@ ufo,νεροχύτης,unrelated,word,word,-0.000485815461544304
 φιλοφρόνηση,αυλόπορτα,unrelated,word,word,0.129768276691421
 προσφορά,ατύχημα,unrelated,word,word,0.0221270509235394
 παππούς,βανίλια,unrelated,word,word,0.0616687047799289
-συγχαιρώ,ζώο,unrelated,word,word,
+συγχαίρω,ζώο,unrelated,word,word,
 συμμορία,φαντασία,unrelated,word,word,0.143600517051801
 πιάνο,καρτέλ,unrelated,word,word,0.0242439832369082
 προκύπτω,μπαμπάς,unrelated,word,word,
@@ -1974,7 +1974,7 @@ saνικός,πλατύς,nonword,nonword,word,
 ήφθεση,μαχητής,nonword,nonword,word,
 εκθενηακος χώρος,σφυρί,nonword,nonword,word,
 εκκλτεία,δωρεά,nonword,nonword,word,
-εκπλδυτικός,συναίσθηματικός,nonword,nonword,word,
+εκπλδυτικός,συναισθηματικός,nonword,nonword,word,
 εκπλάλη,διαμέρισμα,nonword,nonword,word,
 όυρηξη,ψευδής,nonword,nonword,word,
 έληθιστο,αποτελεσματικός,nonword,nonword,word,
@@ -3678,7 +3678,7 @@ ufo,δολοφότες,nonword,word,nonword,
 έννοια,μίκροοωνο,nonword,word,nonword,
 καθημερινά,ανίλο,nonword,word,nonword,
 μαφία,υψδρός,nonword,word,nonword,
-συγχαιρώ,ψέλιο,nonword,word,nonword,
+συγχαίρω,ψέλιο,nonword,word,nonword,
 κείμενο,σύμευση,nonword,word,nonword,
 έλεγχος,προσοδικότητα,nonword,word,nonword,
 μπάσκετ,στιαό,nonword,word,nonword,
