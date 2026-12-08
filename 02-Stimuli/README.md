@@ -40,6 +40,33 @@ Every language gets about the same amount of text, 2 GB, so the same amount of t
 
 Suggested methods wording: "Semantic diversity was calculated from an approximately 2 GB random sample of each language's subtitle corpus (the whole corpus where it was smaller). Study words appearing in fewer than 5 sampled passages were supplemented with passages from the remaining corpus, placed in the same semantic space."
 
+### Backup text for rare words
+
+If a word still has fewer than 2 subtitle passages after the top-up, `03_diversity.rmd` adds passages from `LANG/LANG_second_corpus.csv` and places them in the same semantic space. `04_second_corpus.py` collects them from Wikipedia, Wiktionary and Wikisource. `05_cc100_passages.py` uses CC-100 web text for words those do not have. Up to 5 passages per word. The file records the source of every passage, and can also hold words that ended up not needing it.
+
+These study words use backup text for `semd` (December 2026):
+
+| Language | Word | Word count in subtitles | Backup source |
+|---|---|---|---|
+| Greek | κινδυνώδης | 0 | Wikipedia, Wiktionary |
+| Greek | ανένδυτος | 0 | CC-100 (3 passages) |
+| Greek | προκύπτω | 1 | Wiktionary |
+| Hungarian | orkesztra | 2 | Wikipedia |
+| Hungarian | tanújel | 1 | Wikipedia, Wiktionary |
+| Ukrainian | детермінація | 0 | Wikipedia |
+| Ukrainian | неправедність | 0 | Wikipedia |
+| Ukrainian | обладнувати | 0 | Wikipedia |
+| Ukrainian | образливість | 0 | Wikipedia |
+| Ukrainian | кесар | 1 | Wikipedia |
+
+Their frequency and `context_prop` still come from the subtitles only. Values based on backup text describe more formal writing than the others, so check whether results change without these words.
+
+Suggested methods wording: "For the few words with fewer than two passages in the subtitle corpus, semantic diversity used passages from Wikipedia, Wiktionary, Wikisource or CC-100 web text, placed in the same semantic space."
+
+### Words that borrow from a standard spelling
+
+Some words are shown in a spelling the subtitles rarely or never use (vowel marks in Hebrew and Farsi, лопатись in Ukrainian). `LANG/LANG_stand_ins.csv` lists them with the standard spelling their frequency and semantic diversity are taken from.
+
 ### Word frequency
 
 In `LANG_lexical.csv`:
