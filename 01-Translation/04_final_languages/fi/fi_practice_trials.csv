@@ -1,0 +1,6 @@
+fi_cue,fi_target,cue_type,target_type
+tekluaika,huulet,nonword,word
+terva,huokkamus,word,nonword
+enemsyys,lahja,nonword,word
+vyyte,ammuttu,nonword,word
+emapa,saapas,nonword,word
