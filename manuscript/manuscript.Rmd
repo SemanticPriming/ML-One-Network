@@ -172,31 +172,36 @@ For non-paid samples and the final paid sample set, we used an adaptive algorith
 
 ### Priming Task
 
-When using a paid sample that would be completely quickly due to fast recruitment, we created randomized sets of stimuli and then randomly directed participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli were sampled adaptively. A summarization task runs once an hour to count the answered trials for each word pair and to calculate each pair's $Z_{SE}$ and total answered. Answered trials were those with a response to the target before the time limit, so timeouts and test sessions were not counted, while participant and accuracy exclusions applied only to the $Z_{SE}$. Word pairs were then grouped into categories: had not met the minimum (*n* = 50 answered), had met the minimum but not the the stopping rule ($Z_{SE}$ = .09) nor the maximum (*n* = 320), and had met either the stopping rule or the maximum. A new stimulus set was then filled separately for the related and unrelated pairs from these categories in order. When a category held more pairs than were needed, pairs were drawn at random, weighted toward those with fewer answers. Nonword pairs were always sampled randomly.
+When using a paid sample that would be completely quickly due to fast recruitment, we created randomized sets of stimuli and then randomly directed participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli were sampled adaptively. A summarization task runs once an hour to count the answered trials for each word pair and to calculate each pair's $Z_{SE}$ and total answered. Answered trials were those with a response to the target before the time limit, so timeouts and test sessions were not counted, and participants under 18 were also never counted, while the accuracy and trial-count exclusions applied only to the $Z_{SE}$. Word pairs were then grouped into categories: had not met the minimum (*n* = 50 answered), had met the minimum but not the the stopping rule ($Z_{SE}$ = .09) nor the maximum (*n* = 320), and had met either the stopping rule or the maximum. A new stimulus set was then filled separately for the related and unrelated pairs from these categories in order. When a category held more pairs than were needed, pairs were drawn at random, weighted toward those with fewer answers. Nonword pairs were always sampled randomly.
 
 # Data Processing
 
+Participants had to be at least 18 years old to take part in any task which was checked against year of birth demographic data. For both the rating and priming tasks, we describe exclusions at the participant level, then the block level, and then the trial level.
+
 ## Rating tasks
 
-Exclusion funnel, in order:
+*Participant level.* We removed test sessions used to check the studies and sessions without any ratings. We then removed participants who completed fewer than 40 trials, participants whose reported year of birth indicated they were under 18, participants who marked more than 50% of words as unknown, and participants who gave the same rating to every item, in that order. The familiarity task was an exception to the last rule as participants who rated every word as 9 were retained, because being highly familiar with all of the words is plausible.
 
-1. Remove test/empty entries.
-2. Keep participants with at least 40 trials.
-3. Exclude participants who marked more than 50% of words unknown.
-4. Exclude straightliners (one distinct answer to every item).
-5. Drop individual blocks with block RT more than 2 MADs below the task median.
+*Block level.* We removed individual pages of ratings that were completed unusually quickly, defined as a page time more than two median absolute deviations below the median page time for that language and task. The participant's other pages were retained.
 
-Exception: for familiarity only, participants who rated all items 9 are retained (high familiarity is plausible there).
-Character-encoding mismatches in stimuli are remapped before scoring.
+*Trial level.* No individual ratings were removed. Unknown responses count toward the number of answers for a word but are not included in its rating statistics. Differences in character encoding between versions of a word (e.g., apostrophes) were matched before scoring.
+
+The script for the processing tasks can be found at XXX. 
 
 ## Priming task
 
-Following SPAML-PSA summaries (processing only; no priming analyses in this paper):
+We followed the processing used by @spaml2025. 
 
-- Exclude participants under 18, with fewer than 100 real stimuli, or below 80% correct (timeouts count as wrong).
-- Correct targets with RT $\geq$ 160 ms are *z*-scored within participant.
-- Per pair: mean $z$ (`M_Z`), $SD_Z$, $SE_Z$, and number of $z$-scored RTs; priming = unrelated minus related.
-- "Done": 50+ answered; `done_both` = (50+ answered and $SE \leq .09$) or 320+ answered.
+*Participant level.* We removed test sessions, participants who were under 18, participants who completed fewer than 100 trials in the main task, and participants who were less than 80% correct, with timeouts counted as incorrect. Accuracy was calculated in two ways in the original manuscript due a clarity issue in the pre-registration, so it is scored both ways again in this reporting:
+
+PUT IN FORMULA
+
+*Block level.* No blocks were removed.
+
+*Trial level.* Trials with times faster than 160 ms or slower than 3000 ms were removed. While we set a timeout of 3 s in labjs, we discovered that times can be longer than 3 s can be recorded. These trials are excluded. Timeout trials do not record a latency and are therefore removed. 
+
+
+Response latencies were *z*-scored within each participant using only correct responses of at least 160 ms; incorrect responses, timeouts, and faster responses were not included. For each word pair, we report the mean, standard deviation, and standard error of the *z*-scored target latencies, along with the number of latencies included. Priming is the difference between the unrelated and related conditions (unrelated minus related). Each pair is also marked for whether it reached the minimum of 50 answered trials and whether it met the stopping rule or the maximum.
 
 ## Sample size
 
