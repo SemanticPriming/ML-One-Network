@@ -15,7 +15,7 @@ This folder takes the stimuli from the English word pairs to the final word pair
 There are two kinds of language:
 
 - **Languages from the first round (SPAML).** Translators corrected the words and nonwords. The trials were then built in `02_finalize_stimuli.Rmd`.
-- **Languages SPAML did not run:** af, bg, ca, et, eu, gl, hr, hy, id, lt, lv, sv, ta and vi. Each one has only its translator starting file, `LANG_translate.csv`. See [Languages SPAML did not run](#languages-spaml-did-not-run).
+- **Languages SPAML did not run:** af, bg, ca, et, eu, gl, hr, hy, id, lt, lv, sv, ta and vi. They are prepared with the scripts described in [Languages SPAML did not run](#languages-spaml-did-not-run).
 
 ## 01_stimuli_selection
 
@@ -77,8 +77,8 @@ Not every language folder is finished. Some hold only the translator file. A fol
 | `LANG_update.R` | Makes new nonwords when translators asked for them |
 | `LANG_translated_updated.xlsx` | The new nonwords combined with the earlier translations, sent back to translators |
 | `LANG_translated_final.xlsx` | Final translations |
-| `LANG_edits.py` | Word corrections, for languages SPAML did not run |
-| `LANG_fake_blocklist.txt` | Real words the dictionary misses, which are not allowed as nonwords |
+| `LANG_edits.py` | Word corrections; see [Languages SPAML did not run](#languages-spaml-did-not-run) |
+| `LANG_fake_blocklist.txt` | Words not allowed as nonwords; see [Languages SPAML did not run](#languages-spaml-did-not-run) |
 | `dictionary/` | The LibreOffice spelling dictionary used to check nonwords. These files keep their own licence (see the README file in the folder), not this repository's MIT licence |
 | `LANG_trials_final.csv` | Final trial list |
 | `LANG_practice_trials.csv` | Practice trials |
@@ -102,10 +102,15 @@ In a trial list, `LANG_cosine_original` is the similarity of the two words when 
 
 ## 05_match_stimuli
 
--   `match_stimuli.Rmd`: combines the languages into `matched_stimuli.csv`.
+-   `match_stimuli.Rmd`: combines the languages into `matched_stimuli.csv`. It runs four steps in order and stops if one fails:
+    1. checks that every correction in `word_corrections.csv` and `nonword_corrections.csv` is in `LANG_trials_final.csv` and `LANG_matched.csv`;
+    2. builds `LANG_trial_unique.csv` for every language from `LANG_trials_final.csv`;
+    3. checks the corrections and every related and unrelated pair against those unique files;
+    4. matches the languages.
+
+    The unique files are rebuilt only when their content changes. The table `unique_cfg` in the Rmd says how each language is built: `trial` (trial order), `target_cue` (sorted by target, then cue, which reproduces the SPAML files) or `keep` (not rebuilt, with the reason written next to it). To add a language, add it to `unique_cfg` and to the joins in the Rmd, and knit. A correction that is meant to stay but should not trigger the check (an old spelling that is still a different word in another pair) goes in the `exceptions` table, with a reason. Do not rerun `02_finalize_stimuli.Rmd` to refresh these files: it reshuffles the unrelated and nonword pairs.
 -   `matched_stimuli/LANG_matched.csv`: each language's words and nonwords next to the English pairs. `02_finalize_stimuli.Rmd` writes it.
--   `matched_stimuli/LANG_trial_unique.csv`: one row per target, with its related and unrelated cues. The scripts in `02-Stimuli` use it.
--   `make_trial_unique.R`: makes that file for a new language once its `LANG_trials_final.csv` exists. From inside `05_match_stimuli`, run `Rscript make_trial_unique.R LANG`. It does not add the language to `matched_stimuli.csv`.
+-   `matched_stimuli/LANG_trial_unique.csv`: one row per target, with its related and unrelated cues. A target used more than once gets a suffix (`word`, `word.1`). `match_stimuli.Rmd` writes it, and the scripts in `02-Stimuli` use it.
 
 ## Languages SPAML did not run
 
@@ -139,23 +144,24 @@ It also changes straight apostrophes to typographic ones (`'n` → `’n`). The 
 
 Some word lists differ from the lists used in the first round (SPAML). We found errors by checking dictionaries, subtitle text, and how people answered in the first round, and we corrected them for this round. We do not change the first round's files here; its corrections will be in its next data release.
 
-**All changes are in [word_corrections.csv](word_corrections.csv).** For each change it lists:
+**All changes are in two files:** [word_corrections.csv](word_corrections.csv) for real words and [nonword_corrections.csv](nonword_corrections.csv) for nonwords. For each change they list:
 - the language;
-- version 1, the old item (`spaml_word`);
-- version 2, the new item (`corrected_word`);
-- the reason;
+- version 1, the old item (`spaml_word` or `spaml_nonword`);
+- version 2, the new item (`corrected_word` or `corrected_nonword`);
+- the reason (`correction`);
 - whether the old answers are also used for version 2 (`carry_over_spaml_data`: `TRUE` = yes, `FALSE` = no).
+
+**Nonwords.** We replaced a set of nonwords that are real words (or probably are) in several languages, or that had strange characters. We found them with spelling dictionaries and subtitle counts. Priming scores use only pairs of real words, so these changes do not affect the scores. `nonword_corrections.csv` also has the word each nonword was paired with (`paired_word`) and the evidence for replacing it: `confidence`, `accuracy` (the share of first-round answers that called it a nonword), `n`, `evidence`, the subtitle counts, the `method` used to make the new nonword and its `alternates`. A row with an empty `corrected_nonword` is a real word that is still used as a nonword; no replacement has been chosen yet and one has to be written by hand. `check_corrections` in `match_stimuli.Rmd` counts these rows and skips them.
 
 The first round did not include Ukrainian, so for Ukrainian, version 1 is an earlier list from this round. In October 2026 we replaced some Ukrainian words that few people considered real words.
 
 **We may not collect data for all of the new items.** For some languages, the priming study was finished in the first round. If you plan a new study with these stimuli, we suggest you use version 2.
 
-Types of changes:
+Types of changes to real words:
 
 - **Spelling mistakes**, including extra spaces and wrong or hidden characters. The meaning is the same, so the old answers are also used for version 2.
 - **Wrong words.** For example, the Ukrainian list had дна ("of the bottom") but needed ДНК ("DNA"). We replaced these words, and the old answers are not used for version 2.
 - **Capital letters.** Names are now in lowercase (Spanish, Czech, Slovene), so that a capital letter does not hint at the answer. Abbreviations keep their capitals (ADN, SIDA, VIH, NLP, ДНК, НЛО).
-- **Nonwords.** We replaced a set of nonwords that are real words (or probably are) in multiple languages or that were found to have strange characters. We found them with spelling dictionaries and subtitle counts, and listed them in [nonword_corrections.csv](nonword_corrections.csv) Priming scores use only pairs of real words, so these changes do not affect the scores.
 
 **When we process the data again** (this code is not written yet):
 

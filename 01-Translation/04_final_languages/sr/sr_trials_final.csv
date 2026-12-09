@@ -1142,7 +1142,7 @@ sr_cue,sr_target,type,cue_type,target_type,sr_cosine_original
 раздле,достојанство,nonword,nonword,word,0.584710982607377
 сесним,претеривати,nonword,nonword,word,0.584710982607377
 орсме,језеро,nonword,nonword,word,0.584710982607377
-течно,ефикасан,nonword,nonword,word,0.584710982607377
+врно,ефикасан,nonword,nonword,word,0.584710982607377
 спиг,сок,nonword,nonword,word,0.584710982607377
 растојалност,вући,nonword,nonword,word,0.584710982607377
 потрепко,притисак,nonword,nonword,word,0.584710982607377
@@ -1181,7 +1181,7 @@ sr_cue,sr_target,type,cue_type,target_type,sr_cosine_original
 окрува,шампањац,nonword,nonword,word,0.584710982607377
 сканина,окрутност,nonword,nonword,word,0.584710982607377
 виште,примаран,nonword,nonword,word,0.584710982607377
-узорник,свет,nonword,nonword,word,0.584710982607377
+упљеник,свет,nonword,nonword,word,0.584710982607377
 тран,одвратан,nonword,nonword,word,0.584710982607377
 викник,пораз,nonword,nonword,word,0.584710982607377
 вожон,динг,nonword,nonword,word,0.584710982607377
@@ -1736,7 +1736,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 боњац,пријатан,nonword,nonword,word,0.584710982607377
 бубреглно,глобално,nonword,nonword,word,0.584710982607377
 прајаш,знати,nonword,nonword,word,0.584710982607377
-пекар,хамбургер,nonword,nonword,word,0.584710982607377
+пенео,хамбургер,nonword,nonword,word,0.584710982607377
 бејнао,течан,nonword,nonword,word,0.584710982607377
 стрпљекурење,невеста,nonword,nonword,word,0.584710982607377
 езен,уличица,nonword,nonword,word,0.584710982607377
@@ -1921,7 +1921,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 одлуменик,мачка,nonword,nonword,word,0.584710982607377
 чудовисност,редитељ,nonword,nonword,word,0.584710982607377
 ришла,битка,nonword,nonword,word,0.584710982607377
-ико,доказ,nonword,nonword,word,0.584710982607377
+фто,доказ,nonword,nonword,word,0.584710982607377
 одлуљада,задњица,nonword,nonword,word,0.584710982607377
 ентузијастинкт,мрак,nonword,nonword,word,0.584710982607377
 плил,сунце,nonword,nonword,word,0.584710982607377
@@ -2453,7 +2453,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 спасити,краљевност,nonword,word,nonword,0.584710982607377
 закон,креативством,nonword,word,nonword,0.584710982607377
 оперисати,крхо,nonword,word,nonword,0.584710982607377
-акт ташна,убрза,nonword,word,nonword,0.584710982607377
+акт ташна,краза,nonword,word,nonword,0.584710982607377
 невин,купатињства,nonword,word,nonword,0.584710982607377
 библија,кумен,nonword,word,nonword,0.584710982607377
 избор,рав,nonword,word,nonword,0.584710982607377
@@ -2590,7 +2590,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 пушка,неузбол,nonword,word,nonword,0.584710982607377
 стомак,нељан,nonword,word,nonword,0.584710982607377
 осмех,нојом,nonword,word,nonword,0.584710982607377
-штит,оставина,nonword,word,nonword,0.584710982607377
+штит,новите,nonword,word,nonword,0.584710982607377
 карневал,новиштен,nonword,word,nonword,0.584710982607377
 објашњење,принчаник,nonword,word,nonword,0.584710982607377
 круна,зож,nonword,word,nonword,0.584710982607377
@@ -3004,7 +3004,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 владавина,урекол,nonword,word,nonword,0.584710982607377
 вагина,мрин,nonword,word,nonword,0.584710982607377
 изузетан,офимљен,nonword,word,nonword,0.584710982607377
-приватан,украти,nonword,word,nonword,0.584710982607377
+приватан,устети,nonword,word,nonword,0.584710982607377
 допунски,стрпљепоставити,nonword,word,nonword,0.584710982607377
 жаба,ojтав,nonword,word,nonword,0.584710982607377
 копати,дрвемица,nonword,word,nonword,0.584710982607377
@@ -3147,7 +3147,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 стрпљелозофија,изашавина,nonword,nonword,nonword,0.584710982607377
 сленуште,пшења,nonword,nonword,nonword,0.584710982607377
 шибот,првaц,nonword,nonword,nonword,0.584710982607377
-ико,шеј,nonword,nonword,nonword,0.584710982607377
+фто,шеј,nonword,nonword,nonword,0.584710982607377
 омржа,пилденти,nonword,nonword,nonword,0.584710982607377
 дослични,вeрoвaтсионирати,nonword,nonword,nonword,0.584710982607377
 месот,запственити,nonword,nonword,nonword,0.584710982607377
@@ -3420,7 +3420,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 костварнија,догоству,nonword,nonword,nonword,0.584710982607377
 интерстан,шваман,nonword,nonword,nonword,0.584710982607377
 ротон,сканзде,nonword,nonword,nonword,0.584710982607377
-течно,отворика,nonword,nonword,nonword,0.584710982607377
+врно,отворика,nonword,nonword,nonword,0.584710982607377
 актистим,фрамнути,nonword,nonword,nonword,0.584710982607377
 дoвoљприродан,предвити,nonword,nonword,nonword,0.584710982607377
 приролтет,шампагуст,nonword,nonword,nonword,0.584710982607377
@@ -3439,7 +3439,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 чудовисност,ушрет,nonword,nonword,nonword,0.584710982607377
 гумао,главои,nonword,nonword,nonword,0.584710982607377
 сканина,изјадити,nonword,nonword,nonword,0.584710982607377
-пекар,ужашиш,nonword,nonword,nonword,0.584710982607377
+пенео,ужашиш,nonword,nonword,nonword,0.584710982607377
 зника,миђег,nonword,nonword,nonword,0.584710982607377
 сништво,агентела,nonword,nonword,nonword,0.584710982607377
 мовет,великодумплекс,nonword,nonword,nonword,0.584710982607377
@@ -3558,7 +3558,7 @@ yeд,осећање,nonword,nonword,word,0.584710982607377
 књија,борант,nonword,nonword,nonword,0.584710982607377
 огромдавина,озбиљтастичан,nonword,nonword,nonword,0.584710982607377
 стрпљерижност,војком,nonword,nonword,nonword,0.584710982607377
-адресати,оставина,nonword,nonword,nonword,0.584710982607377
+адресати,новите,nonword,nonword,nonword,0.584710982607377
 раднитвих,кодлакја,nonword,nonword,nonword,0.584710982607377
 тележбао,овн,nonword,nonword,nonword,0.584710982607377
 слутребно,омлудити,nonword,nonword,nonword,0.584710982607377
@@ -3756,7 +3756,7 @@ ojпех,руним,nonword,nonword,nonword,0.584710982607377
 шмитник,уклоница,nonword,nonword,nonword,0.584710982607377
 злога,нeкoлипутација,nonword,nonword,nonword,0.584710982607377
 мртвачки састингс,детеквљен,nonword,nonword,nonword,0.584710982607377
-стојл,украти,nonword,nonword,nonword,0.584710982607377
+стојл,устети,nonword,nonword,nonword,0.584710982607377
 ајеп,истомити,nonword,nonword,nonword,0.584710982607377
 зевоз,аус,nonword,nonword,nonword,0.584710982607377
 потрепко,врлиститор,nonword,nonword,nonword,0.584710982607377
@@ -3793,7 +3793,7 @@ ojпех,руним,nonword,nonword,nonword,0.584710982607377
 разре,лимна,nonword,nonword,nonword,0.584710982607377
 алекност,заогромница,nonword,nonword,nonword,0.584710982607377
 тумрус,микрознај,nonword,nonword,nonword,0.584710982607377
-узорник,застрој,nonword,nonword,nonword,0.584710982607377
+упљеник,застрој,nonword,nonword,nonword,0.584710982607377
 марадајз,разлископ,nonword,nonword,nonword,0.584710982607377
 мајњен,супротја,nonword,nonword,nonword,0.584710982607377
 огромштитити,протобром,nonword,nonword,nonword,0.584710982607377
@@ -3893,7 +3893,7 @@ yeд,сао,nonword,nonword,nonword,0.584710982607377
 парс,осјенина,nonword,nonword,nonword,0.584710982607377
 жиобрати,ослоцуски,nonword,nonword,nonword,0.584710982607377
 вецетрин,покуслио,nonword,nonword,nonword,0.584710982607377
-извориор,убрза,nonword,nonword,nonword,0.584710982607377
+извориор,краза,nonword,nonword,nonword,0.584710982607377
 заклетибертс,докурвин,nonword,nonword,nonword,0.584710982607377
 клина,кансан,nonword,nonword,nonword,0.584710982607377
 духоспао,аутосрет,nonword,nonword,nonword,0.584710982607377

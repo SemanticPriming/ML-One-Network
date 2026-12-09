@@ -26,85 +26,243 @@ library(tidyr)
 out_path <- "../../04_final_languages"
 ```
 
-## Make Files
+## Check the corrections, then build the unique files
 
-Make files that don't have data processing yet because they were translated but not used. 
+This file runs in four steps, in this order, so a correction cannot be skipped:
 
-```{r eval = T}
-# [1] "target_word_unique"  
-# [2] "word_combo_related"  
-# [3] "word_combo_unrelated"
-# [4] "cue_word_related"    
-# [5] "cue_word_unrelated" 
+1. Check that the corrections in `word_corrections.csv` and `nonword_corrections.csv` are in `LANG_trials_final.csv` and `LANG_matched.csv`. Knitting stops here if one is missing.
+2. Build `LANG_trial_unique.csv` for every language from `LANG_trials_final.csv`.
+3. Check the corrections and every related and unrelated pair against the new unique files. Knitting stops here too.
+4. Match the languages (the sections below).
 
-import("fi_matched.csv") %>% 
-  mutate(target_word_unique = make.unique(fi_target)) %>% 
-  mutate(word_combo_related = paste0(fi_cue, fi_target)) %>% 
-  dplyr::rename(cue_word_related = fi_cue) %>% 
-  select(target_word_unique, word_combo_related, cue_word_related) %>% 
-  left_join(
-    import(paste0(out_path, "/fi/fi_trials_final.csv")) %>%
-  filter(type == "unrelated") %>% 
-  mutate(target_word_unique = make.unique(fi_target),
-         word_combo_unrelated = paste0(fi_cue, fi_target)) %>% 
-  dplyr::rename(cue_word_unrelated = fi_cue) %>% 
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = "target_word_unique"
-  ) %>% 
-  export("fi_trial_unique.csv")
+We do not rerun `02_finalize_stimuli.Rmd`: it reshuffles the unrelated and nonword pairs, so the trials would change.
 
-# only a few participants not all trial combinations seen
-import("hi_matched.csv") %>% 
-  mutate(target_word_unique = make.unique(hi_target)) %>% 
-  mutate(word_combo_related = paste0(hi_cue, hi_target)) %>% 
-  dplyr::rename(cue_word_related = hi_cue) %>% 
-  select(target_word_unique, word_combo_related, cue_word_related) %>% 
-  left_join(
-    import(paste0(out_path, "/hi/hi_trials_final.csv")) %>%
-  filter(type == "unrelated") %>% 
-  mutate(target_word_unique = make.unique(hi_target),
-         word_combo_unrelated = paste0(hi_cue, hi_target)) %>% 
-  dplyr::rename(cue_word_unrelated = hi_cue) %>% 
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = "target_word_unique"
-  ) %>% 
-  export("hi_trial_unique.csv")
+```{r}
+library(stringi)
+root <- "../.."   # 01-Translation, from matched_stimuli/
 
-# only a few participants not all trial combinations seen
-import("sl_matched.csv") %>% 
-  mutate(target_word_unique = make.unique(sl_target)) %>% 
-  mutate(word_combo_related = paste0(sl_cue, sl_target)) %>% 
-  dplyr::rename(cue_word_related = sl_cue) %>% 
-  select(target_word_unique, word_combo_related, cue_word_related) %>% 
-  left_join(
-    import(paste0(out_path, "/sl/sl_trials_final.csv")) %>%
-  filter(type == "unrelated") %>% 
-  mutate(target_word_unique = make.unique(sl_target),
-         word_combo_unrelated = paste0(sl_cue, sl_target)) %>% 
-  dplyr::rename(cue_word_unrelated = sl_cue) %>% 
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = "target_word_unique"
-  ) %>%
-  export("sl_trial_unique.csv")
+# ── Known exceptions ──────────────────────────────────────────────────────────
+# An old spelling can stay in the trials when the same string is a different word in
+# another pair. Each one needs a reason. (es "Lleno" is not needed: it was a nonword,
+# and nonword corrections are only checked against nonword cells.)
+exceptions <- data.frame(
+  language = c("uk", "hi"),
+  old = c("замок", "खड़ा होना"),
+  reason = c(
+    paste("Homonym. The 'key' item changed from lock to засув (October 2026), but",
+          "замок is still used for 'castle' (палац -> замок), a different item."),
+    paste("Two entries. One is only a Unicode respelling of ड़ (same word). The other",
+          "changed only the 'erection' item to इरेक्शन; the phrase is still used for",
+          "'stand up' (cue in the pair with बैठिये).")
+  ),
+  stringsAsFactors = FALSE
+)
 
-# uk went through 04_final_languages, not the *_matched.csv step above,
-# so both the related and unrelated side come from uk_trials_final.csv
-import(paste0(out_path, "/uk/uk_trials_final.csv")) %>%
-  filter(type == "related") %>%
-  mutate(target_word_unique = make.unique(uk_target)) %>%
-  mutate(word_combo_related = paste0(uk_cue, uk_target)) %>%
-  dplyr::rename(cue_word_related = uk_cue) %>%
-  select(target_word_unique, word_combo_related, cue_word_related) %>%
-  left_join(
-    import(paste0(out_path, "/uk/uk_trials_final.csv")) %>%
-  filter(type == "unrelated") %>%
-  mutate(target_word_unique = make.unique(uk_target),
-         word_combo_unrelated = paste0(uk_cue, uk_target)) %>%
-  dplyr::rename(cue_word_unrelated = uk_cue) %>%
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = "target_word_unique"
-  ) %>%
-  export("uk_trial_unique.csv")
+# ── Helpers ───────────────────────────────────────────────────────────────────
+# Text is compared after Unicode NFC, lowercasing and trimming spaces.
+norm <- function(x) {
+  x <- stri_trans_nfc(stri_trans_tolower(as.character(x)))
+  x <- stri_replace_all_regex(x, "[\\s\\u00a0\\u200b\\ufeff]+", " ")
+  stri_trim_both(x)
+}
+trials_path <- function(l) {
+  sub <- c(br_pt = "pt/br_pt", zh = "zh/simplified", zh_hk = "zh/traditional")
+  dir <- if (l %in% names(sub)) sub[[l]] else l
+  file.path(root, "04_final_languages", dir, paste0(l, "_trials_final.csv"))
+}
+read_csv_utf8 <- function(p) {
+  utils::read.csv(p, fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE,
+                  check.names = FALSE, colClasses = "character", na.strings = character(0))
+}
+cells_of <- function(df, type) {   # all cue/target cells of one type, normalised
+  out <- character(0)
+  for (r in c("cue", "target")) {
+    col <- grep(paste0("_", r, "$"), names(df), value = TRUE)[1]
+    out <- c(out, norm(df[[col]][df[[paste0(r, "_type")]] == type]))
+  }
+  out
+}
+all_cells <- function(df) norm(unlist(df, use.names = FALSE))
+
+# stage "trials": corrections in trials_final and matched; every related pair in matched.
+# stage "unique": corrections in the unique files; every related and unrelated pair in them.
+check_corrections <- function(stage = c("trials", "unique"), stop_on_problem = TRUE) {
+  stage <- match.arg(stage)
+  W <- read_csv_utf8(file.path(root, "word_corrections.csv"))
+  N <- read_csv_utf8(file.path(root, "nonword_corrections.csv"))
+  ex <- paste(exceptions$language, norm(exceptions$old))
+  entries <- rbind(
+    data.frame(file = "word_corrections", type = "word", language = W$language,
+               old = W$spaml_word, new = W$corrected_word, stringsAsFactors = FALSE),
+    data.frame(file = "nonword_corrections", type = "nonword", language = N$language,
+               old = N$spaml_nonword, new = N$corrected_nonword, stringsAsFactors = FALSE))
+  # nonwords with no corrected_nonword yet are still waiting for a replacement
+  pending <- entries$file == "nonword_corrections" & !nzchar(entries$new)
+  entries <- entries[!pending, ]
+
+  problems <- list()
+  add <- function(l, file, old, new, where, what) {
+    problems[[length(problems) + 1]] <<- data.frame(language = l, file = file, old = old,
+      new = new, where = where, problem = what, stringsAsFactors = FALSE)
+  }
+  cache <- new.env()
+  load_lang <- function(l) {
+    if (is.null(cache[[l]])) {
+      tp <- trials_path(l)
+      mp <- paste0(l, "_matched.csv"); up <- paste0(l, "_trial_unique.csv")
+      cache[[l]] <- list(
+        trials = if (file.exists(tp)) read_csv_utf8(tp) else NULL,
+        matched = if (file.exists(mp)) read_csv_utf8(mp) else NULL,
+        unique = if (file.exists(up)) read_csv_utf8(up) else NULL)
+    }
+    cache[[l]]
+  }
+
+  # each correction
+  for (i in seq_len(nrow(entries))) {
+    e <- entries[i, ]; d <- load_lang(e$language)
+    new <- norm(e$new); old <- norm(e$old)
+    excepted <- paste(e$language, old) %in% ex
+    if (is.null(d$trials)) { add(e$language, e$file, e$old, e$new, "trials_final", "no trials_final file"); next }
+    if (stage == "trials") {
+      cells <- cells_of(d$trials, e$type)
+      if (!new %in% cells) add(e$language, e$file, e$old, e$new, "trials_final", "corrected value not in trials")
+      if (old != new && old %in% cells && !excepted) add(e$language, e$file, e$old, e$new, "trials_final", "old spelling still in trials")
+    }
+    # matched and unique files hold the real words of the pairs
+    w <- if (stage == "trials") "matched" else "unique"
+    if (e$type == "word" && !is.null(d[[w]])) {
+      cells <- all_cells(d[[w]])
+      if (!new %in% cells) add(e$language, e$file, e$old, e$new, w, "corrected value not in file")
+      if (old != new && old %in% cells && !excepted) add(e$language, e$file, e$old, e$new, w, "old spelling still in file")
+    }
+  }
+
+  # each pair: a stale file shows up here even when every single word is present
+  for (l in unique(entries$language)) {
+    d <- load_lang(l)
+    if (is.null(d$trials)) next
+    cue <- grep("_cue$", names(d$trials), value = TRUE)[1]
+    tgt <- grep("_target$", names(d$trials), value = TRUE)[1]
+    combo <- function(ty) {
+      x <- d$trials[d$trials$type == ty, ]
+      unique(paste0(norm(x[[cue]]), norm(x[[tgt]])))
+    }
+    if (stage == "unique" && !is.null(d$unique)) {
+      for (ty in c("related", "unrelated")) {
+        miss <- setdiff(combo(ty), norm(d$unique[[paste0("word_combo_", ty)]]))
+        if (length(miss)) add(l, "trials_final", "", paste(head(miss, 3), collapse = " | "), "unique",
+                              sprintf("%d %s pairs missing from the unique file", length(miss), ty))
+      }
+    }
+    if (stage == "trials" && !is.null(d$matched)) {
+      mc <- grep(paste0("^", l, "_cue$"), names(d$matched), value = TRUE)
+      mt <- grep(paste0("^", l, "_target$"), names(d$matched), value = TRUE)
+      if (length(mc) && length(mt)) {
+        miss <- setdiff(combo("related"), paste0(norm(d$matched[[mc]]), norm(d$matched[[mt]])))
+        if (length(miss)) add(l, "trials_final", "", paste(head(miss, 3), collapse = " | "), "matched",
+                              sprintf("%d related pairs missing from the matched file", length(miss)))
+      }
+    }
+  }
+
+  res <- if (length(problems)) do.call(rbind, problems) else NULL
+  cat(sprintf("[%s] checked %d corrections (%d word, %d nonword); %d nonwords still waiting for a replacement; %d known exceptions.\n",
+              stage, nrow(entries), sum(entries$type == "word"), sum(entries$type == "nonword"),
+              sum(pending), nrow(exceptions)))
+  if (is.null(res)) {
+    cat("No problems.\n")
+  } else {
+    cat(sprintf("%d problems:\n", nrow(res)))
+    print(res[, c("language", "where", "problem", "new")], row.names = FALSE)
+    if (stop_on_problem) stop("Corrections are missing; see the list above.", call. = FALSE)
+  }
+  invisible(res)
+}
+```
+
+### Step 1: check the trial and matched files
+
+```{r}
+check_corrections("trials")
+```
+
+### Step 2: build the unique files
+
+`LANG_trial_unique.csv` lists, for each target, its related and unrelated cue and the cue+target combinations. A target that is used more than once gets a suffix (`word`, `word.1`), and which pair gets which suffix depends on the order the trials are read in. These settings reproduce the files we already have:
+
+- `target_cue`: sort the trials by target, then cue (English locale), before numbering. This is how the SPAML files were made.
+- `trial`: keep the order of the trial file (af, sl, and the languages built in this file before).
+- `keep`: do not rebuild, because the rebuilt file does not match the committed one. The `why` column says what differs; these need a decision before they can be rebuilt.
+
+A file is only written when its content changes, so the languages that already match are left untouched.
+
+```{r}
+unique_cfg <- data.frame(
+  language = c("af", "en", "fi", "hi", "ru", "sl", "uk",
+               "br_pt", "cs", "da", "de", "el", "es", "fa", "fr", "he", "hu", "it", "ja", "no",
+               "pl", "pt", "ro", "sk", "sr", "tr", "ur", "zh_hk",
+               "ar", "nl", "ko", "th", "zh"),
+  order = c(rep("trial", 7), rep("target_cue", 21), rep("keep", 5)),
+  why = c(rep("", 28),
+          "12 repeated-target pairings differ from the committed file; the committed order is not a plain sort",
+          "2 pairings of the target zin differ (woord, woordenboek)",
+          "the committed file has 1,034 rows on purpose (an issue when it was run); 34 more rows differ",
+          "1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)",
+          "1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险"),
+  stringsAsFactors = FALSE)
+
+unique_cols <- c("target_word_unique", "word_combo_related", "word_combo_unrelated",
+                 "cue_word_related", "cue_word_unrelated")
+
+build_unique <- function(l, order) {
+  pre <- if (l == "br_pt") "pt" else l     # br_pt_trials_final.csv uses pt_cue, pt_target
+  trials <- read_csv_utf8(trials_path(l))   # as text; rio::import doubles quote marks inside cells
+  one_type <- function(pair_type) {
+    x <- trials[trials$type == pair_type, ]
+    cue <- as.character(x[[paste0(pre, "_cue")]]); target <- as.character(x[[paste0(pre, "_target")]])
+    if (order == "target_cue") {
+      o <- order(enc2utf8(target), enc2utf8(cue)); cue <- cue[o]; target <- target[o]
+    }
+    out <- data.frame(target_word_unique = make.unique(target),
+                      combo = paste0(cue, target), cue = cue, stringsAsFactors = FALSE)
+    names(out)[2:3] <- paste0(c("word_combo_", "cue_word_"), pair_type)
+    out
+  }
+  res <- left_join(one_type("related"), one_type("unrelated"), by = "target_word_unique")
+  res[, unique_cols]
+}
+same_rows <- function(a, b) {   # same set of rows, in any order
+  a <- a[, unique_cols]; b <- b[, unique_cols]
+  identical(sort(do.call(paste, c(a, sep = "\r"))), sort(do.call(paste, c(b, sep = "\r"))))
+}
+
+old_collate <- Sys.getlocale("LC_COLLATE")
+invisible(Sys.setlocale("LC_COLLATE", "en_US.UTF-8"))   # the sort order of the target_cue files
+unique_log <- data.frame()
+for (i in seq_len(nrow(unique_cfg))) {
+  l <- unique_cfg$language[i]; ord <- unique_cfg$order[i]
+  f <- paste0(l, "_trial_unique.csv")
+  if (ord == "keep") { status <- "kept (not rebuilt)" } else {
+    new <- build_unique(l, ord)
+    if (file.exists(f) && same_rows(read_csv_utf8(f), new)) {
+      status <- "unchanged"
+    } else {
+      status <- if (file.exists(f)) "updated" else "new"
+      utils::write.csv(new, f, row.names = FALSE, fileEncoding = "UTF-8")
+    }
+  }
+  unique_log <- rbind(unique_log, data.frame(language = l, order = ord, status = status))
+}
+invisible(Sys.setlocale("LC_COLLATE", old_collate))
+print(unique_log[unique_log$status != "unchanged", ], row.names = FALSE)
+cat(sum(unique_log$status == "unchanged"), "unique files already matched and were left as they are.\n")
+```
+
+### Step 3: check the unique files
+
+```{r}
+check_corrections("unique")
 ```
 
 ## Data
@@ -298,6 +456,12 @@ matchDF <- import("en_matched.csv") %>%
       mutate(across(everything(), tolower)) %>% 
       mutate(en_cue = gsub("naïve", "naive", en_cue)), 
     by = c("en_cue", "en_target")
+  ) %>% 
+  full_join(
+    import("af_matched.csv") %>% 
+      mutate(across(everything(), tolower)) %>% 
+      mutate(en_cue = gsub("naïve", "naive", en_cue)), 
+    by = c("en_cue", "en_target")
   )
 
 
@@ -400,7 +564,10 @@ uniqueDF <- bind_rows(import("cs_trial_unique.csv") %>%
                                lang = "Traditional Chinese"),
                       import("uk_trial_unique.csv") %>%
                         mutate(across(everything(), tolower),
-                               lang = "Ukrainian"))
+                               lang = "Ukrainian"),
+                      import("af_trial_unique.csv") %>%
+                        mutate(across(everything(), tolower),
+                               lang = "Afrikaans"))
 
 matchDF2 <- matchDF %>% 
   mutate(en_word_combo_related = paste0(en_cue,en_target)) %>% 
@@ -681,6 +848,15 @@ matchDF2 <- matchDF %>%
          zh_hk_word_combo_unrelated = word_combo_unrelated, 
          zh_hk_cue_word_related = cue_word_related,
          zh_hk_cue_word_unrelated = cue_word_unrelated) %>% 
+  # af
+  mutate(af_word_combo_related = paste0(af_cue,af_target)) %>%
+  left_join(uniqueDF %>% filter(lang == "Afrikaans") %>% 
+              select(-lang), 
+            by = c("af_word_combo_related" = "word_combo_related")) %>% 
+  rename(af_target_word_unique = target_word_unique,
+         af_word_combo_unrelated = word_combo_unrelated, 
+         af_cue_word_related = cue_word_related,
+         af_cue_word_unrelated = cue_word_unrelated) %>% 
   unique()
 
 dups <- matchDF2 %>%

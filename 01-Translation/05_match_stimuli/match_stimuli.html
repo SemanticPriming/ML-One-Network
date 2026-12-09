@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan" />
 
-<meta name="date" content="2026-09-01" />
+<meta name="date" content="2026-12-09" />
 
 <title>Match Stimuli</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Match Stimuli</h1>
 <h4 class="author">Erin M. Buchanan</h4>
-<h4 class="date">2026-09-01</h4>
+<h4 class="date">2026-12-09</h4>
 
 </div>
 
@@ -370,88 +370,267 @@ library(dplyr)</code></pre>
 ## 
 ##     intersect, setdiff, setequal, union</code></pre>
 <pre class="r"><code>library(tidyr)</code></pre>
-<pre class="r"><code># Path where per-language files from 01_translation_stimuli.Rmd and 02_finalize_stimuil.Rmd were written
+<pre class="r"><code># Path where per-language files from 01_translation_stimuli.Rmd and 02_finalize_stimuli.Rmd were written
 # (relative to matched_stimuli/, which is the working directory when knitting this file)
-out_path &lt;- &quot;../../05_final_languages&quot;</code></pre>
+out_path &lt;- &quot;../../04_final_languages&quot;</code></pre>
 </div>
-<div id="make-files" class="section level2">
-<h2>Make Files</h2>
-<p>Make files that don’t have data processing yet because they were
-translated but not used.</p>
-<pre class="r"><code># [1] &quot;target_word_unique&quot;  
-# [2] &quot;word_combo_related&quot;  
-# [3] &quot;word_combo_unrelated&quot;
-# [4] &quot;cue_word_related&quot;    
-# [5] &quot;cue_word_unrelated&quot; 
+<div id="check-the-corrections-then-build-the-unique-files" class="section level2">
+<h2>Check the corrections, then build the unique files</h2>
+<p>This file runs in four steps, in this order, so a correction cannot
+be skipped:</p>
+<ol style="list-style-type: decimal">
+<li>Check that the corrections in <code>word_corrections.csv</code> and
+<code>nonword_corrections.csv</code> are in
+<code>LANG_trials_final.csv</code> and <code>LANG_matched.csv</code>.
+Knitting stops here if one is missing.</li>
+<li>Build <code>LANG_trial_unique.csv</code> for every language from
+<code>LANG_trials_final.csv</code>.</li>
+<li>Check the corrections and every related and unrelated pair against
+the new unique files. Knitting stops here too.</li>
+<li>Match the languages (the sections below).</li>
+</ol>
+<p>We do not rerun <code>02_finalize_stimuli.Rmd</code>: it reshuffles
+the unrelated and nonword pairs, so the trials would change.</p>
+<pre class="r"><code>library(stringi)
+root &lt;- &quot;../..&quot;   # 01-Translation, from matched_stimuli/
 
-import(&quot;fi_matched.csv&quot;) %&gt;% 
-  mutate(target_word_unique = make.unique(fi_target)) %&gt;% 
-  mutate(word_combo_related = paste0(fi_cue, fi_target)) %&gt;% 
-  dplyr::rename(cue_word_related = fi_cue) %&gt;% 
-  select(target_word_unique, word_combo_related, cue_word_related) %&gt;% 
-  left_join(
-    import(paste0(out_path, &quot;/fi/fi_trials_final.csv&quot;)) %&gt;%
-  filter(type == &quot;unrelated&quot;) %&gt;% 
-  mutate(target_word_unique = make.unique(fi_target),
-         word_combo_unrelated = paste0(fi_cue, fi_target)) %&gt;% 
-  dplyr::rename(cue_word_unrelated = fi_cue) %&gt;% 
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = &quot;target_word_unique&quot;
-  ) %&gt;% 
-  export(&quot;fi_trial_unique.csv&quot;)
+# ── Known exceptions ──────────────────────────────────────────────────────────
+# An old spelling can stay in the trials when the same string is a different word in
+# another pair. Each one needs a reason. (es &quot;Lleno&quot; is not needed: it was a nonword,
+# and nonword corrections are only checked against nonword cells.)
+exceptions &lt;- data.frame(
+  language = c(&quot;uk&quot;, &quot;hi&quot;),
+  old = c(&quot;замок&quot;, &quot;खड़ा होना&quot;),
+  reason = c(
+    paste(&quot;Homonym. The &#39;key&#39; item changed from lock to засув (October 2026), but&quot;,
+          &quot;замок is still used for &#39;castle&#39; (палац -&gt; замок), a different item.&quot;),
+    paste(&quot;Two entries. One is only a Unicode respelling of ड़ (same word). The other&quot;,
+          &quot;changed only the &#39;erection&#39; item to इरेक्शन; the phrase is still used for&quot;,
+          &quot;&#39;stand up&#39; (cue in the pair with बैठिये).&quot;)
+  ),
+  stringsAsFactors = FALSE
+)
 
-# only a few participants not all trial combinations seen
-import(&quot;hi_matched.csv&quot;) %&gt;% 
-  mutate(target_word_unique = make.unique(hi_target)) %&gt;% 
-  mutate(word_combo_related = paste0(hi_cue, hi_target)) %&gt;% 
-  dplyr::rename(cue_word_related = hi_cue) %&gt;% 
-  select(target_word_unique, word_combo_related, cue_word_related) %&gt;% 
-  left_join(
-    import(paste0(out_path, &quot;/hi/hi_trials_final.csv&quot;)) %&gt;%
-  filter(type == &quot;unrelated&quot;) %&gt;% 
-  mutate(target_word_unique = make.unique(hi_target),
-         word_combo_unrelated = paste0(hi_cue, hi_target)) %&gt;% 
-  dplyr::rename(cue_word_unrelated = hi_cue) %&gt;% 
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = &quot;target_word_unique&quot;
-  ) %&gt;% 
-  export(&quot;hi_trial_unique.csv&quot;)
+# ── Helpers ───────────────────────────────────────────────────────────────────
+# Text is compared after Unicode NFC, lowercasing and trimming spaces.
+norm &lt;- function(x) {
+  x &lt;- stri_trans_nfc(stri_trans_tolower(as.character(x)))
+  x &lt;- stri_replace_all_regex(x, &quot;[\\s\\u00a0\\u200b\\ufeff]+&quot;, &quot; &quot;)
+  stri_trim_both(x)
+}
+trials_path &lt;- function(l) {
+  sub &lt;- c(br_pt = &quot;pt/br_pt&quot;, zh = &quot;zh/simplified&quot;, zh_hk = &quot;zh/traditional&quot;)
+  dir &lt;- if (l %in% names(sub)) sub[[l]] else l
+  file.path(root, &quot;04_final_languages&quot;, dir, paste0(l, &quot;_trials_final.csv&quot;))
+}
+read_csv_utf8 &lt;- function(p) {
+  utils::read.csv(p, fileEncoding = &quot;UTF-8-BOM&quot;, stringsAsFactors = FALSE,
+                  check.names = FALSE, colClasses = &quot;character&quot;, na.strings = character(0))
+}
+cells_of &lt;- function(df, type) {   # all cue/target cells of one type, normalised
+  out &lt;- character(0)
+  for (r in c(&quot;cue&quot;, &quot;target&quot;)) {
+    col &lt;- grep(paste0(&quot;_&quot;, r, &quot;$&quot;), names(df), value = TRUE)[1]
+    out &lt;- c(out, norm(df[[col]][df[[paste0(r, &quot;_type&quot;)]] == type]))
+  }
+  out
+}
+all_cells &lt;- function(df) norm(unlist(df, use.names = FALSE))
 
-# only a few participants not all trial combinations seen
-import(&quot;sl_matched.csv&quot;) %&gt;% 
-  mutate(target_word_unique = make.unique(sl_target)) %&gt;% 
-  mutate(word_combo_related = paste0(sl_cue, sl_target)) %&gt;% 
-  dplyr::rename(cue_word_related = sl_cue) %&gt;% 
-  select(target_word_unique, word_combo_related, cue_word_related) %&gt;% 
-  left_join(
-    import(paste0(out_path, &quot;/sl/sl_trials_final.csv&quot;)) %&gt;%
-  filter(type == &quot;unrelated&quot;) %&gt;% 
-  mutate(target_word_unique = make.unique(sl_target),
-         word_combo_unrelated = paste0(sl_cue, sl_target)) %&gt;% 
-  dplyr::rename(cue_word_unrelated = sl_cue) %&gt;% 
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = &quot;target_word_unique&quot;
-  ) %&gt;%
-  export(&quot;sl_trial_unique.csv&quot;)
+# stage &quot;trials&quot;: corrections in trials_final and matched; every related pair in matched.
+# stage &quot;unique&quot;: corrections in the unique files; every related and unrelated pair in them.
+check_corrections &lt;- function(stage = c(&quot;trials&quot;, &quot;unique&quot;), stop_on_problem = TRUE) {
+  stage &lt;- match.arg(stage)
+  W &lt;- read_csv_utf8(file.path(root, &quot;word_corrections.csv&quot;))
+  N &lt;- read_csv_utf8(file.path(root, &quot;nonword_corrections.csv&quot;))
+  ex &lt;- paste(exceptions$language, norm(exceptions$old))
+  entries &lt;- rbind(
+    data.frame(file = &quot;word_corrections&quot;, type = &quot;word&quot;, language = W$language,
+               old = W$spaml_word, new = W$corrected_word, stringsAsFactors = FALSE),
+    data.frame(file = &quot;nonword_corrections&quot;, type = &quot;nonword&quot;, language = N$language,
+               old = N$spaml_nonword, new = N$corrected_nonword, stringsAsFactors = FALSE))
+  # nonwords with no corrected_nonword yet are still waiting for a replacement
+  pending &lt;- entries$file == &quot;nonword_corrections&quot; &amp; !nzchar(entries$new)
+  entries &lt;- entries[!pending, ]
 
-# uk went through 05_final_languages, not the *_matched.csv step above,
-# so both the related and unrelated side come from uk_trials_final.csv
-import(paste0(out_path, &quot;/uk/uk_trials_final.csv&quot;)) %&gt;%
-  filter(type == &quot;related&quot;) %&gt;%
-  mutate(target_word_unique = make.unique(uk_target)) %&gt;%
-  mutate(word_combo_related = paste0(uk_cue, uk_target)) %&gt;%
-  dplyr::rename(cue_word_related = uk_cue) %&gt;%
-  select(target_word_unique, word_combo_related, cue_word_related) %&gt;%
-  left_join(
-    import(paste0(out_path, &quot;/uk/uk_trials_final.csv&quot;)) %&gt;%
-  filter(type == &quot;unrelated&quot;) %&gt;%
-  mutate(target_word_unique = make.unique(uk_target),
-         word_combo_unrelated = paste0(uk_cue, uk_target)) %&gt;%
-  dplyr::rename(cue_word_unrelated = uk_cue) %&gt;%
-  select(target_word_unique, word_combo_unrelated, cue_word_unrelated),
-  by = &quot;target_word_unique&quot;
-  ) %&gt;%
-  export(&quot;uk_trial_unique.csv&quot;)</code></pre>
+  problems &lt;- list()
+  add &lt;- function(l, file, old, new, where, what) {
+    problems[[length(problems) + 1]] &lt;&lt;- data.frame(language = l, file = file, old = old,
+      new = new, where = where, problem = what, stringsAsFactors = FALSE)
+  }
+  cache &lt;- new.env()
+  load_lang &lt;- function(l) {
+    if (is.null(cache[[l]])) {
+      tp &lt;- trials_path(l)
+      mp &lt;- paste0(l, &quot;_matched.csv&quot;); up &lt;- paste0(l, &quot;_trial_unique.csv&quot;)
+      cache[[l]] &lt;- list(
+        trials = if (file.exists(tp)) read_csv_utf8(tp) else NULL,
+        matched = if (file.exists(mp)) read_csv_utf8(mp) else NULL,
+        unique = if (file.exists(up)) read_csv_utf8(up) else NULL)
+    }
+    cache[[l]]
+  }
+
+  # each correction
+  for (i in seq_len(nrow(entries))) {
+    e &lt;- entries[i, ]; d &lt;- load_lang(e$language)
+    new &lt;- norm(e$new); old &lt;- norm(e$old)
+    excepted &lt;- paste(e$language, old) %in% ex
+    if (is.null(d$trials)) { add(e$language, e$file, e$old, e$new, &quot;trials_final&quot;, &quot;no trials_final file&quot;); next }
+    if (stage == &quot;trials&quot;) {
+      cells &lt;- cells_of(d$trials, e$type)
+      if (!new %in% cells) add(e$language, e$file, e$old, e$new, &quot;trials_final&quot;, &quot;corrected value not in trials&quot;)
+      if (old != new &amp;&amp; old %in% cells &amp;&amp; !excepted) add(e$language, e$file, e$old, e$new, &quot;trials_final&quot;, &quot;old spelling still in trials&quot;)
+    }
+    # matched and unique files hold the real words of the pairs
+    w &lt;- if (stage == &quot;trials&quot;) &quot;matched&quot; else &quot;unique&quot;
+    if (e$type == &quot;word&quot; &amp;&amp; !is.null(d[[w]])) {
+      cells &lt;- all_cells(d[[w]])
+      if (!new %in% cells) add(e$language, e$file, e$old, e$new, w, &quot;corrected value not in file&quot;)
+      if (old != new &amp;&amp; old %in% cells &amp;&amp; !excepted) add(e$language, e$file, e$old, e$new, w, &quot;old spelling still in file&quot;)
+    }
+  }
+
+  # each pair: a stale file shows up here even when every single word is present
+  for (l in unique(entries$language)) {
+    d &lt;- load_lang(l)
+    if (is.null(d$trials)) next
+    cue &lt;- grep(&quot;_cue$&quot;, names(d$trials), value = TRUE)[1]
+    tgt &lt;- grep(&quot;_target$&quot;, names(d$trials), value = TRUE)[1]
+    combo &lt;- function(ty) {
+      x &lt;- d$trials[d$trials$type == ty, ]
+      unique(paste0(norm(x[[cue]]), norm(x[[tgt]])))
+    }
+    if (stage == &quot;unique&quot; &amp;&amp; !is.null(d$unique)) {
+      for (ty in c(&quot;related&quot;, &quot;unrelated&quot;)) {
+        miss &lt;- setdiff(combo(ty), norm(d$unique[[paste0(&quot;word_combo_&quot;, ty)]]))
+        if (length(miss)) add(l, &quot;trials_final&quot;, &quot;&quot;, paste(head(miss, 3), collapse = &quot; | &quot;), &quot;unique&quot;,
+                              sprintf(&quot;%d %s pairs missing from the unique file&quot;, length(miss), ty))
+      }
+    }
+    if (stage == &quot;trials&quot; &amp;&amp; !is.null(d$matched)) {
+      mc &lt;- grep(paste0(&quot;^&quot;, l, &quot;_cue$&quot;), names(d$matched), value = TRUE)
+      mt &lt;- grep(paste0(&quot;^&quot;, l, &quot;_target$&quot;), names(d$matched), value = TRUE)
+      if (length(mc) &amp;&amp; length(mt)) {
+        miss &lt;- setdiff(combo(&quot;related&quot;), paste0(norm(d$matched[[mc]]), norm(d$matched[[mt]])))
+        if (length(miss)) add(l, &quot;trials_final&quot;, &quot;&quot;, paste(head(miss, 3), collapse = &quot; | &quot;), &quot;matched&quot;,
+                              sprintf(&quot;%d related pairs missing from the matched file&quot;, length(miss)))
+      }
+    }
+  }
+
+  res &lt;- if (length(problems)) do.call(rbind, problems) else NULL
+  cat(sprintf(&quot;[%s] checked %d corrections (%d word, %d nonword); %d nonwords still waiting for a replacement; %d known exceptions.\n&quot;,
+              stage, nrow(entries), sum(entries$type == &quot;word&quot;), sum(entries$type == &quot;nonword&quot;),
+              sum(pending), nrow(exceptions)))
+  if (is.null(res)) {
+    cat(&quot;No problems.\n&quot;)
+  } else {
+    cat(sprintf(&quot;%d problems:\n&quot;, nrow(res)))
+    print(res[, c(&quot;language&quot;, &quot;where&quot;, &quot;problem&quot;, &quot;new&quot;)], row.names = FALSE)
+    if (stop_on_problem) stop(&quot;Corrections are missing; see the list above.&quot;, call. = FALSE)
+  }
+  invisible(res)
+}</code></pre>
+<div id="step-1-check-the-trial-and-matched-files" class="section level3">
+<h3>Step 1: check the trial and matched files</h3>
+<pre class="r"><code>check_corrections(&quot;trials&quot;)</code></pre>
+<pre><code>## [trials] checked 345 corrections (103 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
+## No problems.</code></pre>
+</div>
+<div id="step-2-build-the-unique-files" class="section level3">
+<h3>Step 2: build the unique files</h3>
+<p><code>LANG_trial_unique.csv</code> lists, for each target, its
+related and unrelated cue and the cue+target combinations. A target that
+is used more than once gets a suffix (<code>word</code>,
+<code>word.1</code>), and which pair gets which suffix depends on the
+order the trials are read in. These settings reproduce the files we
+already have:</p>
+<ul>
+<li><code>target_cue</code>: sort the trials by target, then cue
+(English locale), before numbering. This is how the SPAML files were
+made.</li>
+<li><code>trial</code>: keep the order of the trial file (af, sl, and
+the languages built in this file before).</li>
+<li><code>keep</code>: do not rebuild, because the rebuilt file does not
+match the committed one. The <code>why</code> column says what differs;
+these need a decision before they can be rebuilt.</li>
+</ul>
+<p>A file is only written when its content changes, so the languages
+that already match are left untouched.</p>
+<pre class="r"><code>unique_cfg &lt;- data.frame(
+  language = c(&quot;af&quot;, &quot;en&quot;, &quot;fi&quot;, &quot;hi&quot;, &quot;ru&quot;, &quot;sl&quot;, &quot;uk&quot;,
+               &quot;br_pt&quot;, &quot;cs&quot;, &quot;da&quot;, &quot;de&quot;, &quot;el&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;fr&quot;, &quot;he&quot;, &quot;hu&quot;, &quot;it&quot;, &quot;ja&quot;, &quot;no&quot;,
+               &quot;pl&quot;, &quot;pt&quot;, &quot;ro&quot;, &quot;sk&quot;, &quot;sr&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh_hk&quot;,
+               &quot;ar&quot;, &quot;nl&quot;, &quot;ko&quot;, &quot;th&quot;, &quot;zh&quot;),
+  order = c(rep(&quot;trial&quot;, 7), rep(&quot;target_cue&quot;, 21), rep(&quot;keep&quot;, 5)),
+  why = c(rep(&quot;&quot;, 28),
+          &quot;12 repeated-target pairings differ from the committed file; the committed order is not a plain sort&quot;,
+          &quot;2 pairings of the target zin differ (woord, woordenboek)&quot;,
+          &quot;the committed file has 1,034 rows on purpose (an issue when it was run); 34 more rows differ&quot;,
+          &quot;1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)&quot;,
+          &quot;1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险&quot;),
+  stringsAsFactors = FALSE)
+
+unique_cols &lt;- c(&quot;target_word_unique&quot;, &quot;word_combo_related&quot;, &quot;word_combo_unrelated&quot;,
+                 &quot;cue_word_related&quot;, &quot;cue_word_unrelated&quot;)
+
+build_unique &lt;- function(l, order) {
+  pre &lt;- if (l == &quot;br_pt&quot;) &quot;pt&quot; else l     # br_pt_trials_final.csv uses pt_cue, pt_target
+  trials &lt;- read_csv_utf8(trials_path(l))   # as text; rio::import doubles quote marks inside cells
+  one_type &lt;- function(pair_type) {
+    x &lt;- trials[trials$type == pair_type, ]
+    cue &lt;- as.character(x[[paste0(pre, &quot;_cue&quot;)]]); target &lt;- as.character(x[[paste0(pre, &quot;_target&quot;)]])
+    if (order == &quot;target_cue&quot;) {
+      o &lt;- order(enc2utf8(target), enc2utf8(cue)); cue &lt;- cue[o]; target &lt;- target[o]
+    }
+    out &lt;- data.frame(target_word_unique = make.unique(target),
+                      combo = paste0(cue, target), cue = cue, stringsAsFactors = FALSE)
+    names(out)[2:3] &lt;- paste0(c(&quot;word_combo_&quot;, &quot;cue_word_&quot;), pair_type)
+    out
+  }
+  res &lt;- left_join(one_type(&quot;related&quot;), one_type(&quot;unrelated&quot;), by = &quot;target_word_unique&quot;)
+  res[, unique_cols]
+}
+same_rows &lt;- function(a, b) {   # same set of rows, in any order
+  a &lt;- a[, unique_cols]; b &lt;- b[, unique_cols]
+  identical(sort(do.call(paste, c(a, sep = &quot;\r&quot;))), sort(do.call(paste, c(b, sep = &quot;\r&quot;))))
+}
+
+old_collate &lt;- Sys.getlocale(&quot;LC_COLLATE&quot;)
+invisible(Sys.setlocale(&quot;LC_COLLATE&quot;, &quot;en_US.UTF-8&quot;))   # the sort order of the target_cue files
+unique_log &lt;- data.frame()
+for (i in seq_len(nrow(unique_cfg))) {
+  l &lt;- unique_cfg$language[i]; ord &lt;- unique_cfg$order[i]
+  f &lt;- paste0(l, &quot;_trial_unique.csv&quot;)
+  if (ord == &quot;keep&quot;) { status &lt;- &quot;kept (not rebuilt)&quot; } else {
+    new &lt;- build_unique(l, ord)
+    if (file.exists(f) &amp;&amp; same_rows(read_csv_utf8(f), new)) {
+      status &lt;- &quot;unchanged&quot;
+    } else {
+      status &lt;- if (file.exists(f)) &quot;updated&quot; else &quot;new&quot;
+      utils::write.csv(new, f, row.names = FALSE, fileEncoding = &quot;UTF-8&quot;)
+    }
+  }
+  unique_log &lt;- rbind(unique_log, data.frame(language = l, order = ord, status = status))
+}
+invisible(Sys.setlocale(&quot;LC_COLLATE&quot;, old_collate))
+print(unique_log[unique_log$status != &quot;unchanged&quot;, ], row.names = FALSE)</code></pre>
+<pre><code>##  language order             status
+##        ar  keep kept (not rebuilt)
+##        nl  keep kept (not rebuilt)
+##        ko  keep kept (not rebuilt)
+##        th  keep kept (not rebuilt)
+##        zh  keep kept (not rebuilt)</code></pre>
+<pre class="r"><code>cat(sum(unique_log$status == &quot;unchanged&quot;), &quot;unique files already matched and were left as they are.\n&quot;)</code></pre>
+<pre><code>## 28 unique files already matched and were left as they are.</code></pre>
+</div>
+<div id="step-3-check-the-unique-files" class="section level3">
+<h3>Step 3: check the unique files</h3>
+<pre class="r"><code>check_corrections(&quot;unique&quot;)</code></pre>
+<pre><code>## [unique] checked 345 corrections (103 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
+## No problems.</code></pre>
+</div>
 </div>
 <div id="data" class="section level2">
 <h2>Data</h2>
@@ -643,6 +822,12 @@ matchDF &lt;- import(&quot;en_matched.csv&quot;) %&gt;%
       mutate(across(everything(), tolower)) %&gt;% 
       mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
     by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
+  ) %&gt;% 
+  full_join(
+    import(&quot;af_matched.csv&quot;) %&gt;% 
+      mutate(across(everything(), tolower)) %&gt;% 
+      mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
+    by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
   )
 
 
@@ -745,7 +930,10 @@ uniqueDF &lt;- bind_rows(import(&quot;cs_trial_unique.csv&quot;) %&gt;%
                                lang = &quot;Traditional Chinese&quot;),
                       import(&quot;uk_trial_unique.csv&quot;) %&gt;%
                         mutate(across(everything(), tolower),
-                               lang = &quot;Ukrainian&quot;))
+                               lang = &quot;Ukrainian&quot;),
+                      import(&quot;af_trial_unique.csv&quot;) %&gt;%
+                        mutate(across(everything(), tolower),
+                               lang = &quot;Afrikaans&quot;))
 
 matchDF2 &lt;- matchDF %&gt;% 
   mutate(en_word_combo_related = paste0(en_cue,en_target)) %&gt;% 
@@ -1026,6 +1214,15 @@ matchDF2 &lt;- matchDF %&gt;%
          zh_hk_word_combo_unrelated = word_combo_unrelated, 
          zh_hk_cue_word_related = cue_word_related,
          zh_hk_cue_word_unrelated = cue_word_unrelated) %&gt;% 
+  # af
+  mutate(af_word_combo_related = paste0(af_cue,af_target)) %&gt;%
+  left_join(uniqueDF %&gt;% filter(lang == &quot;Afrikaans&quot;) %&gt;% 
+              select(-lang), 
+            by = c(&quot;af_word_combo_related&quot; = &quot;word_combo_related&quot;)) %&gt;% 
+  rename(af_target_word_unique = target_word_unique,
+         af_word_combo_unrelated = word_combo_unrelated, 
+         af_cue_word_related = cue_word_related,
+         af_cue_word_unrelated = cue_word_unrelated) %&gt;% 
   unique()</code></pre>
 <pre><code>## Warning in left_join(., uniqueDF %&gt;% filter(lang == &quot;Simplified Chinese&quot;) %&gt;% : Detected an unexpected many-to-many relationship between `x` and `y`.
 ## ℹ Row 223 of `x` matches multiple rows in `y`.
@@ -1062,10 +1259,10 @@ matchDF2_final &lt;- suppressMessages(matchDF2 %&gt;% anti_join(bind_rows(matchD
 # testing
 rowmissing &lt;- apply(matchDF2_final, 1, function(x){sum(is.na(x))})
 sum(rowmissing)</code></pre>
-<pre><code>## [1] 80</code></pre>
+<pre><code>## [1] 0</code></pre>
 <pre class="r"><code>colmissing &lt;- apply(matchDF2_final, 2, function(x){sum(is.na(x))})
 sum(colmissing)</code></pre>
-<pre><code>## [1] 80</code></pre>
+<pre><code>## [1] 0</code></pre>
 <pre class="r"><code>colmissing2 &lt;- apply(matchDF2_final, 2, function(x){sum(nchar(x) &lt; 1, na.rm = T)})</code></pre>
 <pre class="r"><code># [1] &quot;target_word_unique&quot;  
 # [2] &quot;word_combo_related&quot;  
@@ -1074,314 +1271,12 @@ sum(colmissing)</code></pre>
 # [5] &quot;cue_word_unrelated&quot; 
 
 colmissing[colmissing &gt; 0]</code></pre>
-<pre><code>##   ar_target_word_unique ar_word_combo_unrelated     ar_cue_word_related 
-##                      20                      20                      20 
-##   ar_cue_word_unrelated 
-##                      20</code></pre>
+<pre><code>## named integer(0)</code></pre>
 <pre class="r"><code>colmissing2[colmissing2 &gt; 0]</code></pre>
-<pre><code>## ar_word_combo_unrelated   ar_cue_word_unrelated 
-##                       8                       8</code></pre>
+<pre><code>## named integer(0)</code></pre>
 <pre class="r"><code># ar_target_word_unique due to our setup to exclude taboo words
 
-temp &lt;- matchDF2_final %&gt;%
-       select(en_cue, en_target, ar_target_word_unique, ar_cue, ar_target) %&gt;%
-  mutate(trial_copy = paste0(ar_cue, ar_target, &quot;,&quot;, ar_target),
-         word_combo = paste0(ar_cue, ar_target)) %&gt;% 
-  full_join(
-    import(&quot;ar_matched.csv&quot;) %&gt;% 
-      mutate(across(everything(), tolower)) %&gt;% 
-      mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
-    by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
-  ) %&gt;% 
-  full_join(
-    import(&quot;ar_trial_unique.csv&quot;) %&gt;% 
-                        mutate(across(everything(), tolower),
-                               lang = &quot;fa&quot;),
-    by = c(&quot;ar_target_word_unique&quot; = &quot;target_word_unique&quot;)
-  )
-
-temp_nchar &lt;- temp %&gt;% 
-      filter(is.na(ar_target_word_unique) | is.na(en_cue) | nchar(word_combo_related) &lt; 1 | nchar(word_combo_unrelated) &lt; 1) %&gt;% pull(ar_target_word_unique)
-
-temp2 &lt;- import(paste0(out_path, &quot;/ar/ar_trials_final.csv&quot;)) %&gt;%
-  #filter(type == &quot;unrelated&quot;) %&gt;% 
-  #filter(ar_target %in% temp_nchar) %&gt;% 
-  mutate(word_combo_unrelated = paste0(ar_cue, ar_target),
-         cue_word_unrelated = ar_cue)
-
-export(matchDF2_final, &quot;matched_stimuli.csv&quot;, row.names = F)</code></pre>
-</div>
-<div id="put-the-files-in-order" class="section level2">
-<h2>Put the Files In Order</h2>
-<pre class="r"><code>matched_files &lt;- list.files(
-  path = &quot;.&quot;,
-  pattern = &quot;matched.csv&quot;,
-  full.names = T
-)
-
-matched.data &lt;- lapply(matched_files, import)
-
-# Define the desired column order with precise patterns
-desired_order &lt;- c(
-  &quot;^(?!.*en).*_cue$&quot;,        # Matches columns ending with &quot;_cue&quot; (e.g., sr_cue, cs_cue)
-  &quot;^(?!.*en).*_target$&quot;,     # Matches columns ending with &quot;_target&quot; (e.g., sr_target, cs_target)
-  &quot;^.*fake_cue$&quot;,    # Matches columns ending with &quot;fake_cue&quot;
-  &quot;^.*fake_target$&quot;, # Matches columns ending with &quot;fake_target&quot;
-  &quot;^en_cue$&quot;,        # Matches only &quot;en_cue&quot;
-  &quot;^en_target$&quot;      # Matches only &quot;en_target&quot;
-)
-
-# Function to reorder columns
-reorder_columns &lt;- function(df, desired_order) {
-  # Match the desired order with the current columns using precise patterns
-  col_order &lt;- sapply(desired_order, function(pattern) {
-    grep(pattern, colnames(df), value = TRUE, perl = TRUE)
-  })
-  
-  # Flatten the list and drop duplicates, ensuring each column is included only once
-  col_order &lt;- unique(unlist(col_order))
-  
-  # Filter to include only columns that exist in the dataframe
-  col_order &lt;- col_order[col_order %in% colnames(df)]
-  
-  # Reorder the dataframe
-  df &lt;- df[, col_order, drop = FALSE]
-  
-  return(df)
-}
-
-# Apply to each dataframe in the list
-matched.data &lt;- lapply(matched.data, reorder_columns, desired_order)
-
-# Check the result
-lapply(matched.data, colnames)</code></pre>
-<pre><code>## [[1]]
-## [1] &quot;ar_cue&quot;         &quot;ar_fake_cue&quot;    &quot;ar_target&quot;      &quot;ar_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[2]]
-## [1] &quot;pt_cue&quot;         &quot;pt_fake_cue&quot;    &quot;pt_target&quot;      &quot;pt_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[3]]
-## [1] &quot;cs_cue&quot;         &quot;cs_fake_cue&quot;    &quot;cs_target&quot;      &quot;cs_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[4]]
-## [1] &quot;da_cue&quot;         &quot;da_fake_cue&quot;    &quot;da_target&quot;      &quot;da_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[5]]
-## [1] &quot;de_cue&quot;         &quot;de_fake_cue&quot;    &quot;de_target&quot;      &quot;de_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[6]]
-## [1] &quot;el_cue&quot;         &quot;el_fake_cue&quot;    &quot;el_target&quot;      &quot;el_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[7]]
-## [1] &quot;en_fake_cue&quot;    &quot;en_fake_target&quot; &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[8]]
-## [1] &quot;es_cue&quot;         &quot;es_fake_cue&quot;    &quot;es_target&quot;      &quot;es_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[9]]
-## [1] &quot;fa_cue&quot;         &quot;fa_fake_cue&quot;    &quot;fa_target&quot;      &quot;fa_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[10]]
-## [1] &quot;fi_cue&quot;         &quot;fi_fake_cue&quot;    &quot;fi_target&quot;      &quot;fi_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[11]]
-## [1] &quot;fr_cue&quot;         &quot;fr_fake_cue&quot;    &quot;fr_target&quot;      &quot;fr_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[12]]
-## [1] &quot;he_cue&quot;         &quot;he_fake_cue&quot;    &quot;he_target&quot;      &quot;he_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[13]]
-## [1] &quot;hi_cue&quot;         &quot;hi_fake_cue&quot;    &quot;hi_target&quot;      &quot;hi_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[14]]
-## [1] &quot;hu_cue&quot;         &quot;hu_fake_cue&quot;    &quot;hu_target&quot;      &quot;hu_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[15]]
-## [1] &quot;it_cue&quot;         &quot;it_fake_cue&quot;    &quot;it_target&quot;      &quot;it_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[16]]
-## [1] &quot;ja_cue&quot;         &quot;ja_fake_cue&quot;    &quot;ja_target&quot;      &quot;ja_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[17]]
-## [1] &quot;ko_cue&quot;         &quot;ko_fake_cue&quot;    &quot;ko_target&quot;      &quot;ko_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[18]]
-## [1] &quot;nl_cue&quot;         &quot;nl_fake_cue&quot;    &quot;nl_target&quot;      &quot;nl_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[19]]
-## [1] &quot;no_cue&quot;         &quot;no_fake_cue&quot;    &quot;no_target&quot;      &quot;no_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[20]]
-## [1] &quot;pl_cue&quot;         &quot;pl_fake_cue&quot;    &quot;pl_target&quot;      &quot;pl_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[21]]
-## [1] &quot;pt_cue&quot;         &quot;pt_fake_cue&quot;    &quot;pt_target&quot;      &quot;pt_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[22]]
-## [1] &quot;ro_cue&quot;         &quot;ro_fake_cue&quot;    &quot;ro_target&quot;      &quot;ro_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[23]]
-## [1] &quot;ru_cue&quot;         &quot;ru_fake_cue&quot;    &quot;ru_target&quot;      &quot;ru_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[24]]
-## [1] &quot;sk_cue&quot;         &quot;sk_fake_cue&quot;    &quot;sk_target&quot;      &quot;sk_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[25]]
-## [1] &quot;sl_cue&quot;         &quot;sl_fake_cue&quot;    &quot;sl_target&quot;      &quot;sl_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[26]]
-## [1] &quot;sr_cue&quot;         &quot;sr_fake_cue&quot;    &quot;sr_target&quot;      &quot;sr_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[27]]
-## [1] &quot;th_cue&quot;         &quot;th_fake_cue&quot;    &quot;th_target&quot;      &quot;th_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[28]]
-## [1] &quot;tr_cue&quot;         &quot;tr_fake_cue&quot;    &quot;tr_target&quot;      &quot;tr_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[29]]
-## [1] &quot;uk_cue&quot;         &quot;uk_fake_cue&quot;    &quot;uk_target&quot;      &quot;uk_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[30]]
-## [1] &quot;ur_cue&quot;         &quot;ur_fake_cue&quot;    &quot;ur_target&quot;      &quot;ur_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;     
-## 
-## [[31]]
-## [1] &quot;zh_hk_cue&quot;         &quot;zh_hk_fake_cue&quot;    &quot;zh_hk_target&quot;     
-## [4] &quot;zh_hk_fake_target&quot; &quot;en_cue&quot;            &quot;en_target&quot;        
-## 
-## [[32]]
-## [1] &quot;zh_cue&quot;         &quot;zh_fake_cue&quot;    &quot;zh_target&quot;      &quot;zh_fake_target&quot;
-## [5] &quot;en_cue&quot;         &quot;en_target&quot;</code></pre>
-<pre class="r"><code>names(matched.data) &lt;- gsub(&quot;./&quot;, &quot;&quot;, matched_files)
-
-lapply(names(matched.data), function(name) {
-  file_name &lt;- name
-  write.csv(matched.data[[name]], file_name, row.names = FALSE)
-})</code></pre>
-<pre><code>## [[1]]
-## NULL
-## 
-## [[2]]
-## NULL
-## 
-## [[3]]
-## NULL
-## 
-## [[4]]
-## NULL
-## 
-## [[5]]
-## NULL
-## 
-## [[6]]
-## NULL
-## 
-## [[7]]
-## NULL
-## 
-## [[8]]
-## NULL
-## 
-## [[9]]
-## NULL
-## 
-## [[10]]
-## NULL
-## 
-## [[11]]
-## NULL
-## 
-## [[12]]
-## NULL
-## 
-## [[13]]
-## NULL
-## 
-## [[14]]
-## NULL
-## 
-## [[15]]
-## NULL
-## 
-## [[16]]
-## NULL
-## 
-## [[17]]
-## NULL
-## 
-## [[18]]
-## NULL
-## 
-## [[19]]
-## NULL
-## 
-## [[20]]
-## NULL
-## 
-## [[21]]
-## NULL
-## 
-## [[22]]
-## NULL
-## 
-## [[23]]
-## NULL
-## 
-## [[24]]
-## NULL
-## 
-## [[25]]
-## NULL
-## 
-## [[26]]
-## NULL
-## 
-## [[27]]
-## NULL
-## 
-## [[28]]
-## NULL
-## 
-## [[29]]
-## NULL
-## 
-## [[30]]
-## NULL
-## 
-## [[31]]
-## NULL
-## 
-## [[32]]
-## NULL</code></pre>
+export(matchDF2_final, &quot;../matched_stimuli.csv&quot;, row.names = F)</code></pre>
 </div>
 
 
