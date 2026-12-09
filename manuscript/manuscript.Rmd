@@ -75,15 +75,15 @@ We do not collect any identifiable personal data as part of the experiment. Iden
 
 ## Compensation
 
-Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/compensation.csv>.
+Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/compensation.csv>. Compensation was determined by local currency rates and customs, along with ADD INFORMATION ABOUT YOUR WORK HERE. 
 
+This project was funded by the National Science Foundation (NUMBER), and the previous data collection was partially funded by Harrisburg University, ZPID (spell out), and the Psychological Science Accelerator via the Einstein Foundation Award. Individual collaborators provide funding when available, and these funds are noted in the funding declaration of the original paper and this manuscript. 
 
 ## Stimuli
 
 ### Related Cue-Target Pairs
 
-The @spaml2025 manuscript describes the full selection of the stimuli for the original priming data collection in more detail. We first determined the top 10,000 most frequent nouns, verbs, adjectives, and adverbs for each language separately (as cues). Each of these cues was then paired with their top five most related targets (using cosine similarity) within the same part of speech categories using @vanparidon2021's subtitle fastText models. Pairs were merged into one translation dictionary (initial Google Translate
-glosses), then the cue-target pairs with the most overlap across languages were selected until 1,000 pairs were created. These words are used for the rating tasks and the related priming trials.
+The @spaml2025 manuscript describes the full selection of the stimuli for the original priming data collection in more detail. We first determined the top 10,000 most frequent nouns, verbs, adjectives, and adverbs for each language separately (as cues). Each of these cues was then paired with their top five most related targets (using cosine similarity) within the same part of speech categories using @vanparidon2021's subtitle fastText models. Pairs were merged into one translation dictionary (initial Google Translate glosses), then the cue-target pairs with the most overlap across languages were selected until 1,000 pairs were created. These words are used for the rating tasks and the related priming trials.
 
 ### Unrelated Cue-Target Pairs
 
@@ -97,11 +97,13 @@ Each cue and target was given a matching nonword for the lexical decision task. 
 
 Native-speaker translation teams reviewed materials including cue-target pairs, nonword suggestions, instructions, and other online materials. During translation, cue-target pairs with the same cue and target were usually modified by changing the cue, to do our best to match on the target across languages. For example, both words in the English pair *trash--garbage* were first translated into Spanish as *basura*, and the final pair was *residuos--basura*. Individual words could be repeated across pairs, as some languages may not have separate words for concepts presented. For example, Spanish *amigo* is both the target for *colleague--friend* (*colega--amigo*) and the cue for *dude--bro* (*amigo--compañero*). 
 
+## Demographic Data
+
+Demographic questions were included in both the rating and priming tasks. These included native language, year of birth, gender, level of education attained, and handedness. These were presented at the beginning of each task before instructions on how to complete the individual task. 
+
 ## Rating Tasks
 
-The exact instructions in English can be found in the Appendix. Translations are provided on our repository. The rating tasks 
-
-Six self-paced rating tasks (JATOS, jsPsych/SurveyJS, 10 pages per list; 200 words per list):
+The exact instructions in English can be found in the Appendix. Translations are provided on our repository. The rating tasks include six of the most common human rated norming variables (cite lab): age of acquisition, arousal, concreteness, familiarity, imageability, and valence (include citations from grant/IRB application). While the tasks were modeled after the included citations, each rating scale was transformed into a 1 (*low end*) to 9 (*high end*) scale for consistency across tasks. Table @ref:task-table (fix this) includes each rating scale and end points. Every task but familiarity included an option to mark the word as “unknown”, and familiarity incorporated this option as the low point of the scale as suggested in @cite Maria paper. The trials were adaptively and randomly assigned (see below) to these 200 sets, and then randomly ordered within participant. 
 
 ```{r task-table}
 tasks <- data.frame(
@@ -119,18 +121,33 @@ apa_table(tasks, caption = "Rating tasks and response scales.",
           note = "Arousal and valence use the SAM figures.", escape = TRUE)
 ```
 
-Word lists are generated from words that still need norms (via `05_create_stimuli.ipynb`),
-translated through `01_build_experiment.ipynb`, and built as JATOS
-templates under `03-Tasks/builds/<lang>/`. The target is **35 ratings per word**
-(responses of "unknown" count).
+Participants were first given the instructions provided in the appendix with examples of how to complete each task. Participants then rated 200 items by completing 20 items on each of 10 pages. At the end of the rating task, participants were thanked and compensated, if necessary.  These tasks were programmed using jsPsych (VERSION and cite) hosted via JATOS (spell out, version, cite). 
 
 ## Priming Task
 
-Lexical decision with cue-target pairs (lab.js, labjs server with PHP/SQLite).
-Each participant completes 400 pairs (800 items) in 8 blocks of 50 pairs:
-150 nonword-nonword, 100 mixed, 75 related, and 75 unrelated word pairs. Practice trials precede the task and response
-keys are specified per language (`response_keys.csv`, one left/right key pair per language).
-BeSample participants can be redirected back with a completion code. Stimulus
+The priming task was programmed exactly as @spaml2025 using labjs (cite, version). The demographic handedness question was used to determine the key mapping for correct and incorrect keypresses, such that correct was tied to the indicated dominate hand (CITE). Participants first completed an instruction and practice block that explained a lexical decision task and gave feedback on practice answers. After the practice block, participants were given 800 trials (400 pairs) in blocks of 100 lexical decisions each. A fixation cross was presented in the middle of the screen to indicate the start of a trial (500 ms). The word or nonword was then presented in an Arial font in the middle of the screen for up to 3 seconds. After the participant answered or the trial timed out, a 1 second inter-trial interval (CHECK ME) was presented before the next fixation cross. 
+
+The 400 pairs included 150 nonword-nonword, 100 nonword-word or word-nonword, 75 related, and 75 unrelated word pairs. This combination was chosen to ensure a 50 percent yes/no response to the lexical decision. The study was programmed as a continuous lexical decision task, wherein both cue and target required a response. The pairing of stimuli came from presenting them in order together within a block. The pairs were adaptive but randomly assigned at the time of the start of the experiment (see below for selection) and randomly ordered within a participant. 
+
+## Power 
+
+COPY FROM NOTES
+
+## Adaptive Sampling 
+
+Both studies an adaptive sampling procedure that sampled data proportional to the previously collected data. The algorithm that detected the number of included ratings or priming judgments ran once an hour due to the time involved in processing the data, and summaries were created weekly to ensure that all data could be processed within an hour. The procedure for sampling for each task is described below. 
+
+### Ratings
+
+For paid samples, we created randomized sets of 200 that evenly split the individual words over ten versions of the study. While the 1,000 pairs could create up to 2,000 distinct words to norms, cues and/or target could repeat (as noted above). Therefore, the 10th set of the paid samples included filler words on a previous list that did not collect enough ratings in the first round. Each word was rated (including numeric and unknown answers) by at least the minimum sample size from our power analysis (*n* ‎ =  35, after exclusions, see data processing below). Participants in these samples could take multiple versions of the individual rating study, without word overlap. Further, participants could complete multiple rating studies. The online sample ids are anonymized in a consistent manner to protect matching to a particular platform but can be mapped together.  We chose this procedure to maximize limited online language communities (I.e., sampling platforms may have limited Japanese speakers, and this procedure allowed them to complete multiple options). 
+
+For non-paid samples and the final paid sample set, we used an adaptive algorithm to collect data. The entire word set was included for sampling at the start of the study. The  words with the least number of ratings were selected first, followed by words that did not meet the stopping criteria (ADD HERE), then words that had not met the maximum sample size, and finally all words equally sampled. Words were bucketed into these categories and then randomly selected from them, using the next category when necessary to ensure 200 ratings for each sample. 
+
+### Priming 
+
+When using a paid sample that would be completely quickly due to fast recruitment, we created randomized sets of stimuli and then randomly directed participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli were randomly sampled in the same way as described in the rating task. A summarization algorithm ran once an hour to determine the current stimuli counts after exclusion. The cue-target word pairs were then grouped into categories: had not met the minimum criteria (*n* ‎ =  50 answered), had not met the minimum stopping point (*Z SE* = .09), had not met the maximum stopping rule (*n* ‎ =  320), and then all pairs. Non-word pairs were always sampled randomly.
+
+ Stimulus
 assignment is **adaptive**: each run regenerates the embedded trial set to prioritize pairs
 with the fewest observations, then pairs not yet precise enough, and finished pairs only
 when a condition runs short.
