@@ -1,0 +1,15 @@
+lang,hyphen,dictionary,vowels,notes
+af,hyph-af.tex,af_ZA,aeiouyáéèêëíîïóôöúûü,
+bg,hyph-bg.tex,bg_BG,аеиоуъюяѝ,
+ca,hyph-ca.tex,ca,aeiouàèéíïòóúü,
+et,hyph-et.tex,et_EE,aeiouõäöü,
+eu,hyph-eu.tex,eu,aeiou,
+gl,hyph-gl.tex,gl,aeiouáéíóúü,
+hr,hyph-hr.tex,hr_HR,aeiour,r can be a syllable nucleus (prst)
+hy,hyph-hy.tex,hy_AM,աեէըիոօ,
+id,hyph-id.tex,id_ID,aeiou,
+lt,hyph-lt.tex,lt_LT,aeiouyąęėįųū,
+lv,hyph-lv.tex,lv_LV,aeiouāēīū,
+sv,hyph-sv.tex,sv_SE,aeiouyåäö,
+ta,hyph-ta.tex,ta_IN,,abugida: consonant-cluster check skipped (vowels blank)
+vi,,vi_VN,,one-syllable words: no hyphen rules; Wuggy-like swap needs a different approach
