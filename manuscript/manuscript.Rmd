@@ -20,15 +20,11 @@ affiliation:
     institution: "University of Alabama - Tuscaloosa"
 
 authornote: |
-  Pre-registration for data cleaning, data analysis, and results for the data descriptor paper. Authors include those who have contributed to the admin team of the project. Full author list will be added at the end of the project. 
+  Pre-registration for data cleaning, data analysis, and results for the data descriptor paper(s). Authors include those who have contributed to the admin team of the project. Full author list will be added at the end of the project. 
 
 abstract: |
-  We describe a many-language extension of the SPAML semantic priming
-  project. We present (1) translated cue-target stimuli in 40+ languages, (2) subjective
-  rating norms (age of acquisition, arousal, concreteness, familiarity,
-  imageability, valence) collected for the same stimuli, and (3) the accompanying lexical
-  decision data. We document the collection and processing pipeline and evaluate
-  the quality of the norms.
+  This project extends the Semantic Priming Across Many Languages project [SPAML, @spaml2025] to 46 languages and variants. Large-scale datasets of normed stimuli can be used to create controlled experimental tests, model linguistic networks, answer questions about the organization and structure of language, and develop new hypotheses. The SPAML Project investigated the strength and consistency of priming across languages, yet, very little research investigates why any individual item pair creates priming over another. The number of variables and data collection needed would be prohibitive for any individual research lab, as no comprehensive dataset across languages exists that does not suffer from missing data. Our study aims to address the gap by collecting a complete dataset of priming, linguistic, subjective, and similarity variables. This study includes (1) translated cue-target stimuli in 40+ languages, (2) subjective rating norms (age of acquisition, arousal, concreteness, familiarity, imageability, valence) collected for the same stimuli, and (3) the accompanying lexical decision data. We document the collection and processing pipeline and evaluate the quality of the norms.
+  Team note: This pre-registration covers the entire data collection. Given the scale of the data, we will likely split this manuscript into two papers: 1) priming data update, and 2) norming data. 
 keywords: "semantic priming, norms, cross-language, lexical decision, psycholinguistics"
 
 bibliography: "references.bib"
@@ -60,7 +56,7 @@ has_data <- FALSE
 # Introduction
 
 - Norms for subjective word properties exist mainly for a few languages, and rarely for matched stimuli.
-- ML One Network extends the SPAML project [@spaml2025] with translated cue-target stimuli in many
+- This project extends the SPAML project [@spaml2025] with translated cue-target stimuli in many
   languages, rating norms for those stimuli, and lexical decision data on the same pairs.
 - This paper is a **data descriptor**: it documents the stimuli, collection, processing, and
   quality of the dataset. Substantive priming questions from the grant (e.g., priming effects,
@@ -74,16 +70,11 @@ has_data <- FALSE
 
 ## Ethical Approval
 
-We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents can be found at https://github.com/SemanticPriming/ML-One-Network [CITE SYNC ZENODO]. 
+We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents can be found at https://github.com/SemanticPriming/ML-One-Network. 
 
 ## Compensation
 
-
-
-
-
-
- Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). 
+Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see XX. 
 
 
 ## Stimuli

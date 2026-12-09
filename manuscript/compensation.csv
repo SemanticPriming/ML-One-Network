@@ -1,0 +1,9 @@
+language,lab_id,task,recruitment_source,compensation_type,currency,participant_reward,median_minutes,first_date,last_date
+uk,14,aoa,BeSample,payment,USD,0.50,16.4,2026-03-30,2026-11-20
+uk,14,arousal,BeSample,payment,USD,0.50,10.0,2026-04-01,2026-11-20
+uk,14,concrete,BeSample,payment,USD,0.50,10.9,2026-04-01,2026-11-20
+uk,14,familiar,BeSample,payment,USD,0.50,7.6,2026-09-17,2026-11-05
+uk,14,image,BeSample,payment,USD,0.50,9.2,2026-09-24,2026-11-20
+uk,14,valence,BeSample,payment,USD,0.50,9.9,2026-09-24,2026-11-20
+uk,14,priming,BeSample,payment,USD,1.44,19.8,2026-09-25,2026-11-27
+uk,14,priming,Clickworker,payment,USD,1.70,20.7,2026-10-08,2026-12-09
