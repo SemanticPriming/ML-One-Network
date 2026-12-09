@@ -155,7 +155,7 @@ Types of changes:
 - **Spelling mistakes**, including extra spaces and wrong or hidden characters. The meaning is the same, so the old answers are also used for version 2.
 - **Wrong words.** For example, the Ukrainian list had дна ("of the bottom") but needed ДНК ("DNA"). We replaced these words, and the old answers are not used for version 2.
 - **Capital letters.** Names are now in lowercase (Spanish, Czech, Slovene), so that a capital letter does not hint at the answer. Abbreviations keep their capitals (ADN, SIDA, VIH, NLP, ДНК, НЛО).
-- **Nonwords.** We replaced some nonwords that had strange characters or were real words. Priming scores use only pairs of real words, so these changes do not affect the scores.
+- **Nonwords.** We replaced a set of nonwords that are real words (or probably are) in multiple languages or that were found to have strange characters. We found them with spelling dictionaries and subtitle counts, and listed them in [nonword_corrections.csv](nonword_corrections.csv) Priming scores use only pairs of real words, so these changes do not affect the scores.
 
 **When we process the data again** (this code is not written yet):
 
