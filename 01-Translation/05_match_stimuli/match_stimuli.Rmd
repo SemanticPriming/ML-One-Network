@@ -205,7 +205,7 @@ unique_cfg <- data.frame(
                "br_pt", "cs", "da", "de", "el", "es", "fa", "fr", "he", "hu", "it", "ja", "no",
                "pl", "pt", "ro", "sk", "sr", "tr", "ur", "zh_hk", "ar", "nl", "ko",
                "th", "zh"),
-  order = c(rep("trial", 7), rep("target_cue", 24), rep("keep", 2)),
+  order = c(rep("trial", 7), rep("target_cue", 25), rep("keep", 1)),
   file = "",     # a trial file other than LANG_trials_final.csv
   join = "left", # "full" keeps related and unrelated rows that have no partner
   why = "",
@@ -215,7 +215,6 @@ unique_cfg <- data.frame(
 # file has 1,034 rows on purpose: the 1,000 related pairs plus 34 unrelated pairs that have no
 # related partner, which is what a full join gives.
 unique_cfg[unique_cfg$language == "ko", c("file", "join")] <- c("ko_trials_final2.csv", "full")
-unique_cfg$why[unique_cfg$language == "th"] <- "1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)"
 unique_cfg$why[unique_cfg$language == "zh"] <- "1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险"
 
 # Repeated targets (word, word.1): the SPAML files pair the related and unrelated cues of some
