@@ -263,3 +263,6 @@
 "ko","경황","","개","","Real word used as a nonword and still in the trials: no replacement chosen yet, one has to be written by hand. Not a correction yet.","check",0.13,178,"dictionary + marked in review + subtitles",9,,"none found: write by hand","","적거 | 랑대","as above"
 "ko","거창","","양","","Real word used as a nonword and still in the trials: no replacement chosen yet, one has to be written by hand. Not a correction yet.","check",0.23,161,"marked in review + subtitles",17,,"none found: write by hand","","업용 | 영부 | 자약","as above"
 "ko","혹자","","죄","","Real word used as a nonword and still in the trials: no replacement chosen yet, one has to be written by hand. Not a correction yet.","check",0.34,132,"dictionary + marked in review",0,,"none found: write by hand","","","only verb-like (-되) strings found"
+"fr","milot ","milot","minute",TRUE,"stray non-breaking space removed from the end of the nonword in all files; same nonword, so its data carries over","","","","","","","","","",""
+"fr","parjà ","parjà","parfum",TRUE,"stray non-breaking space removed from the end of the nonword in all files; same nonword, so its data carries over","","","","","","","","","",""
+"ja","み尻ろた　","み尻ろた","護衛する",TRUE,"stray ideographic space removed from the end of the nonword in all files; same nonword, so its data carries over","","","","","","","","","",""

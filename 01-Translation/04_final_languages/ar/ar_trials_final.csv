@@ -470,7 +470,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 هواية,رياضة,related,word,word,0.462286860218128
 مرساة,شراع,related,word,word,0.486502813391633
 عسل,زبدة,related,word,word,0.305170302668974
-مراجع ,عميل ,related,word,word,
+مراجع,عميل,related,word,word,
 كوب,زجاجة,related,word,word,0.445994621731678
 عضو,زعيم,related,word,word,0.455068842116574
 خطوبة,زفاف,related,word,word,0.554443098974581
@@ -1729,7 +1729,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 الملف الشخصي,محيط,unrelated,word,word,
 قمح,ساخر,unrelated,word,word,0.103972265180475
 متعَب,فعال,unrelated,word,word,
-فايروس,عميل ,unrelated,word,word,
+فايروس,عميل,unrelated,word,word,
 لطيف,قاضي,unrelated,word,word,0.12809203033311
 مسابقة,يجذب,unrelated,word,word,0.146858920165958
 مقال,شبح,unrelated,word,word,0.0855896152965154
@@ -1744,7 +1744,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 زوج,ليبرالية,unrelated,word,word,0.119813817179648
 صوت بشري,موافقة,unrelated,word,word,
 وجبة عشاء,بؤس,unrelated,word,word,
-مراجع ,سمك,unrelated,word,word,
+مراجع,سمك,unrelated,word,word,
 سحاقية,موقعك,unrelated,word,word,0.13075949386576
 تقني,كوكب الزهرة,unrelated,word,word,
 ولادة,ما يزال,unrelated,word,word,
@@ -1808,7 +1808,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 خروحة,إثبات,nonword,nonword,word,
 ارطلال,مهندس معماري,nonword,nonword,word,
 قايك,مقزز,nonword,nonword,word,
-لاينة,عميل ,nonword,nonword,word,
+لاينة,عميل,nonword,nonword,word,
 رجلاق,غطرسة,nonword,nonword,word,
 ثوليا,تسجيل,nonword,nonword,word,
 أداس,حالة طوارئ,nonword,nonword,word,
@@ -3585,7 +3585,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 مزورة,مجصيل,nonword,word,nonword,
 الكوكايين,قرارب,nonword,word,nonword,
 فارغة,محاضعا,nonword,word,nonword,
-مراجع ,محاوقف,nonword,word,nonword,
+مراجع,محاوقف,nonword,word,nonword,
 رويال,محشرب,nonword,word,nonword,
 بطل,محهضم,nonword,word,nonword,
 نقل,محاف,nonword,word,nonword,

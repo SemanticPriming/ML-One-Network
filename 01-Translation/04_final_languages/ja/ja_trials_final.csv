@@ -905,7 +905,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 軍団,軍,related,word,word,0.675260389341456
 市民の,軍の,related,word,word,0
 乗組員,船,related,word,word,0.753137680479013
-護衛する　,パトロール,related,word,word,0
+護衛する,パトロール,related,word,word,0
 ちょうど,近々,related,word,word,0.875412078201812
 答え,返事,related,word,word,0.749206145690821
 余分の,追加の,related,word,word,0
@@ -1270,7 +1270,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 商業の,直感,unrelated,word,word,0
 緑,威厳,unrelated,word,word,0
 惨めな,討論,unrelated,word,word,0
-護衛する　,恐ろしい,unrelated,word,word,0
+護衛する,恐ろしい,unrelated,word,word,0
 口紅,集中する,unrelated,word,word,0
 危機的,ボス,unrelated,word,word,0
 機会,ダイナマイト,unrelated,word,word,0
@@ -2305,7 +2305,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 タホ,身代金,nonword,nonword,word,
 自子の,コンサート,nonword,nonword,word,
 犬将員,ミーティング,nonword,nonword,word,
-み尻ろた　,成功する,nonword,nonword,word,
+み尻ろた,成功する,nonword,nonword,word,
 敬告うど,クラシック,nonword,nonword,word,
 議韻,うそつき,nonword,nonword,word,
 泉素の,シャンパン,nonword,nonword,word,
@@ -2658,7 +2658,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 登る,救思ケティグン,nonword,word,nonword,
 遺伝子,感射ク,nonword,word,nonword,
 ごみ,マイヤ,nonword,word,nonword,
-護衛する　,いい,nonword,word,nonword,
+護衛する,いい,nonword,word,nonword,
 シャーロック,出揆サージ,nonword,word,nonword,
 想像力,代里,nonword,word,nonword,
 宇宙船,多暮ネーズ,nonword,word,nonword,
@@ -3804,7 +3804,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 夭速,づぜ,nonword,nonword,nonword,
 じに,ちぞ,nonword,nonword,nonword,
 酉杜み,ネッ体,nonword,nonword,nonword,
-み尻ろた　,繁せ裙,nonword,nonword,nonword,
+み尻ろた,繁せ裙,nonword,nonword,nonword,
 レトッ,艦陸かさった,nonword,nonword,nonword,
 飛丁,漬色コレート,nonword,nonword,nonword,
 リタ,タソヌ,nonword,nonword,nonword,

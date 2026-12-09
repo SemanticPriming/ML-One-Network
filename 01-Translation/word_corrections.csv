@@ -12,6 +12,8 @@
 "ar","عقد، عشر سنوات","عقد",TRUE,"entry with two forms or an explanation cut to one form"
 "ar","تقتيش","تفتيش",FALSE,"spelling; most SPAML participants did not accept the typed string as a word"
 "ar","يخبار","إخبار",FALSE,"spelling; most SPAML participants did not accept the typed string as a word"
+"ar","مراجع ","مراجع",TRUE,"stray space removed from the end of the word in all files; same word, so its data carries over"
+"ar","عميل ","عميل",TRUE,"stray space removed from the end of the word in all files; same word, so its data carries over"
 "br_pt","seqüestrar","sequestrar",TRUE,"spelling without the diaeresis"
 "br_pt","seqüestrador","sequestrador",TRUE,"spelling without the diaeresis"
 "da","financielt","finansielt",TRUE,"spelling"
@@ -102,3 +104,4 @@
 "el","διηγούμαι ","διηγούμαι",TRUE,"stray non-breaking space removed from the end of the word; same word, so its data carries over"
 "el","ανύπαντρος ","ανύπαντρος",TRUE,"stray non-breaking space removed from the end of the word; same word, so its data carries over"
 "el","πάτος ","πάτος",TRUE,"stray non-breaking space removed from the end of the word; same word, so its data carries over"
+"ja","護衛する　","護衛する",TRUE,"stray ideographic space removed from the end of the word in all files; same word, so its data carries over"

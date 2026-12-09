@@ -535,7 +535,7 @@ check_corrections &lt;- function(stage = c(&quot;trials&quot;, &quot;unique&quot
 <div id="step-1-check-the-trial-and-matched-files" class="section level3">
 <h3>Step 1: check the trial and matched files</h3>
 <pre class="r"><code>check_corrections(&quot;trials&quot;)</code></pre>
-<pre><code>## [trials] checked 345 corrections (103 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
+<pre><code>## [trials] checked 347 corrections (105 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
 ## No problems.</code></pre>
 </div>
 <div id="step-2-build-the-unique-files" class="section level3">
@@ -556,31 +556,70 @@ the languages built in this file before).</li>
 match the committed one. The <code>why</code> column says what differs;
 these need a decision before they can be rebuilt.</li>
 </ul>
+<p>A few repeated targets (ar, nl, ko) are paired in the committed files
+in an order that no sort reproduces; <code>unique_fixed</code> fixes
+those pairings. Korean is built from <code>ko_trials_final2.csv</code>
+with a full join, so its unique file has 1,034 rows on purpose (see
+<code>ko_notes.md</code>).</p>
 <p>A file is only written when its content changes, so the languages
 that already match are left untouched.</p>
 <pre class="r"><code>unique_cfg &lt;- data.frame(
   language = c(&quot;af&quot;, &quot;en&quot;, &quot;fi&quot;, &quot;hi&quot;, &quot;ru&quot;, &quot;sl&quot;, &quot;uk&quot;,
                &quot;br_pt&quot;, &quot;cs&quot;, &quot;da&quot;, &quot;de&quot;, &quot;el&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;fr&quot;, &quot;he&quot;, &quot;hu&quot;, &quot;it&quot;, &quot;ja&quot;, &quot;no&quot;,
-               &quot;pl&quot;, &quot;pt&quot;, &quot;ro&quot;, &quot;sk&quot;, &quot;sr&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh_hk&quot;,
-               &quot;ar&quot;, &quot;nl&quot;, &quot;ko&quot;, &quot;th&quot;, &quot;zh&quot;),
-  order = c(rep(&quot;trial&quot;, 7), rep(&quot;target_cue&quot;, 21), rep(&quot;keep&quot;, 5)),
-  why = c(rep(&quot;&quot;, 28),
-          &quot;12 repeated-target pairings differ from the committed file; the committed order is not a plain sort&quot;,
-          &quot;2 pairings of the target zin differ (woord, woordenboek)&quot;,
-          &quot;the committed file has 1,034 rows on purpose (an issue when it was run); 34 more rows differ&quot;,
-          &quot;1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)&quot;,
-          &quot;1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险&quot;),
+               &quot;pl&quot;, &quot;pt&quot;, &quot;ro&quot;, &quot;sk&quot;, &quot;sr&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh_hk&quot;, &quot;ar&quot;, &quot;nl&quot;, &quot;ko&quot;,
+               &quot;th&quot;, &quot;zh&quot;),
+  order = c(rep(&quot;trial&quot;, 7), rep(&quot;target_cue&quot;, 24), rep(&quot;keep&quot;, 2)),
+  file = &quot;&quot;,     # a trial file other than LANG_trials_final.csv
+  join = &quot;left&quot;, # &quot;full&quot; keeps related and unrelated rows that have no partner
+  trim = FALSE,  # TRUE removes stray spaces around cues and targets (see below)
+  why = &quot;&quot;,
   stringsAsFactors = FALSE)
+# Korean: ko_trials_final.csv left 34 related targets without an unrelated pair and repeated 34
+# unrelated rows; ko_trials_final2.csv is the corrected matching (see ko_notes.md). The unique
+# file has 1,034 rows on purpose: the 1,000 related pairs plus 34 unrelated pairs that have no
+# related partner, which is what a full join gives.
+unique_cfg[unique_cfg$language == &quot;ko&quot;, c(&quot;file&quot;, &quot;join&quot;)] &lt;- c(&quot;ko_trials_final2.csv&quot;, &quot;full&quot;)
+# ar_trials_final.csv has 6 cells with a stray space (`مراجع `), but the matched and unique files
+# have them clean, so ar is trimmed to match. ja has one stray ideographic space (護衛する　) in
+# the trials AND in ja_matched.csv, so ja is not trimmed: the unique file has to match the
+# matched file, or the join below leaves a blank. Fixing that cell means changing the trials.
+unique_cfg$trim[unique_cfg$language == &quot;ar&quot;] &lt;- TRUE
+unique_cfg$why[unique_cfg$language == &quot;th&quot;] &lt;- &quot;1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)&quot;
+unique_cfg$why[unique_cfg$language == &quot;zh&quot;] &lt;- &quot;1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险&quot;
+
+# Repeated targets (word, word.1): the SPAML files pair the related and unrelated cues of some
+# of them in an order that no sort reproduces. These pairings are fixed here, copied from the
+# committed files. The knit stops if the trials no longer hold exactly these cues.
+unique_fixed &lt;- as.data.frame(do.call(rbind, list(
+  c(&quot;ar&quot;, &quot;جائزة&quot;, &quot;علاوة&quot;, &quot;كنيسة&quot;),
+  c(&quot;ar&quot;, &quot;جائزة.1&quot;, &quot;نوبل&quot;, &quot;ثانوي&quot;),
+  c(&quot;ar&quot;, &quot;حدث&quot;, &quot;حادثة&quot;, &quot;يعرض&quot;),
+  c(&quot;ar&quot;, &quot;حدث.1&quot;, &quot;ظاهرة&quot;, &quot;نفوذ&quot;),
+  c(&quot;ar&quot;, &quot;دير&quot;, &quot;دار الأيتام&quot;, &quot;كذب&quot;),
+  c(&quot;ar&quot;, &quot;رائع&quot;, &quot;ممتاز&quot;, &quot;طريق&quot;),
+  c(&quot;ar&quot;, &quot;رائع.1&quot;, &quot;مبهر&quot;, &quot;كوكب المريخ&quot;),
+  c(&quot;ar&quot;, &quot;سهل&quot;, &quot;ببساطة&quot;, &quot;سينما&quot;),
+  c(&quot;ar&quot;, &quot;سهل.1&quot;, &quot;غير ممكن&quot;, &quot;الأمان&quot;),
+  c(&quot;ar&quot;, &quot;لقب&quot;, &quot;اسم الشهرة&quot;, &quot;يتعلم&quot;),
+  c(&quot;ar&quot;, &quot;لقب.1&quot;, &quot;اسم&quot;, &quot;يدعم&quot;),
+  c(&quot;ar&quot;, &quot;دير.1&quot;, &quot;معبد&quot;, &quot;إجابه&quot;),
+  c(&quot;nl&quot;, &quot;zin&quot;, &quot;woordenboek&quot;, &quot;begroting&quot;),
+  c(&quot;nl&quot;, &quot;zin.1&quot;, &quot;woord&quot;, &quot;bruidegom&quot;),
+  c(&quot;ko&quot;, &quot;배.1&quot;, &quot;크루&quot;, &quot;강인한&quot;)
+)), stringsAsFactors = FALSE)
+names(unique_fixed) &lt;- c(&quot;language&quot;, &quot;target_word_unique&quot;, &quot;cue_word_related&quot;, &quot;cue_word_unrelated&quot;)
 
 unique_cols &lt;- c(&quot;target_word_unique&quot;, &quot;word_combo_related&quot;, &quot;word_combo_unrelated&quot;,
                  &quot;cue_word_related&quot;, &quot;cue_word_unrelated&quot;)
 
-build_unique &lt;- function(l, order) {
+build_unique &lt;- function(l, order, file = &quot;&quot;, join = &quot;left&quot;, trim = FALSE) {
   pre &lt;- if (l == &quot;br_pt&quot;) &quot;pt&quot; else l     # br_pt_trials_final.csv uses pt_cue, pt_target
-  trials &lt;- read_csv_utf8(trials_path(l))   # as text; rio::import doubles quote marks inside cells
+  path &lt;- if (nzchar(file)) file.path(dirname(trials_path(l)), file) else trials_path(l)
+  trials &lt;- read_csv_utf8(path)             # as text; rio::import doubles quote marks inside cells
   one_type &lt;- function(pair_type) {
     x &lt;- trials[trials$type == pair_type, ]
     cue &lt;- as.character(x[[paste0(pre, &quot;_cue&quot;)]]); target &lt;- as.character(x[[paste0(pre, &quot;_target&quot;)]])
+    if (trim) { cue &lt;- stri_trim_both(cue); target &lt;- stri_trim_both(target) }
     if (order == &quot;target_cue&quot;) {
       o &lt;- order(enc2utf8(target), enc2utf8(cue)); cue &lt;- cue[o]; target &lt;- target[o]
     }
@@ -589,7 +628,23 @@ build_unique &lt;- function(l, order) {
     names(out)[2:3] &lt;- paste0(c(&quot;word_combo_&quot;, &quot;cue_word_&quot;), pair_type)
     out
   }
-  res &lt;- left_join(one_type(&quot;related&quot;), one_type(&quot;unrelated&quot;), by = &quot;target_word_unique&quot;)
+  rel &lt;- one_type(&quot;related&quot;); unrel &lt;- one_type(&quot;unrelated&quot;)
+  res &lt;- if (join == &quot;full&quot;) full_join(rel, unrel, by = &quot;target_word_unique&quot;) else left_join(rel, unrel, by = &quot;target_word_unique&quot;)
+  res[is.na(res)] &lt;- &quot;&quot;
+  # fixed pairings
+  fx &lt;- unique_fixed[unique_fixed$language == l, ]
+  for (i in seq_len(nrow(fx))) {
+    tw &lt;- fx$target_word_unique[i]; base &lt;- sub(&quot;\\.[0-9]+$&quot;, &quot;&quot;, tw)
+    row &lt;- which(res$target_word_unique == tw)
+    ok &lt;- length(row) == 1 &amp;&amp;
+      fx$cue_word_related[i] %in% trials[[paste0(pre, &quot;_cue&quot;)]][trials$type == &quot;related&quot; &amp; trials[[paste0(pre, &quot;_target&quot;)]] == base] &amp;&amp;
+      fx$cue_word_unrelated[i] %in% trials[[paste0(pre, &quot;_cue&quot;)]][trials$type == &quot;unrelated&quot; &amp; trials[[paste0(pre, &quot;_target&quot;)]] == base]
+    if (!ok) stop(&quot;unique_fixed: &quot;, l, &quot; &quot;, tw, &quot; no longer matches the trials; update the table.&quot;, call. = FALSE)
+    res$cue_word_related[row] &lt;- fx$cue_word_related[i]
+    res$cue_word_unrelated[row] &lt;- fx$cue_word_unrelated[i]
+    res$word_combo_related[row] &lt;- paste0(fx$cue_word_related[i], base)
+    res$word_combo_unrelated[row] &lt;- paste0(fx$cue_word_unrelated[i], base)
+  }
   res[, unique_cols]
 }
 same_rows &lt;- function(a, b) {   # same set of rows, in any order
@@ -604,7 +659,7 @@ for (i in seq_len(nrow(unique_cfg))) {
   l &lt;- unique_cfg$language[i]; ord &lt;- unique_cfg$order[i]
   f &lt;- paste0(l, &quot;_trial_unique.csv&quot;)
   if (ord == &quot;keep&quot;) { status &lt;- &quot;kept (not rebuilt)&quot; } else {
-    new &lt;- build_unique(l, ord)
+    new &lt;- build_unique(l, ord, unique_cfg$file[i], unique_cfg$join[i], unique_cfg$trim[i])
     if (file.exists(f) &amp;&amp; same_rows(read_csv_utf8(f), new)) {
       status &lt;- &quot;unchanged&quot;
     } else {
@@ -617,18 +672,15 @@ for (i in seq_len(nrow(unique_cfg))) {
 invisible(Sys.setlocale(&quot;LC_COLLATE&quot;, old_collate))
 print(unique_log[unique_log$status != &quot;unchanged&quot;, ], row.names = FALSE)</code></pre>
 <pre><code>##  language order             status
-##        ar  keep kept (not rebuilt)
-##        nl  keep kept (not rebuilt)
-##        ko  keep kept (not rebuilt)
 ##        th  keep kept (not rebuilt)
 ##        zh  keep kept (not rebuilt)</code></pre>
 <pre class="r"><code>cat(sum(unique_log$status == &quot;unchanged&quot;), &quot;unique files already matched and were left as they are.\n&quot;)</code></pre>
-<pre><code>## 28 unique files already matched and were left as they are.</code></pre>
+<pre><code>## 31 unique files already matched and were left as they are.</code></pre>
 </div>
 <div id="step-3-check-the-unique-files" class="section level3">
 <h3>Step 3: check the unique files</h3>
 <pre class="r"><code>check_corrections(&quot;unique&quot;)</code></pre>
-<pre><code>## [unique] checked 345 corrections (103 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
+<pre><code>## [unique] checked 347 corrections (105 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
 ## No problems.</code></pre>
 </div>
 </div>

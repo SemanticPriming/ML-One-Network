@@ -195,29 +195,58 @@ check_corrections("trials")
 - `trial`: keep the order of the trial file (af, sl, and the languages built in this file before).
 - `keep`: do not rebuild, because the rebuilt file does not match the committed one. The `why` column says what differs; these need a decision before they can be rebuilt.
 
+A few repeated targets (ar, nl, ko) are paired in the committed files in an order that no sort reproduces; `unique_fixed` fixes those pairings. Korean is built from `ko_trials_final2.csv` with a full join, so its unique file has 1,034 rows on purpose (see `ko_notes.md`).
+
 A file is only written when its content changes, so the languages that already match are left untouched.
 
 ```{r}
 unique_cfg <- data.frame(
   language = c("af", "en", "fi", "hi", "ru", "sl", "uk",
                "br_pt", "cs", "da", "de", "el", "es", "fa", "fr", "he", "hu", "it", "ja", "no",
-               "pl", "pt", "ro", "sk", "sr", "tr", "ur", "zh_hk",
-               "ar", "nl", "ko", "th", "zh"),
-  order = c(rep("trial", 7), rep("target_cue", 21), rep("keep", 5)),
-  why = c(rep("", 28),
-          "12 repeated-target pairings differ from the committed file; the committed order is not a plain sort",
-          "2 pairings of the target zin differ (woord, woordenboek)",
-          "the committed file has 1,034 rows on purpose (an issue when it was run); 34 more rows differ",
-          "1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)",
-          "1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险"),
+               "pl", "pt", "ro", "sk", "sr", "tr", "ur", "zh_hk", "ar", "nl", "ko",
+               "th", "zh"),
+  order = c(rep("trial", 7), rep("target_cue", 24), rep("keep", 2)),
+  file = "",     # a trial file other than LANG_trials_final.csv
+  join = "left", # "full" keeps related and unrelated rows that have no partner
+  why = "",
   stringsAsFactors = FALSE)
+# Korean: ko_trials_final.csv left 34 related targets without an unrelated pair and repeated 34
+# unrelated rows; ko_trials_final2.csv is the corrected matching (see ko_notes.md). The unique
+# file has 1,034 rows on purpose: the 1,000 related pairs plus 34 unrelated pairs that have no
+# related partner, which is what a full join gives.
+unique_cfg[unique_cfg$language == "ko", c("file", "join")] <- c("ko_trials_final2.csv", "full")
+unique_cfg$why[unique_cfg$language == "th"] <- "1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)"
+unique_cfg$why[unique_cfg$language == "zh"] <- "1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险"
+
+# Repeated targets (word, word.1): the SPAML files pair the related and unrelated cues of some
+# of them in an order that no sort reproduces. These pairings are fixed here, copied from the
+# committed files. The knit stops if the trials no longer hold exactly these cues.
+unique_fixed <- as.data.frame(do.call(rbind, list(
+  c("ar", "جائزة", "علاوة", "كنيسة"),
+  c("ar", "جائزة.1", "نوبل", "ثانوي"),
+  c("ar", "حدث", "حادثة", "يعرض"),
+  c("ar", "حدث.1", "ظاهرة", "نفوذ"),
+  c("ar", "دير", "دار الأيتام", "كذب"),
+  c("ar", "رائع", "ممتاز", "طريق"),
+  c("ar", "رائع.1", "مبهر", "كوكب المريخ"),
+  c("ar", "سهل", "ببساطة", "سينما"),
+  c("ar", "سهل.1", "غير ممكن", "الأمان"),
+  c("ar", "لقب", "اسم الشهرة", "يتعلم"),
+  c("ar", "لقب.1", "اسم", "يدعم"),
+  c("ar", "دير.1", "معبد", "إجابه"),
+  c("nl", "zin", "woordenboek", "begroting"),
+  c("nl", "zin.1", "woord", "bruidegom"),
+  c("ko", "배.1", "크루", "강인한")
+)), stringsAsFactors = FALSE)
+names(unique_fixed) <- c("language", "target_word_unique", "cue_word_related", "cue_word_unrelated")
 
 unique_cols <- c("target_word_unique", "word_combo_related", "word_combo_unrelated",
                  "cue_word_related", "cue_word_unrelated")
 
-build_unique <- function(l, order) {
+build_unique <- function(l, order, file = "", join = "left") {
   pre <- if (l == "br_pt") "pt" else l     # br_pt_trials_final.csv uses pt_cue, pt_target
-  trials <- read_csv_utf8(trials_path(l))   # as text; rio::import doubles quote marks inside cells
+  path <- if (nzchar(file)) file.path(dirname(trials_path(l)), file) else trials_path(l)
+  trials <- read_csv_utf8(path)             # as text; rio::import doubles quote marks inside cells
   one_type <- function(pair_type) {
     x <- trials[trials$type == pair_type, ]
     cue <- as.character(x[[paste0(pre, "_cue")]]); target <- as.character(x[[paste0(pre, "_target")]])
@@ -229,7 +258,23 @@ build_unique <- function(l, order) {
     names(out)[2:3] <- paste0(c("word_combo_", "cue_word_"), pair_type)
     out
   }
-  res <- left_join(one_type("related"), one_type("unrelated"), by = "target_word_unique")
+  rel <- one_type("related"); unrel <- one_type("unrelated")
+  res <- if (join == "full") full_join(rel, unrel, by = "target_word_unique") else left_join(rel, unrel, by = "target_word_unique")
+  res[is.na(res)] <- ""
+  # fixed pairings
+  fx <- unique_fixed[unique_fixed$language == l, ]
+  for (i in seq_len(nrow(fx))) {
+    tw <- fx$target_word_unique[i]; base <- sub("\\.[0-9]+$", "", tw)
+    row <- which(res$target_word_unique == tw)
+    ok <- length(row) == 1 &&
+      fx$cue_word_related[i] %in% trials[[paste0(pre, "_cue")]][trials$type == "related" & trials[[paste0(pre, "_target")]] == base] &&
+      fx$cue_word_unrelated[i] %in% trials[[paste0(pre, "_cue")]][trials$type == "unrelated" & trials[[paste0(pre, "_target")]] == base]
+    if (!ok) stop("unique_fixed: ", l, " ", tw, " no longer matches the trials; update the table.", call. = FALSE)
+    res$cue_word_related[row] <- fx$cue_word_related[i]
+    res$cue_word_unrelated[row] <- fx$cue_word_unrelated[i]
+    res$word_combo_related[row] <- paste0(fx$cue_word_related[i], base)
+    res$word_combo_unrelated[row] <- paste0(fx$cue_word_unrelated[i], base)
+  }
   res[, unique_cols]
 }
 same_rows <- function(a, b) {   # same set of rows, in any order
@@ -244,7 +289,7 @@ for (i in seq_len(nrow(unique_cfg))) {
   l <- unique_cfg$language[i]; ord <- unique_cfg$order[i]
   f <- paste0(l, "_trial_unique.csv")
   if (ord == "keep") { status <- "kept (not rebuilt)" } else {
-    new <- build_unique(l, ord)
+    new <- build_unique(l, ord, unique_cfg$file[i], unique_cfg$join[i])
     if (file.exists(f) && same_rows(read_csv_utf8(f), new)) {
       status <- "unchanged"
     } else {
