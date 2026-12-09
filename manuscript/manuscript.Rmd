@@ -70,11 +70,11 @@ has_data <- FALSE
 
 ## Ethical Approval
 
-We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents can be found at https://github.com/SemanticPriming/ML-One-Network. 
+We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents and a summary of the individuals involved in data collection can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv>.  
 
 ## Compensation
 
-Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see XX. 
+Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/compensation.csv>.
 
 
 ## Stimuli
