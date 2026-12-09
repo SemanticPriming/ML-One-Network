@@ -1,6 +1,6 @@
 # Task Instructions
 
-The English text of each task is given below as shown to participants. Other languages saw translations of this text. The Ukrainian arousal and valence instructions named 4, rather than 5, as the middle of the scale. Each rating task began with a page titled "How to do this task."
+The English text of each task is given below as shown to participants. Other languages saw translations of this text, and the exact translations are included in our GitHub repository (see each language folder in <https://github.com/SemanticPriming/ML-One-Network/tree/main/01-Translation/04_final_languages>). 
 
 ## Age of Acquisition
 

@@ -99,7 +99,7 @@ Native-speaker translation teams reviewed materials including cue-target pairs, 
 
 ## Rating Tasks
 
-
+The exact instructions in English can be found in the Appendix. Translations are provided on our repository. The rating tasks 
 
 Six self-paced rating tasks (JATOS, jsPsych/SurveyJS, 10 pages per list; 200 words per list):
 
