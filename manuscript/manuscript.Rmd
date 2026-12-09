@@ -28,6 +28,7 @@ abstract: |
 keywords: "semantic priming, norms, cross-language, lexical decision, psycholinguistics"
 
 bibliography: "references.bib"
+appendix: "appendix.Rmd"
 floatsintext: yes
 figurelist: no
 tablelist: no
@@ -70,7 +71,7 @@ has_data <- FALSE
 
 ## Ethical Approval
 
-We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents and a summary of the labs involved in data collection can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv>.  
+We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample, etc.) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents and a summary of the labs involved in data collection can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv>.  
 
 ## Compensation
 
@@ -79,39 +80,26 @@ Participants may be compensated for their participation by course credit or paym
 
 ## Stimuli
 
-### Word Selection
+### Related Cue-Target Pairs
 
 The @spaml2025 manuscript describes the full selection of the stimuli for the original priming data collection in more detail. We first determined the top 10,000 most frequent nouns, verbs, adjectives, and adverbs for each language separately (as cues). Each of these cues was then paired with their top five most related targets (using cosine similarity) within the same part of speech categories using @vanparidon2021's subtitle fastText models. Pairs were merged into one translation dictionary (initial Google Translate
-glosses), then the cue-target pairs with the most overlap across languages were selected until 1,000 pairs were created. These words are used for the rating tasks and the priming trial creation. 
+glosses), then the cue-target pairs with the most overlap across languages were selected until 1,000 pairs were created. These words are used for the rating tasks and the related priming trials.
 
-### Non-Word Creation
+### Unrelated Cue-Target Pairs
 
+Unrelated pairs were created by re-pairing the original cue-target pairs and shuffling to minimize cosine similarity within each language using the same fastText models. Therefore, 1,000 pairs were created to pair with the related word pairs for priming calculation. 
 
+### Nonword Creation
+
+Each cue and target was given a matching nonword for the lexical decision task. We first generated candidates using the Wuggy algorithm [@keuleers2010] implemented in *semanticprimeR* [@semanticprimeR]. Words were split into syllables using hyphenation rules for each language, and one syllable of a word was replaced with a syllable that follows the same neighboring syllable in other words from that language's subtitle data. Candidates that matched an existing word in that list or spelling dictionaries were removed. The remaining candidates were ranked to keep the same number of letters or characters as the original word, then the closest transition frequency, then the smallest letter or character change. Chinese nonwords were sampled from the Chinese Lexicon Project [@tse2017]. After initial data collection, we replaced nonwords that were real (or likely real) words or contained incorrect characters, using spelling dictionaries, subtitle counts, and participant accuracy. All changes are listed in online in our repository. 
 
 ### Translation
 
-Native-speaker translation teams reviewed
-
-
-`LANG_translate.csv` files (cues, targets, Wuggy-style nonwords; no Wuggy for Chinese).
-Finalized translations were used to build `LANG_trials_final.csv`
-(`01-Translation/04_final_languages/<lang>`): unrelated pairs were created by
-re-pairing English-matched words and shuffling to minimize cosine similarity;
-related pairs were added; nonword pairs were randomly shuffled.
-Each final list has 5,000 pairs (1,000 per type; related, unrelated, and three nonword conditions).
-Consent forms and task materials were also translated.
-
-**Per-language lexical variables.** `02-Stimuli/<lang>` holds unigram frequency, phonological
-information, semantic diversity, and embeddings, plus a `variables_normed.csv`
-flagging which words already have norms from published studies
-(`lab_variables_target_means.csv`), so only missing words are collected.
-
-```{r lang-table, eval = FALSE}
-# TODO: language table (code, name, script, n pairs, n translators, n participants)
-langs <- list.files("01-Translation/04_final_languages")
-```
+Native-speaker translation teams reviewed materials including cue-target pairs, nonword suggestions, instructions, and other online materials. During translation, cue-target pairs with the same cue and target were usually modified by changing the cue, to do our best to match on the target across languages. For example, both words in the English pair *trash--garbage* were first translated into Spanish as *basura*, and the final pair was *residuos--basura*. Individual words could be repeated across pairs, as some languages may not have separate words for concepts presented. For example, Spanish *amigo* is both the target for *colleague--friend* (*colega--amigo*) and the cue for *dude--bro* (*amigo--compañero*). 
 
 ## Rating Tasks
+
+
 
 Six self-paced rating tasks (JATOS, jsPsych/SurveyJS, 10 pages per list; 200 words per list):
 
@@ -124,7 +112,8 @@ tasks <- data.frame(
                "1 = very unfamiliar, 9 = very familiar",
                "1 = very difficult, 9 = very easy to imagine",
                "1 = very unpleasant, 9 = very pleasant"),
-  Unknown = c("Checkbox", rep("X (don't know the word)", 5))
+  Unknown = c("Checkbox", rep("X (don't know the word)", 2), "None (1 = unknown)",
+              rep("X (don't know the word)", 2))
 )
 apa_table(tasks, caption = "Rating tasks and response scales.",
           note = "Arousal and valence use the SAM figures.", escape = TRUE)
