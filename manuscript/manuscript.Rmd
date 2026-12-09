@@ -192,7 +192,7 @@ The script for the processing tasks can be found at XXX.
 
 We followed the processing used by @spaml2025. 
 
-*Participant level.* We removed test sessions, participants who did not indicate at least 18 years of age, participants who completed fewer than 100 trials in the main task, and participants who were less than 80% correct, with timeouts counted as incorrect. Accuracy was calculated in two ways in the original manuscript due a clarity issue in the pre-registration, so it is scored both ways again in this reporting:
+*Participant level.* We removed test sessions, participants who did not indicate at least 18 years of age, participants who completed fewer than 100 trials in the main task, and participants who were less than 80% correct, with timeouts counted as incorrect. Accuracy was calculated in two ways in the original manuscript due to a clarity issue in the pre-registration, so it is scored both ways again in this reporting:
 
 $$\text{Accuracy}_{seen} = \frac{N_{correct}}{N_{trials\ seen}}$$
 
@@ -207,7 +207,25 @@ As in the original study, participants were excluded using $\text{Accuracy}_{see
 
 # Descriptive Data
 
+We will provide data at several levels for each language and task, following the structure of @spaml2025. Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release. A codebook will describe each file and column.
 
+## Rating tasks
+
+*Participant level.* One row per session: demographic information (gender, year of birth, education, native language, and handedness), lab and recruitment source, session date, completion time, the number of words rated and marked unknown, and exclusion information.
+
+*Trial level.* One row per rating: participant, word, rating (age in years for age of acquisition), whether the word was marked unknown, presentation order, and page.
+
+*Item level.* One row per word: the number of responses, the proportion of unknown responses, and the mean, standard deviation, and standard error of each rating. These can be merged with the lexical information for each language using *semanticprimeR* [@semanticprimeR].
+
+## Priming task
+
+*Participant level.* One row per session: demographic information, lab and recruitment source, browser and operating system information, completion time, the number of trials seen and answered, both accuracy calculations, and exclusion information.
+
+*Trial level.* One row per stimulus shown: participant, stimulus, stimulus type (word or nonword), response, accuracy, response latency, *z*-scored response latency, presentation order, and columns marking timeouts and trial-level exclusions.
+
+*Item level.* One row per stimulus: mean response latency, mean *z*-scored response latency, sample size, standard errors, and accuracy rate. These statistics will also be calculated with trials beyond *z*-score cut-offs of 2.5 and 3.0 removed.
+
+*Priming level.* Two files will be provided: 1) the trials in wide format, with each cue and target pair on one row, and 2) a summary for each target with the sample size, mean response latency, mean *z*-scored response latency, and standard error in the related and unrelated conditions, along with the priming effect (unrelated minus related). Cosine similarity values from stimulus selection will be included for merging.
 
 # Planned Analyses: Norm Quality
 
