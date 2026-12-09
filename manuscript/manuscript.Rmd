@@ -70,7 +70,7 @@ has_data <- FALSE
 
 ## Ethical Approval
 
-We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents and a summary of the individuals involved in data collection can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv>.  
+We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents and a summary of the labs involved in data collection can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv>.  
 
 ## Compensation
 
@@ -79,21 +79,20 @@ Participants may be compensated for their participation by course credit or paym
 
 ## Stimuli
 
-**Selection**. The @spaml2025 manuscript describes the full selection of the stimuli for the original priming data collection. 
+### Word Selection
+
+The @spaml2025 manuscript describes the full selection of the stimuli for the original priming data collection in more detail. We first determined the top 10,000 most frequent nouns, verbs, adjectives, and adverbs for each language separately (as cues). Each of these cues was then paired with their top five most related targets (using cosine similarity) within the same part of speech categories using @vanparidon2021's subtitle fastText models. Pairs were merged into one translation dictionary (initial Google Translate
+glosses), then the cue-target pairs with the most overlap across languages were selected until 1,000 pairs were created. These words are used for the rating tasks and the priming trial creation. 
+
+### Non-Word Creation
 
 
 
-**Selection.** English cue-target pairs were drawn from subtitle-based word
-embeddings [subs2vec; @vanparidon2021]: for each language, the top 10,000 words
-by their top five cosine neighbours were the starting pool (`01-Translation/01_stimuli_selection`).
-Pairs were merged into one translation dictionary (initial Google Translate
-glosses), then English pairs with the most overlap across languages were
-selected, avoiding word reuse and direct orthographic cognates where possible.
-Three languages (Japanese, Simplified and Traditional Chinese) needed hand-built
-vector files, and Vietnamese was pre-populated; subs2vec downloads now require a login
-(June 2026), so this step is not fully re-runnable.
+### Translation
 
-**Translation.** Native-speaker translation teams reviewed
+Native-speaker translation teams reviewed
+
+
 `LANG_translate.csv` files (cues, targets, Wuggy-style nonwords; no Wuggy for Chinese).
 Finalized translations were used to build `LANG_trials_final.csv`
 (`01-Translation/04_final_languages/<lang>`): unrelated pairs were created by
