@@ -10,12 +10,15 @@ Reads CC-100 text on standard input, so the (large) file need not be kept:
 
 Adds up to 5 passages per word (the paragraph around the hit, cut to 1,000
 characters each side) to <lang>/<lang>_second_corpus.csv with source "cc100",
-which 03_diversity.rmd reads. Words that already have passages there are skipped.
+which 03_diversity.rmd reads. A word with fewer than 2 passages there is searched and
+topped up to 5; a word with 2 or more is skipped.
 Prints how often each word occurred.
 """
 import csv, os, re, sys, unicodedata
+from collections import Counter
 
 MAX_PASSAGES = 5
+MIN_PASSAGES = 2   # what 03_diversity.rmd needs for a value
 WINDOW = 1000
 
 def whole(text, m):
@@ -26,13 +29,13 @@ def whole(text, m):
 lang, words = sys.argv[1], sys.argv[2:]
 dest = f"{lang}/{lang}_second_corpus.csv"
 rows = list(csv.DictReader(open(dest, encoding="utf-8"))) if os.path.exists(dest) else []
-have = {r["word"] for r in rows}
 nfc = lambda s: unicodedata.normalize("NFC", s)
-words = [nfc(w) for w in words if nfc(w) not in have]
+have = Counter(nfc(r["word"]) for r in rows)
+words = [nfc(w) for w in words if have[nfc(w)] < MIN_PASSAGES]
 pats = {w: re.compile(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)") for w in words}
 count = dict.fromkeys(words, 0)
 got = {w: [] for w in words}
-seen = set()
+seen = {(nfc(r["word"]), r["passage"]) for r in rows}
 n = 0
 for line in sys.stdin:
     n += 1
@@ -45,7 +48,7 @@ for line in sys.stdin:
             continue
         m = hits[0]
         count[w] += len(hits)
-        if len(got[w]) < MAX_PASSAGES:
+        if have[w] + len(got[w]) < MAX_PASSAGES:
             text = re.sub(r"\s+", " ", low[max(0, m.start() - WINDOW):m.end() + WINDOW]).strip()
             if (w, text) not in seen:
                 seen.add((w, text))
