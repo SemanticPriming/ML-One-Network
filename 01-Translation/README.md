@@ -61,8 +61,9 @@ The CSV files are in word2vec format: a `word` column, then 300 embedding dimens
 ## 03_translate_experiment
 
 -   `task_translation_template.xlsx`: every English string in the experiment pages, in alphabetical order. The BeSample lines appear only in studies that recruit through BeSample.
--   `translate_experiment.ipynb`: machine-translates the template (SeamlessM4T) into `LANG_experiment.csv` in the language's folder. It also builds the priming stimulus files from `LANG_trials_final.csv`.
 -   `check_experiment.py`: checks a translated `LANG_experiment.csv` against the template, and fixes its apostrophes.
+
+These files were used together with Claude (Opus 5.5) to translate the experiment text into `LANG_experiment.csv` in each language's folder, with a back-translation for review by a native speaker. 
 
 ## 04_final_languages
 
