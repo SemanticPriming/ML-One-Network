@@ -73,6 +73,10 @@ has_data <- FALSE
 
 We do not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample, etc.) are collecting as part of study and payment procedures, which are excluded in the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents and a summary of the labs involved in data collection can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv>.  
 
+## Participants
+
+Participants will be sampled from online paid survey panels, local convenience samples, and individual recruitment via social media or internal platforms. Participants may take several parts of the study (see below), and no restrictions will be applied before completion. Participant level exclusions are described in the data processing section below. 
+
 ## Compensation
 
 Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/compensation.csv>. Compensation was determined by local currency rates and customs. For paid samples in all languages, we will set payment using a country-specific fair-pay benchmark. We chose a primary recruitment country for each language and will use that country's 2026 non-poverty hourly wage without health benefits [@milwaukee2026]. The participant payment is this hourly wage multiplied by the planned task length (15 minutes for 200 ratings and 30 minutes for the priming task), rounded up to the nearest 0.05 USD, with any platform minimum applied (e.g., 0.25 USD on Clickworker). Platform service fees (e.g., 40% on Clickworker) are paid in addition to the participant payment. When BeSample was used, BeSample set the price for the sample (e.g., 0.50 USD for ratings and 1.44 USD for priming in Ukrainian).
@@ -133,7 +137,9 @@ The 400 pairs included 150 nonword-nonword, 100 nonword-word or word-nonword, 75
 
 We planned sample sizes with accuracy in parameter estimation [AIPE, @buchanan2026], which sets a minimum sample size, a stopping rule based on the standard error (*SE*) of items, and a maximum sample size.
 
-For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the CITE LAB and the new online collection of datasets at manynorms.wordnorms.com. The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item is considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum determine which items are sampled after the minimums are reached.
+### Rating Tasks
+
+For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the Linguistic Annotated Bibliography [LAB, @buchanan2019] and the new online collection of datasets at manynorms.wordnorms.com. The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item is considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum determine which items are sampled after the minimums are reached. The detailed power analysis can be found at <https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power>. 
 
 ```{r stopping-table}
 rules <- read.csv("../05-Power/stopping_rules.csv")
@@ -149,26 +155,26 @@ apa_table(power, caption = "Sample size values for the rating tasks.",
           note = "The minimum was 35 for every task.", escape = FALSE)
 ```
 
-For the priming task, we followed @spaml2025 power analysis found at XXX. Using the a similar AIPE procedure, we decided on a minimum of 50 answered trials per word pair, a stopping rule of $Z_{SE}$ = .09, and a maximum of 320.
+
+### Priming Task
+
+For the priming task, we followed @spaml2025 power analysis. Using a similar AIPE procedure, we decided on a minimum of 50 answered trials per word pair, a stopping rule of $Z_{SE}$ = .09, and a maximum of 320. Please see <https://github.com/SemanticPriming/SPAML/tree/master/02_Power> for a detailed description and code of the priming power estimation. 
 
 ## Adaptive Sampling 
 
 Both studies an adaptive sampling procedure that sampled data proportional to the previously collected data. The algorithm that detects the number of included ratings or priming judgments runs once an hour due to the time involved in processing the data, and summaries are created weekly to ensure that all data could be processed within an hour. The procedure for sampling for each task is described below. 
 
-### Ratings
+### Rating Tasks
 
 For paid samples, we created randomized sets of 200 that evenly split the individual words over ten versions of the study. While the 1,000 pairs could create up to 2,000 distinct words to norms, cues and/or target could repeat (as noted above). Therefore, the 10th set of the paid samples included filler words on a previous list that did not collect enough ratings in the first round. Each word was rated (including numeric and unknown answers) by at least the minimum sample size from our power analysis (*n*  =  35, after exclusions, see data processing below). Participants in these samples could take multiple versions of the individual rating study, without word overlap. Further, participants could complete multiple rating studies. The online sample ids are anonymized in a consistent manner to protect matching to a particular platform but can be mapped together.  We chose this procedure to maximize limited online language communities (i.e., sampling platforms may have limited Japanese speakers, and this procedure allowed them to complete multiple options). 
 
 For non-paid samples and the final paid sample set, we used an adaptive algorithm to collect data. The entire word set was included for sampling at the start of the study. Words below the minimum sample size were selected first, favoring those with the fewest ratings, followed by words that did not meet the stopping rule (Table \@ref(tab:stopping-table)) and had not reached the maximum sample size, then words that met the stopping rule but not the maximum sample size, and finally all other words, least rated first. Words were bucketed into these categories and then randomly selected from them, using the next category when necessary to ensure 200 ratings for each sample. 
 
-### Priming 
+### Priming Task
 
 When using a paid sample that would be completely quickly due to fast recruitment, we created randomized sets of stimuli and then randomly directed participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli were sampled adaptively. A summarization task runs once an hour to count the answered trials for each word pair and to calculate each pair's $Z_{SE}$ and total answered. Answered trials were those with a response to the target before the time limit, so timeouts and test sessions were not counted, while participant and accuracy exclusions applied only to the $Z_{SE}$. Word pairs were then grouped into categories: had not met the minimum (*n* = 50 answered), had met the minimum but not the the stopping rule ($Z_{SE}$ = .09) nor the maximum (*n* = 320), and had met either the stopping rule or the maximum. A new stimulus set was then filled separately for the related and unrelated pairs from these categories in order. When a category held more pairs than were needed, pairs were drawn at random, weighted toward those with fewer answers. Nonword pairs were always sampled randomly.
 
 # Data Processing
-
-Raw data: JATOS API / labjs SQLite -> `formatted/` CSVs -> QC -> app-ready files
-(`spaml2-private/pipeline`). Raw zips are committed as the backup.
 
 ## Rating tasks
 
