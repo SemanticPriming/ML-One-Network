@@ -1,0 +1,7 @@
+"variable","se_cutoff","datasets","max_n"
+"aoa",0.46,16,64
+"arousal",0.36,34,53
+"concrete",0.34,38,58
+"familiar",0.32,57,60
+"imagine",0.33,48,61
+"valence",0.24,41,69

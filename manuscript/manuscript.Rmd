@@ -131,36 +131,39 @@ The 400 pairs included 150 nonword-nonword, 100 nonword-word or word-nonword, 75
 
 ## Power 
 
-COPY FROM NOTES
+We planned sample sizes with accuracy in parameter estimation [AIPE, @buchanan2026], which sets a minimum sample size, a stopping rule based on the standard error (*SE*) of items, and a maximum sample size.
+
+For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the CITE LAB and the new online collection of datasets at manynorms.wordnorms.com. The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item is considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum determine which items are sampled after the minimums are reached.
+
+```{r stopping-table}
+rules <- read.csv("../05-Power/stopping_rules.csv")
+power <- data.frame(
+  Task = c("Age of Acquisition", "Arousal", "Concreteness",
+           "Familiarity", "Imageability", "Valence"),
+  Recommended = c("34", "30", "33", "34", "34", "35"),
+  SE = sprintf("%.2f", rules$se_cutoff),
+  Maximum = sprintf("%.0f", rules$max_n)
+)
+apa_table(power, caption = "Sample size values for the rating tasks.",
+          col.names = c("Task", "Recommended $n$", "Stopping rule ($SE$)", "Maximum $n$"),
+          note = "The minimum was 35 for every task.", escape = FALSE)
+```
+
+For the priming task, we followed @spaml2025 power analysis found at XXX. Using the a similar AIPE procedure, we decided on a minimum of 50 answered trials per word pair, a stopping rule of $Z_{SE}$ = .09, and a maximum of 320.
 
 ## Adaptive Sampling 
 
-Both studies an adaptive sampling procedure that sampled data proportional to the previously collected data. The algorithm that detected the number of included ratings or priming judgments ran once an hour due to the time involved in processing the data, and summaries were created weekly to ensure that all data could be processed within an hour. The procedure for sampling for each task is described below. 
+Both studies an adaptive sampling procedure that sampled data proportional to the previously collected data. The algorithm that detects the number of included ratings or priming judgments runs once an hour due to the time involved in processing the data, and summaries are created weekly to ensure that all data could be processed within an hour. The procedure for sampling for each task is described below. 
 
 ### Ratings
 
-For paid samples, we created randomized sets of 200 that evenly split the individual words over ten versions of the study. While the 1,000 pairs could create up to 2,000 distinct words to norms, cues and/or target could repeat (as noted above). Therefore, the 10th set of the paid samples included filler words on a previous list that did not collect enough ratings in the first round. Each word was rated (including numeric and unknown answers) by at least the minimum sample size from our power analysis (*n*  =  35, after exclusions, see data processing below). Participants in these samples could take multiple versions of the individual rating study, without word overlap. Further, participants could complete multiple rating studies. The online sample ids are anonymized in a consistent manner to protect matching to a particular platform but can be mapped together.  We chose this procedure to maximize limited online language communities (I.e., sampling platforms may have limited Japanese speakers, and this procedure allowed them to complete multiple options). 
+For paid samples, we created randomized sets of 200 that evenly split the individual words over ten versions of the study. While the 1,000 pairs could create up to 2,000 distinct words to norms, cues and/or target could repeat (as noted above). Therefore, the 10th set of the paid samples included filler words on a previous list that did not collect enough ratings in the first round. Each word was rated (including numeric and unknown answers) by at least the minimum sample size from our power analysis (*n*  =  35, after exclusions, see data processing below). Participants in these samples could take multiple versions of the individual rating study, without word overlap. Further, participants could complete multiple rating studies. The online sample ids are anonymized in a consistent manner to protect matching to a particular platform but can be mapped together.  We chose this procedure to maximize limited online language communities (i.e., sampling platforms may have limited Japanese speakers, and this procedure allowed them to complete multiple options). 
 
-For non-paid samples and the final paid sample set, we used an adaptive algorithm to collect data. The entire word set was included for sampling at the start of the study. The  words with the least number of ratings were selected first, followed by words that did not meet the stopping criteria (ADD HERE), then words that had not met the maximum sample size, and finally all words equally sampled. Words were bucketed into these categories and then randomly selected from them, using the next category when necessary to ensure 200 ratings for each sample. 
+For non-paid samples and the final paid sample set, we used an adaptive algorithm to collect data. The entire word set was included for sampling at the start of the study. Words below the minimum sample size were selected first, favoring those with the fewest ratings, followed by words that did not meet the stopping rule (Table \@ref(tab:stopping-table)) and had not reached the maximum sample size, then words that met the stopping rule but not the maximum sample size, and finally all other words, least rated first. Words were bucketed into these categories and then randomly selected from them, using the next category when necessary to ensure 200 ratings for each sample. 
 
 ### Priming 
 
-When using a paid sample that would be completely quickly due to fast recruitment, we created randomized sets of stimuli and then randomly directed participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli were randomly sampled in the same way as described in the rating task. A summarization algorithm ran once an hour to determine the current stimuli counts after exclusion. The cue-target word pairs were then grouped into categories: had not met the minimum criteria (*n*  =  50 answered), had not met the minimum stopping point (*Z SE* = .09), had not met the maximum stopping rule (*n*  =  320), and then all pairs. Non-word pairs were always sampled randomly.
-
- Stimulus
-assignment is **adaptive**: each run regenerates the embedded trial set to prioritize pairs
-with the fewest observations, then pairs not yet precise enough, and finished pairs only
-when a condition runs short.
-
-## Participants and Recruitment
-
-TODO: Ukrainian (pilot language) via BeSample and Clickworker; labs for other languages.
-Recruitment source is reported descriptively (BeSample, Clickworker, lab), not analyzed.
-Participant demographics (age, sex, native language) and counts are summarized per language and task in the Results.
-
-```{r sample-table, eval = FALSE}
-# TODO: read formatted/clean_demos.csv and formatted/priming/<lang>_participants.csv
-```
+When using a paid sample that would be completely quickly due to fast recruitment, we created randomized sets of stimuli and then randomly directed participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli were sampled adaptively. A summarization task runs once an hour to count the answered trials for each word pair and to calculate each pair's $Z_{SE}$ and total answered. Answered trials were those with a response to the target before the time limit, so timeouts and test sessions were not counted, while participant and accuracy exclusions applied only to the $Z_{SE}$. Word pairs were then grouped into categories: had not met the minimum (*n* = 50 answered), had met the minimum but not the the stopping rule ($Z_{SE}$ = .09) nor the maximum (*n* = 320), and had met either the stopping rule or the maximum. A new stimulus set was then filled separately for the related and unrelated pairs from these categories in order. When a category held more pairs than were needed, pairs were drawn at random, weighted toward those with fewer answers. Nonword pairs were always sampled randomly.
 
 # Data Processing
 
