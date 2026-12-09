@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-07" />
+<meta name="date" content="2026-12-09" />
 
 <title>Danish Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Danish Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-07</h4>
+<h4 class="date">2026-12-09</h4>
 
 </div>
 
@@ -508,7 +508,7 @@ colSums(is.na(DF))</code></pre>
 ##                           0                           0 
 ##                phon_lev_min             phon_lev1_count 
 ##                           0                           0 
-##                        semd                        prop 
+##                        semd                context_prop 
 ##                           0                           0 
 ##              extra_passages                     n_words 
 ##                           0                           0</code></pre>
@@ -664,13 +664,16 @@ add_subjective &lt;- function(df, category_name) {
   mutate(word = sub(&quot;\\.[0-9]+$&quot;, &quot;&quot;, target_word_unique),
          # SPAML showed this target misspelled; its data goes with the correct word
          word = recode(word, rettsag = &quot;retssag&quot;)) %&gt;%
+  mutate(word = tolower(word)) %&gt;%
   group_by(word) %&gt;%
   summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
             human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
             .groups = &quot;drop&quot;)
 
 DF &lt;- DF %&gt;%
-  left_join(da_prime, by = &quot;word&quot;)
+  mutate(word_key = tolower(word)) %&gt;%
+  left_join(rename(da_prime, word_key = word), by = &quot;word_key&quot;) %&gt;%
+  select(-word_key)
 
 sum(!is.na(DF$human_avgZ_prime))</code></pre>
 <pre><code>## [1] 982</code></pre>
@@ -897,10 +900,12 @@ colSums(DF_var_match[, -1])</code></pre>
 
 # the calculated lexical variables only (no norms, priming or embeddings), one
 # row per word, to check that every word has a value
-rio::export(dplyr::select(DF, dplyr::any_of(c(&quot;word&quot;, &quot;length&quot;, &quot;unigram_freq&quot;, &quot;phon&quot;,
+DF &lt;- add_freq_per_million(DF)
+rio::export(dplyr::select(DF, dplyr::any_of(c(&quot;word&quot;, &quot;length&quot;, &quot;unigram_freq&quot;, &quot;corpus_tokens&quot;,
+              &quot;freq_per_million&quot;, &quot;phon&quot;,
               &quot;orthographic_neighbors&quot;, &quot;orthographic_neighbors_freq&quot;, &quot;bigram_freq_sum&quot;,
               &quot;bigram_freq_mean&quot;, &quot;OLDk&quot;, &quot;lev_min&quot;, &quot;lev1_count&quot;, &quot;PLDk&quot;, &quot;phon_lev_min&quot;,
-              &quot;phon_lev1_count&quot;, &quot;semd&quot;, &quot;prop&quot;, &quot;extra_passages&quot;, &quot;n_words&quot;))),
+              &quot;phon_lev1_count&quot;, &quot;semd&quot;, &quot;context_prop&quot;, &quot;extra_passages&quot;, &quot;n_words&quot;))),
             &quot;da_lexical.csv&quot;)
 
 sources %&gt;%

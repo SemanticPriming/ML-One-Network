@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan - Addie Clark" />
 
-<meta name="date" content="2026-12-08" />
+<meta name="date" content="2026-12-09" />
 
 <title>Greek Data Combination</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Greek Data Combination</h1>
 <h4 class="author">Erin M. Buchanan - Addie Clark</h4>
-<h4 class="date">2026-12-08</h4>
+<h4 class="date">2026-12-09</h4>
 
 </div>
 
@@ -508,7 +508,7 @@ colSums(is.na(DF))</code></pre>
 ##                           0                           0 
 ##                phon_lev_min             phon_lev1_count 
 ##                           0                           0 
-##                        semd                        prop 
+##                        semd                context_prop 
 ##                           0                           0 
 ##              extra_passages                     n_words 
 ##                           0                           0</code></pre>
@@ -906,10 +906,12 @@ colSums(DF_var_match[, -1])</code></pre>
 
 # the calculated lexical variables only (no norms, priming or embeddings), one
 # row per word, to check that every word has a value
-rio::export(dplyr::select(DF, dplyr::any_of(c(&quot;word&quot;, &quot;length&quot;, &quot;unigram_freq&quot;, &quot;phon&quot;,
+DF &lt;- add_freq_per_million(DF)
+rio::export(dplyr::select(DF, dplyr::any_of(c(&quot;word&quot;, &quot;length&quot;, &quot;unigram_freq&quot;, &quot;corpus_tokens&quot;,
+              &quot;freq_per_million&quot;, &quot;phon&quot;,
               &quot;orthographic_neighbors&quot;, &quot;orthographic_neighbors_freq&quot;, &quot;bigram_freq_sum&quot;,
               &quot;bigram_freq_mean&quot;, &quot;OLDk&quot;, &quot;lev_min&quot;, &quot;lev1_count&quot;, &quot;PLDk&quot;, &quot;phon_lev_min&quot;,
-              &quot;phon_lev1_count&quot;, &quot;semd&quot;, &quot;prop&quot;, &quot;extra_passages&quot;, &quot;n_words&quot;))),
+              &quot;phon_lev1_count&quot;, &quot;semd&quot;, &quot;context_prop&quot;, &quot;extra_passages&quot;, &quot;n_words&quot;))),
             &quot;el_lexical.csv&quot;)
 
 sources %&gt;%
