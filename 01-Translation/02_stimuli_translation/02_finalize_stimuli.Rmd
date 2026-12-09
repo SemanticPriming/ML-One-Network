@@ -7046,14 +7046,17 @@ af_model <- af_model[ , -1]
 # reshuffle/swap loops below don't re-subset the 1.2M-row model per pair.
 # words missing from the model get cosine 0 (same fallback used in the
 # ja/ko/cs sections above).
-af_vocab <- unique(c(af_trials$af_cue, af_trials$af_target,
-                     af_trials$af_fake_cue, af_trials$af_fake_target))
+af_vocab <- unique(tolower(c(af_trials$af_cue, af_trials$af_target,
+                     af_trials$af_fake_cue, af_trials$af_fake_target)))
 af_vocab <- af_vocab[af_vocab %in% rownames(af_model)]
 af_vec_mat <- as.matrix(af_model[af_vocab, ])
 af_vec_norms <- sqrt(rowSums(af_vec_mat^2))
 names(af_vec_norms) <- af_vocab
 
+# the model is lowercase, so look words up in lowercase (acronyms such as
+# DNS and VIGS keep their capitals in the trials)
 get_cosine_safe <- function(cue, target) {
+  cue <- tolower(cue); target <- tolower(target)
   if (!(cue %in% af_vocab) || !(target %in% af_vocab)) return(0)
   as.numeric((af_vec_mat[cue, ] %*% af_vec_mat[target, ]) /
     (af_vec_norms[cue] * af_vec_norms[target]))
@@ -7061,6 +7064,7 @@ get_cosine_safe <- function(cue, target) {
 
 # cosine between one word and many candidate words at once
 cosine_many <- function(word, words) {
+  word <- tolower(word); words <- tolower(words)
   out <- rep(0, length(words))
   if (!(word %in% af_vocab)) return(out)
   idx <- match(words, af_vocab)
