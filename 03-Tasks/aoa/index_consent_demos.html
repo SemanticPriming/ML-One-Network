@@ -53,7 +53,15 @@
   <script>
     // 1) Initialize jsPsych
     var jsPsych = initJsPsych({
-      on_finish: () => jatos.startNextComponent(jsPsych.data.get().json()),
+      on_finish: () => {
+        const data = jsPsych.data.get();
+        // refusing consent ends the study here, not just this page
+        const refused = data.values().some(
+          (t) => t.response && t.response.consent_choice === "I Do Not Consent",
+        );
+        if (refused) jatos.endStudy(data.json(), false, "no consent");
+        else jatos.startNextComponent(data.json());
+      },
     });
 
     // Screen shown if participant does NOT consent
