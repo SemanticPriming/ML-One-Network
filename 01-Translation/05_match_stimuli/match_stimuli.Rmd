@@ -192,7 +192,7 @@ check_corrections("trials")
 `LANG_trial_unique.csv` lists, for each target, its related and unrelated cue and the cue+target combinations. A target that is used more than once gets a suffix (`word`, `word.1`), and which pair gets which suffix depends on the order the trials are read in. These settings reproduce the files we already have:
 
 - `target_cue`: sort the trials by target, then cue (English locale), before numbering. This is how the SPAML files were made.
-- `trial`: keep the order of the trial file (af, sl, and the languages built in this file before).
+- `trial`: keep the order of the trial file (af, bg, sl, and the languages built in this file before).
 - `keep`: do not rebuild, because the rebuilt file does not match the committed one. The `why` column says what differs; these need a decision before they can be rebuilt.
 
 A few repeated targets (ar, nl, ko) are paired in the committed files in an order that no sort reproduces; `unique_fixed` fixes those pairings. Korean is built from `ko_trials_final2.csv` with a full join, so its unique file has 1,034 rows on purpose (see `ko_notes.md`).
@@ -201,11 +201,11 @@ A file is only written when its content changes, so the languages that already m
 
 ```{r}
 unique_cfg <- data.frame(
-  language = c("af", "en", "fi", "hi", "ru", "sl", "uk",
+  language = c("af", "bg", "en", "fi", "hi", "ru", "sl", "uk",
                "br_pt", "cs", "da", "de", "el", "es", "fa", "fr", "he", "hu", "it", "ja", "no",
                "pl", "pt", "ro", "sk", "sr", "tr", "ur", "zh_hk", "ar", "nl", "ko",
                "th", "zh"),
-  order = c(rep("trial", 7), rep("target_cue", 26)),
+  order = c(rep("trial", 8), rep("target_cue", 26)),
   file = "",     # a trial file other than LANG_trials_final.csv
   join = "left", # "full" keeps related and unrelated rows that have no partner
   why = "",
@@ -505,6 +505,12 @@ matchDF <- import("en_matched.csv") %>%
       mutate(across(everything(), tolower)) %>% 
       mutate(en_cue = gsub("naïve", "naive", en_cue)), 
     by = c("en_cue", "en_target")
+  ) %>% 
+  full_join(
+    import("bg_matched.csv") %>% 
+      mutate(across(everything(), tolower)) %>% 
+      mutate(en_cue = gsub("naïve", "naive", en_cue)), 
+    by = c("en_cue", "en_target")
   )
 
 
@@ -610,7 +616,10 @@ uniqueDF <- bind_rows(import("cs_trial_unique.csv") %>%
                                lang = "Ukrainian"),
                       import("af_trial_unique.csv") %>%
                         mutate(across(everything(), tolower),
-                               lang = "Afrikaans"))
+                               lang = "Afrikaans"),
+                      import("bg_trial_unique.csv") %>%
+                        mutate(across(everything(), tolower),
+                               lang = "Bulgarian"))
 
 matchDF2 <- matchDF %>% 
   mutate(en_word_combo_related = paste0(en_cue,en_target)) %>% 
@@ -900,6 +909,15 @@ matchDF2 <- matchDF %>%
          af_word_combo_unrelated = word_combo_unrelated, 
          af_cue_word_related = cue_word_related,
          af_cue_word_unrelated = cue_word_unrelated) %>% 
+  # bg
+  mutate(bg_word_combo_related = paste0(bg_cue,bg_target)) %>%
+  left_join(uniqueDF %>% filter(lang == "Bulgarian") %>% 
+              select(-lang), 
+            by = c("bg_word_combo_related" = "word_combo_related")) %>% 
+  rename(bg_target_word_unique = target_word_unique,
+         bg_word_combo_unrelated = word_combo_unrelated, 
+         bg_cue_word_related = cue_word_related,
+         bg_cue_word_unrelated = cue_word_unrelated) %>% 
   unique()
 
 dups <- matchDF2 %>%
