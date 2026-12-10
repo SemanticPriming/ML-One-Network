@@ -57,7 +57,24 @@ cat("words needing a fake:", length(need), "\n")
 if (!length(need)) { cat("nothing to do\n"); quit(save = "no") }
 
 # ranked candidates -------------------------------------------------------------
-patterns <- sylly::read.hyph.pat(file.path(here, "hyphen", cfg$hyphen), lang)
+hyph_file <- file.path(here, "hyphen", cfg$hyphen)
+patterns <- tryCatch({
+  p <- sylly::read.hyph.pat(hyph_file, lang)
+  # sylly builds the pattern environment lazily, so use it once to surface errors
+  invisible(sylly::hyphen(cue[1], hyph.pattern = p, quiet = TRUE))
+  p
+},
+  # some hyph-utf8 files (bg) have a comment header sylly cannot parse; then
+  # read only the \patterns{...} block. Files that parse (af) are unchanged.
+  error = function(e) {
+    tex <- readLines(hyph_file, encoding = "UTF-8")
+    start <- grep("^\\\\patterns\\{", tex)[1]
+    end <- start + grep("^\\}", tex[-(1:start)])[1]
+    block <- sub("%.*", "", tex[(start + 1):(end - 1)])
+    tmp <- tempfile(fileext = ".tex")
+    writeLines(c("\\patterns{", block[nzchar(trimws(block))], "}"), tmp, useBytes = TRUE)
+    sylly::read.hyph.pat(tmp, lang)
+  })
 set.seed(42)
 cand <- get_fake(wordlist = c(cue, tar), language_hyp = patterns,
                  replacewords = unique(sub(".* ", "", need))) |>

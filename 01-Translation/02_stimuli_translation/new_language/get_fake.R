@@ -126,10 +126,14 @@ get_fake <- function(wordlist, language_hyp, replacewords){
   colnames(replace_options)[ncol(replace_options)] <- "replacement_word"
   replace_options$replacement_word <- tolower(replace_options$replacement_word)
   
-  replace_options$replacement_word <- str_replace(
-    string = replace_options$replacement_word, 
-    pattern = replace_options$original_pair,
-    replacement = replace_options$replacement_pair)
+  # a word with no usable swap has NA here; newer stringr refuses NA
+  # patterns, so leave it without a candidate (make_fakes.R drops NA)
+  ok <- !is.na(replace_options$original_pair) & !is.na(replace_options$replacement_pair)
+  replace_options$replacement_word[ok] <- str_replace(
+    string = replace_options$replacement_word[ok],
+    pattern = replace_options$original_pair[ok],
+    replacement = replace_options$replacement_pair[ok])
+  replace_options$replacement_word[!ok] <- NA
   replace_options$replacement_word <- gsub("first_blank|last_blank|-", "", replace_options$replacement_word)
   
   # remove replacement words that are in the original 
