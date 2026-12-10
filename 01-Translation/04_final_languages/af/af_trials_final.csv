@@ -205,7 +205,7 @@ faktor,element,related,word,word,0.263512958610285,FALSE
 armoede,ellende,related,word,word,0.461859685599936,FALSE
 verstandelik,emosioneel,related,word,word,0.361049974332056,FALSE
 mag,energie,related,word,word,0.214371350547021,FALSE
-miljoener,entrepreneur,related,word,word,0,FALSE
+miljoenêr,entrepreneur,related,word,word,0.2445152125571162,FALSE
 teenmiddel,entstof,related,word,word,0.341335073379278,FALSE
 plaag,epidemie,related,word,word,0.494850141330882,FALSE
 erfenis,oorerf,related,word,word,0.257215095763849,FALSE
@@ -347,7 +347,7 @@ opwindend,interessant,related,word,word,0.341919686045236,FALSE
 persoonlik,intiem,related,word,word,0.31743101419911,FALSE
 val,ineenstort,related,word,word,0.285073036003148,FALSE
 ironie,ironies,related,word,word,0.196233388351828,FALSE
-okei,ja,related,word,word,0,FALSE
+oukei,ja,related,word,word,0.3375225517609502,FALSE
 volg,jaag,related,word,word,0.19293752493239,FALSE
 pos,faks,related,word,word,0.423380991806804,FALSE
 verslaggewer,joernalis,related,word,word,0.545578635353595,FALSE
@@ -450,7 +450,7 @@ minnares,minnaar,related,word,word,0.395096064494091,FALSE
 lekker,lieflik,related,word,word,0.254120869287667,FALSE
 donkerte,lig,related,word,word,0.38638561647287,FALSE
 taxi,limousine,related,word,word,0.366910163636,FALSE
-ming,ling,related,word,word,0.296796075336762,FALSE
+reën,seën,related,word,word,0.23242683375301865,FALSE
 regs,links,related,word,word,0.879695594160381,FALSE
 kuns,literatuur,related,word,word,0.480988810752731,FALSE
 tatoeëermerk,litteken,related,word,word,0.456532191617348,FALSE
@@ -532,7 +532,7 @@ suid,noord,related,word,word,0.641321656746776,FALSE
 gesond,normaal,related,word,word,0.325403564734409,FALSE
 kanaal,nuus,related,word,word,0.196851520625812,FALSE
 beoefen,oefen,related,word,word,0.178766978877331,FALSE
-more,oggend,related,word,word,0.0444844563741076,FALSE
+môre,oggend,related,word,word,0.4093462864346606,FALSE
 september,oktober,related,word,word,0.899075748425464,FALSE
 steenkool,olie,related,word,word,0.49887886061186,FALSE
 uit,oor,related,word,word,0.385291219708286,FALSE
@@ -667,7 +667,7 @@ doek,sakdoek,related,word,word,0.232559676991402,FALSE
 industrie,besigheid,related,word,word,0.22833279875598,FALSE
 pensioen,salaris,related,word,word,0.441658136353064,FALSE
 wet,grondwet,related,word,word,0.445974382079703,FALSE
-ninja,samurai,related,word,word,0.326741928600381,FALSE
+ninja,samoerai,related,word,word,0.24444143400508256,FALSE
 modder,sand,related,word,word,0.452666845159454,FALSE
 melk,sap,related,word,word,0.239060618193968,FALSE
 radar,satelliet,related,word,word,0.350284903573317,FALSE
@@ -836,7 +836,7 @@ finaal,uiteindelik,related,word,word,0.336656135614736,FALSE
 VVO,ruimtewese,related,word,word,0.111791857778688,FALSE
 kies,uitkies,related,word,word,0.378765805123427,FALSE
 resultaat,uitslag,related,word,word,0.417187409039696,FALSE
-gallery,uitstalling,related,word,word,0.428357773231922,FALSE
+galery,uitstalling,related,word,word,0.4413346712029737,FALSE
 veiling,uitverkoping,related,word,word,0,FALSE
 ophanging,teregstelling,related,word,word,0.299972370170626,FALSE
 invloed,uitwerking,related,word,word,0.529212255036322,FALSE
@@ -1076,7 +1076,7 @@ aanskaplik,bier,nonword,nonword,word,,FALSE
 spebaar,wolf,nonword,nonword,word,,FALSE
 betekestaat,blou,nonword,nonword,word,,FALSE
 finantong,iewers,nonword,nonword,word,,FALSE
-beledirecti,samurai,nonword,nonword,word,,FALSE
+beledirecti,samoerai,nonword,nonword,word,,FALSE
 banloes,belangrikheid,nonword,nonword,word,,FALSE
 waardoen,strategie,nonword,nonword,word,,FALSE
 bolie,meter,nonword,nonword,word,,FALSE
@@ -1205,7 +1205,7 @@ thotor,middagete,nonword,nonword,word,,FALSE
 arbrande,onthou,nonword,nonword,word,,FALSE
 vervreugdelik,silwer,nonword,nonword,word,,FALSE
 eig,MIV,nonword,nonword,word,,FALSE
-milspinner,inkomste,nonword,nonword,word,,FALSE
+miljoehaal,inkomste,nonword,nonword,word,,FALSE
 maakmiddel,onaangenaam,nonword,nonword,word,,FALSE
 pleng,onderhoud,nonword,nonword,word,,FALSE
 erfeteer,driehoek,nonword,nonword,word,,FALSE
@@ -1347,7 +1347,7 @@ opwinfoon,verskoon,nonword,nonword,word,,FALSE
 perhanklik,toewyding,nonword,nonword,word,,FALSE
 oel,bekommer,nonword,nonword,word,,FALSE
 numnie,ingang,nonword,nonword,word,,FALSE
-knei,red,nonword,nonword,word,,FALSE
+ouwag,red,nonword,nonword,word,,FALSE
 voeb,geld,nonword,nonword,word,,FALSE
 ies,bykomend,nonword,nonword,word,,FALSE
 vergrondgewer,demokrasie,nonword,nonword,word,,FALSE
@@ -1450,7 +1450,7 @@ coronares,selde,nonword,nonword,word,,FALSE
 doeker,sleg,nonword,nonword,word,,FALSE
 donsnoete,katoen,nonword,nonword,word,,FALSE
 tata,kommissaris,nonword,nonword,word,,FALSE
-nong,onwaar,nonword,nonword,word,,FALSE
+redel,onwaar,nonword,nonword,word,,FALSE
 aags,wapen,nonword,nonword,word,,FALSE
 kubi,frase,nonword,nonword,word,,FALSE
 tatoeëervloei,troue,nonword,nonword,word,,FALSE
@@ -1532,7 +1532,7 @@ surk,boonste,nonword,nonword,word,,FALSE
 getigd,gevangenskap,nonword,nonword,word,,FALSE
 kakant,sone,nonword,nonword,word,,FALSE
 beoetuut,oppervlak,nonword,nonword,word,,FALSE
-aanre,aanval,nonword,nonword,word,,FALSE
+idere,aanval,nonword,nonword,word,,FALSE
 marstember,siek,nonword,nonword,word,,FALSE
 steenklim,tamatie,nonword,nonword,word,,FALSE
 fet,werk,nonword,nonword,word,,FALSE
@@ -1836,7 +1836,7 @@ fikant,vind,nonword,nonword,word,,FALSE
 wuo,paragraaf,nonword,nonword,word,,FALSE
 kiil,rot,nonword,nonword,word,,FALSE
 resulklep,wiskunde,nonword,nonword,word,,FALSE
-jeuglery,heroïen,nonword,nonword,word,,FALSE
+galegies,heroïen,nonword,nonword,word,,FALSE
 erfling,stad,nonword,nonword,word,,FALSE
 ophanmaak,emosioneel,nonword,nonword,word,,FALSE
 instoel,goedkoop,nonword,nonword,word,,FALSE
@@ -1859,7 +1859,7 @@ sekurichard,geskenk,nonword,nonword,word,,FALSE
 bejon,redder,nonword,nonword,word,,FALSE
 klig,verklaring,nonword,nonword,word,,FALSE
 majo,studie,nonword,nonword,word,,FALSE
-nalen,ling,nonword,nonword,word,,FALSE
+nalen,seën,nonword,nonword,word,,FALSE
 indrukwekplaas,ventilasie,nonword,nonword,word,,FALSE
 verandestaan,lieflik,nonword,nonword,word,,FALSE
 langbode,weefsel,nonword,nonword,word,,FALSE
@@ -2051,7 +2051,7 @@ nou,assislier,nonword,word,nonword,,FALSE
 som,atlangaprose,nonword,word,nonword,,FALSE
 teenstand,atmosloof,nonword,word,nonword,,FALSE
 altyd,kraujie,nonword,word,nonword,,FALSE
-more,peard,nonword,word,nonword,,FALSE
+môre,peard,nonword,word,nonword,,FALSE
 finansies,vras,nonword,word,nonword,,FALSE
 piesang,skerkamer,nonword,word,nonword,,FALSE
 toespraak,pnie,nonword,word,nonword,,FALSE
@@ -2384,7 +2384,7 @@ sy,louser,nonword,word,nonword,,FALSE
 bekoring,kidi,nonword,word,nonword,,FALSE
 drama,grootderjare,nonword,word,nonword,,FALSE
 tatoeëermerk,kitens,nonword,word,nonword,,FALSE
-okei,klaarneeslik,nonword,word,nonword,,FALSE
+oukei,klaarneeslik,nonword,word,nonword,,FALSE
 plan,praksiek,nonword,word,nonword,,FALSE
 terug,mibeur,nonword,word,nonword,,FALSE
 bron,klaan,nonword,word,nonword,,FALSE
@@ -2428,7 +2428,7 @@ waarskuwing,aarsis,nonword,word,nonword,,FALSE
 dieretuin,kroonman,nonword,word,nonword,,FALSE
 tuna,stromatig,nonword,word,nonword,,FALSE
 sukses,ebs,nonword,word,nonword,,FALSE
-gallery,ocart,nonword,word,nonword,,FALSE
+galery,ocart,nonword,word,nonword,,FALSE
 delikaat,limfte,nonword,word,nonword,,FALSE
 nagereg,pog,nonword,word,nonword,,FALSE
 lewendig,lawi,nonword,word,nonword,,FALSE
@@ -2450,7 +2450,7 @@ sien,chenaar,nonword,word,nonword,,FALSE
 duur,neemlik,nonword,word,nonword,,FALSE
 steun,ing,nonword,word,nonword,,FALSE
 herdenking,liaccessine,nonword,word,nonword,,FALSE
-soms,liës,nonword,word,nonword,,FALSE
+soms,selie,nonword,word,nonword,,FALSE
 prooi,lieds,nonword,word,nonword,,FALSE
 buite,literagraaf,nonword,word,nonword,,FALSE
 fokus,hoofteken,nonword,word,nonword,,FALSE
@@ -2465,7 +2465,7 @@ weggaan,deeltyd,nonword,word,nonword,,FALSE
 wag,magtetjie,nonword,word,nonword,,FALSE
 vertoning,sirlik,nonword,word,nonword,,FALSE
 lente,maksistyg,nonword,word,nonword,,FALSE
-ming,ferma,nonword,word,nonword,,FALSE
+reën,ferma,nonword,word,nonword,,FALSE
 radio,maniputings,nonword,word,nonword,,FALSE
 kunstenaar,anotel,nonword,word,nonword,,FALSE
 seksueel,enbot,nonword,word,nonword,,FALSE
@@ -2667,7 +2667,7 @@ skare,sakjord,nonword,word,nonword,,FALSE
 tegnologie,besigning,nonword,word,nonword,,FALSE
 stort,salanaar,nonword,word,nonword,,FALSE
 gesluit,grondtêr,nonword,word,nonword,,FALSE
-rook,samudien,nonword,word,nonword,,FALSE
+rook,sadeurrai,nonword,word,nonword,,FALSE
 marinier,sabo,nonword,word,nonword,,FALSE
 drankie,cep,nonword,word,nonword,,FALSE
 draai,satelgeld,nonword,word,nonword,,FALSE
@@ -2926,7 +2926,7 @@ roosterbrood,selfberei,nonword,word,nonword,,FALSE
 brood,voorstof,nonword,word,nonword,,FALSE
 skild,suggewing,nonword,word,nonword,,FALSE
 aartappel,voortdumies,nonword,word,nonword,,FALSE
-miljoener,zoa,nonword,word,nonword,,FALSE
+miljoenêr,zoa,nonword,word,nonword,,FALSE
 manlik,lanaar,nonword,word,nonword,,FALSE
 haai,heermotor,nonword,word,nonword,,FALSE
 senior,dwaaks,nonword,word,nonword,,FALSE
@@ -3064,7 +3064,7 @@ strukgelyk,vernaamder,nonword,nonword,nonword,,FALSE
 donis,alkof,nonword,nonword,nonword,,FALSE
 simó,paubi,nonword,nonword,nonword,,FALSE
 kompliburg,enu,nonword,nonword,nonword,,FALSE
-milspinner,opistryd,nonword,nonword,nonword,,FALSE
+miljoehaal,opistryd,nonword,nonword,nonword,,FALSE
 navigamonal,gestaat,nonword,nonword,nonword,,FALSE
 ils,etak,nonword,nonword,nonword,,FALSE
 bestipte,niorm,nonword,nonword,nonword,,FALSE
@@ -3157,7 +3157,7 @@ ongebrood,trome,nonword,nonword,nonword,,FALSE
 woun,beoep,nonword,nonword,nonword,,FALSE
 bekodeer,reputalaans,nonword,nonword,nonword,,FALSE
 symwel,stapr,nonword,nonword,nonword,,FALSE
-bevestistuur,liës,nonword,nonword,nonword,,FALSE
+bevestistuur,selie,nonword,nonword,nonword,,FALSE
 aplia,redebuut,nonword,nonword,nonword,,FALSE
 oormus,biolostand,nonword,nonword,nonword,,FALSE
 alwyk,poligent,nonword,nonword,nonword,,FALSE
@@ -3343,7 +3343,7 @@ kaneut,ofd,nonword,nonword,nonword,,FALSE
 tamatiechard,kitens,nonword,nonword,nonword,,FALSE
 mondri,uurpier,nonword,nonword,nonword,,FALSE
 termiboek,naishetti,nonword,nonword,nonword,,FALSE
-bying,samudien,nonword,nonword,nonword,,FALSE
+bying,sadeurrai,nonword,nonword,nonword,,FALSE
 remie,verdwyseer,nonword,nonword,nonword,,FALSE
 konfrey,meiding,nonword,nonword,nonword,,FALSE
 orm,dami,nonword,nonword,nonword,,FALSE
@@ -3467,7 +3467,7 @@ troads,terugsant,nonword,nonword,nonword,,FALSE
 tejin,visvolk,nonword,nonword,nonword,,FALSE
 marstember,muys,nonword,nonword,nonword,,FALSE
 doeker,enr,nonword,nonword,nonword,,FALSE
-jeuglery,blomom,nonword,nonword,nonword,,FALSE
+galegies,blomom,nonword,nonword,nonword,,FALSE
 konferentargs,oortêr,nonword,nonword,nonword,,FALSE
 reim,uin,nonword,nonword,nonword,,FALSE
 gysefoon,kojè,nonword,nonword,nonword,,FALSE
@@ -3599,7 +3599,7 @@ mabo,begepark,nonword,nonword,nonword,,FALSE
 solward,protowick,nonword,nonword,nonword,,FALSE
 finantong,restausoen,nonword,nonword,nonword,,FALSE
 fakruis,wêheim,nonword,nonword,nonword,,FALSE
-nong,dats,nonword,nonword,nonword,,FALSE
+redel,dats,nonword,nonword,nonword,,FALSE
 kaligaan,hyes,nonword,nonword,nonword,,FALSE
 serthuis,hovi,nonword,nonword,nonword,,FALSE
 kaat,kendmaak,nonword,nonword,nonword,,FALSE
@@ -3776,7 +3776,7 @@ gefeer,stoon,nonword,nonword,nonword,,FALSE
 bisweg,verwyking,nonword,nonword,nonword,,FALSE
 towerpark,heper,nonword,nonword,nonword,,FALSE
 douna,anotel,nonword,nonword,nonword,,FALSE
-knei,juvolgor,nonword,nonword,nonword,,FALSE
+ouwag,juvolgor,nonword,nonword,nonword,,FALSE
 olaag,harsiens,nonword,nonword,nonword,,FALSE
 simreer,muys,nonword,nonword,nonword,,FALSE
 mig,geskiedtenis,nonword,nonword,nonword,,FALSE
@@ -3992,7 +3992,7 @@ yelnie,behoe,nonword,nonword,nonword,,FALSE
 bedanweer,oot,nonword,nonword,nonword,,FALSE
 sameleraars,enks,nonword,nonword,nonword,,FALSE
 risigram,letjie,nonword,nonword,nonword,,FALSE
-aanre,vreugder,nonword,nonword,nonword,,FALSE
+idere,vreugder,nonword,nonword,nonword,,FALSE
 nasiodiens,fotoprent,nonword,nonword,nonword,,FALSE
 eun,kabit,nonword,nonword,nonword,,FALSE
 tis,dokuboes,nonword,nonword,nonword,,FALSE
@@ -4030,7 +4030,7 @@ regiment,sit,unrelated,word,word,0.092555642876376,FALSE
 arena,onderrig,unrelated,word,word,0.0812282592297126,FALSE
 hare,watson,unrelated,word,word,0.128787191172775,FALSE
 kamer,vriendskap,unrelated,word,word,0.135526509399493,FALSE
-drankie,ling,unrelated,word,word,0.102156173267589,FALSE
+drankie,standbeeld,unrelated,word,word,0.04436812299952177,FALSE
 miljoen,eend,unrelated,word,word,0.0873156164371038,FALSE
 wit,bestuurder,unrelated,word,word,0.0180953742792394,FALSE
 omkoopgeld,meisies,unrelated,word,word,0.076987151517295,FALSE
@@ -4050,7 +4050,7 @@ voertuig,geloof,unrelated,word,word,0.106299088716252,FALSE
 vloer,grieks,unrelated,word,word,0.0953733632445058,FALSE
 mafia,eier,unrelated,word,word,0.0626095150773092,FALSE
 graf,begelei,unrelated,word,word,0.108315027173779,FALSE
-ritueel,mamma,unrelated,word,word,0.102159882336122,FALSE
+ritueel,knie,unrelated,word,word,0.021402696802598188,FALSE
 tafel,konsert,unrelated,word,word,0.110860203383753,FALSE
 hindernis,uniform,unrelated,word,word,0.121762712931969,FALSE
 volg,sirkus,unrelated,word,word,-0.0294713565370871,FALSE
@@ -4131,7 +4131,7 @@ eindelik,boot,unrelated,word,word,0.142156030333024,FALSE
 onderskat,mikrofoon,unrelated,word,word,0.029435393252603,FALSE
 trots,heroïen,unrelated,word,word,0.0372573904535507,FALSE
 vergewe,demonstrasie,unrelated,word,word,0.0683343914662374,FALSE
-gallery,dwelm,unrelated,word,word,0.0664783462411812,FALSE
+galery,dwelm,unrelated,word,word,0.07017588088168177,FALSE
 wag,psigologies,unrelated,word,word,0.0797353474502583,FALSE
 beskryf,lek,unrelated,word,word,0.0297554434232672,FALSE
 lojaal,kern,unrelated,word,word,0.0617444916037707,FALSE
@@ -4230,7 +4230,7 @@ fout,kaas,unrelated,word,word,0.119663624082327,FALSE
 nederig,kommunikasie,unrelated,word,word,0.0962801619686574,FALSE
 kontant,noodlot,unrelated,word,word,0.0313311629259322,FALSE
 skerm,vroeg,unrelated,word,word,0.0486390131655553,FALSE
-more,ouer,unrelated,word,word,0.0817128302442153,FALSE
+môre,ouer,unrelated,word,word,0.07609055904228856,FALSE
 heuwel,reaktor,unrelated,word,word,0.102722676181836,FALSE
 pappa,produksie,unrelated,word,word,0.138473725015875,FALSE
 senuwee,silwer,unrelated,word,word,0.0418833589543263,FALSE
@@ -4403,10 +4403,10 @@ beer,depressie,unrelated,word,word,0.012746261931259,FALSE
 weduwee,paneelwa,unrelated,word,word,0.112023439689089,FALSE
 betrekking,spier,unrelated,word,word,0.0713348766362559,FALSE
 nutteloos,gemeenskap,unrelated,word,word,0.0977060410446887,FALSE
-verdien,spesialis,unrelated,word,word,0.067442079290857,FALSE
+verdien,dikwels,unrelated,word,word,0.14746640247943776,FALSE
 lees,kantoor,unrelated,word,word,0.129156252632006,FALSE
 digter,gat,unrelated,word,word,0.113884393204594,FALSE
-okei,dikwels,unrelated,word,word,0,FALSE
+oukei,spesialis,unrelated,word,word,0.12519012389785955,FALSE
 rooi,regisseur,unrelated,word,word,0.108075825634188,FALSE
 ontvoer,vergissing,unrelated,word,word,0.121217521415369,FALSE
 teenwoordigheid,spaghetti,unrelated,word,word,0.0479322527493999,FALSE
@@ -4515,7 +4515,7 @@ senior,werklik,unrelated,word,word,0.00940298797866494,FALSE
 onwettig,jonk,unrelated,word,word,0.111344037958087,FALSE
 telegram,uitkies,unrelated,word,word,0.14821262638549,FALSE
 konserwatief,speelding,unrelated,word,word,0.10283881504879,FALSE
-ming,knie,unrelated,word,word,0.112878669016023,FALSE
+reën,mamma,unrelated,word,word,0.10075253178592039,FALSE
 bewaar,burgemeester,unrelated,word,word,0.0604754375730067,FALSE
 beheer,aanklaer,unrelated,word,word,0.0969634141579482,FALSE
 reklame,verraaier,unrelated,word,word,0.0869511507905959,FALSE
@@ -4743,7 +4743,7 @@ plan,vriendelik,unrelated,word,word,0.144541327823568,FALSE
 orkes,akkedis,unrelated,word,word,0.139048788122586,FALSE
 superman,merkwaardig,unrelated,word,word,0.0959557520903238,FALSE
 skyn,masjien,unrelated,word,word,0.124054587920614,FALSE
-miljoener,element,unrelated,word,word,0,FALSE
+miljoenêr,element,unrelated,word,word,0.038549494306967726,FALSE
 aap,tydperk,unrelated,word,word,0.140633092647084,FALSE
 kelner,passie,unrelated,word,word,0.115339091924113,FALSE
 oorlog,vind,unrelated,word,word,0.0377131443626174,FALSE
@@ -4806,7 +4806,7 @@ mite,aksent,unrelated,word,word,0.0513804040885302,FALSE
 grootte,gou,unrelated,word,word,0.110922762333691,FALSE
 oppasser,adres,unrelated,word,word,0.142601299411133,FALSE
 balju,uitstalling,unrelated,word,word,0.0637880696770866,FALSE
-kombinasie,samurai,unrelated,word,word,0.0858748872764529,FALSE
+kombinasie,samoerai,unrelated,word,word,0.10972360069408633,FALSE
 aspirien,mislukking,unrelated,word,word,0.149578001377682,FALSE
 biblioteek,verwag,unrelated,word,word,0.0276065436544848,FALSE
 nodig,resies,unrelated,word,word,0.111396904837299,FALSE
@@ -4894,7 +4894,7 @@ by,onwaar,unrelated,word,word,0.0771653280275353,FALSE
 aar,seremonie,unrelated,word,word,0.0950764902434633,FALSE
 biskop,abdominale,unrelated,word,word,0.025852064226184,FALSE
 warm,vertel,unrelated,word,word,0.0973294971624476,FALSE
-blind,standbeeld,unrelated,word,word,0.138153394919885,FALSE
+blind,seën,unrelated,word,word,0.10122559925878825,FALSE
 moed,slaapkamer,unrelated,word,word,0.130770180483686,FALSE
 skyfie,minnaar,unrelated,word,word,0.0164032497754826,FALSE
 tenk,belangrikheid,unrelated,word,word,0.0604092305370717,FALSE

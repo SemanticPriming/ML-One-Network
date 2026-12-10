@@ -27,9 +27,11 @@ get_fake <- function(wordlist, language_hyp, replacewords){
   
   # for single syllable words 
   single <- hyp_words %>% filter(syll == 1)
-  single$word <- gsub("(.{2})", "\\1-", single$word)
-  single$word <- gsub("-$", "", single$word)
-  single$word <- paste("FIRST_BLANK-", single$word, "-LAST_BLANK", sep = "")
+  if (nrow(single) >= 1){
+    single$word <- gsub("(.{2})", "\\1-", single$word)
+    single$word <- gsub("-$", "", single$word)
+    single$word <- paste("FIRST_BLANK-", single$word, "-LAST_BLANK", sep = "")
+  }
   
   all <- rbind(single, multiple)
   all$word_id <- 1:nrow(all)
@@ -66,9 +68,11 @@ get_fake <- function(wordlist, language_hyp, replacewords){
   
   # for single syllable words 
   single <- hyp_replace %>% filter(syll == 1)
-  single$word <- gsub("(.{2})", "\\1-", single$word)
-  single$word <- gsub("-$", "", single$word)
-  single$word <- paste("FIRST_BLANK-", single$word, "-LAST_BLANK", sep = "")
+  if (nrow(single) >= 1){
+    single$word <- gsub("(.{2})", "\\1-", single$word)
+    single$word <- gsub("-$", "", single$word)
+    single$word <- paste("FIRST_BLANK-", single$word, "-LAST_BLANK", sep = "")
+  }
   
   all <- rbind(single, multiple)
   

@@ -111,7 +111,7 @@ EDITS = {
     337: ("sekondêr", "primêr", "inleidend = introductory; base forms sekondêr/primêr"),
     344: ("opwindend", None, "base form instead of inflected opwindende"),
     346: (None, "ineenstort", "inval = invade; collapse is ineenstort"),
-    348: ("okei", None, "English okay -> Afrikaans okei"),
+    348: ("oukei", None, "English okay -> Afrikaans okei; okei -> oukei, the more usual spelling"),
     350: (None, "faks", "jak is not fax; faks"),
     365: (None, "pet", "kap = hood/chop; cap is pet"),
     370: (None, "kartel", "karel is a name; cartel is kartel"),
@@ -302,4 +302,9 @@ EDITS = {
     993: (None, "kwaad", "woedend = furious (close to rage); angry is kwaad"),
     994: ("beer", None, "verdra = to bear (endure); with wolf, beer"),
     997: ("genadeloos", None, "brutaal means cheeky in Afrikaans; brutal is genadeloos"),
+    206: ("miljoenêr", None, "miljoener is misspelled"),
+    451: ("reën", "seën", "ming/ling are not words; rhyme pair like ca mel>gel"),
+    533: ("môre", None, "more is missing the circumflex"),
+    668: (None, "samoerai", "samurai is the English spelling"),
+    837: ("galery", None, "gallery is the English spelling"),
 }
