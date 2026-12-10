@@ -9,10 +9,11 @@ read_csv("06-Data/sample_ratings_trials.csv", show_col_types = FALSE) |>
   group_by(language, task, word) |>
   summarize(
     n = n(),
+    n_numeric = sum(!is.na(rating)),
     prop_unknown = mean(unknown),
-    mean = mean(rating, na.rm = TRUE),
+    mean = if (n_numeric > 0) mean(rating, na.rm = TRUE) else NA_real_,
     sd = sd(rating, na.rm = TRUE),
-    se = sd / sqrt(sum(!is.na(rating))),
+    se = if (n_numeric >= 2) sd / sqrt(n_numeric) else NA_real_,
     .groups = "drop"
   ) |>
   mutate(across(c(prop_unknown, mean, sd, se), ~ round(.x, 4))) |>
@@ -94,6 +95,7 @@ describe <- c(
   sd = "Standard deviation of the rating",
   se = "Standard error of the rating",
   n = "Number of responses in the statistics",
+  n_numeric = "Number of numeric ratings, excluding unknown responses",
   mean_rt = "Mean response time in ms",
   se_rt = "Standard error of the response time",
   mean_z = "Mean z-scored response time",
