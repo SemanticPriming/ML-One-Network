@@ -69,6 +69,10 @@ In `LANG_lexical.csv`:
 - `corpus_tokens` is the total number of words counted in the whole corpus (tokens with at least one letter), not the 2 GB sample used for diversity.
 - `freq_per_million` is `unigram_freq / corpus_tokens * 1,000,000`. Use this to compare languages.
 
+### Apostrophes in Catalan
+
+Catalan joins articles and pronouns to words with an apostrophe (`l'home`, `d'or`, `dona'm`). These are split into two words before counting and before semantic diversity, so the word keeps all its uses (`split_elided()` in `paths.R`). French and Italian elide too but are not split yet.
+
 ### Hindi uses web text, not subtitles
 
 The OPUS OpenSubtitles v2024 Hindi file is corrupted upstream: the vowel signs ा ि ी ो are mostly missing, so common words are misspelled (our download is byte-identical to the server's file). Hindi is therefore counted, phonemized and semantically modelled from CC-100 web text (`cc100/hi/hi.txt` in the shared data folder, <https://data.statmt.org/cc-100/hi.txt.xz>, downloaded 2026-12-07). `paths.R` `corpus_dir()` is the one place that picks the corpus per language, and all three steps use it. Frequencies and diversity for Hindi therefore describe web text (news, forums, Wikipedia-like prose), not spoken-style subtitle language, and should be described that way in methods. The sampling rules above apply unchanged. `run_new_languages.R` defines its own `corpus_dir()` that only knows `open_subs`; for Hindi, run the three steps directly with `SPAML_LANG=hi`.

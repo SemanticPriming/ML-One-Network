@@ -87,6 +87,8 @@ file.info(txt_path)$size / 1e6  # size in MB
 
 Default path is Unicode-aware word extraction (`stringi::stri_extract_all_words`), which works fine for space-delimited languages and, via ICU's dictionary-based break iterator, for Thai too (checked against a sample -- it segments real Thai words correctly out of the box).
 
+In Catalan, articles and pronouns joined by an apostrophe (`l'home`, `dona'm`) are first split off as separate words (`split_elided()` in `paths.R`).
+
 Chinese and Japanese don't get spaces *or* a working ICU dictionary segmenter: ICU splits Chinese into character-ish fragments (e.g. it cuts `图书馆` "library" into `图书` + `馆`) and mangles Japanese verb conjugations. Those two get a real segmenter instead, via reticulate: `jieba` for Chinese, `fugashi` (MeCab) for Japanese. `fugashi` segments at the morpheme level (standard practice for Japanese frequency lists -- e.g. it'll split a conjugated verb into stem + inflection), which is expected, not a bug.
 
 ```{r python-tokenizers}
@@ -110,7 +112,7 @@ tokenize_lines <- function(lines) {
     words <- vapply(ja_tagger$`__call__`(paste(lines, collapse = " ")),
                     function(w) w$surface, character(1))
   } else {
-    words <- unlist(stringi::stri_extract_all_words(lines))
+    words <- unlist(stringi::stri_extract_all_words(split_elided(lines, lang_code)))
   }
   words <- stringi::stri_trans_tolower(words)
   words <- words[!is.na(words)]

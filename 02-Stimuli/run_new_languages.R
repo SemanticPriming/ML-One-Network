@@ -23,7 +23,7 @@
 # Logs: 02-Stimuli/logs/<start time>/
 
 # languages whose <lang>.Rmd has been rewritten; add each one as it is done
-ready_to_combine <- c("af", "bg", "en", "uk")
+ready_to_combine <- c("af", "bg", "ca", "en", "uk")
 
 # where the folder code differs from the OPUS or espeak-ng code
 opus_codes <- c(br_pt = "pt_BR", zh = "zh_CN")

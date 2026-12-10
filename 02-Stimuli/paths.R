@@ -65,3 +65,24 @@ import_words <- function(...) {
   d[chr] <- lapply(d[chr], gsub, pattern = '""', replacement = '"', fixed = TRUE)
   d
 }
+
+# Articles and pronouns joined to a word by an apostrophe are separate words:
+# l'home -> l home, dona'm -> dona m. Without this the word's frequency misses
+# those uses. Only languages listed here are changed; 01_subs_count and
+# 03_diversity both use it. The pieces split off are function words.
+elided_forms <- list(
+  ca = list(before = c("l", "d", "s", "m", "n", "t"),        # l'home, d'or
+            after = c("ls", "ns", "l", "m", "n", "s", "t"))  # dona'm, veure'ls
+)
+
+split_elided <- function(x, lang) {
+  f <- elided_forms[[lang]]
+  if (is.null(f)) return(x)
+  alt <- function(v) paste(v, collapse = "|")
+  x <- stringi::stri_replace_all_regex(
+    x, paste0("(?<![\\p{L}\u00b7'\u2019])(", alt(f$before), ")['\u2019](?=\\p{L})"),
+    "$1 ", case_insensitive = TRUE)
+  stringi::stri_replace_all_regex(
+    x, paste0("(?<=\\p{L})['\u2019](", alt(f$after), ")(?![\\p{L}'\u2019])"),
+    " $1", case_insensitive = TRUE)
+}

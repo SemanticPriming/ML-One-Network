@@ -79,7 +79,8 @@ build_context_space <- function(
     ln <- ln[keep]
     # lowercase line by line with stringi: base tolower() on one long non-ASCII
     # string takes quadratic time (minutes per 100,000-line chunk)
-    stringi::stri_trans_nfc(paste(stringi::stri_trans_tolower(ln), collapse = " "))
+    stringi::stri_trans_nfc(paste(split_elided(stringi::stri_trans_tolower(ln), language),
+                                  collapse = " "))
   }
 
   .dfm_for_batch_contexts <- function(paths, batch_index) {
@@ -95,6 +96,8 @@ build_context_space <- function(
       if (length(swL)) sw_union <- unique(c(sw_union, swL))
     }
     keep_norm <- unique(stringi::stri_trans_nfc(tolower(keep_always)))
+    # pieces split off by split_elided() are function words too
+    sw_union <- union(sw_union, unlist(elided_forms[[language]]))
     if (length(sw_union)) sw_union <- setdiff(sw_union, keep_norm)
 
     # tokenize
@@ -510,7 +513,9 @@ ctx_space <- build_context_space(
 # keeps them from coming from one film. `context_prop` stays a sample-only figure.
 X0 <- methods::as(ctx_space$X, "CsparseMatrix")
 vocab <- ctx_space$vocab
-norm_term <- function(x) stringi::stri_trans_nfc(stringi::stri_trans_tolower(x))
+norm_term <- function(x) {
+  split_elided(stringi::stri_trans_nfc(stringi::stri_trans_tolower(x)), language)
+}
 single <- unique(norm_term(my_keep)); single <- single[!grepl("\\s", single)]
 col <- match(single, vocab)
 n_have <- setNames(diff(X0@p)[col], single)   # sampled passages per word
@@ -521,7 +526,7 @@ cat(sprintf("%d of %d study words have fewer than %d sampled passages\n",
             length(need), length(n_have), min_passages), file = stderr())
 
 sw <- tryCatch(stopwords::stopwords(language, source = "stopwords-iso"), error = function(e) character(0))
-sw <- setdiff(norm_term(sw), norm_term(my_keep))
+sw <- setdiff(norm_term(c(sw, unlist(elided_forms[[language]]))), norm_term(my_keep))
 
 found <- list()
 if (length(need) && settings$keep_fraction < 1) {
