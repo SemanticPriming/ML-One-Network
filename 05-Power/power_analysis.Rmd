@@ -421,6 +421,8 @@ combined_recommendation <- purrr::imap_dfr(variable_recommendation, function(rec
   )
 })
 
+write.csv(combined_recommendation, "rating_sample_recommendations.csv", row.names = FALSE)
+
 combined_recommendation_display <- combined_recommendation %>%
   dplyr::mutate(dplyr::across(c(n_precision, n_reliability, recommended_n), ~ round(.x, 1))) %>%
   dplyr::arrange(dplyr::desc(recommended_n))
