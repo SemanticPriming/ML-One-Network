@@ -56,8 +56,10 @@ is_compound <- function(w) {
 
 # a fake is replaced if it is missing, real, has a space, or cannot be pronounced
 bad_fake <- function(fake) {
-  f <- ifelse(is.na(fake), "x", tolower(fake))
-  is.na(fake) | is_real(f) | grepl(" ", f) | !pronounceable(f)
+  # for a phrase only the last word is changed (see make_fakes.R), so check
+  # that word; otherwise phrase fakes are thrown out and remade on every run
+  f <- ifelse(is.na(fake), "x", sub(".* ", "", tolower(fake)))
+  is.na(fake) | is_real(f) | !pronounceable(f)
 }
 
 # each fake belongs to one real word: when different words share a fake, the
