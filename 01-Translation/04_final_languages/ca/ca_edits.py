@@ -356,4 +356,12 @@ EDITS = {
     989: ("voluntari", None, "masculine form instead of voluntària"),
     990: ("joventut", None, "vostès mateixos = yourselves; youth is joventut"),
     998: (None, "vampir", "vàbil is not a word; vampire is vampir"),
+    41: ("amfiteatre", None, "anfiteatre is Spanish; Catalan is amfiteatre"),
+    437: (None, "coronel", "coronell is not colonel"),
+    593: ("milió", None, "mil·lió is misspelled"),
+    594: ("milionari", None, "mil·lionari is misspelled"),
+    611: (None, "coartada", "àlibi is not found in subtitles; coartada is the usual word"),
+    750: (None, "espès", "espés -> espès"),
+    902: ("mida", None, "tamany is a castellanism; size is mida"),
+    921: (None, "monestir", "monasteri is not Catalan"),
 }

@@ -40,7 +40,7 @@ analista,investigador,related,word,word,0.476395516496371,FALSE
 anarquia,capitalisme,related,word,word,0.272498602345857,FALSE
 anatomia,psicologia,related,word,word,0.453556605999781,FALSE
 àncora,vela,related,word,word,0.314417265893048,FALSE
-anfiteatre,camp de batalla,related,word,word,0,FALSE
+amfiteatre,camp de batalla,related,word,word,0.0,FALSE
 àngel,diable,related,word,word,0.393342988077434,FALSE
 anglès,francès,related,word,word,0.632590592455732,FALSE
 ànima,esperit,related,word,word,0.544851008303796,FALSE
@@ -436,7 +436,7 @@ gallet,activar,related,word,word,0.28315701738719,FALSE
 garantia,promesa,related,word,word,0.415959710581317,FALSE
 gas,combustible,related,word,word,0.504896045541299,FALSE
 generador,reactor,related,word,word,0.408240630802465,FALSE
-general,coronell,related,word,word,0.285810206534777,FALSE
+general,coronel,related,word,word,0.48670110099547437,FALSE
 geni,científic,related,word,word,0.261236227682055,FALSE
 gerent,cap,related,word,word,0.183315356762671,FALSE
 germana,germà,related,word,word,0.743589173817169,FALSE
@@ -592,8 +592,8 @@ mètode,tècnica,related,word,word,0.519659054473034,FALSE
 migdiada,passeig,related,word,word,0.206468235329898,FALSE
 mil,cent,related,word,word,0.724697637563069,FALSE
 milla,centímetre,related,word,word,0.358577457805316,FALSE
-mil·lió,bilió,related,word,word,0,FALSE
-mil·lionari,empresari,related,word,word,0.449450883599844,FALSE
+milió,bilió,related,word,word,0.5835958222390667,FALSE
+milionari,empresari,related,word,word,0.5941481874879382,FALSE
 mel,gel,related,word,word,0.19730091000504,FALSE
 mínim,màxim,related,word,word,0.5445723441177,FALSE
 mirar,observar,related,word,word,0.406000293577818,FALSE
@@ -610,7 +610,7 @@ monstre,criatura,related,word,word,0.604123869726373,FALSE
 monument,estàtua,related,word,word,0.541899993286313,FALSE
 mort,desaparició,related,word,word,0.457272786828054,FALSE
 mortal,fatal,related,word,word,0.583270822637468,FALSE
-motiu,àlibi,related,word,word,0,FALSE
+motiu,coartada,related,word,word,0.10748545967666519,FALSE
 moure,transferir,related,word,word,0.420751731218033,FALSE
 multitud,públic,related,word,word,0.306956465862289,FALSE
 nacional,global,related,word,word,0.266355572599488,FALSE
@@ -749,7 +749,7 @@ presència,absència,related,word,word,0.545270818513754,FALSE
 preservar,mantenir,related,word,word,0.496920658623773,FALSE
 pressupost,finançament,related,word,word,0.573758841556425,FALSE
 prevenir,aturar,related,word,word,0.494723752343852,FALSE
-prim,espés,related,word,word,0.165042515702467,FALSE
+prim,espès,related,word,word,0.296940407111847,FALSE
 primer,últim,related,word,word,0.661001347879114,FALSE
 princesa,príncep,related,word,word,0.670621251701147,FALSE
 privat,intimitat,related,word,word,0.309270827257237,FALSE
@@ -901,7 +901,7 @@ superman,batman,related,word,word,0.678974227032351,FALSE
 ós,llop,related,word,word,0.523057210469808,FALSE
 tabac,cigarret,related,word,word,0.402757629291202,FALSE
 taller,garatge,related,word,word,0.351033677445788,FALSE
-tamany,llargada,related,word,word,0.181568168677118,FALSE
+mida,llargada,related,word,word,0.5097879541248209,FALSE
 tanc,motor,related,word,word,0.478165961575357,FALSE
 bloquejat,tancat,related,word,word,0.377210491312458,FALSE
 tard,aviat,related,word,word,0.524872884414018,FALSE
@@ -920,7 +920,7 @@ tecnologia,ciència,related,word,word,0.612801901755363,FALSE
 tela,mocador,related,word,word,0.435781809270557,FALSE
 telegrama,carta,related,word,word,0.541920130786924,FALSE
 telescopi,microscopi,related,word,word,0.490446411849506,FALSE
-temple,monasteri,related,word,word,0.32408192420973,FALSE
+temple,monestir,related,word,word,0.44586013953055026,FALSE
 tossut,egoista,related,word,word,0.372311434434755,FALSE
 teràpia,tractament,related,word,word,0.603294857632587,FALSE
 tercer,quart,related,word,word,0.809436071292457,FALSE
@@ -1040,7 +1040,7 @@ rialista,tortuga,nonword,nonword,word,,FALSE
 mbarquia,polític,nonword,nonword,word,,FALSE
 antoomia,cadira,nonword,nonword,word,,FALSE
 àngira,definitiu,nonword,nonword,word,,FALSE
-anfiisatre,preu,nonword,nonword,word,,FALSE
+ampateatre,preu,nonword,nonword,word,,FALSE
 àndul,est,nonword,nonword,word,,FALSE
 anglat,dimarts,nonword,nonword,word,,FALSE
 tòima,normal,nonword,nonword,word,,FALSE
@@ -1056,7 +1056,7 @@ pía,actuació,nonword,nonword,word,,FALSE
 tjanya,misèria,nonword,nonword,word,,FALSE
 arrost,calmat,nonword,nonword,word,,FALSE
 eiea,colpejar,nonword,nonword,word,,FALSE
-agetar,monasteri,nonword,nonword,word,,FALSE
+agetar,monestir,nonword,nonword,word,,FALSE
 arriscda,rentar,nonword,nonword,word,,FALSE
 arriuir,forquilla,nonword,nonword,word,,FALSE
 pasenal,fals,nonword,nonword,word,,FALSE
@@ -1245,7 +1245,7 @@ contarl,rata,nonword,nonword,word,,FALSE
 convolsa,procediment,nonword,nonword,word,,FALSE
 petór,irònic,nonword,nonword,word,,FALSE
 atratge,quantitat,nonword,nonword,word,,FALSE
-coroll,espés,nonword,nonword,word,,FALSE
+coroll,espès,nonword,nonword,word,,FALSE
 veentable,destí,nonword,nonword,word,,FALSE
 dérrer,electricitat,nonword,nonword,word,,FALSE
 conyeu,prototip,nonword,nonword,word,,FALSE
@@ -1295,7 +1295,7 @@ ditostia,corporació,nonword,nonword,word,,FALSE
 dipleda,tallar,nonword,nonword,word,,FALSE
 ger,sobreviure,nonword,nonword,word,,FALSE
 diremuió,primari,nonword,nonword,word,,FALSE
-marigir,coronell,nonword,nonword,word,,FALSE
+marigir,coronel,nonword,nonword,word,,FALSE
 atrecte,múscul,nonword,nonword,word,,FALSE
 polítirn,festa,nonword,nonword,word,,FALSE
 discess,periodista,nonword,nonword,word,,FALSE
@@ -1561,7 +1561,7 @@ gni,repugnant,nonword,nonword,word,,FALSE
 maldadera,tancat,nonword,nonword,word,,FALSE
 mahastat,activar,nonword,nonword,word,,FALSE
 maper,capitalisme,nonword,nonword,word,,FALSE
-maeuria,àlibi,nonword,nonword,word,,FALSE
+maeuria,coartada,nonword,nonword,word,,FALSE
 erroea,ubicació,nonword,nonword,word,,FALSE
 inresposat,deixar,nonword,nonword,word,,FALSE
 maraaratar,criminal,nonword,nonword,word,,FALSE
@@ -1592,8 +1592,8 @@ fítode,cap,nonword,nonword,word,,FALSE
 rigideda,triple,nonword,nonword,word,,FALSE
 hol,migdia,nonword,nonword,word,,FALSE
 miraa,matí,nonword,nonword,word,,FALSE
-mixolió,gravació,nonword,nonword,word,,FALSE
-mixalionari,port,nonword,nonword,word,,FALSE
+miraó,gravació,nonword,nonword,word,,FALSE
+miraonari,port,nonword,nonword,word,,FALSE
 cil,pesca,nonword,nonword,word,,FALSE
 uinim,pensar,nonword,nonword,word,,FALSE
 forar,recordar,nonword,nonword,word,,FALSE
@@ -1901,7 +1901,7 @@ poperman,reactor,nonword,nonword,word,,FALSE
 cò,enviar,nonword,nonword,word,,FALSE
 taorc,frase,nonword,nonword,word,,FALSE
 taràer,batalló,nonword,nonword,word,,FALSE
-tamaaf,fantasia,nonword,nonword,word,,FALSE
+misè,fantasia,nonword,nonword,word,,FALSE
 taip,plat,nonword,nonword,word,,FALSE
 bloquerre,elegant,nonword,nonword,word,,FALSE
 taau,paràgraf,nonword,nonword,word,,FALSE
@@ -2011,7 +2011,7 @@ nacional,coelessar,nonword,word,nonword,,FALSE
 federal,orvern,nonword,word,nonword,,FALSE
 estat,vacirar,nonword,word,nonword,,FALSE
 fragment,adanescent,nonword,word,nonword,,FALSE
-anfiteatre,iure,nonword,word,nonword,,FALSE
+amfiteatre,iure,nonword,word,nonword,,FALSE
 física,missegge,nonword,word,nonword,,FALSE
 reial,fidual,nonword,word,nonword,,FALSE
 bandera,sipressionar,nonword,word,nonword,,FALSE
@@ -2420,7 +2420,7 @@ tranquil,dipl,nonword,word,nonword,,FALSE
 unir,enimgia,nonword,word,nonword,,FALSE
 portar,fogma,nonword,word,nonword,,FALSE
 tresor,sidge,nonword,word,nonword,,FALSE
-tamany,dger,nonword,word,nonword,,FALSE
+mida,dger,nonword,word,nonword,,FALSE
 societat,foxo,nonword,word,nonword,,FALSE
 planta,eible,nonword,word,nonword,,FALSE
 botzina,llie,nonword,word,nonword,,FALSE
@@ -2436,7 +2436,7 @@ alcohol,actimir,nonword,word,nonword,,FALSE
 comentari,coopesa,nonword,word,nonword,,FALSE
 princesa,confustible,nonword,word,nonword,,FALSE
 car,repotor,nonword,word,nonword,,FALSE
-política,cocinell,nonword,word,nonword,,FALSE
+política,comanel,nonword,word,nonword,,FALSE
 confiar,ciensòfic,nonword,word,nonword,,FALSE
 humil,rup,nonword,word,nonword,,FALSE
 explicació,gesià,nonword,word,nonword,,FALSE
@@ -2610,7 +2610,7 @@ servei,criaiira,nonword,word,nonword,,FALSE
 a vegades,estàbla,nonword,word,nonword,,FALSE
 inferior,desagorició,nonword,word,nonword,,FALSE
 finestra,actal,nonword,word,nonword,,FALSE
-sofà,tíibi,nonword,word,nonword,,FALSE
+sofà,coartati,nonword,word,nonword,,FALSE
 ja,tranyeerir,nonword,word,nonword,,FALSE
 conspiració,biblic,nonword,word,nonword,,FALSE
 procedir,glòral,nonword,word,nonword,,FALSE
@@ -2676,7 +2676,7 @@ ràdio,castavl,nonword,word,nonword,,FALSE
 benefici,cínitor,nonword,word,nonword,,FALSE
 brúixola,voell,nonword,word,nonword,,FALSE
 compte,bolígreu,nonword,word,nonword,,FALSE
-mil·lionari,infeta,nonword,word,nonword,,FALSE
+milionari,infeta,nonword,word,nonword,,FALSE
 privat,oxig,nonword,word,nonword,,FALSE
 diamant,gesse,nonword,word,nonword,,FALSE
 canvi,dema,nonword,word,nonword,,FALSE
@@ -2749,7 +2749,7 @@ segrestar,vosència,nonword,word,nonword,,FALSE
 aspirina,mantenro,nonword,word,nonword,,FALSE
 nét,finallament,nonword,word,nonword,,FALSE
 entrenador,grurar,nonword,word,nonword,,FALSE
-terrible,esops,nonword,word,nonword,,FALSE
+terrible,esèns,nonword,word,nonword,,FALSE
 ingenu,nétim,nonword,word,nonword,,FALSE
 campanya,prémcep,nonword,word,nonword,,FALSE
 carregar,ortimitat,nonword,word,nonword,,FALSE
@@ -2920,11 +2920,11 @@ cansat,cinacia,nonword,word,nonword,,FALSE
 expert,excudor,nonword,word,nonword,,FALSE
 apetitós,canaa,nonword,word,nonword,,FALSE
 portal,microscotí,nonword,word,nonword,,FALSE
-arribar,movesteri,nonword,word,nonword,,FALSE
+arribar,monestra,nonword,word,nonword,,FALSE
 oportunitat,ahoista,nonword,word,nonword,,FALSE
 preocupat,trostament,nonword,word,nonword,,FALSE
 espinal,qubat,nonword,word,nonword,,FALSE
-mil·lió,aeromírt,nonword,word,nonword,,FALSE
+milió,aeromírt,nonword,word,nonword,,FALSE
 efectivament,vocir,nonword,word,nonword,,FALSE
 comandant,exploser,nonword,word,nonword,,FALSE
 trampa,hoohible,nonword,word,nonword,,FALSE
@@ -3229,7 +3229,7 @@ paol,oxigmà,nonword,nonword,nonword,,FALSE
 hosal,tefafon,nonword,nonword,nonword,,FALSE
 etre,hentar,nonword,nonword,nonword,,FALSE
 qunno,extelt,nonword,nonword,nonword,,FALSE
-tamaaf,caïnó,nonword,nonword,nonword,,FALSE
+misè,caïnó,nonword,nonword,nonword,,FALSE
 ilu,samir,nonword,nonword,nonword,,FALSE
 igjurància,confromar,nonword,nonword,nonword,,FALSE
 enspic,contiqió,nonword,nonword,nonword,,FALSE
@@ -3308,7 +3308,7 @@ esdel,guerçar,nonword,nonword,nonword,,FALSE
 infisió,íssió,nonword,nonword,nonword,,FALSE
 lendó,continlir,nonword,nonword,nonword,,FALSE
 forminal,cirutaia,nonword,nonword,nonword,,FALSE
-espanglat,movesteri,nonword,nonword,nonword,,FALSE
+espanglat,monestra,nonword,nonword,nonword,,FALSE
 washinsíon,derdedador,nonword,nonword,nonword,,FALSE
 airó,democrieia,nonword,nonword,nonword,,FALSE
 regipció,ítològic,nonword,nonword,nonword,,FALSE
@@ -3371,7 +3371,7 @@ opingò,corouctor,nonword,nonword,nonword,,FALSE
 retoat,malarn,nonword,nonword,nonword,,FALSE
 imaginenió,mema,nonword,nonword,nonword,,FALSE
 cogarar,cafolla,nonword,nonword,nonword,,FALSE
-mixolió,màecte,nonword,nonword,nonword,,FALSE
+miraó,màecte,nonword,nonword,nonword,,FALSE
 gimil,peprecte,nonword,nonword,nonword,,FALSE
 àndul,hou,nonword,nonword,nonword,,FALSE
 lliberrot,consequestra,nonword,nonword,nonword,,FALSE
@@ -3531,7 +3531,7 @@ perít,coeniança,nonword,nonword,nonword,,FALSE
 coina,essit,nonword,nonword,nonword,,FALSE
 presercia,hogador,nonword,nonword,nonword,,FALSE
 vòit,exelsar,nonword,nonword,nonword,,FALSE
-anfiisatre,joiaina,nonword,nonword,nonword,,FALSE
+ampateatre,joiaina,nonword,nonword,nonword,,FALSE
 mascic,emenional,nonword,nonword,nonword,,FALSE
 aramp,leviament,nonword,nonword,nonword,,FALSE
 vàlveta,remel,nonword,nonword,nonword,,FALSE
@@ -3607,12 +3607,12 @@ moscal,onitarra,nonword,nonword,nonword,,FALSE
 metear,raromput,nonword,nonword,nonword,,FALSE
 dertans,tífil,nonword,nonword,nonword,,FALSE
 peeo,patrenla,nonword,nonword,nonword,,FALSE
-mixalionari,plananicació,nonword,nonword,nonword,,FALSE
+miraonari,plananicació,nonword,nonword,nonword,,FALSE
 secrimari,espectacrear,nonword,nonword,nonword,,FALSE
 progradiri,excusició,nonword,nonword,nonword,,FALSE
 goc,vatge,nonword,nonword,nonword,,FALSE
 iós,casabont,nonword,nonword,nonword,,FALSE
-marar,cocinell,nonword,nonword,nonword,,FALSE
+marar,comanel,nonword,nonword,nonword,,FALSE
 plosa,llumre,nonword,nonword,nonword,,FALSE
 sotmir,enimgia,nonword,nonword,nonword,,FALSE
 reemonal,ohna,nonword,nonword,nonword,,FALSE
@@ -3678,7 +3678,7 @@ donvier,mescer,nonword,nonword,nonword,,FALSE
 propostu,cuoma,nonword,nonword,nonword,,FALSE
 fudar,peammetre,nonword,nonword,nonword,,FALSE
 galefoa,diogenge,nonword,nonword,nonword,,FALSE
-escarir,esops,nonword,nonword,nonword,,FALSE
+escarir,esèns,nonword,nonword,nonword,,FALSE
 rir,amanèma,nonword,nonword,nonword,,FALSE
 sobrengrural,dirir,nonword,nonword,nonword,,FALSE
 pía,trobse,nonword,nonword,nonword,,FALSE
@@ -3837,7 +3837,7 @@ taedatge,arepar,nonword,nonword,nonword,,FALSE
 septent,fenda,nonword,nonword,nonword,,FALSE
 vament,frub,nonword,nonword,nonword,,FALSE
 comient,divocil,nonword,nonword,nonword,,FALSE
-actur,tíibi,nonword,nonword,nonword,,FALSE
+actur,coartati,nonword,nonword,nonword,,FALSE
 pigir,tubre,nonword,nonword,nonword,,FALSE
 entolt,fídrogen,nonword,nonword,nonword,,FALSE
 rialista,mentaier,nonword,nonword,nonword,,FALSE
@@ -4024,10 +4024,10 @@ multitud,samurai,unrelated,word,word,0.085777988648088,FALSE
 caixa,cardinal,unrelated,word,word,0.0539594863616804,FALSE
 dutxa,fracàs,unrelated,word,word,0.0531566200377295,FALSE
 regiment,seure,unrelated,word,word,0.0909205763926907,FALSE
-anfiteatre,ensenyar,unrelated,word,word,0,FALSE
+amfiteatre,ensenyar,unrelated,word,word,0.10352253067182357,FALSE
 cabell,watson,unrelated,word,word,0.116400320921675,FALSE
 encant,sol,unrelated,word,word,0.115414113719697,FALSE
-mil·lió,ànec,unrelated,word,word,0,FALSE
+milió,ànec,unrelated,word,word,0.13183947349340996,FALSE
 suborn,noies,unrelated,word,word,0.110431213888722,FALSE
 noia,anàlisi,unrelated,word,word,0.0941172354611087,FALSE
 destrossar,femella,unrelated,word,word,0.114120946099245,FALSE
@@ -4091,7 +4091,7 @@ sofrir,encantador,unrelated,word,word,0.0451977833411126,FALSE
 similar,fill,unrelated,word,word,0.0821127719809025,FALSE
 brut,abandonar,unrelated,word,word,0.0100542804708689,FALSE
 renúncia,refrescar,unrelated,word,word,0.0295235928281663,FALSE
-conflicte,coronell,unrelated,word,word,0.0698829926299929,FALSE
+conflicte,preciós,unrelated,word,word,0.054008696316928506,FALSE
 déu,negoci,unrelated,word,word,0.118788871919218,FALSE
 unitat,matrimoni,unrelated,word,word,0.0230672783982528,FALSE
 caritat,minut,unrelated,word,word,-0.00437993316621522,FALSE
@@ -4171,7 +4171,7 @@ eina,borratxo,unrelated,word,word,0.0290198415305957,FALSE
 emocionant,directament,unrelated,word,word,0.124817431651429,FALSE
 finances,sospitar,unrelated,word,word,0.101597074939915,FALSE
 examinar,sí,unrelated,word,word,0.0658827971263941,FALSE
-irraonable,àlibi,unrelated,word,word,0,FALSE
+irraonable,franctirador,unrelated,word,word,0.11873933857413496,FALSE
 diamant,estrany,unrelated,word,word,0.0608259402060846,FALSE
 reporter,nedar,unrelated,word,word,0.0755449705913621,FALSE
 plaer,local,unrelated,word,word,0.066954321290475,FALSE
@@ -4191,7 +4191,7 @@ primer,ofendre,unrelated,word,word,0.0750540992113047,FALSE
 membre,definitiu,unrelated,word,word,0.0881731655310834,FALSE
 seminari,carn,unrelated,word,word,0.0662110362251325,FALSE
 mite,exposició,unrelated,word,word,0.0860106763827158,FALSE
-tamany,desconegut,unrelated,word,word,0.120947800468502,FALSE
+mida,desconegut,unrelated,word,word,0.05042067046997082,FALSE
 permetre,infern,unrelated,word,word,0.0581207103375209,FALSE
 probabilitat,preparar,unrelated,word,word,0.0565852052518276,FALSE
 taxi,modest,unrelated,word,word,0.1258916795307,FALSE
@@ -4289,7 +4289,7 @@ optimista,perímetre,unrelated,word,word,0.0591212559884353,FALSE
 equitatiu,mapa,unrelated,word,word,0.123327964896858,FALSE
 augmentar,carreró,unrelated,word,word,-0.0341831147703944,FALSE
 fresc,salvar,unrelated,word,word,0.0947580791261287,FALSE
-respondre,monasteri,unrelated,word,word,0.0547878067336726,FALSE
+respondre,monestir,unrelated,word,word,0.07448131667905716,FALSE
 carrera,pany,unrelated,word,word,0.0248892348465959,FALSE
 reclamar,lleó,unrelated,word,word,0.102531678287621,FALSE
 pobre,inspecció,unrelated,word,word,0.085431917645492,FALSE
@@ -4353,7 +4353,7 @@ moure,cigar,unrelated,word,word,0.0915180247663874,FALSE
 sensor,crisi,unrelated,word,word,0.0797923943087568,FALSE
 arbust,assaig,unrelated,word,word,0.11410582970647,FALSE
 vista,catifa,unrelated,word,word,0.0715006776627486,FALSE
-cercle,preciós,unrelated,word,word,0.141938863661277,FALSE
+cercle,coronel,unrelated,word,word,0.07577325637416578,FALSE
 dilluns,fals,unrelated,word,word,0.0806814232301733,FALSE
 pollastre,aconsellar,unrelated,word,word,0.0323300874864106,FALSE
 cargol,atac,unrelated,word,word,0.124335808559309,FALSE
@@ -4673,7 +4673,7 @@ cuiner,energia,unrelated,word,word,0.0417598466173655,FALSE
 nadó,inspiració,unrelated,word,word,0.0507671655229358,FALSE
 tabac,rei,unrelated,word,word,0.100495336259057,FALSE
 arribar,desagradable,unrelated,word,word,0.0725519505512823,FALSE
-drama,espés,unrelated,word,word,0.0407733062628428,FALSE
+drama,espès,unrelated,word,word,0.09469810066022609,FALSE
 perfil,oceà,unrelated,word,word,0.0812250303885701,FALSE
 combat,atreure,unrelated,word,word,0.0977188776999845,FALSE
 gra,irònic,unrelated,word,word,0.0735570716355423,FALSE
@@ -4702,7 +4702,7 @@ pla,amable,unrelated,word,word,0.148171469578774,FALSE
 orquestra,llangardaix,unrelated,word,word,0.0779317968492145,FALSE
 superman,notable,unrelated,word,word,0.117900171845004,FALSE
 brillar,màquina,unrelated,word,word,0.0928828063857773,FALSE
-mil·lionari,element,unrelated,word,word,0.0873546366582777,FALSE
+milionari,element,unrelated,word,word,0.06260409758309977,FALSE
 bàsquet,cerimònia,unrelated,word,word,0.108656837403177,FALSE
 simi,període,unrelated,word,word,0.0261229156255381,FALSE
 hospitalitat,necessitar,unrelated,word,word,0.0492707746145679,FALSE
@@ -4817,7 +4817,7 @@ comercial,adéu,unrelated,word,word,0.0886415742325264,FALSE
 ambaixador,individual,unrelated,word,word,0.0770211392889872,FALSE
 temple,acer,unrelated,word,word,0.0487550934967601,FALSE
 cantant,adreça,unrelated,word,word,0.0790422264981758,FALSE
-canal,franctirador,unrelated,word,word,0.0377398010878086,FALSE
+canal,coartada,unrelated,word,word,-0.03095750453914969,FALSE
 sud,flama,unrelated,word,word,0.0702814708306853,FALSE
 ruta,sermó,unrelated,word,word,0.108133468025505,FALSE
 explicació,motel,unrelated,word,word,0.061737776727981,FALSE

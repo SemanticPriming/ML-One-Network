@@ -40,7 +40,7 @@ analista,rialista,investigador,infostigador,analyst,investigator
 anarquia,mbarquia,capitalisme,capiollisme,anarchy,capitalism
 anatomia,antoomia,psicologia,vàicologia,anatomy,psychology
 àncora,àngira,vela,mila,anchor,sail
-anfiteatre,anfiisatre,camp de batalla,camp de uitalla,arena,battlefield
+amfiteatre,ampateatre,camp de batalla,camp de uitalla,arena,battlefield
 àngel,àndul,diable,dibule,angel,devil
 anglès,anglat,francès,franpas,english,french
 ànima,tòima,esperit,espenut,soul,spirit
@@ -436,7 +436,7 @@ gallet,ganiet,activar,actimir,trigger,activate
 garantia,garantad,promesa,coopesa,guarantee,promise
 gas,ües,combustible,confustible,gas,fuel
 generador,armarador,reactor,repotor,generator,reactor
-general,puneral,coronell,cocinell,general,colonel
+general,puneral,coronel,comanel,general,colonel
 geni,geim,científic,ciensòfic,genius,scientist
 gerent,horent,cap,rup,manager,boss
 germana,germoma,germà,gesià,sister,brother
@@ -592,8 +592,8 @@ mètode,fítode,tècnica,tiroica,method,technique
 migdiada,rigideda,passeig,passilg,nap,stroll
 mil,hol,cent,nant,thousand,hundred
 milla,miraa,centímetre,centàgetre,mile,centimeter
-mil·lió,mixolió,bilió,birró,million,billion
-mil·lionari,mixalionari,empresari,empraçari,millionaire,entrepreneur
+milió,miraó,bilió,birró,million,billion
+milionari,miraonari,empresari,empraçari,millionaire,entrepreneur
 mel,cil,gel,aml,ming,ling
 mínim,uinim,màxim,màcum,minimum,maximum
 mirar,forar,observar,obseesar,look,watch
@@ -610,7 +610,7 @@ monstre,moditre,criatura,criaiira,monster,creature
 monument,moagment,estàtua,estàbla,monument,statue
 mort,modo,desaparició,desagorició,death,disappearance
 mortal,moscal,fatal,actal,deadly,fatal
-motiu,últiu,àlibi,tíibi,motive,alibi
+motiu,últiu,coartada,coartati,motive,alibi
 moure,morze,transferir,tranyeerir,move,transfer
 multitud,muuaitud,públic,biblic,crowd,audience
 nacional,uncional,global,glòral,national,global
@@ -749,7 +749,7 @@ presència,presercia,absència,vosència,presence,absence
 preservar,pracervar,mantenir,mantenro,preserve,maintain
 pressupost,pressujust,finançament,finallament,budget,funding
 prevenir,prevlair,aturar,grurar,prevent,stop
-prim,pret,espés,esops,thin,thick
+prim,pret,espès,esèns,thin,thick
 primer,prager,últim,nétim,first,last
 princesa,trancasa,príncep,prémcep,princess,prince
 privat,prerat,intimitat,ortimitat,private,privacy
@@ -901,7 +901,7 @@ superman,poperman,batman,gítman,superman,batman
 ós,cò,llop,arop,bear,wolf
 tabac,taorc,cigarret,citorret,tobacco,cigarette
 taller,taràer,garatge,garasse,workshop,garage
-tamany,tamaaf,llargada,llutiada,size,length
+mida,misè,llargada,llutiada,size,length
 tanc,taip,motor,ector,tank,engine
 bloquejat,bloquerre,tancat,tancil,locked,closed
 tard,taau,aviat,avlot,late,early
@@ -920,7 +920,7 @@ tecnologia,teteologia,ciència,cinacia,technology,science
 tela,scla,mocador,excudor,cloth,handkerchief
 telegrama,teleugama,carta,canaa,telegram,letter
 telescopi,telescagi,microscopi,microscotí,telescope,microscope
-temple,terale,monasteri,movesteri,temple,monastery
+temple,terale,monestir,monestra,temple,monastery
 tossut,atssut,egoista,ahoista,stubborn,selfish
 teràpia,enràpia,tractament,trostament,therapy,treatment
 tercer,teiter,quart,qubat,third,fourth
