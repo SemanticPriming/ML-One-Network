@@ -111,3 +111,30 @@ On each trial, the footer read:
 > Remember you should use the *[word key]* key for real word, and the *[nonword key]* for fake word.
 >
 > Please press the Space Bar to continue or wait until this page disappears.
+
+# Software Environment
+
+```{r renv-info, include = FALSE}
+lock <- jsonlite::fromJSON("../renv.lock", simplifyVector = FALSE)
+used <- c(
+  papaja = "Manuscript preparation", rmarkdown = "Manuscript preparation",
+  knitr = "Manuscript preparation", dplyr = "Data processing",
+  tidyr = "Data processing", readr = "Data processing",
+  rio = "Data import and export", ggplot2 = "Figures",
+  lme4 = "Intraclass correlations", nlme = "Priming across languages",
+  semanticprimeR = "Stimuli and lexical information",
+  hunspell = "Nonword checks", openssl = "Hashing identifiers"
+)
+packages <- data.frame(
+  Package = names(used),
+  Version = vapply(names(used),
+                   function(p) lock$Packages[[p]]$Version, character(1)),
+  Use = unname(used), row.names = NULL
+)
+```
+
+Analyses and this manuscript use R `r lock$R$Version`. Package versions for the public repository are recorded with *renv* in `renv.lock` (<https://github.com/SemanticPriming/ML-One-Network/blob/main/renv.lock>), which lists `r length(lock$Packages)` packages. After cloning the repository, `renv::restore()` installs the recorded versions. The main packages are shown in Table \@ref(tab:renv-table).
+
+```{r renv-table}
+apa_table(packages, caption = "Main R packages and the versions recorded in renv.")
+```
