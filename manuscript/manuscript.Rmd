@@ -194,11 +194,11 @@ We removed individual pages of ratings that were completed unusually quickly, de
 
 No individual ratings were removed. Unknown responses count toward the number of answers for a word but are not included in its rating statistics. Differences in character encoding between versions of a word (e.g., apostrophes) were matched before scoring.
 
-The script for the processing tasks can be found at XXX. 
+The script for processing the rating tasks can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/preprocess_ratings.R>. 
 
 ## Priming Task
 
-We followed the processing used by @spaml2025. 
+We followed the processing used by @spaml2025 with example code at <https://github.com/SemanticPriming/SPAML/tree/master/05_Data/data_processing>.
 
 ### Participant Level
 
@@ -228,7 +228,7 @@ For example, the average latency to CAT after DOG (related) is subtracted from t
 
 # Planned Analyses
 
-All analyses are by task and language except where noted. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be avaliable via our repository. 
+All analyses are by task and language except where noted. The code and output shown below use a small sample of the Ukrainian data (`06-Data` in our repository) to illustrate the analyses. These are examples and not final results. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be available via our repository. 
 
 ## Rating Tasks
 
@@ -238,9 +238,26 @@ We will report the number of unique raters, the number of ratings per word (*M*,
 
 For each task, we will provide the *M*, *SD*, range, and *N* of the word means along with the scale used. The distribution of responses across scale points (in years for age of acquisition) and the distribution of the *SD* for each word will be shown to describe agreement between raters.
 
-```{r descriptives-example, eval = FALSE}
-# clean_ratings %>% group_by(language, task, word) %>%
-#   summarise(M = mean(rating), SD = sd(rating), N = n(), unknown = mean(unknown))
+```{r descriptives-code, echo = TRUE}
+ratings <- read.csv("../06-Data/sample_ratings.csv")
+
+items <- ratings %>%
+  group_by(task, word) %>%
+  summarize(N = n(), unknown = mean(unknown),
+            M = mean(rating, na.rm = TRUE),
+            SD = sd(rating, na.rm = TRUE), .groups = "drop")
+
+descriptives <- items %>%
+  group_by(task) %>%
+  summarize(Words = n(), `Ratings per word` = mean(N),
+            `Mean` = mean(M), `SD of means` = sd(M),
+            `Min` = min(M), `Max` = max(M),
+            `Unknown (%)` = 100 * mean(unknown))
+```
+
+```{r descriptives-table}
+apa_table(descriptives,
+          caption = "Example output: item descriptives by task.")
 ```
 
 ### Reliability
@@ -251,11 +268,50 @@ We will also calculate intraclass correlations [ICC; @shrout1979; @mcgraw1996]. 
 
 $$ICC_k = \frac{\sigma^2_{word}}{\sigma^2_{word} + (\sigma^2_{participant} + \sigma^2_{residual}) / k}$$
 
-where $k$ is the harmonic mean of the number of ratings per word. This calculation is an absolute agreement ICC, as differences in how participants use the scale are counted as error. 
+where $k$ is the harmonic mean of the number of ratings per word. This calculation is an absolute agreement ICC, as differences in how participants use the scale are counted as error.
 
-```{r split-half-example, eval = FALSE}
-# for each of 100 random splits: assign raters to halves, word means per half,
-# r(half1, half2), Spearman-Brown 2r / (1 + r); summarise across splits
+```{r reliability-code, echo = TRUE}
+library(lme4)
+
+split_half <- function(d) {
+  people <- unique(d$participant_id)
+  half <- sample(people, length(people) / 2)
+  m <- d %>%
+    group_by(word, first = participant_id %in% half) %>%
+    summarize(M = mean(rating), .groups = "drop") %>%
+    tidyr::pivot_wider(names_from = first, values_from = M)
+  r <- cor(m$`TRUE`, m$`FALSE`, use = "complete.obs")
+  2 * r / (1 + r)
+}
+
+icc <- function(d) {
+  model <- lmer(rating ~ 1 + (1 | word) + (1 | participant_id), d)
+  v <- as.data.frame(VarCorr(model))
+  v <- setNames(v$vcov, v$grp)
+  error <- v[["participant_id"]] + v[["Residual"]]
+  k <- 1 / mean(1 / table(d$word))
+  c(single = v[["word"]] / (v[["word"]] + error),
+    average = v[["word"]] / (v[["word"]] + error / k))
+}
+
+set.seed(42)
+reliability <- ratings %>%
+  filter(!is.na(rating)) %>%
+  group_by(task) %>%
+  group_modify(~ {
+    sb <- replicate(100, split_half(.x))
+    i <- icc(.x)
+    data.frame(`Split-half` = mean(sb),
+               Lower = quantile(sb, .025), Upper = quantile(sb, .975),
+               `ICC k` = i[["average"]], `ICC 1` = i[["single"]],
+               check.names = FALSE)
+  }) %>%
+  ungroup()
+```
+
+```{r reliability-table}
+apa_table(reliability,
+          caption = "Example output: reliability by task.")
 ```
 
 ### Validity
@@ -264,9 +320,55 @@ In languages where many words are already covered by published norms (e.g., Engl
 
 Finally, we will describe the agreement of norms across languages for words that are translations of each other. Based on previous work, we expect the order of age of acquisition to be similar across languages [@luniewska2016] and agreement to be higher for valence than for arousal [@warriner2013].
 
+```{r validity-code, echo = TRUE}
+wide <- items %>%
+  select(task, word, M) %>%
+  tidyr::pivot_wider(names_from = task, values_from = M)
+
+lexical <- read.csv("../02-Stimuli/uk/uk_lexical.csv")
+wide <- wide %>%
+  left_join(lexical %>% select(word, freq_per_million), by = "word") %>%
+  mutate(frequency = log10(freq_per_million + 1))
+
+pairs <- list(c("concrete", "image"), c("aoa", "familiar"),
+              c("aoa", "image"), c("familiar", "frequency"),
+              c("aoa", "frequency"), c("valence", "frequency"))
+expected <- c("positive", "negative", "negative",
+              "positive", "negative", "positive")
+
+validity <- data.frame(
+  Relation = sapply(pairs, paste, collapse = " and "),
+  Expected = expected,
+  r = sapply(pairs, function(p)
+    cor(wide[[p[1]]], wide[[p[2]]], use = "complete.obs"))
+)
+
+u_shape <- lm(arousal ~ poly(valence, 2, raw = TRUE), wide)
+quadratic <- summary(u_shape)$coefficients[3, ]
+```
+
+```{r validity-table}
+apa_table(validity,
+          caption = "Example output: expected and observed relations.",
+          note = sprintf(
+            "Quadratic term for arousal on valence: b = %.3f, SE = %.3f.",
+            quadratic[1], quadratic[2]))
+```
+
 ### Structure among dimensions
 
 We will report the correlations among the six rating tasks within each language, using the words rated on more than one task. A principal component analysis for each language may also be reported descriptively.
+
+```{r structure-code, echo = TRUE}
+tasks <- c("aoa", "arousal", "concrete", "familiar", "image", "valence")
+correlations <- cor(wide[, tasks], use = "pairwise.complete.obs")
+```
+
+```{r structure-table}
+apa_table(data.frame(Task = tasks, correlations,
+                     row.names = NULL, check.names = FALSE),
+          caption = "Example output: correlations among the six tasks.")
+```
 
 ## Priming task
 
@@ -280,17 +382,71 @@ We will report the number of sessions, participant demographics, completion time
 
 Semantic priming will be tested with an intercept-only regression model of the item-level *z*-scored priming scores. An intercept above zero with a 95% confidence interval that does not include zero will indicate priming. This model will be repeated after removing trials beyond *z*-score cut-offs of 2.5 and 3.0, and for priming calculated from the raw response latencies.
 
+```{r priming-code, echo = TRUE}
+priming_items <- read.csv("../06-Data/sample_priming_items.csv")
+
+priming <- priming_items %>%
+  group_by(language, target, type) %>%
+  summarize(z = mean(mean_z, na.rm = TRUE), .groups = "drop") %>%
+  tidyr::pivot_wider(names_from = type, values_from = z) %>%
+  mutate(priming = unrelated - related)
+
+overall <- lm(priming ~ 1, priming)
+priming_result <- data.frame(
+  Targets = nobs(overall),
+  Intercept = coef(overall)[[1]],
+  SE = summary(overall)$coefficients[1, 2],
+  Lower = confint(overall)[1, 1], Upper = confint(overall)[1, 2]
+)
+```
+
+```{r priming-table}
+apa_table(priming_result,
+          caption = "Example output: overall z-scored priming.")
+```
+
 ### Variability across languages
 
 To examine whether priming differs across languages, we will add a random intercept for language to the overall model. If the AIC of this model is at least two points lower than the intercept-only model, we will conclude that priming varies across languages. The average priming effect and its confidence interval for each language will be shown in a forest plot.
+
+The example sample has only one language, so this code is not run here.
+
+```{r variability-code, echo = TRUE, eval = FALSE}
+library(nlme)
+overall <- gls(priming ~ 1, data = priming, method = "ML")
+by_language <- lme(priming ~ 1, random = ~ 1 | language,
+                   data = priming, method = "ML")
+AIC(overall, by_language)
+```
 
 ### Reliability
 
 Item reliability will be calculated by randomly splitting the priming trials into halves, calculating priming for each half, and correlating the two scores across items. Participant reliability will be calculated in the same way by splitting each participant's related and unrelated trials. We will report the average and median Spearman-Brown corrected correlations from 100 random splits, and we will examine the relation between item sample size and reliability.
 
+This requires the trial-level data, which are not in the example sample.
+
+```{r priming-reliability-code, echo = TRUE, eval = FALSE}
+one_split <- function(trials) {
+  halves <- trials %>%
+    group_by(target, type) %>%
+    mutate(half = sample(rep_len(1:2, n()))) %>%
+    group_by(target, half, type) %>%
+    summarize(z = mean(z_rt), .groups = "drop") %>%
+    tidyr::pivot_wider(names_from = type, values_from = z) %>%
+    mutate(priming = unrelated - related) %>%
+    select(target, half, priming) %>%
+    tidyr::pivot_wider(names_from = half, values_from = priming)
+  r <- cor(halves$`1`, halves$`2`, use = "complete.obs")
+  2 * r / (1 + r)
+}
+
+item_reliability <- replicate(100, one_split(trials))
+c(mean = mean(item_reliability), median = median(item_reliability))
+```
+
 # Data Release and Data Dictionary
 
-We will provide data at several levels for each language and task, following the structure of @spaml2025. Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release.
+We will provide data at several levels for each language and task, following the structure of @spaml2025. Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release, and participant identifiers will be hashed. A small example of the rating and priming files is in `06-Data` in our repository.
 
 ## Rating tasks
 
