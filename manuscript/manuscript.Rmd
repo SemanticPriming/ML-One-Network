@@ -178,21 +178,29 @@ When using a paid sample that would be completely quickly due to fast recruitmen
 
 Participants had to be at least 18 years old to take part in any task which was checked against year of birth demographic data. Participants who did not indicate at least 18 years of age, including those with no year of birth, were removed. This item was required for continuing the study, as well as handedness for the priming task. For both the rating and priming tasks, we describe exclusions at the participant level, then the block level, and then the trial level.
 
-## Rating tasks
+## Rating Tasks
 
-*Participant level.* We removed test sessions used to check the studies and sessions without any ratings. We then removed participants who completed fewer than 40 trials, participants who did not indicate at least 18 years of age, participants who marked more than 50% of words as unknown, and participants who gave the same rating to every item, in that order. The familiarity task was an exception to the last rule as participants who rated every word as 9 were retained, because being highly familiar with all of the words is plausible.
+### Participant Level
 
-*Block level.* We removed individual pages of ratings that were completed unusually quickly, defined as a page time more than two median absolute deviations below the median page time for that language and task. The participant's other pages were retained.
+We removed test sessions used to check the studies and sessions without any ratings. We then removed participants who completed fewer than 40 trials, participants who did not indicate at least 18 years of age, participants who marked more than 50% of words as unknown, and participants who gave the same rating to every item, in that order. The familiarity task was an exception to the last rule as participants who rated every word as 9 were retained, because being highly familiar with all of the words is plausible.
 
-*Trial level.* No individual ratings were removed. Unknown responses count toward the number of answers for a word but are not included in its rating statistics. Differences in character encoding between versions of a word (e.g., apostrophes) were matched before scoring.
+### Block Level
+
+We removed individual pages of ratings that were completed unusually quickly, defined as a page time more than two median absolute deviations below the median page time for that language and task. The participant's other pages were retained.
+
+### Trial Level
+
+No individual ratings were removed. Unknown responses count toward the number of answers for a word but are not included in its rating statistics. Differences in character encoding between versions of a word (e.g., apostrophes) were matched before scoring.
 
 The script for the processing tasks can be found at XXX. 
 
-## Priming task
+## Priming Task
 
 We followed the processing used by @spaml2025. 
 
-*Participant level.* We removed test sessions, participants who did not indicate at least 18 years of age, participants who completed fewer than 100 trials in the main task, and participants who were less than 80% correct, with timeouts counted as incorrect. Accuracy was calculated in two ways in the original manuscript due to a clarity issue in the pre-registration, so it is scored both ways again in this reporting:
+### Participant Level
+
+We removed test sessions, participants who did not indicate at least 18 years of age, participants who completed fewer than 100 trials in the main task, and participants who were less than 80% correct, with timeouts counted as incorrect. Accuracy was calculated in two ways in the original manuscript due to a clarity issue in the pre-registration, so it is scored both ways again in this reporting:
 
 $$\text{Accuracy}_{seen} = \frac{N_{correct}}{N_{trials\ seen}}$$
 
@@ -200,59 +208,33 @@ $$\text{Accuracy}_{answered} = \frac{N_{correct}}{N_{trials\ answered}}$$
 
 As in the original study, participants were excluded using $\text{Accuracy}_{seen}$, which was the calculation in the pre-registered scripts and is the more conservative of the two. Both are marked in the processed data for clarity and recalculation of different effects. 
 
-*Block level.* No blocks were removed.
+### Block Level
 
-*Trial level.* Trials with times faster than 160 ms or slower than 3000 ms were removed. While we set a timeout of 3 s in labjs, we discovered that times can be longer than 3 s can be recorded. These trials are excluded. Timeout trials do not record a latency and are therefore removed. Incorrect trials were removed for priming calculation and adaptive sampling testing. 
+No blocks were removed.
 
+### Trial Level
 
-# Descriptive Data
+Trials with times faster than 160 ms or slower than 3000 ms were removed. While we set a timeout of 3 s in labjs, we discovered that times can be longer than 3 s can be recorded. These trials are excluded. Timeout trials do not record a latency and are therefore removed. Incorrect trials were removed for priming calculation and adaptive sampling testing.
 
-We will provide data at several levels for each language and task, following the structure of @spaml2025. Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release. A codebook will describe each file and column.
+## Priming Calculation
 
-## Rating tasks
+Response latencies were *z*-scored within each participant's session following @faust1999, using all correct word and nonword trials between 160 ms and 3000 ms outside of practice. Standardizing within participant controls for differences in overall response speed. For each target word, we then averaged the *z*-scored latencies from retained participants separately for the related and unrelated conditions. Priming for each target was calculated as:
 
-*Participant level.* One row per session: demographic information (gender, year of birth, education, native language, and handedness), lab and recruitment source, session date, completion time, the number of words rated and marked unknown, and exclusion information.
+$$\text{Priming} = M_{Z\ unrelated} - M_{Z\ related}$$
 
-*Trial level.* One row per rating: participant, word, rating (age in years for age of acquisition), whether the word was marked unknown, presentation order, and page.
+For example, the average latency to CAT after DOG (related) is subtracted from the average latency to CAT after BUS (unrelated). Positive values indicate priming, as the target was responded to faster after a related cue. The same difference is also provided for the raw response latencies in milliseconds.
 
-*Item level.* One row per word: the number of responses, the proportion of unknown responses, and the mean, standard deviation, and standard error of each rating. These can be merged with the lexical information for each language using *semanticprimeR* [@semanticprimeR].
+# Planned Analyses - Norm Quality
 
-## Priming task
-
-*Participant level.* One row per session: demographic information, lab and recruitment source, browser and operating system information, completion time, the number of trials seen and answered, both accuracy calculations, and exclusion information.
-
-*Trial level.* One row per stimulus shown: participant, stimulus, stimulus type (word or nonword), response, accuracy, response latency, *z*-scored response latency, presentation order, and columns marking timeouts and trial-level exclusions.
-
-*Item level.* One row per stimulus: mean response latency, mean *z*-scored response latency, sample size, standard errors, and accuracy rate. These statistics will also be calculated with trials beyond *z*-score cut-offs of 2.5 and 3.0 removed.
-
-*Priming level.* Two files will be provided: 1) the trials in wide format, with each cue and target pair on one row, and 2) a summary for each target with the sample size, mean response latency, mean *z*-scored response latency, and standard error in the related and unrelated conditions, along with the priming effect (unrelated minus related). Cosine similarity values from stimulus selection will be included for merging.
-
-# Planned Analyses: Norm Quality
-
-Only norm quality is analyzed here; priming analyses are out of scope.
-The priming data are described (Method, Data Processing) and released, not analyzed.
-The structure follows what established norming papers report (e.g., the Glasgow Norms): rater
-description, exclusions, descriptives, reliability, validity, and the structure among dimensions.
 All analyses are by task and language.
 
-## Raters
+## Sample and item descriptives
 
-- Unique raters, ratings per word (M, SD, range), and demographics (age, sex, native language) by language and task.
-- Recruitment source reported descriptively only.
-
-## Exclusions and coverage
-
-- Participants retained at each step of the exclusion funnel, with percent removed.
-- Percent of blocks dropped for rushing (block RT rule).
-- Unknown rate per task and language, and the number of words with high unknown rates.
-- Ratings per word against the 35-rating target.
-
-## Item-level descriptives
-
-- Table of M, SD, range, and N of word means per task and language, with scale and range.
-- Distribution of responses across scale points per task (response-count profile) and
-  AoA distribution in years.
-- Distribution of per-word SDs, to show rater agreement on each word.
+- Number of unique raters, ratings per word (*M*, *SD*, range), and rater demographics (age, gender, native language). Recruitment source is reported descriptively only.
+- Participants retained at each exclusion step, with percent removed, and percent of rating pages removed for rushing.
+- Unknown rate, the number of words with high unknown rates, and ratings per word against the 35-rating target.
+- *M*, *SD*, range, and *N* of the word means, with each task's scale.
+- Distribution of responses across scale points (age of acquisition in years) and of per-word *SD*s, to show rater agreement on each word.
 
 ```{r descriptives-example, eval = FALSE}
 # clean_ratings %>% group_by(language, task, word) %>%
@@ -274,10 +256,13 @@ All analyses are by task and language.
 - Convergent validity: correlate new norms with existing published norms (`lab_variables_target_means.csv`) where words overlap; report number of norm sets and overlap *n*.
 - Expected relations between norms (e.g., concreteness-imageability, valence-arousal, familiarity-AoA) and with frequency.
 
---- which pattern is most frequent for each measure 
---- should also have discriminant validity 
+<!--
+- which pattern is most frequent for each measure 
+- should also have discriminant validity 
 
-we may add more later 
+we may add more later
+-->
+
 - Cross-language agreement of norms for translation-equivalent words (descriptive).
 
 ## Structure among dimensions
@@ -287,11 +272,45 @@ we may add more later
 
 # Data Release and Data Dictionary
 
-- Word-level file per language: word, and for each task the mean, SD, N, and unknown rate.
-- Stimulus files: cue, target, type, cosine, and nonwords (`<lang>_trials_final.csv`).
-- Priming data summaries released alongside (not analyzed here).
+We will provide data at several levels for each language and task, following the structure of @spaml2025. Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release.
+
+## Rating tasks
+
+### Participant level
+
+One row per session: demographic information (gender, year of birth, education, native language, and handedness), lab and recruitment source, session date, completion time, the number of words rated and marked unknown, and exclusion information.
+
+### Trial level
+
+One row per rating: participant, word, rating (age in years for age of acquisition), whether the word was marked unknown, presentation order, and page.
+
+### Item level
+
+One row per word: the number of responses, the proportion of unknown responses, and the mean, standard deviation, and standard error of each rating. These can be merged with the lexical information for each language using *semanticprimeR* [@semanticprimeR].
+
+## Priming task
+
+### Participant level
+
+One row per session: demographic information, lab and recruitment source, browser and operating system information, completion time, the number of trials seen and answered, both accuracy calculations, and exclusion information.
+
+### Trial level
+
+One row per stimulus shown: participant, stimulus, stimulus type (word or nonword), response, accuracy, response latency, *z*-scored response latency, presentation order, and columns marking timeouts and trial-level exclusions.
+
+### Item level
+
+One row per stimulus: mean response latency, mean *z*-scored response latency, sample size, standard errors, and accuracy rate. These statistics will also be calculated with trials beyond *z*-score cut-offs of 2.5 and 3.0 removed.
+
+### Priming level
+
+Two files will be provided: 1) the trials in wide format, with each cue and target pair on one row, and 2) a summary for each target with the sample size, mean response latency, mean *z*-scored response latency, and standard error in the related and unrelated conditions, along with the priming effect (unrelated minus related). Cosine similarity values from stimulus selection will be included for merging.
+
+## Materials and codebook
+
+- Stimulus files for each language: cue, target, type, cosine similarity, and nonwords (`<lang>_trials_final.csv`).
 - Instructions and scale anchors for each task and language, and the consent forms.
-- Codebook describing every column and exclusion flag.
+- A codebook describing every file, column, and exclusion flag.
 
 ```{r codebook-example, eval = FALSE}
 # TODO: auto-generate the codebook table from the released files
