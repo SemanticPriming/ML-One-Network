@@ -168,12 +168,26 @@ excl_start_list <- df.demos |> count(language, task, file, name = "n_start")
 
 # ── Exclusion 1: minimum trials ───────────────────────────────────────────────
 
-# The all-task extra-words study has one 20-word page per task, so 15 there.
-df.demos.exclude <- df.demos |>
-  filter(n_trials >= if_else(grepl("_list_extra$", file), 15, 40))
+keep_minimum_responses <- function(demos) {
+  # The six task files from the extra study retain the same JATOS result ID.
+  extra <- grepl("_list_extra$", demos$file) & !is.na(demos$study_result_id)
+  extra_sessions <- demos[extra, ] |>
+    group_by(language, study_result_id, task) |>
+    summarize(task_responses = max(c(0, n_trials), na.rm = TRUE), .groups = "drop") |>
+    group_by(language, study_result_id) |>
+    summarize(session_responses = sum(task_responses), .groups = "drop")
+
+  demos |>
+    mutate(extra_session = extra) |>
+    left_join(extra_sessions, by = c("language", "study_result_id")) |>
+    filter(if_else(extra_session, session_responses, n_trials) >= 40) |>
+    select(-extra_session, -session_responses)
+}
+
+df.demos.exclude <- keep_minimum_responses(df.demos)
 
 # Straightlining rule, the same for every task and language: a participant who
-# gave one identical answer to every item they rated (a single distinct value
+# gave one identical numeric answer to every item, with no unknown responses (a single distinct value
 # across the whole study). Used by Exclusion 3 further down.
 #
 # Replaced the earlier per-task "longest run of identical answers >= cutoff"
@@ -195,8 +209,9 @@ df.demos.exclude <- df.demos |>
 # than kept participants (median 2.4 s/item vs 2.4). Rushing is still caught
 # by the block-RT exclusion, which applies to them as to everyone. Any other
 # constant answer in familiar, and all-9 in other tasks, is still flagged.
-is_straightlining <- function(n_distinct_val, task, single_val) {
-  flagged <- !is.na(n_distinct_val) & n_distinct_val == 1
+is_straightlining <- function(n_distinct_val, task, single_val, unknown_rate) {
+  flagged <- !is.na(n_distinct_val) & n_distinct_val == 1 &
+    !is.na(unknown_rate) & unknown_rate == 0
   flagged & !(task == "familiar" & !is.na(single_val) & single_val == 9)
 }
 
@@ -248,7 +263,7 @@ excl_after_unknown_list <- df.demos.exclude |> count(language, task, file, name 
 
 df.demos.exclude <- df.demos.exclude |>
   mutate(
-    exclude_straightline = is_straightlining(n_distinct_val, task, single_val)
+    exclude_straightline = is_straightlining(n_distinct_val, task, single_val, unknown_rate)
   )
 
 # ── Apply participant exclusions ──────────────────────────────────────────────
