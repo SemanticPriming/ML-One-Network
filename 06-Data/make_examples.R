@@ -3,6 +3,7 @@
 # Run from ML-One-Network/.
 library(dplyr)
 library(readr)
+source("06-Data/priming_trial_ids.R")
 
 # Ratings: one row per word and task -------------------------------------------
 read_csv("06-Data/sample_ratings_trials.csv", show_col_types = FALSE) |>
@@ -19,12 +20,15 @@ read_csv("06-Data/sample_ratings_trials.csv", show_col_types = FALSE) |>
   mutate(across(c(prop_unknown, mean, sd, se), ~ round(.x, 4))) |>
   write_csv("06-Data/sample_ratings_items.csv")
 
-# Priming: one row per target ----------------------------------------------------
-pairs <- read_csv("06-Data/sample_priming_pairs.csv", show_col_types = FALSE)
+# Priming: one row per trial-unique target entry ----------------------------------------------------
+ids <- priming_trial_ids("uk")
+pairs <- read_csv("06-Data/sample_priming_pairs.csv", show_col_types = FALSE) |>
+  mutate(word_combo = paste0(cue, target)) |>
+  left_join(ids, by = c("word_combo", "type"), relationship = "many-to-many")
 
 by_condition <- pairs |>
-  filter(excluded == 0) |>
-  group_by(language, target, type) |>
+  filter(excluded == 0, !is.na(target_id)) |>
+  group_by(language, target_id, target, type) |>
   summarize(n = n(), mean_rt = mean(rt), mean_z = mean(z_rt),
             se_z = sd(z_rt) / sqrt(n()), .groups = "drop") |>
   tidyr::pivot_wider(names_from = type, values_from = c(n, mean_rt, mean_z, se_z))
@@ -32,11 +36,13 @@ by_condition <- pairs |>
 cosine <- read_csv("01-Translation/04_final_languages/uk/uk_trials_final.csv",
                    show_col_types = FALSE) |>
   filter(type %in% c("related", "unrelated")) |>
-  select(target = uk_target, type, cosine = matches("cosine")) |>
-  distinct(target, type, .keep_all = TRUE) |>
+  transmute(word_combo = paste0(uk_cue, uk_target), type,
+            cosine = uk_cosine_original) |>
+  inner_join(ids, by = c("word_combo", "type"), relationship = "many-to-many") |>
+  select(-word_combo) |>
   tidyr::pivot_wider(names_from = type, values_from = cosine, names_prefix = "cosine_")
 
-uk <- by_condition |> left_join(cosine, by = "target")
+uk <- by_condition |> left_join(cosine, by = "target_id")
 
 # the three SPAML languages have mean z only
 spaml <- read_csv("06-Data/sample_spaml_targets.csv", show_col_types = FALSE) |>
@@ -89,6 +95,7 @@ describe <- c(
   excluded = "1 for timeouts, errors, and times under 160 or over 3000 ms",
   cue = "Cue word",
   target = "Target word",
+  target_id = "Target entry ID from the language-specific trial-unique file",
   type = "related or unrelated",
   prop_unknown = "Proportion of responses marked unknown",
   mean = "Mean rating",

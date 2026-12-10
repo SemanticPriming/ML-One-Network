@@ -233,6 +233,8 @@ priming_items <- priming_items |>
   mutate(language = "uk", .before = 1) |>
   mutate(across(where(is.double), ~ round(.x, 4)))
 
+source("06-Data/priming_trial_ids.R")
+
 # Published SPAML target results for three more languages, only so that the
 # across-language example has more than one language
 spaml <- bind_rows(lapply(c("de", "en", "es"), function(lang) {
@@ -245,8 +247,13 @@ spaml <- bind_rows(lapply(c("de", "en", "es"), function(lang) {
   read_csv(file.path(private, "priming", "baseline", paste0(lang, "_pairs.csv")),
            show_col_types = FALSE) |>
     filter(source == "SPAML release", z_n > 0) |>
-    inner_join(mutate(words, word_combo = paste0(cue, target)), by = "word_combo") |>
-    group_by(target, type) |>
+    inner_join(
+      words |> transmute(word_combo = paste0(cue, target), target, type) |> distinct(),
+      by = "word_combo"
+    ) |>
+    inner_join(priming_trial_ids(lang), by = c("word_combo", "type"),
+               relationship = "many-to-many") |>
+    group_by(target_id, target, type) |>
     summarize(n = sum(z_n), mean_z = sum(z_s1) / sum(z_n), .groups = "drop") |>
     mutate(language = lang, .before = 1)
 }))

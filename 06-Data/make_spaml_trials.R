@@ -3,6 +3,7 @@
 # root with SPAML_DIR pointing to a copy of the SPAML repository.
 library(dplyr)
 library(readr)
+source("06-Data/priming_trial_ids.R")
 
 release <- file.path(Sys.getenv("SPAML_DIR", "../../SPAML/pub_SPAML-PSA"),
                      "05_Data/data_processing/output_data/priming_data")
@@ -17,7 +18,9 @@ bind_rows(lapply(c("de", "en"), function(lang) {
     filter(keep_target == "keep", keep_participant == "keep", target_correct,
            type %in% c("related", "unrelated"), !is.na(target_Z_RT),
            target_word %in% targets$target[targets$language == lang]) |>
+    inner_join(priming_trial_ids(lang), by = c("word_combo", "type"),
+               relationship = "many-to-many") |>
     transmute(language = lang, participant_id = hash_id(observation),
-              target = target_word, type, z_rt = round(target_Z_RT, 4))
+              target = target_word, target_id, type, z_rt = round(target_Z_RT, 4))
 })) |>
   write_csv("06-Data/sample_spaml_trials.csv")
