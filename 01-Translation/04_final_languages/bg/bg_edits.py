@@ -367,6 +367,7 @@ EDITS = {
     930: (None, "флот", "флота is a genitive form; флот"),
     931: (None, "флот", "флота is a genitive form; флот"),
     943: ("СПИН", "ХИВ", "acronyms stay in capitals"),
+    944: (None, "химикалка", "typo: химилка is not a word; pen is химикалка"),
     945: ("оперирам", None, "работа = work; operate (surgery) is оперирам"),
     948: ("творец", None, "cue and target were both художник; artist is творец"),
     950: ("растение", None, "расла = grew; plant is растение"),
