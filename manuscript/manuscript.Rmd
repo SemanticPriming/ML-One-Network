@@ -107,6 +107,8 @@ Demographic questions were included in both the rating and priming tasks. These 
 
 ## Rating Tasks
 
+We collected ratings primarily to fill gaps in the existing literature. For each language and rating task, we first matched the stimuli to published norms identified through the Linguistic Annotated Bibliography [LAB, @buchanan2019]. Only human ratings of the word in that language from native speakers were counted. For example, ratings of translations, ratings from second language speakers, and values estimated by computational models were not counted. Words with no published norm for a variable were rated first, so the words rated differ across tasks and languages. Sets for paid samples were built from these words, and any set with fewer than 200 of them was filled with other words from the stimuli. Samples recruited by labs were given already normed words when there were not enough of these words below the maximum number of ratings to fill a set. For languages without published norms, all words were rated. The sources considered for each language and task are listed in our repository.
+
 The exact instructions in English can be found in the Appendix. Translations are provided on our repository. The rating tasks include six of the most common human rated norming variables [@buchanan2019]: age of acquisition [@kuperman2012], arousal [@bradley1999], concreteness [@brysbaert2014], familiarity [@su2023], imageability [@cortese2004], and valence [@bradley1999]. While the tasks were modeled after the included citations, each rating scale except age of acquisition, which was rated in years, was transformed into a 1 (*low end*) to 9 (*high end*) scale for consistency across tasks. Table \@ref(tab:task-table) includes each rating scale and end points. Every task but familiarity included an option to mark a word as “unknown”; for familiarity, unknown was instead the low point of the scale, following the instructions of @su2023. We note this explicitly, as recommended by @montefinese2026, because a low rating may reflect either a rarely encountered word or an unknown one. The trials were adaptively and randomly assigned (see below) to these 200 sets, and then randomly ordered within participant. 
 
 ```{r task-table}
@@ -139,7 +141,7 @@ We planned sample sizes with accuracy in parameter estimation [AIPE, @buchanan20
 
 ### Rating Tasks
 
-For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the Linguistic Annotated Bibliography [LAB, @buchanan2019] and the new online collection of datasets at manynorms.wordnorms.com. The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item is considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum determine which items are sampled after the minimums are reached. The detailed power analysis can be found at <https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power>. 
+For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the LAB [@buchanan2019] and the new online collection of datasets at manynorms.wordnorms.com. The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item is considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum determine which items are sampled after the minimums are reached. The detailed power analysis can be found at <https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power>. 
 
 ```{r stopping-table}
 rules <- read.csv("../05-Power/stopping_rules.csv")
@@ -224,51 +226,67 @@ $$\text{Priming} = M_{Z\ unrelated} - M_{Z\ related}$$
 
 For example, the average latency to CAT after DOG (related) is subtracted from the average latency to CAT after BUS (unrelated). Positive values indicate priming, as the target was responded to faster after a related cue. The same difference is also provided for the raw response latencies in milliseconds.
 
-# Planned Analyses - Norm Quality
+# Planned Analyses
 
-All analyses are by task and language.
+All analyses are by task and language except where noted. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be avaliable via our repository. 
 
-## Sample and item descriptives
+## Rating Tasks
 
-- Number of unique raters, ratings per word (*M*, *SD*, range), and rater demographics (age, gender, native language). Recruitment source is reported descriptively only.
-- Participants retained at each exclusion step, with percent removed, and percent of rating pages removed for rushing.
-- Unknown rate, the number of words with high unknown rates, and ratings per word against the 35-rating target.
-- *M*, *SD*, range, and *N* of the word means, with each task's scale.
-- Distribution of responses across scale points (age of acquisition in years) and of per-word *SD*s, to show rater agreement on each word.
+### Sample and Item Descriptives
+
+We will report the number of unique raters, the number of ratings per word (*M*, *SD*, and range), and rater demographics (age, gender, and native language). Recruitment source will be reported descriptively only. We will show the number of participants retained at each exclusion step, the percent removed, and the percent of rating pages removed for rushing. We will also report the unknown rate, the number of words with high unknown rates, and the number of ratings per word compared to the target of 35.
+
+For each task, we will provide the *M*, *SD*, range, and *N* of the word means along with the scale used. The distribution of responses across scale points (in years for age of acquisition) and the distribution of the *SD* for each word will be shown to describe agreement between raters.
 
 ```{r descriptives-example, eval = FALSE}
 # clean_ratings %>% group_by(language, task, word) %>%
 #   summarise(M = mean(rating), SD = sd(rating), N = n(), unknown = mean(unknown))
 ```
 
-## Reliability
+### Reliability
 
-- Split-half reliability (Spearman-Brown) of word means per task and language, from many random splits (report mean and interval), and ICC.
-- Compare achieved precision and reliability with the AIPE targets from the power analysis.
+Split-half reliability of the word means will be calculated for each task and language using 100 random splits with the Spearman-Brown correction, and we will report the average and its interval. 
+
+We will also calculate intraclass correlations [ICC; @shrout1979; @mcgraw1996]. Because participants only rate a subset of the words and words have different numbers of ratings, the ICC will be calculated from a mixed model with random intercepts for word and participant, fit separately for each task and language. The reliability of the word means is:
+
+$$ICC_k = \frac{\sigma^2_{word}}{\sigma^2_{word} + (\sigma^2_{participant} + \sigma^2_{residual}) / k}$$
+
+where $k$ is the harmonic mean of the number of ratings per word. This calculation is an absolute agreement ICC, as differences in how participants use the scale are counted as error. 
 
 ```{r split-half-example, eval = FALSE}
-# for each of B random splits: assign raters to halves, word means per half,
+# for each of 100 random splits: assign raters to halves, word means per half,
 # r(half1, half2), Spearman-Brown 2r / (1 + r); summarise across splits
 ```
 
-## Validity
+### Validity
 
-- Convergent validity: correlate new norms with existing published norms (`lab_variables_target_means.csv`) where words overlap; report number of norm sets and overlap *n*.
-- Expected relations between norms (e.g., concreteness-imageability, valence-arousal, familiarity-AoA) and with frequency.
+In languages where many words are already covered by published norms (e.g., English, German, and Spanish), we expect to fill the gaps because of previous recruitment of collaborators in these languages, and their samples will then rate words that already have norms. Convergent validity will be examined by correlating the new norms with existing published norms for these overlapping words when available, and we will report the number of norm sets and the number of overlapping words. We will also examine whether the new norms show the relations found in previous research. We expect concreteness and imageability to be strongly and positively correlated [@paivio1968]. Words acquired earlier should be rated as more familiar and more imageable, so age of acquisition should be negatively correlated with both [@stadthagen2006]. We expect a U-shaped relation between valence and arousal, with very negative and very positive words rated as more arousing than neutral words [@warriner2013], which will be tested by adding a quadratic term. With word frequency, we expect familiarity to be positively related [@stadthagen2006], age of acquisition to be negatively related [@kuperman2012], and valence to be positively related, as positive words tend to be used more often [@warriner2015].
 
-<!--
-- which pattern is most frequent for each measure 
-- should also have discriminant validity 
+Finally, we will describe the agreement of norms across languages for words that are translations of each other. Based on previous work, we expect the order of age of acquisition to be similar across languages [@luniewska2016] and agreement to be higher for valence than for arousal [@warriner2013].
 
-we may add more later
--->
+### Structure among dimensions
 
-- Cross-language agreement of norms for translation-equivalent words (descriptive).
+We will report the correlations among the six rating tasks within each language, using the words rated on more than one task. A principal component analysis for each language may also be reported descriptively.
 
-## Structure among dimensions
+## Priming task
 
-- Correlation matrix among the six tasks within each language (words rated on multiple tasks).
-- Optional: principal component analysis per language, reported descriptively.
+We will follow the analyses of @spaml2025. All analyses are by language unless noted.
+
+### Sample and item descriptives
+
+We will report the number of sessions, participant demographics, completion time, and the number of participants retained at each exclusion step using both accuracy calculations. We will describe the number of trials for each cue-target pair and the number of pairs that reached the minimum sample size, the stopping rule, or the maximum sample size. Response latencies, *z*-scored response latencies, standard errors, and accuracy will be reported for words and nonwords.
+
+### Overall priming
+
+Semantic priming will be tested with an intercept-only regression model of the item-level *z*-scored priming scores. An intercept above zero with a 95% confidence interval that does not include zero will indicate priming. This model will be repeated after removing trials beyond *z*-score cut-offs of 2.5 and 3.0, and for priming calculated from the raw response latencies.
+
+### Variability across languages
+
+To examine whether priming differs across languages, we will add a random intercept for language to the overall model. If the AIC of this model is at least two points lower than the intercept-only model, we will conclude that priming varies across languages. The average priming effect and its confidence interval for each language will be shown in a forest plot.
+
+### Reliability
+
+Item reliability will be calculated by randomly splitting the priming trials into halves, calculating priming for each half, and correlating the two scores across items. Participant reliability will be calculated in the same way by splitting each participant's related and unrelated trials. We will report the average and median Spearman-Brown corrected correlations from 100 random splits, and we will examine the relation between item sample size and reliability.
 
 # Data Release and Data Dictionary
 
