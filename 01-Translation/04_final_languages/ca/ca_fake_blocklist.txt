@@ -1,6 +1,7 @@
 aixoplay
 alkioltant
 amparar
+anda
 anomenador
 assassinador
 boya
