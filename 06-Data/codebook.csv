@@ -83,6 +83,10 @@ sample_ratings_items.csv,prop_unknown,Proportion of responses marked unknown
 sample_ratings_items.csv,mean,Mean rating
 sample_ratings_items.csv,sd,Standard deviation of the rating
 sample_ratings_items.csv,se,Standard error of the rating
+sample_ratings_items.csv,n_trimmed,aoa only: numeric ratings within 3 SD of the word's mean
+sample_ratings_items.csv,mean_trimmed,aoa only: mean of the ratings within 3 SD
+sample_ratings_items.csv,sd_trimmed,aoa only: standard deviation of the ratings within 3 SD
+sample_ratings_items.csv,se_trimmed,aoa only: standard error of the ratings within 3 SD
 sample_ratings_participants.csv,language,Language code
 sample_ratings_participants.csv,task,"Rating task: aoa, arousal, concrete, familiar, image, valence"
 sample_ratings_participants.csv,participant_id,Hashed participant ID

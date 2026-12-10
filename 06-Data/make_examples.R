@@ -6,6 +6,12 @@ library(readr)
 source("06-Data/priming_trial_ids.R")
 
 # Ratings: one row per word and task -------------------------------------------
+# age of acquisition also gets statistics without ratings more than 3 SD from
+# the word's mean; the trimmed columns are empty for the other tasks
+trim_3sd <- function(x) {
+  x <- x[!is.na(x)]
+  if (length(x) < 2) x else x[abs(x - mean(x)) <= 3 * sd(x)]
+}
 read_csv("06-Data/sample_ratings_trials.csv", show_col_types = FALSE) |>
   group_by(language, task, word) |>
   summarize(
@@ -15,9 +21,18 @@ read_csv("06-Data/sample_ratings_trials.csv", show_col_types = FALSE) |>
     mean = if (n_numeric > 0) mean(rating, na.rm = TRUE) else NA_real_,
     sd = sd(rating, na.rm = TRUE),
     se = if (n_numeric >= 2) sd / sqrt(n_numeric) else NA_real_,
+    trimmed = list(if (task[1] == "aoa") trim_3sd(rating) else numeric(0)),
     .groups = "drop"
   ) |>
-  mutate(across(c(prop_unknown, mean, sd, se), ~ round(.x, 4))) |>
+  mutate(
+    n_trimmed = if_else(task == "aoa", lengths(trimmed), NA_integer_),
+    mean_trimmed = vapply(trimmed, \(x) if (length(x)) mean(x) else NA_real_, numeric(1)),
+    sd_trimmed = vapply(trimmed, sd, numeric(1)),
+    se_trimmed = sd_trimmed / sqrt(n_trimmed)
+  ) |>
+  select(-trimmed) |>
+  mutate(across(c(prop_unknown, mean, sd, se, mean_trimmed, sd_trimmed, se_trimmed),
+                ~ round(.x, 4))) |>
   write_csv("06-Data/sample_ratings_items.csv")
 
 # Priming: one row per trial-unique target entry ----------------------------------------------------
@@ -103,6 +118,10 @@ describe <- c(
   se = "Standard error of the rating",
   n = "Number of responses in the statistics",
   n_numeric = "Number of numeric ratings, excluding unknown responses",
+  n_trimmed = "aoa only: numeric ratings within 3 SD of the word's mean",
+  mean_trimmed = "aoa only: mean of the ratings within 3 SD",
+  sd_trimmed = "aoa only: standard deviation of the ratings within 3 SD",
+  se_trimmed = "aoa only: standard error of the ratings within 3 SD",
   mean_rt = "Mean response time in ms",
   se_rt = "Standard error of the response time",
   mean_z = "Mean z-scored response time",
