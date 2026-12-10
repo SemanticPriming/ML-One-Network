@@ -109,7 +109,7 @@ This project was funded by the National Science Foundation (Award Number 2438627
 
 ### Related Cue-Target Pairs
 
-The @spaml2025 manuscript describes the full selection of the stimuli for the original priming data collection in more detail. We first determined the top 10,000 most frequent nouns, verbs, adjectives, and adverbs for each language separately (as cues). Each of these cues was then paired with their top five most related targets (using cosine similarity) within the same part of speech categories using @vanparidon2021's subtitle fastText models. Pairs were merged into one translation dictionary (initial Google Translate glosses), then the cue-target pairs with the most overlap across languages were selected until 1,000 pairs were created. These words are used for the rating tasks and the related priming trials.
+The original SPAML manuscript [@spaml2025] describes stimulus selection in more detail. For each language, we filtered the vocabulary to nouns, verbs, adjectives, and adverbs, then selected the 10,000 most frequent eligible words as candidate cues. We paired each cue with its five most similar candidate targets by cosine similarity. We used subtitle-based fastText embeddings from subs2vec [@vanparidon2021] where available. The [stimulus selection notebook](https://github.com/SemanticPriming/ML-One-Network/blob/main/01-Translation/01_stimuli_selection/stimuli_creation.Rmd) documents language-specific alternatives, including Wikipedia embeddings and custom vectors built in the same procedure as subs2vec. We merged the pairs into a translation dictionary using a simple set of Google Translate glosses, then selected 1,000 cue-target pairs based on their overlap across languages. We use these words in the rating tasks and these pairs in the related priming trials.
 
 ### Unrelated Cue-Target Pairs
 
@@ -129,7 +129,7 @@ Demographic questions will be included in both the rating and priming tasks. The
 
 ## Rating Tasks
 
-We will collect ratings primarily to fill gaps in the existing literature. For each language and rating task, we will first match the stimuli to published norms identified through the Linguistic Annotated Bibliography [LAB, @buchanan2019]. Only human ratings of the word in that language from native speakers will be counted. For example, ratings of translations, ratings from second language speakers, and values estimated by computational models will not be counted. Words with no published norm for a variable will be rated first, so the words rated will differ across tasks and languages. Sets for paid samples will be built from these words, and any set with fewer than 200 of them will be filled with other words from the stimuli. Samples recruited by labs will be given already normed words when there are not enough of these words below the maximum number of ratings to fill a set. For languages without published norms, all words will be rated. The sources considered for each language and task are listed in our repository.
+We will collect ratings primarily to fill gaps in the existing literature. For each language and rating task, we will first match the stimuli to published norms identified through the Linguistic Annotated Bibliography [LAB, @buchanan2019] and [ManyNorms](https://manynorms.wordnorms.com). Only human ratings of the word in that language from native speakers will be counted. For example, ratings of translations, ratings from second language speakers, and values estimated by computational models will not be counted. Words with no published norm for a variable will be rated first, so the words rated will differ across tasks and languages. When paid samples use fixed 200-word lists, we will fill any short list with stimulus words that already have published norms for that language and task. Samples recruited by labs will be given already normed words when there are not enough of these words below the maximum number of ratings to fill a set. For languages without published norms, all words will be rated. The sources considered for each language and task are listed in our repository.
 
 The exact instructions in English can be found in the Appendix. Translations are provided on our repository. The rating tasks include six of the most common human rated norming variables [@buchanan2019]: age of acquisition [@kuperman2012], arousal [@bradley1999], concreteness [@brysbaert2014], familiarity [@su2023], imageability [@cortese2004], and valence [@bradley1999]. While the tasks were modeled after the included citations, each rating scale except age of acquisition, which will be rated in years, was transformed into a 1 (*low end*) to 9 (*high end*) scale for consistency across tasks. Table \@ref(tab:task-table) includes each rating scale and end points. Every task but familiarity will include an option to mark a word as “unknown”; for familiarity, unknown will instead be the low point of the scale, following the instructions of @su2023. We note this explicitly, as recommended by @montefinese2026, because a low rating may reflect either a rarely encountered word or an unknown one. The trials will be adaptively and randomly assigned (see below) to these 200 sets, and then randomly ordered within participant. 
 
@@ -156,7 +156,7 @@ Participants will first be given the instructions provided in the appendix with 
 
 The priming task was programmed exactly as @spaml2025 using lab.js 20.2.4 [@henninger2022]. The demographic handedness question will be used to determine the key mapping for word and nonword keypresses, such that the word response will be tied to the indicated dominant hand [@proctor2006]. Participants will first complete an instruction and practice block that explains a lexical decision task and gives feedback on practice answers. After the practice block, participants will be given 800 trials (400 pairs) in blocks of 100 lexical decisions each. A fixation cross will be presented in the middle of the screen to indicate the start of a trial (500 ms). The word or nonword will then be presented in an Arial font in the middle of the screen for up to 3 seconds. The next fixation cross will follow once the participant answered or the trial timed out. Only practice trials will include a feedback screen between trials (500 ms for correct answers and 1,500 ms otherwise). 
 
-The 400 pairs will include 150 nonword-nonword, 100 nonword-word or word-nonword, 75 related, and 75 unrelated word pairs. This combination was chosen to ensure a 50 percent yes/no response to the lexical decision. The study was programmed as a continuous lexical decision task, wherein both cue and target require a response. The pairing of stimuli will come from presenting them in order together within a block. The pairs will be adaptive but randomly assigned at the time of the start of the experiment (see below for selection) and randomly ordered within a participant. 
+The 400 pairs will include 150 nonword-nonword, 100 nonword-word or word-nonword, 75 related, and 75 unrelated word pairs. This combination was chosen to ensure a 50 percent yes/no response to the lexical decision task within the 800 trials. The study was programmed as a continuous lexical decision task, wherein both cue and target require a response. The pairing of stimuli will come from presenting them in order together within a block. The selected pairs will be shuffled before being divided into blocks. Stimulus sets may be refreshed adaptively or built in advance as fixed study versions, as described below.
 
 ## Power 
 
@@ -164,16 +164,20 @@ We planned sample sizes with accuracy in parameter estimation [AIPE, @buchanan20
 
 ### Rating Tasks
 
-For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the LAB [@buchanan2019] and the new online collection of datasets at [ManyNorms](https://manynorms.wordnorms.com). The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item will be considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum will determine which items are sampled after the minimums are reached. The [detailed power analysis](https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power) is available in our repository. 
+For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the LAB [@buchanan2019] and the new online collection of datasets at [ManyNorms](https://manynorms.wordnorms.com). For each task, we estimated the sample size needed to reach 80% precision and the sample size needed to reach .80 split-half reliability for each published dataset. Within each task and criterion, we excluded sample-size estimates outside the 1.5-interquartile-range fences and took the median of the remaining estimates. The recommendation for each task was the average of these two medians. We adopted the largest task recommendation (*n* = 35) as the minimum for all tasks. For each source dataset, we calculated the 40th percentile of the item standard errors, then took the median of these cutoffs across datasets for each task. Before taking the median, we rescaled the standard-error cutoffs to the 1--9 scale by multiplying by eight and dividing by the inferred source scale width. The script inferred that width from the minimum and maximum observed item means using the rules in [`stopping_rules.R`](https://github.com/SemanticPriming/ML-One-Network/blob/main/05-Power/scripts/stopping_rules.R). For age of acquisition, we included only datasets classified by the script as ratings in years and kept their original units. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. The minimum of 35 answers includes both numeric and unknown responses retained after exclusions. For adaptive sampling, the standard error and maximum sample size determine the priority of words that have already reached the minimum. The endpoint for paid recruitment is specified below. The [detailed power analysis](https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power) is available in our repository.
 
 ```{r stopping-table}
 rules <- read.csv("../05-Power/stopping_rules.csv")
+recommendations <- read.csv("../05-Power/rating_sample_recommendations.csv")
+power_inputs <- left_join(rules, recommendations, by = "variable",
+                          relationship = "one-to-one")
+stopifnot(all(is.finite(power_inputs$recommended_n)))
+task_labels <- c(task_names, imagine = unname(task_names[["image"]]))
 power <- data.frame(
-  Task = c("Age of Acquisition", "Arousal", "Concreteness",
-           "Familiarity", "Imageability", "Valence"),
-  Recommended = c("34", "30", "33", "34", "34", "35"),
-  SE = sprintf("%.2f", rules$se_cutoff),
-  Maximum = sprintf("%.0f", rules$max_n)
+  Task = unname(task_labels[power_inputs$variable]),
+  Recommended = ceiling(power_inputs$recommended_n),
+  SE = sprintf("%.2f", power_inputs$se_cutoff),
+  Maximum = power_inputs$max_n
 )
 apa_table(power, caption = "Sample size values for the rating tasks.",
           col.names = c("Task", "Recommended N", "Stopping Rule (SE)", "Maximum N"),
@@ -187,35 +191,71 @@ For the priming task, we followed the power analysis of @spaml2025. Using a simi
 
 ## Adaptive Sampling 
 
-Both studies will use an adaptive sampling procedure that samples data proportional to the previously collected data. The algorithm that detects the number of included ratings or priming judgments will run once an hour due to the time involved in processing the data, and summaries will be created weekly to ensure that all data can be processed within an hour. The procedure for sampling for each task is described below. 
+Both studies will use an adaptive sampling procedure that samples data based to the previously collected data. The algorithm that detects the number of included ratings or priming judgments will run once an hour due to the time involved in processing the data, and summaries will be created weekly to ensure that all data can be processed within an hour. The procedure for sampling for each task is described below. 
 
 ### Rating Tasks
 
-For paid samples, we will create randomized sets of 200 that evenly split the individual words over ten versions of the study. While the 1,000 pairs can create up to 2,000 distinct words to norm, cues and/or targets can repeat (as noted above). Therefore, the 10th set of the paid samples will include filler words on a previous list that did not collect enough ratings in the first round. Each word will be rated (including numeric and unknown answers) by at least the minimum sample size from our power analysis (*n*  =  35, after exclusions, see data processing below). Participants in these samples can take multiple versions of the individual rating study, without word overlap. Further, participants can complete multiple rating studies. The online sample ids will be anonymized in a consistent manner to protect matching to a particular platform but can be mapped together.  We chose this procedure to maximize limited online language communities (i.e., sampling platforms may have limited Japanese speakers, and this procedure allows them to complete multiple options). 
+Figure \@ref(fig:sampling-figure) indicates the adaptive sampling procedure. Words will be sorted into five categories: 1) words without published norms that are below the minimum sample size, 2) words with published norms that are below the minimum sample size in this current data collection, 3) words that have not met the stopping rule (Table \@ref(tab:stopping-table)), including those past the maximum sample size, 4) words that have met the stopping rule but not the maximum sample size, and 5) words that have met the stopping rule and reached the maximum sample size. Words will be selected in this order, using the next category as needed to fill the list. Within the first two categories, words with fewer ratings will be favored, and words within each of the other categories will be equally likely to be selected. A word remains a priority after reaching 35 until it meets the standard-error criterion, even past the maximum sample size, so that we can examine why some words remain imprecise.
 
-For non-paid samples and the final paid sample set, we will use an adaptive algorithm to collect data. The entire word set will be included for sampling at the start of the study. Words below the minimum sample size will be selected first, favoring those with the fewest ratings, followed by words that have not met the stopping rule (Table \@ref(tab:stopping-table)) and have not reached the maximum sample size, then words that have met the stopping rule but not the maximum sample size, and finally all other words, least rated first. Words will be bucketed into these categories and then randomly selected from them, using the next category when necessary to ensure 200 ratings for each sample. 
+For paid rating studies, we will create separate 200-word versions so participants can complete more than one version of the same task without rating the same word twice. This procedure allows us to effectively collect data within smaller online sample platforms pools, since each task and word set can be taken by the same subject. We will use consistent anonymized participant identifiers to link sessions where platform identifiers allow. Within the paid samples, we will first randomly allocate words without published norms. When a version has fewer than 200 words, we will fill the remaining slots with stimulus words that already have published norms for that language and task, but have not met our minimum sample size in our data until. The goal is to achieve a minimum sample size on all non-normed words, but money may allow collection beyond this point. Other sampling techniques will use the adaptive procedure within Figure \@ref(fig:sampling-figure). 
+
+```{r sampling-figure, echo = FALSE, fig.cap = "Order of word selection for adaptive sampling of the rating tasks. Words in a lower numbered category are selected first. The stopping rule and maximum sample size for each task are in Table \\@ref(tab:stopping-table). A word with fewer than two numeric ratings has no standard error and is treated as not meeting the stopping rule.", fig.width = 6.5, fig.height = 5.5}
+questions <- data.frame(
+  y = 4:1,
+  label = c("Fewer than 35 answers and\nno published norms?",
+            "Fewer than 35 answers in our data?\n(published norms)",
+            "Standard error above\nthe stopping rule?",
+            "Fewer answers than\nthe maximum?"))
+groups <- data.frame(
+  x = c(rep(3.4, 4), 0), y = c(4:1, 0),
+  label = c("1. No published norms,\nbelow the minimum",
+            "2. Published norms,\nbelow the minimum",
+            "3. Stopping rule not met,\neven past the maximum",
+            "4. Stopping rule met,\nbelow the maximum",
+            "5. Stopping rule met,\nmaximum reached"))
+arrows <- arrow(length = unit(.08, "inches"), type = "closed")
+
+ggplot() +
+  geom_tile(data = questions, aes(0, y), width = 2.3, height = .64,
+            fill = "white", color = "black") +
+  geom_tile(data = groups, aes(x, y), width = 2.3, height = .64,
+            fill = "grey90", color = "black") +
+  geom_text(data = questions, aes(0, y, label = label), size = 3.2) +
+  geom_text(data = groups, aes(x, y, label = label), size = 3.2) +
+  annotate("segment", x = 1.15, xend = 2.25, y = 4:1, yend = 4:1, arrow = arrows) +
+  annotate("segment", x = 0, xend = 0, y = (4:1) - .32, yend = (3:0) + .32,
+           arrow = arrows) +
+  annotate("text", x = 1.7, y = (4:1) + .13, label = "Yes", size = 3) +
+  annotate("text", x = .18, y = (4:1) - .5, label = "No", size = 3) +
+  coord_cartesian(xlim = c(-1.2, 4.6), ylim = c(-.4, 4.4)) +
+  theme_void()
+```
 
 ### Priming Task
 
-When using a paid sample that would be completed quickly due to fast recruitment, we will create randomized sets of stimuli and then randomly direct participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli will be sampled adaptively. A summarization task will run once an hour to count the answered trials for each word pair and to calculate each pair's $Z_{SE}$ and total answered. Answered trials will be those with a response to the target before the time limit, so timeouts and test sessions will not be counted, and participants who do not indicate they are at least 18 years old will also never be counted, while the accuracy and trial-count exclusions will apply only to the $Z_{SE}$. Word pairs will then be grouped into categories: have not met the minimum (*n* = 50 answered), have met the minimum but not the stopping rule ($Z_{SE}$ = .09) nor the maximum (*n* = 320), and have met either the stopping rule or the maximum. A new stimulus set will then be filled separately for the related and unrelated pairs from these categories in order. When a category holds more pairs than are needed, pairs will be drawn at random, weighted toward those with fewer answers. Nonword pairs will always be sampled randomly.
+Word pairs then be sorted into four categories: 1) pairs that have not met the minimum (*n* = 50 answered), 2) pairs that have not met the stopping rule ($Z_{SE}$ = .09), including those past the maximum (*n* = 320), 3) pairs that have met the stopping rule but not the maximum, and 4) pairs that have met the stopping rule and reached the maximum. A new stimulus set will then be filled separately for the related and unrelated pairs from these categories in order. When a category holds more pairs than are needed, pairs will be drawn at random, weighted toward those with fewer answers in the first category and with equal probability in the others. Nonword pairs will always be sampled randomly.
+
+We may use fixed versions for samples expected to recruit quickly, such as paid panels. For these samples, we will build multiple randomized stimulus sets before recruitment and randomly assign participants to a version. The original Korean SPAML collection used 14 fixed versions [@spaml2025]. For adaptive samples, the hourly update will draw a new set of pairs for each adaptive version and shuffle the selected pairs into blocks using the procedure above. We will report which sampling procedure was used for each sample. 
 
 # Data Processing
 
 Participants will have to be at least 18 years old to take part in any task which will be checked against year of birth demographic data. Participants who did not indicate at least 18 years of age, including those with no year of birth, will be removed. This item will be required for continuing the study, as well as handedness for the priming task. For both the rating and priming tasks, we describe exclusions at the participant level, then the block level, and then the trial level.
 
+Before registration, we examined and processed Ukrainian data while developing this plan. In particular, because prior rating studies vary in how they handle exclusions and often provide limited detail about their processing rules, we used the Ukrainian ratings to develop and refine the rules specified in the Data Processing section. The Ukrainian data therefore informed the plan and will also contribute to the final estimates.
+
 ## Rating Tasks
 
 ### Participant Level
 
-We will remove test sessions used to check the studies and sessions without any ratings. We will then remove participants who complete fewer than 40 trials, participants who do not indicate at least 18 years of age, participants who mark more than 50% of words as unknown, and participants who give the same rating to every item, in that order. The familiarity task will be an exception to the last rule as participants who rate every word as 9 will be retained, because being highly familiar with all of the words is plausible.
+We will remove test sessions used to check the studies and sessions without any ratings. We will then remove participants who complete fewer than 40 trials, participants who do not indicate at least 18 years of age, participants who mark more than 50% of words as unknown, and participants who give the same numeric rating to every item, in that order. An unknown response counts as a distinct answer for the straightlining check. The unknown-response and straightlining rules will be applied separately to each task. The familiarity task will be an exception to the last rule as participants who rate every word as 9 will be retained, because being highly familiar with all of the words is plausible.
 
 ### Block Level
 
-We will remove individual pages of ratings that are completed unusually quickly, defined as a page time more than two median absolute deviations below the median page time for that language and task. The participant's other pages will be retained.
+For each language and task, we will calculate the median page time and the unscaled median absolute deviation (MAD) using pages with recorded times from sessions that passed the participant-level exclusions. We will remove pages with recorded times strictly below the median minus twice the MAD. The participant's other pages will be retained.
 
 ### Trial Level
 
-No individual ratings will be removed. Unknown responses will count toward the number of answers for a word but will not be included in its rating statistics. Differences in character encoding between versions of a word (e.g., apostrophes) will be matched before scoring.
+No individual ratings will be removed. However, given the wide range for age of acquistion, outliers beyond 3 *SD* of the mean will be excluded to calculate the adaptive sampling for the standard error category. The data will be presented with and without these outliers. Unknown responses will count toward the number of answers for a word but will not be included in its rating statistics. 
 
 The [script for processing the rating tasks](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/preprocess_ratings.R) is available in our repository. 
 
@@ -225,7 +265,7 @@ We will follow the processing used by @spaml2025 with [example code in the SPAML
 
 ### Participant Level
 
-We will remove test sessions, participants who do not indicate at least 18 years of age, participants who complete fewer than 100 trials in the main task, and participants who are less than 80% correct, with timeouts counted as incorrect. Accuracy was calculated in two ways in the original manuscript due to a clarity issue in the pre-registration, so it will be scored both ways again in this reporting:
+We will remove test sessions, participants who do not indicate at least 18 years of age, participants who see fewer than 100 stimuli in the main task, and participants who are less than 80% correct. Each main-task stimulus shown counts toward the 100-stimulus minimum, including stimuli that time out. Timeouts count as incorrect for the 80% accuracy rule. Accuracy was calculated in two ways in the original manuscript due to a clarity issue in the pre-registration, so it will be scored both ways again in this reporting:
 
 $$\text{Accuracy}_{seen} = \frac{N_{correct}}{N_{trials\ seen}}$$
 
@@ -239,11 +279,11 @@ No blocks will be removed.
 
 ### Trial Level
 
-Trials with times faster than 160 ms or slower than 3000 ms will be removed. While we set a timeout of 3 s in labjs, we discovered that times longer than 3 s can be recorded. These trials will be excluded. Timeout trials do not record a latency and will therefore be removed. Incorrect trials will be removed for priming calculation and adaptive sampling testing.
+Trials with times faster than 160 ms or slower than 3000 ms will be removed. While we set a timeout of 3 s in labjs in the first study, we discovered that times longer than 3 s can be recorded. These trials will be excluded. Timeout trials do not record a latency and will therefore be removed. Incorrect trials will be removed for priming calculation and adaptive sampling sorting of pairs.
 
 ## Priming Calculation
 
-Response latencies will be *z*-scored within each participant's session following @faust1999, using all correct word and nonword trials between 160 ms and 3000 ms outside of practice. Standardizing within participant controls for differences in overall response speed. For each target word, we will then average the *z*-scored latencies from retained participants separately for the related and unrelated conditions. Priming for each target will be calculated as:
+Response latencies will be *z*-scored within each participant's session following @faust1999, using all correct word and nonword trials between 160 ms and 3000 ms outside of practice. Standardizing within participant controls for differences in overall response speed. We will use the language-specific trial-unique files to match the related and unrelated cue–target pairs for each target entry. For each target entry, we will average the *z*-scored latencies from retained participants separately for its related and unrelated pairs. The planned stimulus set contains 1,000 related pairs per language. An entry contributes a priming estimate when both conditions have at least one retained target response. A correct target response within the latency bounds will be retained even if the participant answered the preceding cue incorrectly or timed out. Priming for each target entry will be calculated as:
 
 $$\text{Priming} = M_{Z\ unrelated} - M_{Z\ related}$$
 
@@ -251,7 +291,9 @@ For example, the average latency to CAT after DOG (related) will be subtracted f
 
 # Planned Analyses
 
-All analyses are by task and language except where noted. The output shown below uses a small sample of the Ukrainian rating and priming data (`06-Data` in our repository) to illustrate the analyses; the priming examples also use published data for German, English, and Spanish from @spaml2025. These are examples and not final results, and the code for them is in [`manuscript.Rmd`](https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/manuscript.Rmd) in our repository. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be available via our repository. 
+All analyses are by task and language except where noted. The primary priming analyses will combine all eligible data from the original SPAML study [@spaml2025] with newly collected priming data, including Ukrainian sessions piloted before registration. The rating analyses will likewise include eligible Ukrainian ratings piloted before registration.
+
+The output below illustrates the planned analyses using a small subset of the Ukrainian rating and priming data (`06-Data` in our repository). The priming examples also use published data for German, English, and Spanish from @spaml2025. The code for these examples is in [`manuscript.Rmd`](https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/manuscript.Rmd). We will make the full set of analyses available in the repository.
 
 ## Rating Tasks
 
@@ -261,20 +303,29 @@ We will report the number of unique raters, the number of ratings per word (*M*,
 
 For each task, we will provide the *M*, *SD*, range, and *N* of the word means along with the scale used. The distribution of responses across scale points (in years for age of acquisition) and the distribution of the *SD* for each word will be shown to describe agreement between raters.
 
+For each word, we will report the total number of answers, including unknown responses, and the number of numeric ratings. We will report the proportion of unknown responses for words with at least one answer, the mean for words with at least one numeric rating, and the standard deviation and standard error for words with at least two numeric ratings. For age of acquisition, we will also report the number of ratings, mean, standard deviation, and standard error after removing ratings more than 3 *SD* from the word's mean.
+
 ```{r descriptives-code}
 ratings <- read.csv("../06-Data/sample_ratings_trials.csv")
 
 items <- ratings %>%
   group_by(task, word) %>%
-  summarize(N = n(), unknown = mean(unknown),
-            M = mean(rating, na.rm = TRUE),
-            SD = sd(rating, na.rm = TRUE), .groups = "drop")
+  summarize(N = n(), N_numeric = sum(!is.na(rating)),
+            unknown = mean(unknown),
+            M = if (N_numeric > 0) mean(rating, na.rm = TRUE) else NA_real_,
+            SD = sd(rating, na.rm = TRUE),
+            SE = if (N_numeric >= 2) SD / sqrt(N_numeric) else NA_real_,
+            .groups = "drop")
 
 descriptives <- items %>%
   group_by(task) %>%
-  summarize(Words = n(), `Ratings per Word` = mean(N),
-            `Mean` = mean(M), `SD of Means` = sd(M),
-            `Minimum` = min(M), `Maximum` = max(M),
+  summarize(Words = n(), `Words With a Mean` = sum(!is.na(M)),
+            `Answers per Word` = mean(N),
+            `Numeric Ratings per Word` = mean(N_numeric),
+            `Mean` = if (any(!is.na(M))) mean(M, na.rm = TRUE) else NA_real_,
+            `SD of Means` = sd(M, na.rm = TRUE),
+            `Minimum` = if (any(!is.na(M))) min(M, na.rm = TRUE) else NA_real_,
+            `Maximum` = if (any(!is.na(M))) max(M, na.rm = TRUE) else NA_real_,
             `Unknown (%)` = 100 * mean(unknown))
 ```
 
@@ -302,15 +353,27 @@ apa_table(label_tasks(demographics), font_size = "footnotesize",
 
 ### Reliability
 
-Split-half reliability of the word means will be calculated for each task and language using 100 random splits with the Spearman-Brown correction, and we will report the average and its interval. 
+Split-half reliability of the word means will be calculated for each task and language using 100 attempted random splits with the Spearman-Brown correction. A split will be omitted if fewer than ten words have numeric means in both halves, either half has no variation among the shared words, or the correction is undefined. We will report the number of usable splits, the mean corrected correlation, and the 2.5th and 97.5th percentiles of the corrected correlations. If no splits are usable, we will report the count and leave the reliability estimate missing.
 
-We will also calculate intraclass correlations (ICC) [@shrout1979; @mcgraw1996]. Because participants only rate a subset of the words and words have different numbers of ratings, the ICC will be calculated from a mixed model with random intercepts for word and participant, fit separately for each task and language. The reliability of the word means is:
+We will also calculate intraclass correlations (ICC) [@shrout1979; @mcgraw1996]. Because participants only rate a subset of the words and words have different numbers of ratings, the ICC will be calculated from a mixed model with random intercepts for word and participant, fit separately for each task and language using lme4 [@R-lme4]. The reliability of the word means is:
 
 $$ICC_k = \frac{\sigma^2_{word}}{\sigma^2_{word} + (\sigma^2_{participant} + \sigma^2_{residual}) / k}$$
 
 where $k$ is the harmonic mean of the number of ratings per word. This calculation is an absolute agreement ICC, as differences in how participants use the scale are counted as error.
 
 ```{r reliability-code}
+corrected_split_correlation <- function(first, second) {
+  complete <- is.finite(first) & is.finite(second)
+  first <- first[complete]
+  second <- second[complete]
+  if (length(first) < 10L || sd(first) == 0 || sd(second) == 0) {
+    return(NA_real_)
+  }
+  r <- cor(first, second)
+  if (r <= -1) return(NA_real_)
+  2 * r / (1 + r)
+}
+
 split_half <- function(d) {
   people <- unique(d$participant_id)
   half <- sample(people, length(people) / 2)
@@ -318,8 +381,8 @@ split_half <- function(d) {
     group_by(word, first = participant_id %in% half) %>%
     summarize(M = mean(rating), .groups = "drop") %>%
     tidyr::pivot_wider(names_from = first, values_from = M)
-  r <- cor(m$`TRUE`, m$`FALSE`, use = "complete.obs")
-  2 * r / (1 + r)
+  if (!all(c("TRUE", "FALSE") %in% names(m))) return(NA_real_)
+  corrected_split_correlation(m$`TRUE`, m$`FALSE`)
 }
 
 icc <- function(d) {
@@ -338,9 +401,12 @@ reliability <- ratings %>%
   group_by(task) %>%
   group_modify(~ {
     sb <- replicate(100, split_half(.x))
+    usable <- sb[is.finite(sb)]
+    interval <- quantile(usable, c(.025, .975), names = FALSE)
     i <- icc(.x)
-    data.frame(`Split-Half` = mean(sb),
-               Lower = quantile(sb, .025), Upper = quantile(sb, .975),
+    data.frame(`Usable Splits` = length(usable),
+               `Split-Half` = if (length(usable)) mean(usable) else NA_real_,
+               Lower = interval[1], Upper = interval[2],
                `ICC (k)` = i[["average"]], `ICC (1)` = i[["single"]],
                check.names = FALSE)
   }) %>%
@@ -396,19 +462,45 @@ apa_table(coverage,
           escape = TRUE)
 ```
 
-Once new ratings exist for words with published norms, each published set will be correlated with the new word means.
+For each language, task, and published norm set, we will report the number of unique matched words with numeric means in both datasets. We will report Pearson's $r$ and a 95% Fisher-transformed confidence interval when at least 20 words overlap and both sets of means vary. For smaller overlaps we will report the count. 
 
 ```{r convergent-code, eval = FALSE}
 # new: language, task, word, M (from the new ratings)
 # published: language, task, source, word, published_M
-convergent <- new %>%
-  inner_join(published, by = c("language", "task", "word")) %>%
+matched <- new %>%
+  filter(is.finite(M)) %>%
+  inner_join(
+    published %>%
+      filter(is.finite(published_M)) %>%
+      distinct(language, task, source, word, published_M) %>%
+      group_by(language, task, source, word) %>%
+      filter(n() == 1L) %>%
+      ungroup(),
+    by = c("language", "task", "word")
+  )
+
+convergent <- matched %>%
   group_by(language, task, source) %>%
-  filter(n() >= 10) %>%
-  summarize(words = n(), r = cor(M, published_M), .groups = "drop")
+  summarize(
+    words = n_distinct(word),
+    r = if (words >= 20 && sd(M) > 0 && sd(published_M) > 0) {
+      cor(M, published_M)
+    } else {
+      NA_real_
+    },
+    .groups = "drop"
+  ) %>%
+  mutate(
+    margin = qnorm(.975) / sqrt(pmax(words - 3, 1)),
+    lower = tanh(atanh(r) - margin),
+    upper = tanh(atanh(r) + margin)
+  ) %>%
+  select(-margin)
 ```
 
-We will also examine whether the new norms show the relations found in previous research. We expect concreteness and imageability to be strongly and positively correlated [@paivio1968]. Words acquired earlier should be rated as more familiar and more imageable, so age of acquisition should be negatively correlated with both [@stadthagen2006]. We expect a U-shaped relation between valence and arousal, with very negative and very positive words rated as more arousing than neutral words [@warriner2013], which will be tested by adding a quadratic term. With word frequency, we expect familiarity to be positively related [@stadthagen2006], age of acquisition to be negatively related [@kuperman2012], and valence to be positively related, as positive words tend to be used more often [@warriner2015].
+We will also examine whether the new norms show the relations found in previous research. We expect concreteness and imageability to be strongly and positively correlated [@paivio1968]. Words acquired earlier should be rated as more familiar and more imageable, so age of acquisition should be negatively correlated with both [@stadthagen2006]. With word frequency, we expect familiarity to be positively related [@stadthagen2006], age of acquisition to be negatively related [@kuperman2012], and valence to be positively related, as positive words tend to be used more often [@warriner2015].
+
+We will examine whether very negative and very positive words are rated as more arousing than neutral words [@warriner2013]. Following the Glasgow Norms comparison of linear and quadratic fits [@scott2019], we will fit both models to predict mean arousal from mean valence within each language. Both models will use the same words with numeric means on both scales, with valence centered at the scale midpoint (5). We will report the number of overlapping words, the coefficients and 95% confidence intervals, each model's $R^2$, and the change in $R^2$ and partial $F$ test for adding the squared term. We will describe the fitted curve as U-shaped when the squared coefficient is positive and its fitted minimum falls strictly inside the observed valence range. The model comparison quantifies the evidence for curvature.
 
 ```{r validity-code}
 wide <- items %>%
@@ -434,20 +526,52 @@ validity <- data.frame(
     cor(wide[[p[1]]], wide[[p[2]]], use = "complete.obs"))
 )
 
-u_shape <- lm(arousal ~ poly(valence, 2, raw = TRUE), wide)
-quadratic <- summary(u_shape)$coefficients[3, ]
+affect <- wide %>%
+  filter(is.finite(valence), is.finite(arousal)) %>%
+  mutate(centered_valence = valence - 5)
+
+linear <- lm(arousal ~ centered_valence, data = affect)
+quadratic <- lm(arousal ~ centered_valence + I(centered_valence^2), data = affect)
+comparison <- anova(linear, quadratic)
+linear_r2 <- summary(linear)$r.squared
+quadratic_r2 <- summary(quadratic)$r.squared
+curvature <- coef(quadratic)[["I(centered_valence^2)"]]
+minimum <- if (isTRUE(curvature > 0)) {
+  5 - coef(quadratic)[["centered_valence"]] / (2 * curvature)
+} else {
+  NA_real_
+}
+u_shape <- isTRUE(minimum > min(affect$valence) &
+                   minimum < max(affect$valence))
+affect_coefficients <- bind_rows(
+  lapply(list(Linear = linear, Quadratic = quadratic), function(model) {
+    ci <- confint(model)
+    data.frame(Term = c("Intercept", "Valence", "Valence squared")[seq_along(coef(model))],
+               Estimate = unname(coef(model)), Lower = ci[, 1], Upper = ci[, 2],
+               row.names = NULL)
+  }), .id = "Model"
+)
 ```
 
 ```{r validity-table}
-italic <- function(x) {
-  if (knitr::is_latex_output()) paste0("\\textit{", x, "}") else paste0("*", x, "*")
-}
-apa_table(validity,
-          caption = "Example output: Expected and observed relations.",
-          escape = FALSE,
-          note = sprintf(
-            "The expected U-shaped relation between valence and arousal was tested by predicting arousal from valence and valence squared. A positive squared term indicates a U shape: %s = %.3f, %s = %.3f.",
-            italic("b"), quadratic[1], italic("SE"), quadratic[2]))
+apa_table(validity, caption = "Example output: Expected and observed relations.")
+```
+
+```{r affect-validity-table}
+apa_table(
+  affect_coefficients,
+  caption = "Example output: Linear and quadratic models of arousal and valence.",
+  note = sprintf(
+    paste("Words = %d. Linear R-squared = %.3f. Quadratic R-squared = %.3f.",
+          "Change in R-squared = %.3f. Partial F(1, %d) = %.2f, p = %s.",
+          "Fitted U shape within the observed range: %s."),
+    nrow(affect), linear_r2, quadratic_r2, quadratic_r2 - linear_r2,
+    df.residual(quadratic), comparison[2, "F"],
+    format.pval(comparison[2, "Pr(>F)"], digits = 3),
+    if (u_shape) sprintf("yes (minimum at %.2f)", minimum) else "no"
+  ),
+  font_size = "footnotesize"
+)
 ```
 
 We will also show the correlations among all six tasks and word frequency for each language (see Figure \@ref(fig:validity-heatmap) for an example).
@@ -488,7 +612,7 @@ heat_plot
 
 ## Priming task
 
-We will follow the analyses of @spaml2025. All analyses are by language unless noted.
+We will repeat the priming analyses reported in @spaml2025. All analyses are by language unless noted.
 
 ### Sample and Item Descriptions
 
@@ -550,7 +674,7 @@ apa_table(overall,
 
 ### Variability Across Languages
 
-To examine whether priming differs across languages, we will add a random intercept for language to the overall model. If the AIC of this model is at least two points lower than the intercept-only model, we will conclude that priming varies across languages. The average priming effect and its confidence interval for each language will be shown in a forest plot.
+To examine whether priming differs across languages, we will use *nlme* [@R-nlme] to compare models with and without a random intercept for language. If the Akaike information criterion [AIC, @burnham1998] of the random-intercept model is at least two points lower than the intercept-only model, we will conclude that priming varies across languages. The average priming effect and its confidence interval for each language will be shown in a forest plot.
 
 ```{r variability-code}
 library(nlme)
@@ -582,17 +706,26 @@ ggplot(by_language, aes(M, language_names[language])) +
 
 ### Reliability
 
-Item reliability will be calculated by randomly splitting the priming trials into halves, calculating priming for each half, and correlating the two scores across items. Participant reliability will be calculated in the same way by splitting each participant's related and unrelated trials. We will report the average and median Spearman-Brown corrected correlations from 100 random splits, and we will examine the relation between item sample size and reliability.
+Item reliability will be calculated by randomly splitting the priming trials into halves, calculating priming for each half, and correlating the two scores across items. Participant reliability will be calculated in the same way by splitting each participant's related and unrelated trials. For each estimate we will attempt 100 random splits and omit splits with fewer than ten items or participants with priming scores in both halves, no variation in either half, or an undefined Spearman-Brown correction. We will report the number of usable splits and the mean and median corrected correlations, leaving the estimates missing if no splits are usable. We will examine the relation between item sample size and reliability.
 
 ```{r priming-reliability-code}
+uk_trial_ids <- read.csv(paste0("../01-Translation/05_match_stimuli/",
+                               "matched_stimuli/uk_trial_unique.csv")) %>%
+  tidyr::pivot_longer(starts_with("word_combo_"), names_to = "type",
+                      names_prefix = "word_combo_", values_to = "word_combo") %>%
+  select(target_id = target_word_unique, type, word_combo)
 trials <- bind_rows(
-  read.csv("../06-Data/sample_spaml_trials.csv"),
+  read.csv("../06-Data/sample_spaml_trials.csv") %>%
+    select(language, participant_id, target_id, type, z_rt),
   read.csv("../06-Data/sample_priming_pairs.csv") %>%
     filter(excluded == 0) %>%
-    select(language, participant_id, target, type, z_rt)
+    mutate(word_combo = paste0(cue, target)) %>%
+    inner_join(uk_trial_ids, by = c("word_combo", "type"),
+               relationship = "many-to-many") %>%
+    select(language, participant_id, target_id, type, z_rt)
 )
 
-# split the trials within `unit` (target or participant) and type into random
+# split the trials within `unit` (target entry or participant) and type into random
 # halves, then correlate the two priming scores
 one_split <- function(d, unit) {
   d <- d[sample(nrow(d)), ]
@@ -600,19 +733,27 @@ one_split <- function(d, unit) {
   half <- ave(seq_along(cell), cell,
               FUN = function(i) rep_len(1:2, length(i)))
   m <- tapply(d$z_rt, list(d[[unit]], half, d$type), mean)
-  r <- cor(m[, 1, "unrelated"] - m[, 1, "related"],
-           m[, 2, "unrelated"] - m[, 2, "related"], use = "complete.obs")
-  2 * r / (1 + r)
+  if (!all(c("1", "2") %in% dimnames(m)[[2]]) ||
+      !all(c("related", "unrelated") %in% dimnames(m)[[3]])) {
+    return(NA_real_)
+  }
+  corrected_split_correlation(m[, "1", "unrelated"] - m[, "1", "related"],
+                              m[, "2", "unrelated"] - m[, "2", "related"])
 }
 
 set.seed(42)
 priming_reliability <- trials %>%
   group_by(language) %>%
   group_modify(~ {
-    item <- replicate(100, one_split(.x, "target"))
+    item <- replicate(100, one_split(.x, "target_id"))
     person <- replicate(100, one_split(.x, "participant_id"))
-    data.frame(`Item Mean` = mean(item), `Item Median` = median(item),
-               `Participant Mean` = mean(person),
+    item <- item[is.finite(item)]
+    person <- person[is.finite(person)]
+    data.frame(`Usable Item Splits` = length(item),
+               `Item Mean` = if (length(item)) mean(item) else NA_real_,
+               `Item Median` = median(item),
+               `Usable Participant Splits` = length(person),
+               `Participant Mean` = if (length(person)) mean(person) else NA_real_,
                `Participant Median` = median(person), check.names = FALSE)
   }) %>%
   ungroup() %>%
@@ -645,7 +786,7 @@ Example: [`sample_ratings_trials.csv`](https://github.com/SemanticPriming/ML-One
 
 ### Item level
 
-One row per word: the number of responses, the proportion of unknown responses, and the mean, standard deviation, and standard error of each rating. These can be merged with the lexical information for each language using *semanticprimeR* [@semanticprimeR].
+One row per word: the total number of answers, the number of numeric ratings, the proportion of unknown responses, and the mean, standard deviation, and standard error of the numeric ratings. For age of acquisition, the file also includes the number of ratings, mean, standard deviation, and standard error after removing ratings more than 3 *SD* from the word's mean. These can be merged with the lexical information for each language using *semanticprimeR* [@semanticprimeR].
 
 Example: [`sample_ratings_items.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_ratings_items.csv).
 
@@ -671,11 +812,11 @@ Example: [`sample_priming_items.csv`](https://github.com/SemanticPriming/ML-One-
 
 ### Priming level
 
-Two files will be provided: 1) the trials in wide format, with each cue and target pair on one row, and 2) a summary for each target with the sample size, mean response latency, mean *z*-scored response latency, and standard error in the related and unrelated conditions, along with the priming effect (unrelated minus related). Cosine similarity values from stimulus selection will be included for merging.
+Two files will be provided: 1) the trials in wide format, with each cue and target pair on one row, and 2) a summary for each trial-unique target entry with the sample size, mean response latency, mean *z*-scored response latency, and standard error in the related and unrelated conditions, along with the priming effect (unrelated minus related). Cosine similarity values from stimulus selection will be included for merging.
 
 Example: [`sample_priming_pairs.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_pairs.csv) (wide format) and [`sample_priming_summary.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_summary.csv) (target summary).
 
-## Materials and codebook
+## Materials and Codebook
 
 - Stimulus files for each language (e.g., [`uk_trials_final.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/01-Translation/04_final_languages/uk/uk_trials_final.csv)).
 - Instructions and scale anchors for each task and language (e.g., [`uk_experiment.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/01-Translation/04_final_languages/uk/uk_experiment.csv)), and the consent forms (e.g., [`consent_de.docx`](https://github.com/SemanticPriming/ML-One-Network/blob/main/01-Translation/04_final_languages/de/consent_de.docx)).
