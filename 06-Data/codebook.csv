@@ -48,6 +48,7 @@ sample_priming_participants.csv,accuracy_answered,Correct divided by trials answ
 sample_priming_participants.csv,kept,1 if the participant was retained
 sample_priming_participants.csv,exclusion_reason,Why the participant was removed
 sample_priming_summary.csv,language,Language code
+sample_priming_summary.csv,target_id,Target entry ID from the language-specific trial-unique file
 sample_priming_summary.csv,target,Target word
 sample_priming_summary.csv,n_related,"Number of responses in the statistics, related condition"
 sample_priming_summary.csv,n_unrelated,"Number of responses in the statistics, unrelated condition"
@@ -77,6 +78,7 @@ sample_ratings_items.csv,language,Language code
 sample_ratings_items.csv,task,"Rating task: aoa, arousal, concrete, familiar, image, valence"
 sample_ratings_items.csv,word,Word rated
 sample_ratings_items.csv,n,Number of responses in the statistics
+sample_ratings_items.csv,n_numeric,"Number of numeric ratings, excluding unknown responses"
 sample_ratings_items.csv,prop_unknown,Proportion of responses marked unknown
 sample_ratings_items.csv,mean,Mean rating
 sample_ratings_items.csv,sd,Standard deviation of the rating
