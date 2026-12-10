@@ -229,7 +229,7 @@ For example, the average latency to CAT after DOG (related) is subtracted from t
 
 # Planned Analyses
 
-All analyses are by task and language except where noted. The code and output shown below use a small sample of the Ukrainian data (`06-Data` in our repository) to illustrate the analyses. These are examples and not final results. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be available via our repository. 
+All analyses are by task and language except where noted. The code and output shown below use a small sample of the Ukrainian rating and priming data (`06-Data` in our repository) to illustrate the analyses; the across-language example also uses results for German, English, and Spanish from @spaml2025. These are examples and not final results. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be available via our repository. 
 
 ## Rating Tasks
 
@@ -240,7 +240,7 @@ We will report the number of unique raters, the number of ratings per word (*M*,
 For each task, we will provide the *M*, *SD*, range, and *N* of the word means along with the scale used. The distribution of responses across scale points (in years for age of acquisition) and the distribution of the *SD* for each word will be shown to describe agreement between raters.
 
 ```{r descriptives-code, echo = TRUE}
-ratings <- read.csv("../06-Data/sample_ratings.csv")
+ratings <- read.csv("../06-Data/sample_ratings_trials.csv")
 
 items <- ratings %>%
   group_by(task, word) %>%
@@ -259,6 +259,23 @@ descriptives <- items %>%
 ```{r descriptives-table}
 apa_table(descriptives,
           caption = "Example output: item descriptives by task.")
+```
+
+```{r raters-code, echo = TRUE}
+raters <- read.csv("../06-Data/sample_ratings_participants.csv")
+
+demographics <- raters %>%
+  group_by(task) %>%
+  summarize(Raters = n(), `Mean age` = mean(age, na.rm = TRUE),
+            `Female (%)` = 100 * mean(gender == "female", na.rm = TRUE),
+            `Ukrainian (%)` = 100 * mean(native_language == "Ukrainian",
+                                         na.rm = TRUE),
+            `Median minutes` = median(minutes, na.rm = TRUE))
+```
+
+```{r raters-table}
+apa_table(demographics,
+          caption = "Example output: raters by task.")
 ```
 
 ### Reliability
@@ -377,20 +394,43 @@ We will follow the analyses of @spaml2025. All analyses are by language unless n
 
 We will report the number of sessions, participant demographics, completion time, and the number of participants retained at each exclusion step using both accuracy calculations. We will describe the number of trials for each cue-target pair and the number of pairs that reached the minimum sample size, the stopping rule, or the maximum sample size. Response latencies, *z*-scored response latencies, standard errors, and accuracy will be reported for words and nonwords.
 
+```{r priming-descriptives-code, echo = TRUE}
+sessions <- read.csv("../06-Data/sample_priming_participants.csv")
+
+session_summary <- sessions %>%
+  summarize(Sessions = n(), `Retained (seen)` = sum(kept),
+            `80% correct (answered)` = sum(accuracy_answered >= .80,
+                                           na.rm = TRUE),
+            `Mean accuracy` = mean(accuracy_seen),
+            `Median minutes` = median(minutes))
+
+item_summary <- read.csv("../06-Data/sample_priming_items.csv") %>%
+  group_by(Type = stimulus_type) %>%
+  summarize(Stimuli = n(), `Mean n` = mean(n),
+            `Mean RT` = mean(mean_rt, na.rm = TRUE),
+            `Mean z` = mean(mean_z, na.rm = TRUE),
+            Accuracy = mean(accuracy, na.rm = TRUE))
+```
+
+```{r sessions-table}
+apa_table(session_summary,
+          caption = "Example output: priming sessions.")
+```
+
+```{r items-table}
+apa_table(item_summary,
+          caption = "Example output: priming items by stimulus type.")
+```
+
 ### Overall priming
 
 Semantic priming will be tested with an intercept-only regression model of the item-level *z*-scored priming scores. An intercept above zero with a 95% confidence interval that does not include zero will indicate priming. This model will be repeated after removing trials beyond *z*-score cut-offs of 2.5 and 3.0, and for priming calculated from the raw response latencies.
 
 ```{r priming-code, echo = TRUE}
-priming_items <- read.csv("../06-Data/sample_priming_items.csv")
+priming <- read.csv("../06-Data/sample_priming_summary.csv")
+ukrainian <- filter(priming, language == "uk")
 
-priming <- priming_items %>%
-  group_by(language, target, type) %>%
-  summarize(z = mean(mean_z, na.rm = TRUE), .groups = "drop") %>%
-  tidyr::pivot_wider(names_from = type, values_from = z) %>%
-  mutate(priming = unrelated - related)
-
-overall <- lm(priming ~ 1, priming)
+overall <- lm(priming_z ~ 1, ukrainian)
 priming_result <- data.frame(
   Targets = nobs(overall),
   Intercept = coef(overall)[[1]],
@@ -408,44 +448,77 @@ apa_table(priming_result,
 
 To examine whether priming differs across languages, we will add a random intercept for language to the overall model. If the AIC of this model is at least two points lower than the intercept-only model, we will conclude that priming varies across languages. The average priming effect and its confidence interval for each language will be shown in a forest plot.
 
-The example sample has only one language, so this code is not run here.
-
-```{r variability-code, echo = TRUE, eval = FALSE}
+```{r variability-code, echo = TRUE}
 library(nlme)
-overall <- gls(priming ~ 1, data = priming, method = "ML")
-by_language <- lme(priming ~ 1, random = ~ 1 | language,
-                   data = priming, method = "ML")
-AIC(overall, by_language)
+items <- filter(priming, !is.na(priming_z))
+fixed <- gls(priming_z ~ 1, data = items, method = "ML")
+random <- lme(priming_z ~ 1, random = ~ 1 | language,
+              data = items, method = "ML")
+
+fit <- data.frame(Model = c("Intercept only", "Random language intercept"),
+                  AIC = c(AIC(fixed), AIC(random)))
+
+by_language <- items %>%
+  group_by(language) %>%
+  summarize(M = mean(priming_z),
+            error = qt(.975, n() - 1) * sd(priming_z) / sqrt(n()))
+```
+
+```{r variability-table}
+apa_table(fit, caption = "Example output: model comparison across languages.")
+```
+
+```{r forest-plot, fig.cap = "Example output: average z-scored priming by language with 95\\% confidence intervals.", fig.height = 3}
+ggplot(by_language, aes(M, language)) +
+  geom_vline(xintercept = mean(items$priming_z), linetype = "dashed") +
+  geom_pointrange(aes(xmin = M - error, xmax = M + error)) +
+  labs(x = "z-scored priming", y = "Language") +
+  theme_apa()
 ```
 
 ### Reliability
 
 Item reliability will be calculated by randomly splitting the priming trials into halves, calculating priming for each half, and correlating the two scores across items. Participant reliability will be calculated in the same way by splitting each participant's related and unrelated trials. We will report the average and median Spearman-Brown corrected correlations from 100 random splits, and we will examine the relation between item sample size and reliability.
 
-This requires the trial-level data, which are not in the example sample.
+```{r priming-reliability-code, echo = TRUE}
+trials <- read.csv("../06-Data/sample_priming_pairs.csv") %>%
+  filter(excluded == 0)
 
-```{r priming-reliability-code, echo = TRUE, eval = FALSE}
-one_split <- function(trials) {
-  halves <- trials %>%
-    group_by(target, type) %>%
+# split within `unit` (target or participant), then correlate the halves
+one_split <- function(d, unit) {
+  halves <- d %>%
+    group_by(unit = .data[[unit]], type) %>%
     mutate(half = sample(rep_len(1:2, n()))) %>%
-    group_by(target, half, type) %>%
+    group_by(unit, half, type) %>%
     summarize(z = mean(z_rt), .groups = "drop") %>%
     tidyr::pivot_wider(names_from = type, values_from = z) %>%
     mutate(priming = unrelated - related) %>%
-    select(target, half, priming) %>%
+    select(unit, half, priming) %>%
     tidyr::pivot_wider(names_from = half, values_from = priming)
   r <- cor(halves$`1`, halves$`2`, use = "complete.obs")
   2 * r / (1 + r)
 }
 
-item_reliability <- replicate(100, one_split(trials))
-c(mean = mean(item_reliability), median = median(item_reliability))
+set.seed(42)
+splits <- list(
+  Item = replicate(100, one_split(trials, "target")),
+  Participant = replicate(100, one_split(trials, "participant_id"))
+)
+priming_reliability <- data.frame(
+  Level = names(splits),
+  Mean = sapply(splits, mean), Median = sapply(splits, median),
+  row.names = NULL
+)
+```
+
+```{r priming-reliability-table}
+apa_table(priming_reliability,
+          caption = "Example output: split-half reliability of priming.")
 ```
 
 # Data Release and Data Dictionary
 
-We will provide data at several levels for each language and task, following the structure of @spaml2025. Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release, and participant identifiers will be hashed. A small example of the rating and priming files is in `06-Data` in our repository.
+We will provide data at several levels for each language and task, following the structure of @spaml2025. Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release, and participant identifiers will be hashed. A small example of each file is in `06-Data` in our repository and linked below; these use a subset of the Ukrainian data.
 
 ## Rating tasks
 
@@ -453,13 +526,19 @@ We will provide data at several levels for each language and task, following the
 
 One row per session: demographic information (gender, year of birth, education, native language, and handedness), lab and recruitment source, session date, completion time, the number of words rated and marked unknown, and exclusion information.
 
+Example: [`sample_ratings_participants.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_ratings_participants.csv).
+
 ### Trial level
 
 One row per rating: participant, word, rating (age in years for age of acquisition), whether the word was marked unknown, presentation order, and page.
 
+Example: [`sample_ratings_trials.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_ratings_trials.csv).
+
 ### Item level
 
 One row per word: the number of responses, the proportion of unknown responses, and the mean, standard deviation, and standard error of each rating. These can be merged with the lexical information for each language using *semanticprimeR* [@semanticprimeR].
+
+Example: [`sample_ratings_items.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_ratings_items.csv).
 
 ## Priming task
 
@@ -467,17 +546,25 @@ One row per word: the number of responses, the proportion of unknown responses, 
 
 One row per session: demographic information, lab and recruitment source, browser and operating system information, completion time, the number of trials seen and answered, both accuracy calculations, and exclusion information.
 
+Example: [`sample_priming_participants.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_participants.csv).
+
 ### Trial level
 
 One row per stimulus shown: participant, stimulus, stimulus type (word or nonword), response, accuracy, response latency, *z*-scored response latency, presentation order, and columns marking timeouts and trial-level exclusions.
+
+Example: [`sample_priming_trials.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_trials.csv).
 
 ### Item level
 
 One row per stimulus: mean response latency, mean *z*-scored response latency, sample size, standard errors, and accuracy rate. These statistics will also be calculated with trials beyond *z*-score cut-offs of 2.5 and 3.0 removed.
 
+Example: [`sample_priming_items.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_items.csv).
+
 ### Priming level
 
 Two files will be provided: 1) the trials in wide format, with each cue and target pair on one row, and 2) a summary for each target with the sample size, mean response latency, mean *z*-scored response latency, and standard error in the related and unrelated conditions, along with the priming effect (unrelated minus related). Cosine similarity values from stimulus selection will be included for merging.
+
+Example: [`sample_priming_pairs.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_pairs.csv) (wide format) and [`sample_priming_summary.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_summary.csv) (target summary).
 
 ## Materials and codebook
 
@@ -485,9 +572,7 @@ Two files will be provided: 1) the trials in wide format, with each cue and targ
 - Instructions and scale anchors for each task and language, and the consent forms.
 - A codebook describing every file, column, and exclusion flag.
 
-```{r codebook-example, eval = FALSE}
-# TODO: auto-generate the codebook table from the released files
-```
+Example: [`codebook.csv`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/codebook.csv). The participant and trial examples are made with [`make_sample.R`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/make_sample.R), and the item and priming summaries and the codebook with [`make_examples.R`](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/make_examples.R), which can be run from the repository.
 
 # Timeline and Status
 

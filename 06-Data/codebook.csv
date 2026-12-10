@@ -1,0 +1,106 @@
+file,column,description
+sample_priming_items.csv,language,Language code
+sample_priming_items.csv,stimulus,String shown
+sample_priming_items.csv,stimulus_type,word or nonword
+sample_priming_items.csv,n_answered,Trials answered before the time limit
+sample_priming_items.csv,n,Number of responses in the statistics
+sample_priming_items.csv,mean_rt,Mean response time in ms
+sample_priming_items.csv,se_rt,Standard error of the response time
+sample_priming_items.csv,mean_z,Mean z-scored response time
+sample_priming_items.csv,se_z,Standard error of the z-scored response time
+sample_priming_items.csv,accuracy,Proportion of answered trials that were correct
+sample_priming_items.csv,z25_n,"Number of responses in the statistics, trials beyond z = 2.5 removed"
+sample_priming_items.csv,z25_mean_rt,"Mean response time in ms, trials beyond z = 2.5 removed"
+sample_priming_items.csv,z25_mean_z,"Mean z-scored response time, trials beyond z = 2.5 removed"
+sample_priming_items.csv,z25_se_z,"Standard error of the z-scored response time, trials beyond z = 2.5 removed"
+sample_priming_items.csv,z30_n,"Number of responses in the statistics, trials beyond z = 3.0 removed"
+sample_priming_items.csv,z30_mean_rt,"Mean response time in ms, trials beyond z = 3.0 removed"
+sample_priming_items.csv,z30_mean_z,"Mean z-scored response time, trials beyond z = 3.0 removed"
+sample_priming_items.csv,z30_se_z,"Standard error of the z-scored response time, trials beyond z = 3.0 removed"
+sample_priming_pairs.csv,language,Language code
+sample_priming_pairs.csv,participant_id,Hashed participant ID
+sample_priming_pairs.csv,trial,Number of the cue-target pair in the session
+sample_priming_pairs.csv,cue,Cue word
+sample_priming_pairs.csv,target,Target word
+sample_priming_pairs.csv,type,related or unrelated
+sample_priming_pairs.csv,answered,1 if a response was made
+sample_priming_pairs.csv,correct,1 if the response was correct
+sample_priming_pairs.csv,rt,Response time in ms; empty if excluded
+sample_priming_pairs.csv,z_rt,Response time z-scored within participant; empty if excluded
+sample_priming_pairs.csv,excluded,"1 for timeouts, errors, and times under 160 or over 3000 ms"
+sample_priming_participants.csv,language,Language code
+sample_priming_participants.csv,participant_id,Hashed participant ID
+sample_priming_participants.csv,lab,"Lab code from the study link, if any"
+sample_priming_participants.csv,source,Recruitment source
+sample_priming_participants.csv,session_date,Date the session started
+sample_priming_participants.csv,gender,"female, male, other, prefer not to say"
+sample_priming_participants.csv,age,Session year minus year of birth
+sample_priming_participants.csv,education,Highest level of education
+sample_priming_participants.csv,native_language,"Native language, recoded from free text"
+sample_priming_participants.csv,handedness,right or left
+sample_priming_participants.csv,browser,Web browser family
+sample_priming_participants.csv,os,Operating system family
+sample_priming_participants.csv,minutes,Length of the session in minutes
+sample_priming_participants.csv,n_trials,Words (ratings) or stimuli (priming) seen
+sample_priming_participants.csv,n_answered,Trials answered before the time limit
+sample_priming_participants.csv,accuracy_seen,Correct divided by trials seen
+sample_priming_participants.csv,accuracy_answered,Correct divided by trials answered
+sample_priming_participants.csv,kept,1 if the participant was retained
+sample_priming_participants.csv,exclusion_reason,Why the participant was removed
+sample_priming_summary.csv,language,Language code
+sample_priming_summary.csv,target,Target word
+sample_priming_summary.csv,n_related,"Number of responses in the statistics, related condition"
+sample_priming_summary.csv,n_unrelated,"Number of responses in the statistics, unrelated condition"
+sample_priming_summary.csv,mean_rt_related,"Mean response time in ms, related condition"
+sample_priming_summary.csv,mean_rt_unrelated,"Mean response time in ms, unrelated condition"
+sample_priming_summary.csv,mean_z_related,"Mean z-scored response time, related condition"
+sample_priming_summary.csv,mean_z_unrelated,"Mean z-scored response time, unrelated condition"
+sample_priming_summary.csv,se_z_related,"Standard error of the z-scored response time, related condition"
+sample_priming_summary.csv,se_z_unrelated,"Standard error of the z-scored response time, unrelated condition"
+sample_priming_summary.csv,cosine_related,"Cosine similarity of cue and target, related condition"
+sample_priming_summary.csv,cosine_unrelated,"Cosine similarity of cue and target, unrelated condition"
+sample_priming_summary.csv,priming_z,Priming: unrelated minus related mean z
+sample_priming_summary.csv,priming_rt,Priming: unrelated minus related mean response time in ms
+sample_priming_trials.csv,language,Language code
+sample_priming_trials.csv,participant_id,Hashed participant ID
+sample_priming_trials.csv,trial,Number of the cue-target pair in the session
+sample_priming_trials.csv,position,cue or target
+sample_priming_trials.csv,stimulus,String shown
+sample_priming_trials.csv,stimulus_type,word or nonword
+sample_priming_trials.csv,response,Key pressed
+sample_priming_trials.csv,answered,1 if a response was made
+sample_priming_trials.csv,correct,1 if the response was correct
+sample_priming_trials.csv,rt,Response time in ms; empty if excluded
+sample_priming_trials.csv,z_rt,Response time z-scored within participant; empty if excluded
+sample_priming_trials.csv,excluded,"1 for timeouts, errors, and times under 160 or over 3000 ms"
+sample_ratings_items.csv,language,Language code
+sample_ratings_items.csv,task,"Rating task: aoa, arousal, concrete, familiar, image, valence"
+sample_ratings_items.csv,word,Word rated
+sample_ratings_items.csv,n,Number of responses in the statistics
+sample_ratings_items.csv,prop_unknown,Proportion of responses marked unknown
+sample_ratings_items.csv,mean,Mean rating
+sample_ratings_items.csv,sd,Standard deviation of the rating
+sample_ratings_items.csv,se,Standard error of the rating
+sample_ratings_participants.csv,language,Language code
+sample_ratings_participants.csv,task,"Rating task: aoa, arousal, concrete, familiar, image, valence"
+sample_ratings_participants.csv,participant_id,Hashed participant ID
+sample_ratings_participants.csv,lab,"Lab code from the study link, if any"
+sample_ratings_participants.csv,source,Recruitment source
+sample_ratings_participants.csv,session_date,Date the session started
+sample_ratings_participants.csv,gender,"female, male, other, prefer not to say"
+sample_ratings_participants.csv,age,Session year minus year of birth
+sample_ratings_participants.csv,education,Highest level of education
+sample_ratings_participants.csv,native_language,"Native language, recoded from free text"
+sample_ratings_participants.csv,handedness,right or left
+sample_ratings_participants.csv,minutes,Length of the session in minutes
+sample_ratings_participants.csv,n_trials,Words (ratings) or stimuli (priming) seen
+sample_ratings_participants.csv,n_unknown,Words marked unknown
+sample_ratings_participants.csv,kept,1 if the participant was retained
+sample_ratings_trials.csv,language,Language code
+sample_ratings_trials.csv,task,"Rating task: aoa, arousal, concrete, familiar, image, valence"
+sample_ratings_trials.csv,word,Word rated
+sample_ratings_trials.csv,participant_id,Hashed participant ID
+sample_ratings_trials.csv,rating,"1 to 9, or age in years for aoa; empty if unknown"
+sample_ratings_trials.csv,unknown,1 if marked unknown
+sample_ratings_trials.csv,page,Page of the rating task
+sample_ratings_trials.csv,item_order,Order of the word in the session

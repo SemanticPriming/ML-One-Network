@@ -1,0 +1,101 @@
+language,task,participant_id,lab,source,session_date,gender,age,education,native_language,handedness,minutes,n_trials,n_unknown,kept
+uk,aoa,13d8b8694b92,NA,BeSample,2026-10-09,female,45,master,Russian,right,40.4,200,1,1
+uk,aoa,3015c7cd3205,NA,BeSample,2026-09-10,female,39,bachelor,Ukrainian,right,13.6,200,0,1
+uk,aoa,3cce5125295e,NA,BeSample,2026-09-05,male,31,bachelor,Ukrainian,right,23.6,200,0,1
+uk,aoa,4815860689f4,NA,BeSample,2026-09-10,female,21,bachelor,Ukrainian,right,15.7,200,17,1
+uk,aoa,4ee8095a2c43,NA,BeSample,2026-09-17,female,54,doctorate,Ukrainian,right,21.4,200,33,1
+uk,aoa,515a0c90a474,NA,BeSample,2026-04-01,female,26,bachelor,Ukrainian,right,130.6,200,0,1
+uk,aoa,5c0e1779ee9e,NA,BeSample,2026-11-03,female,39,bachelor,Ukrainian,right,29.1,200,1,1
+uk,aoa,6647fa5f61c1,NA,BeSample,2026-09-10,female,41,master,Ukrainian,right,29.2,200,0,1
+uk,aoa,8abb052f8384,NA,BeSample,2026-10-31,female,36,bachelor,Ukrainian,right,27,200,0,1
+uk,aoa,91f9a09eccfe,NA,BeSample,2026-10-09,female,43,master,Ukrainian,right,29.5,200,0,1
+uk,aoa,947bd04f1164,NA,BeSample,2026-11-05,female,44,master,Ukrainian,right,13.2,200,0,1
+uk,aoa,9a84afea479c,NA,BeSample,2026-09-17,male,31,high school,Ukrainian,right,46.8,200,0,1
+uk,aoa,9d50120d0ec7,NA,BeSample,2026-09-17,female,47,bachelor,Ukrainian,right,57.5,200,2,1
+uk,aoa,b45d43eb3ee1,NA,BeSample,2026-09-10,female,44,master,Russian,right,18.3,200,6,1
+uk,aoa,cd7862bbf946,NA,BeSample,2026-10-09,male,50,master,Ukrainian,right,10.2,200,1,1
+uk,aoa,d39e90f03eee,NA,BeSample,2026-03-31,female,40,master,Ukrainian,right,NA,60,0,1
+uk,aoa,dabd12112aae,NA,BeSample,2026-11-20,female,45,high school,Ukrainian,right,12.3,200,6,1
+uk,aoa,e0c16958ff5b,NA,BeSample,2026-09-10,female,33,associate,Ukrainian,right,17.6,200,2,1
+uk,aoa,e6cf5534bb08,NA,BeSample,2026-10-09,female,39,master,Ukrainian,right,15.5,200,1,1
+uk,aoa,ea876f1e26e1,NA,BeSample,2026-09-17,female,31,master,Ukrainian,right,13.6,200,1,1
+uk,aoa,eaf08be0710a,NA,BeSample,2026-10-31,male,39,master,Russian,right,5.1,200,0,1
+uk,aoa,f2e0e52e5fba,NA,BeSample,2026-11-04,female,41,master,Ukrainian,right,21.5,200,0,1
+uk,arousal,1e9b6f8aa958,NA,BeSample,2026-09-04,female,31,bachelor,Ukrainian,right,8.4,200,0,1
+uk,arousal,261987bbd6cc,NA,BeSample,2026-09-10,female,40,bachelor,Ukrainian,right,57.6,200,0,1
+uk,arousal,4f5b30c89cd8,NA,BeSample,2026-09-10,female,32,bachelor,Ukrainian,right,17.2,100,0,1
+uk,arousal,586b1e8b4a4c,NA,BeSample,2026-10-09,male,18,high school,Russian,right,12.8,200,2,1
+uk,arousal,58e1835bcd56,NA,BeSample,2026-09-10,female,35,master,Ukrainian,right,11.4,200,0,1
+uk,arousal,737ba36100b8,NA,BeSample,2026-04-26,male,47,high school,Russian,right,7.1,200,0,1
+uk,arousal,7db9b21c6aea,NA,BeSample,2026-09-05,female,31,bachelor,Ukrainian,right,11.2,200,0,1
+uk,arousal,93985eb84c0f,NA,BeSample,2026-10-09,female,40,high school,Ukrainian,right,11.8,200,1,1
+uk,arousal,a88943e9b831,NA,BeSample,2026-09-10,female,40,master,Ukrainian,right,8.5,200,0,1
+uk,arousal,bdfaebb74be5,NA,BeSample,2026-04-26,female,39,master,Ukrainian,right,7.5,200,0,1
+uk,arousal,c9ab8d4aa72e,NA,BeSample,2026-11-04,female,22,bachelor,Ukrainian,right,3.1,200,2,1
+uk,arousal,e678e11cd6bc,NA,BeSample,2026-04-02,female,48,bachelor,Ukrainian,right,15.2,200,2,1
+uk,arousal,f4324db86caa,NA,BeSample,2026-04-26,female,44,master,Ukrainian,left,12.7,200,11,1
+uk,arousal,f7c5ae491d7c,NA,BeSample,2026-09-10,female,42,bachelor,Ukrainian,right,8.7,200,3,1
+uk,arousal,fdc237adbb8a,NA,BeSample,2026-10-14,female,41,master,Ukrainian,left,16.9,200,0,1
+uk,arousal,fef92e8201bb,NA,BeSample,2026-09-10,female,33,bachelor,other,right,8.6,200,1,1
+uk,concrete,33c17c6e49f2,NA,BeSample,2026-09-10,female,26,master,Ukrainian,right,11.8,200,3,1
+uk,concrete,3a4db242af36,NA,BeSample,2026-09-10,female,21,high school,Ukrainian,right,22,200,4,1
+uk,concrete,3db969ce12d2,NA,BeSample,2026-09-10,female,26,master,Ukrainian,right,12.2,200,0,1
+uk,concrete,41d03f3b3ef7,NA,BeSample,2026-11-03,female,34,bachelor,Ukrainian,right,4.9,200,0,1
+uk,concrete,7914ae68416d,NA,BeSample,2026-09-10,female,41,bachelor,Ukrainian,right,12.3,200,4,1
+uk,concrete,7f1ae3e054dd,NA,BeSample,2026-09-10,female,52,master,Ukrainian,right,7.6,120,3,1
+uk,concrete,9f33a919a56c,NA,BeSample,2026-09-10,female,40,master,Russian,right,16,200,2,1
+uk,concrete,b6e08b898ac3,NA,BeSample,2026-09-10,female,37,associate,Ukrainian,right,8.9,200,0,1
+uk,concrete,ba6c4bc8b62c,NA,BeSample,2026-11-05,female,36,master,Russian,right,-Inf,200,2,1
+uk,concrete,fc908a9fa2ab,NA,BeSample,2026-09-10,female,53,high school,Ukrainian,right,21.8,200,3,1
+uk,familiar,0e527312a965,NA,BeSample,2026-10-31,female,36,high school,Ukrainian,right,14.3,200,0,1
+uk,familiar,1171bc6639cd,NA,BeSample,2026-10-15,female,57,master,Russian,right,7.8,200,0,1
+uk,familiar,19a2c326c4c2,NA,BeSample,2026-10-15,female,20,less than high school,Ukrainian,right,14.2,200,0,1
+uk,familiar,3f543424e9ad,NA,BeSample,2026-10-31,female,35,master,Ukrainian,right,5,200,0,1
+uk,familiar,41b81c7628de,NA,BeSample,2026-11-05,female,42,bachelor,Ukrainian,right,11.5,200,0,1
+uk,familiar,5c8b891d162b,NA,BeSample,2026-10-15,prefer not to say,26,less than high school,other,left,6.2,200,0,1
+uk,familiar,6e0aa0d90521,NA,BeSample,2026-09-17,female,42,high school,Ukrainian,right,9.2,200,0,1
+uk,familiar,6fd6b00e64c9,NA,BeSample,2026-10-08,female,39,master,Ukrainian,right,7.7,200,0,1
+uk,familiar,7077d72e78fd,NA,BeSample,2026-10-15,female,27,associate,Ukrainian,left,26.2,200,0,1
+uk,familiar,aae125dea24a,NA,BeSample,2026-10-08,female,31,high school,Ukrainian,right,6.6,200,0,1
+uk,familiar,b2bec2412a5b,NA,BeSample,2026-10-31,male,52,master,Russian,right,9.9,200,0,1
+uk,familiar,bf965f497401,NA,BeSample,2026-11-04,female,28,doctorate,Ukrainian,right,8.9,200,0,1
+uk,familiar,cb87342cc717,NA,BeSample,2026-10-08,female,38,bachelor,Ukrainian,left,3.7,180,0,1
+uk,familiar,cd596a92cb9c,NA,BeSample,2026-10-15,male,18,high school,Ukrainian,right,8.6,200,0,1
+uk,familiar,dba7e999b113,NA,BeSample,2026-10-14,female,35,bachelor,Ukrainian,right,5.5,200,0,1
+uk,familiar,e4fc18e8bd54,NA,BeSample,2026-10-08,female,26,bachelor,Ukrainian,right,2.5,100,0,1
+uk,familiar,efefb76879ba,NA,BeSample,2026-09-25,female,47,master,Ukrainian,right,10.7,200,0,1
+uk,familiar,f950eb708d7b,NA,BeSample,2026-10-31,male,39,bachelor,Ukrainian,right,4.1,200,0,1
+uk,familiar,fbf9fdc919ab,NA,BeSample,2026-09-17,female,47,less than high school,Ukrainian,right,40.4,200,0,1
+uk,familiar,fc0925f1bfeb,NA,BeSample,2026-10-09,female,48,bachelor,Ukrainian,right,10,200,0,1
+uk,image,08251bece445,NA,BeSample,2026-10-08,female,36,master,Russian,right,-Inf,200,2,1
+uk,image,0e581d9ab7f0,NA,BeSample,2026-10-08,female,19,bachelor,Ukrainian,right,5,200,0,1
+uk,image,1d34a619e0bc,NA,BeSample,2026-10-08,male,50,bachelor,NA,right,23.9,200,2,1
+uk,image,270b7f3b86ea,NA,BeSample,2026-10-08,female,26,master,Ukrainian,right,10.3,200,2,1
+uk,image,36d494dff5ab,NA,BeSample,2026-09-25,female,44,master,Ukrainian,right,44.1,200,0,1
+uk,image,48ef4f1ca5c3,NA,BeSample,2026-09-24,female,21,associate,Ukrainian,right,5.7,200,0,1
+uk,image,5be8bbd9d461,NA,BeSample,2026-10-09,female,40,master,Russian,right,8.7,200,0,1
+uk,image,64b7c2db0d65,NA,BeSample,2026-10-08,female,21,less than high school,NA,right,5.4,200,0,1
+uk,image,6f370c71aa21,NA,BeSample,2026-10-08,female,41,high school,Ukrainian,right,10.5,200,15,1
+uk,image,8df1a0155d2e,NA,BeSample,2026-10-31,female,22,high school,Ukrainian,left,3.9,200,0,1
+uk,image,ab1bd36bf12d,NA,BeSample,2026-09-24,female,35,high school,Ukrainian,right,13.6,200,35,1
+uk,image,ac7a3fc99498,NA,BeSample,2026-10-08,female,55,master,Ukrainian,right,52.1,200,11,1
+uk,image,e58a140d4d78,NA,BeSample,2026-10-08,female,20,bachelor,Ukrainian,right,15.5,200,0,1
+uk,image,ed9fa566775f,NA,BeSample,2026-10-08,female,38,master,Ukrainian,right,9.9,200,0,1
+uk,valence,0de296b3b754,NA,BeSample,2026-10-08,female,35,master,Ukrainian,right,12.5,200,0,1
+uk,valence,11a1006057d5,NA,BeSample,2026-09-25,female,23,associate,Ukrainian,right,5.6,200,11,1
+uk,valence,538f846c4535,NA,BeSample,2026-10-08,female,21,high school,Ukrainian,left,3.8,200,0,1
+uk,valence,61fa4a4d0d79,NA,BeSample,2026-11-05,female,34,master,Ukrainian,right,18.1,200,4,1
+uk,valence,6fedcf3412ac,NA,BeSample,2026-10-31,female,22,master,Ukrainian,right,3.5,200,2,1
+uk,valence,7e7c4ad88fa0,NA,BeSample,2026-10-14,female,41,master,Ukrainian,right,10.5,200,0,1
+uk,valence,8603f587498e,NA,BeSample,2026-10-08,female,26,bachelor,Ukrainian,right,6.4,120,3,1
+uk,valence,8c8554fe1c39,NA,BeSample,2026-10-08,NA,19,high school,Ukrainian,right,17.9,200,5,1
+uk,valence,8d746d889b49,NA,BeSample,2026-09-25,female,38,bachelor,Ukrainian,right,6.5,200,0,1
+uk,valence,8fdbb27340cd,NA,BeSample,2026-10-08,male,22,bachelor,Ukrainian,right,9.7,200,0,1
+uk,valence,9dbb2a18e757,NA,BeSample,2026-11-05,female,26,bachelor,Ukrainian,right,4.4,200,0,1
+uk,valence,b1f60ad58d38,NA,BeSample,2026-10-08,female,33,master,Ukrainian,right,12.2,200,0,1
+uk,valence,b500ae21c45e,NA,BeSample,2026-10-08,male,39,master,Ukrainian,right,28,200,1,1
+uk,valence,c9ec93337d9c,NA,BeSample,2026-09-25,female,31,bachelor,Ukrainian,right,4,60,0,1
+uk,valence,de98e619d6c7,NA,BeSample,2026-10-08,female,22,bachelor,Ukrainian,right,15,200,1,1
+uk,valence,e549ff20c9b1,NA,BeSample,2026-10-08,female,35,master,Ukrainian,right,17.1,200,1,1
+uk,valence,f45f17df97bc,NA,BeSample,2026-10-08,female,39,associate,Ukrainian,right,10.9,200,5,1
+uk,valence,f551901f7623,NA,BeSample,2026-10-08,female,20,high school,Ukrainian,right,4.9,200,0,1
