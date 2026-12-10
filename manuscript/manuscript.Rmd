@@ -39,7 +39,15 @@ draft: no
 
 documentclass: "apa6"
 classoption: "man"
-output: papaja::apa6_pdf
+header-includes:
+  - \usepackage[normalem]{ulem}
+  - \usepackage{float}
+output:
+  papaja::apa6_pdf:
+    pandoc_args: ["--lua-filter=underline-links.lua"]
+  papaja::apa6_docx:
+    pandoc_args: ["--lua-filter=underline-links.lua"]
+knit: (function(input, ...) rmarkdown::render(input, output_format = "all", ...))
 ---
 
 ```{r setup, include = FALSE}
@@ -47,12 +55,25 @@ library(papaja)
 library(dplyr)
 library(ggplot2)
 library(lme4)
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.pos = "H")
+apa_table <- function(...) papaja::apa_table(..., placement = "H")
 r_refs("references.bib")
 
 # Paths (this folder is ML-One-Network/manuscript). Analysis chunks that need
 # data are eval = FALSE until data are pulled in; flip `has_data` when ready.
 has_data <- FALSE
+
+# full names for tables and figures
+task_names <- c(aoa = "Age of Acquisition", arousal = "Arousal",
+                concrete = "Concreteness", familiar = "Familiarity",
+                image = "Imageability", valence = "Valence",
+                frequency = "Word Frequency")
+language_names <- c(de = "German", en = "English", es = "Spanish",
+                    uk = "Ukrainian")
+label_tasks <- function(d) {
+  d %>% mutate(task = unname(task_names[task])) %>% rename(Task = task)
+}
 ```
 
 # Introduction
@@ -72,7 +93,7 @@ has_data <- FALSE
 
 ## Ethical Approval
 
-We will not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample, etc.) will be collected as part of study and payment procedures, which will be excluded from the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; eugdpr.org) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The approval documents and a summary of the labs involved in data collection can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv>.  
+We will not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample, etc.) will be collected as part of study and payment procedures, which will be excluded from the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; [eugdpr.org](https://eugdpr.org)) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The [approval documents and a summary of the labs](https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv) involved in data collection are available in our repository.  
 
 ## Participants
 
@@ -80,7 +101,7 @@ Participants will be sampled from online paid survey panels, local convenience s
 
 ## Compensation
 
-Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see <https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/compensation.csv>. Compensation will be determined by local currency rates and customs. For paid samples in all languages, we will set payment using a country-specific fair-pay benchmark. We will choose a primary recruitment country for each language and will use that country's 2026 non-poverty hourly wage without health benefits [@milwaukee2026]. The participant payment will be this hourly wage multiplied by the planned task length (15 minutes for 200 ratings and 30 minutes for the priming task), rounded up to the nearest 0.05 USD, with any platform minimum applied (e.g., 0.25 USD on Clickworker). Platform service fees (e.g., 40% on Clickworker) will be paid in addition to the participant payment. When BeSample is used, BeSample will set the price for the sample (e.g., 0.50 USD for ratings and 1.44 USD for priming in Ukrainian).
+Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see the [compensation table](https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/compensation.csv). Compensation will be determined by local currency rates and customs. For paid samples in all languages, we will set payment using a country-specific fair-pay benchmark. We will choose a primary recruitment country for each language and will use that country's 2026 non-poverty hourly wage without health benefits [@milwaukee2026]. The participant payment will be this hourly wage multiplied by the planned task length (15 minutes for 200 ratings and 30 minutes for the priming task), rounded up to the nearest 0.05 USD, with any platform minimum applied (e.g., 0.25 USD on Clickworker). Platform service fees (e.g., 40% on Clickworker) will be paid in addition to the participant payment. When BeSample is used, BeSample will set the price for the sample (e.g., 0.50 USD for ratings and 1.44 USD for priming in Ukrainian).
 
 This project was funded by the National Science Foundation (Award Number 2438627), and the previous data collection was partially funded by Harrisburg University, the Leibniz Institute for Psychology (ZPID), and the Psychological Science Accelerator via the Einstein Foundation Award. Individual collaborators may provide funding when available, and these funds will be noted in the funding declaration of the original paper and this manuscript. 
 
@@ -114,18 +135,19 @@ The exact instructions in English can be found in the Appendix. Translations are
 
 ```{r task-table}
 tasks <- data.frame(
-  Task = c("Age of acquisition", "Arousal", "Concreteness",
+  Task = c("Age of Acquisition", "Arousal", "Concreteness",
            "Familiarity", "Imageability", "Valence"),
   Response = c("Age in years (1--100)", "1 = very calm, 9 = very excited",
                "1 = very abstract, 9 = very concrete",
-               "1 = very unfamiliar, 9 = very familiar",
+               "1 = very unfamiliar/unknown, 9 = very familiar/known",
                "1 = very difficult, 9 = very easy to imagine",
                "1 = very unpleasant, 9 = very pleasant"),
-  Unknown = c("Checkbox", rep("X (don't know the word)", 2), "None (1 = unknown)",
+  Unknown = c("Checkbox", rep("X (don't know the word)", 2), "None (rated as 1)",
               rep("X (don't know the word)", 2))
 )
 apa_table(tasks, caption = "Rating tasks and response scales.",
-          note = "Arousal and valence use the SAM figures.", escape = TRUE)
+          note = "Arousal and valence use the SAM figures.", escape = TRUE,
+          font_size = "footnotesize")
 ```
 
 Participants will first be given the instructions provided in the appendix with examples of how to complete each task. Participants will then rate 200 items by completing 20 items on each of 10 pages. At the end of the rating task, participants will be thanked and compensated, if necessary.  These tasks were programmed using jsPsych 7.3.3 [@deleeuw2023] hosted via Just Another Tool for Online Studies (JATOS) version 3.11.3 [@lange2015]. 
@@ -142,7 +164,7 @@ We planned sample sizes with accuracy in parameter estimation [AIPE, @buchanan20
 
 ### Rating Tasks
 
-For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the LAB [@buchanan2019] and the new online collection of datasets at manynorms.wordnorms.com. The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item will be considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum will determine which items are sampled after the minimums are reached. The detailed power analysis can be found at <https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power>. 
+For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the LAB [@buchanan2019] and the new online collection of datasets at [ManyNorms](https://manynorms.wordnorms.com). The recommended sample size per task averaged the sample size needed for 80% precision and for 80% split-half reliability, and we adopted the largest of these values (*n* = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95% precision. Table \@ref(tab:stopping-table) shows these values. Data collection for an item will be considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum will determine which items are sampled after the minimums are reached. The [detailed power analysis](https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power) is available in our repository. 
 
 ```{r stopping-table}
 rules <- read.csv("../05-Power/stopping_rules.csv")
@@ -154,14 +176,14 @@ power <- data.frame(
   Maximum = sprintf("%.0f", rules$max_n)
 )
 apa_table(power, caption = "Sample size values for the rating tasks.",
-          col.names = c("Task", "Recommended $n$", "Stopping rule ($SE$)", "Maximum $n$"),
+          col.names = c("Task", "Recommended N", "Stopping Rule (SE)", "Maximum N"),
           note = "The minimum was 35 for every task.", escape = FALSE)
 ```
 
 
 ### Priming Task
 
-For the priming task, we followed the power analysis of @spaml2025. Using a similar AIPE procedure, we decided on a minimum of 50 answered trials per word pair, a stopping rule of $Z_{SE}$ = .09, and a maximum of 320. Please see <https://github.com/SemanticPriming/SPAML/tree/master/02_Power> for a detailed description and code of the priming power estimation. 
+For the priming task, we followed the power analysis of @spaml2025. Using a similar AIPE procedure, we decided on a minimum of 50 answered trials per word pair, a stopping rule of $Z_{SE}$ = .09, and a maximum of 320. Please see the [SPAML power analysis](https://github.com/SemanticPriming/SPAML/tree/master/02_Power) for a detailed description and code of the priming power estimation. 
 
 ## Adaptive Sampling 
 
@@ -195,11 +217,11 @@ We will remove individual pages of ratings that are completed unusually quickly,
 
 No individual ratings will be removed. Unknown responses will count toward the number of answers for a word but will not be included in its rating statistics. Differences in character encoding between versions of a word (e.g., apostrophes) will be matched before scoring.
 
-The script for processing the rating tasks can be found at <https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/preprocess_ratings.R>. 
+The [script for processing the rating tasks](https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/preprocess_ratings.R) is available in our repository. 
 
 ## Priming Task
 
-We will follow the processing used by @spaml2025 with example code at <https://github.com/SemanticPriming/SPAML/tree/master/05_Data/data_processing>.
+We will follow the processing used by @spaml2025 with [example code in the SPAML repository](https://github.com/SemanticPriming/SPAML/tree/master/05_Data/data_processing).
 
 ### Participant Level
 
@@ -229,7 +251,7 @@ For example, the average latency to CAT after DOG (related) will be subtracted f
 
 # Planned Analyses
 
-All analyses are by task and language except where noted. The code and output shown below use a small sample of the Ukrainian rating and priming data (`06-Data` in our repository) to illustrate the analyses; the across-language example also uses results for German, English, and Spanish from @spaml2025. These are examples and not final results. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be available via our repository. 
+All analyses are by task and language except where noted. The output shown below uses a small sample of the Ukrainian rating and priming data (`06-Data` in our repository) to illustrate the analyses; the priming examples also use published data for German, English, and Spanish from @spaml2025. These are examples and not final results, and the code for them is in [`manuscript.Rmd`](https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/manuscript.Rmd) in our repository. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be available via our repository. 
 
 ## Rating Tasks
 
@@ -239,7 +261,7 @@ We will report the number of unique raters, the number of ratings per word (*M*,
 
 For each task, we will provide the *M*, *SD*, range, and *N* of the word means along with the scale used. The distribution of responses across scale points (in years for age of acquisition) and the distribution of the *SD* for each word will be shown to describe agreement between raters.
 
-```{r descriptives-code, echo = TRUE}
+```{r descriptives-code}
 ratings <- read.csv("../06-Data/sample_ratings_trials.csv")
 
 items <- ratings %>%
@@ -250,45 +272,45 @@ items <- ratings %>%
 
 descriptives <- items %>%
   group_by(task) %>%
-  summarize(Words = n(), `Ratings per word` = mean(N),
-            `Mean` = mean(M), `SD of means` = sd(M),
-            `Min` = min(M), `Max` = max(M),
+  summarize(Words = n(), `Ratings per Word` = mean(N),
+            `Mean` = mean(M), `SD of Means` = sd(M),
+            `Minimum` = min(M), `Maximum` = max(M),
             `Unknown (%)` = 100 * mean(unknown))
 ```
 
 ```{r descriptives-table}
-apa_table(descriptives,
-          caption = "Example output: item descriptives by task.")
+apa_table(label_tasks(descriptives), font_size = "footnotesize",
+          caption = "Example output: Item descriptives by task.")
 ```
 
-```{r raters-code, echo = TRUE}
+```{r raters-code}
 raters <- read.csv("../06-Data/sample_ratings_participants.csv")
 
 demographics <- raters %>%
   group_by(task) %>%
-  summarize(Raters = n(), `Mean age` = mean(age, na.rm = TRUE),
+  summarize(Raters = n(), `Mean Age` = mean(age, na.rm = TRUE),
             `Female (%)` = 100 * mean(gender == "female", na.rm = TRUE),
             `Ukrainian (%)` = 100 * mean(native_language == "Ukrainian",
                                          na.rm = TRUE),
-            `Median minutes` = median(minutes, na.rm = TRUE))
+            `Median Minutes` = median(minutes, na.rm = TRUE))
 ```
 
 ```{r raters-table}
-apa_table(demographics,
-          caption = "Example output: raters by task.")
+apa_table(label_tasks(demographics), font_size = "footnotesize",
+          caption = "Example output: Raters by task.")
 ```
 
 ### Reliability
 
 Split-half reliability of the word means will be calculated for each task and language using 100 random splits with the Spearman-Brown correction, and we will report the average and its interval. 
 
-We will also calculate intraclass correlations [ICC; @shrout1979; @mcgraw1996]. Because participants only rate a subset of the words and words have different numbers of ratings, the ICC will be calculated from a mixed model with random intercepts for word and participant, fit separately for each task and language. The reliability of the word means is:
+We will also calculate intraclass correlations (ICC) [@shrout1979; @mcgraw1996]. Because participants only rate a subset of the words and words have different numbers of ratings, the ICC will be calculated from a mixed model with random intercepts for word and participant, fit separately for each task and language. The reliability of the word means is:
 
 $$ICC_k = \frac{\sigma^2_{word}}{\sigma^2_{word} + (\sigma^2_{participant} + \sigma^2_{residual}) / k}$$
 
 where $k$ is the harmonic mean of the number of ratings per word. This calculation is an absolute agreement ICC, as differences in how participants use the scale are counted as error.
 
-```{r reliability-code, echo = TRUE}
+```{r reliability-code}
 split_half <- function(d) {
   people <- unique(d$participant_id)
   half <- sample(people, length(people) / 2)
@@ -317,24 +339,24 @@ reliability <- ratings %>%
   group_modify(~ {
     sb <- replicate(100, split_half(.x))
     i <- icc(.x)
-    data.frame(`Split-half` = mean(sb),
+    data.frame(`Split-Half` = mean(sb),
                Lower = quantile(sb, .025), Upper = quantile(sb, .975),
-               `ICC k` = i[["average"]], `ICC 1` = i[["single"]],
+               `ICC (k)` = i[["average"]], `ICC (1)` = i[["single"]],
                check.names = FALSE)
   }) %>%
   ungroup()
 ```
 
 ```{r reliability-table}
-apa_table(reliability,
-          caption = "Example output: reliability by task.")
+apa_table(label_tasks(reliability),
+          caption = "Example output: Reliability by task.")
 ```
 
 ### Validity
 
 In languages where many words are already covered by published norms (e.g., English, German, and Spanish), we expect to fill the gaps because of previous recruitment of collaborators in these languages, and their samples will then rate words that already have norms. Convergent validity will be examined by correlating the new norms with existing published norms for these overlapping words when available, and we will report the number of norm sets and the number of overlapping words. 
 
-```{r coverage-code, echo = TRUE}
+```{r coverage-code}
 # published norms found for the stimuli (Ukrainian has none)
 sources <- bind_rows(lapply(c(English = "en", German = "de"), function(l) {
   read.csv(sprintf("../02-Stimuli/%s/%s_norm_sources.csv", l, l))
@@ -353,22 +375,30 @@ covered <- bind_rows(lapply(c(English = "en", German = "de", Ukrainian = "uk"),
   summarize(words = n(), overlap = sum(!needed), .groups = "drop")
 
 coverage <- covered %>%
+  filter(language != "Ukrainian") %>%
   left_join(sources, by = c("language", "task")) %>%
   mutate(sets = tidyr::replace_na(sets, 0L),
-         cell = sprintf("%d / %d (%.0f%%)", sets, overlap,
-                        100 * overlap / words)) %>%
-  select(task, language, cell) %>%
-  tidyr::pivot_wider(names_from = language, values_from = cell)
+         words = sprintf("%s (%.0f%%)", format(overlap, big.mark = ",",
+                         trim = TRUE), 100 * overlap / words),
+         task = unname(task_names[task])) %>%
+  select(task, language, sets, words) %>%
+  tidyr::pivot_wider(names_from = language, values_from = c(sets, words)) %>%
+  select(task, sets_English, words_English, sets_German, words_German)
 ```
 
 ```{r coverage-table}
 apa_table(coverage,
-          caption = "Published norm sets / stimuli covered by them (percent).")
+          col.names = c("Task", "English Sources", "English Words",
+                        "German Sources", "German Words"),
+          align = c("l", "r", "r", "r", "r"),
+          caption = "Published norms available for the stimuli.",
+          note = "Sources = published norm files. Words = stimuli with at least one published value, with the percent of all stimuli in parentheses. No published norms were found for the Ukrainian stimuli.",
+          escape = TRUE)
 ```
 
-Once new ratings exist for words with published norms, each published set will be correlated with the new word means:
+Once new ratings exist for words with published norms, each published set will be correlated with the new word means.
 
-```{r convergent-code, echo = TRUE, eval = FALSE}
+```{r convergent-code, eval = FALSE}
 # new: language, task, word, M (from the new ratings)
 # published: language, task, source, word, published_M
 convergent <- new %>%
@@ -380,7 +410,7 @@ convergent <- new %>%
 
 We will also examine whether the new norms show the relations found in previous research. We expect concreteness and imageability to be strongly and positively correlated [@paivio1968]. Words acquired earlier should be rated as more familiar and more imageable, so age of acquisition should be negatively correlated with both [@stadthagen2006]. We expect a U-shaped relation between valence and arousal, with very negative and very positive words rated as more arousing than neutral words [@warriner2013], which will be tested by adding a quadratic term. With word frequency, we expect familiarity to be positively related [@stadthagen2006], age of acquisition to be negatively related [@kuperman2012], and valence to be positively related, as positive words tend to be used more often [@warriner2015].
 
-```{r validity-code, echo = TRUE}
+```{r validity-code}
 wide <- items %>%
   select(task, word, M) %>%
   tidyr::pivot_wider(names_from = task, values_from = M)
@@ -393,11 +423,12 @@ wide <- wide %>%
 pairs <- list(c("concrete", "image"), c("aoa", "familiar"),
               c("aoa", "image"), c("familiar", "frequency"),
               c("aoa", "frequency"), c("valence", "frequency"))
-expected <- c("positive", "negative", "negative",
-              "positive", "negative", "positive")
+expected <- c("Positive", "Negative", "Negative",
+              "Positive", "Negative", "Positive")
 
 validity <- data.frame(
-  Relation = sapply(pairs, paste, collapse = " and "),
+  Relation = sapply(pairs, function(p)
+    paste(task_names[p], collapse = " and ")),
   Expected = expected,
   r = sapply(pairs, function(p)
     cor(wide[[p[1]]], wide[[p[2]]], use = "complete.obs"))
@@ -408,38 +439,52 @@ quadratic <- summary(u_shape)$coefficients[3, ]
 ```
 
 ```{r validity-table}
+italic <- function(x) {
+  if (knitr::is_latex_output()) paste0("\\textit{", x, "}") else paste0("*", x, "*")
+}
 apa_table(validity,
-          caption = "Example output: expected and observed relations.",
+          caption = "Example output: Expected and observed relations.",
+          escape = FALSE,
           note = sprintf(
-            "Quadratic term for arousal on valence: b = %.3f, SE = %.3f.",
-            quadratic[1], quadratic[2]))
+            "The expected U-shaped relation between valence and arousal was tested by predicting arousal from valence and valence squared. A positive squared term indicates a U shape: %s = %.3f, %s = %.3f.",
+            italic("b"), quadratic[1], italic("SE"), quadratic[2]))
 ```
 
 We will also show the correlations among all six tasks and word frequency for each language (see Figure \@ref(fig:validity-heatmap) for an example).
 
-```{r heatmap-code, echo = TRUE}
+```{r heatmap-code}
 measures <- c("aoa", "arousal", "concrete", "familiar", "image",
               "valence", "frequency")
-heat <- as.data.frame(as.table(
-  cor(wide[, measures], use = "pairwise.complete.obs")))
+correlations <- cor(wide[, measures], use = "pairwise.complete.obs")
+dimnames(correlations) <- list(task_names[measures], task_names[measures])
+heat <- as.data.frame(as.table(correlations))
+
+# outline the relations expected from previous research (one cell for each):
+# the pairs in the validity table plus valence and arousal
+expected_cells <- do.call(rbind, lapply(
+  c(pairs, list(c("arousal", "valence"))), function(p) {
+    p <- measures[sort(match(p, measures))]
+    data.frame(Var1 = task_names[[p[1]]], Var2 = task_names[[p[2]]])
+  }))
 
 heat_plot <- ggplot(heat, aes(Var1, Var2, fill = Freq)) +
   geom_tile(color = "white") +
+  geom_tile(data = expected_cells, aes(Var1, Var2), inherit.aes = FALSE,
+            fill = NA, color = "black", linewidth = 1,
+            width = 0.94, height = 0.94) +
   geom_text(aes(label = sprintf("%.2f", Freq)), size = 3) +
   scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b",
                        limits = c(-1, 1), name = "r") +
-  scale_y_discrete(limits = rev(measures)) +
+  scale_y_discrete(limits = rev(unname(task_names[measures]))) +
   coord_equal() +
   labs(x = NULL, y = NULL) +
   theme_apa() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-```{r validity-heatmap, fig.cap = "Example output: correlations among the six rating tasks and log word frequency.", fig.width = 6, fig.height = 5}
+```{r validity-heatmap, fig.cap = "Example output: Correlations among the six rating tasks and log word frequency. Boxes mark the relations expected from previous research.", fig.width = 6, fig.height = 5}
 heat_plot
 ```
-
-Finally, we will describe the agreement of norms across languages for words that are translations of each other. Based on previous work, we expect the order of age of acquisition to be similar across languages [@luniewska2016] and agreement to be higher for valence than for arousal [@warriner2013].
 
 ## Priming task
 
@@ -449,68 +494,72 @@ We will follow the analyses of @spaml2025. All analyses are by language unless n
 
 We will report the number of sessions, participant demographics, completion time, and the number of participants retained at each exclusion step using both accuracy calculations. We will describe the number of trials for each cue-target pair and the number of pairs that reached the minimum sample size, the stopping rule, or the maximum sample size. Response latencies, *z*-scored response latencies, standard errors, and accuracy will be reported for words and nonwords.
 
-```{r priming-descriptives-code, echo = TRUE}
+```{r priming-descriptives-code}
 sessions <- read.csv("../06-Data/sample_priming_participants.csv")
 
 session_summary <- sessions %>%
-  summarize(Sessions = n(), `Retained (seen)` = sum(kept),
-            `80% correct (answered)` = sum(accuracy_answered >= .80,
+  summarize(Sessions = n(), `Retained (Seen)` = sum(kept),
+            `80% Correct (Answered)` = sum(accuracy_answered >= .80,
                                            na.rm = TRUE),
-            `Mean accuracy` = mean(accuracy_seen),
-            `Median minutes` = median(minutes))
+            `Mean Accuracy` = mean(accuracy_seen),
+            `Median Minutes` = median(minutes))
 
 item_summary <- read.csv("../06-Data/sample_priming_items.csv") %>%
-  group_by(Type = stimulus_type) %>%
-  summarize(Stimuli = n(), `Mean n` = mean(n),
+  group_by(Type = tools::toTitleCase(stimulus_type)) %>%
+  summarize(Stimuli = n(), `Mean N` = mean(n),
             `Mean RT` = mean(mean_rt, na.rm = TRUE),
-            `Mean z` = mean(mean_z, na.rm = TRUE),
+            `Mean Z` = mean(mean_z, na.rm = TRUE),
             Accuracy = mean(accuracy, na.rm = TRUE))
 ```
 
 ```{r sessions-table}
 apa_table(session_summary,
-          caption = "Example output: priming sessions.")
+          caption = "Example output: Priming sessions.")
 ```
 
 ```{r items-table}
 apa_table(item_summary,
-          caption = "Example output: priming items by stimulus type.")
+          caption = "Example output: Priming items by stimulus type.")
 ```
 
 ### Overall Priming
 
 Semantic priming will be tested with an intercept-only regression model of the item-level *z*-scored priming scores. An intercept above zero with a 95% confidence interval that does not include zero will indicate priming. This model will be repeated after removing trials beyond *z*-score cut-offs of 2.5 and 3.0, and for priming calculated from the raw response latencies.
 
-```{r priming-code, echo = TRUE}
+```{r priming-code}
 priming <- read.csv("../06-Data/sample_priming_summary.csv")
-ukrainian <- filter(priming, language == "uk")
 
-overall <- lm(priming_z ~ 1, ukrainian)
-priming_result <- data.frame(
-  Targets = nobs(overall),
-  Intercept = coef(overall)[[1]],
-  SE = summary(overall)$coefficients[1, 2],
-  Lower = confint(overall)[1, 1], Upper = confint(overall)[1, 2]
-)
+overall <- priming %>%
+  filter(!is.na(priming_z)) %>%
+  group_by(language) %>%
+  group_modify(~ {
+    model <- lm(priming_z ~ 1, .x)
+    data.frame(Targets = nobs(model), Intercept = coef(model)[[1]],
+               SE = summary(model)$coefficients[1, 2],
+               Lower = confint(model)[1, 1], Upper = confint(model)[1, 2])
+  }) %>%
+  ungroup() %>%
+  mutate(language = unname(language_names[language])) %>%
+  rename(Language = language)
 ```
 
 ```{r priming-table}
-apa_table(priming_result,
-          caption = "Example output: overall z-scored priming.")
+apa_table(overall,
+          caption = "Example output: Overall z-scored priming by language.")
 ```
 
 ### Variability Across Languages
 
 To examine whether priming differs across languages, we will add a random intercept for language to the overall model. If the AIC of this model is at least two points lower than the intercept-only model, we will conclude that priming varies across languages. The average priming effect and its confidence interval for each language will be shown in a forest plot.
 
-```{r variability-code, echo = TRUE}
+```{r variability-code}
 library(nlme)
 items <- filter(priming, !is.na(priming_z))
 fixed <- gls(priming_z ~ 1, data = items, method = "ML")
 random <- lme(priming_z ~ 1, random = ~ 1 | language,
               data = items, method = "ML")
 
-fit <- data.frame(Model = c("Intercept only", "Random language intercept"),
+fit <- data.frame(Model = c("Intercept Only", "Random Language Intercept"),
                   AIC = c(AIC(fixed), AIC(random)))
 
 by_language <- items %>%
@@ -520,14 +569,14 @@ by_language <- items %>%
 ```
 
 ```{r variability-table}
-apa_table(fit, caption = "Example output: model comparison across languages.")
+apa_table(fit, caption = "Example output: Model comparison across languages.")
 ```
 
-```{r forest-plot, fig.cap = "Example output: average z-scored priming by language with 95\\% confidence intervals.", fig.height = 3}
-ggplot(by_language, aes(M, language)) +
+```{r forest-plot, fig.cap = "Example output: Average z-scored priming by language with 95\\% confidence intervals.", fig.height = 3}
+ggplot(by_language, aes(M, language_names[language])) +
   geom_vline(xintercept = mean(items$priming_z), linetype = "dashed") +
   geom_pointrange(aes(xmin = M - error, xmax = M + error)) +
-  labs(x = "z-scored priming", y = "Language") +
+  labs(x = "Z-Scored Priming", y = "Language") +
   theme_apa()
 ```
 
@@ -535,40 +584,45 @@ ggplot(by_language, aes(M, language)) +
 
 Item reliability will be calculated by randomly splitting the priming trials into halves, calculating priming for each half, and correlating the two scores across items. Participant reliability will be calculated in the same way by splitting each participant's related and unrelated trials. We will report the average and median Spearman-Brown corrected correlations from 100 random splits, and we will examine the relation between item sample size and reliability.
 
-```{r priming-reliability-code, echo = TRUE}
-trials <- read.csv("../06-Data/sample_priming_pairs.csv") %>%
-  filter(excluded == 0)
+```{r priming-reliability-code}
+trials <- bind_rows(
+  read.csv("../06-Data/sample_spaml_trials.csv"),
+  read.csv("../06-Data/sample_priming_pairs.csv") %>%
+    filter(excluded == 0) %>%
+    select(language, participant_id, target, type, z_rt)
+)
 
-# split within `unit` (target or participant), then correlate the halves
+# split the trials within `unit` (target or participant) and type into random
+# halves, then correlate the two priming scores
 one_split <- function(d, unit) {
-  halves <- d %>%
-    group_by(unit = .data[[unit]], type) %>%
-    mutate(half = sample(rep_len(1:2, n()))) %>%
-    group_by(unit, half, type) %>%
-    summarize(z = mean(z_rt), .groups = "drop") %>%
-    tidyr::pivot_wider(names_from = type, values_from = z) %>%
-    mutate(priming = unrelated - related) %>%
-    select(unit, half, priming) %>%
-    tidyr::pivot_wider(names_from = half, values_from = priming)
-  r <- cor(halves$`1`, halves$`2`, use = "complete.obs")
+  d <- d[sample(nrow(d)), ]
+  cell <- paste(d[[unit]], d$type)
+  half <- ave(seq_along(cell), cell,
+              FUN = function(i) rep_len(1:2, length(i)))
+  m <- tapply(d$z_rt, list(d[[unit]], half, d$type), mean)
+  r <- cor(m[, 1, "unrelated"] - m[, 1, "related"],
+           m[, 2, "unrelated"] - m[, 2, "related"], use = "complete.obs")
   2 * r / (1 + r)
 }
 
 set.seed(42)
-splits <- list(
-  Item = replicate(100, one_split(trials, "target")),
-  Participant = replicate(100, one_split(trials, "participant_id"))
-)
-priming_reliability <- data.frame(
-  Level = names(splits),
-  Mean = sapply(splits, mean), Median = sapply(splits, median),
-  row.names = NULL
-)
+priming_reliability <- trials %>%
+  group_by(language) %>%
+  group_modify(~ {
+    item <- replicate(100, one_split(.x, "target"))
+    person <- replicate(100, one_split(.x, "participant_id"))
+    data.frame(`Item Mean` = mean(item), `Item Median` = median(item),
+               `Participant Mean` = mean(person),
+               `Participant Median` = median(person), check.names = FALSE)
+  }) %>%
+  ungroup() %>%
+  mutate(language = unname(language_names[language])) %>%
+  rename(Language = language)
 ```
 
 ```{r priming-reliability-table}
 apa_table(priming_reliability,
-          caption = "Example output: split-half reliability of priming.")
+          caption = "Example output: Split-half reliability of priming by language.")
 ```
 
 # Data Release and Data Dictionary

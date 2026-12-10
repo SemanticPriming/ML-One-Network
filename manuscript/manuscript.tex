@@ -184,21 +184,27 @@
   }
 {}{\PatchFailed}
 \makeatother
-\keywords{semantic priming, norms, cross-language, lexical decision, psycholinguistics\newline\indent Word count: TODO}
+\keywords{semantic priming, norms, cross-language, lexical decision, psycholinguistics}
 \usepackage{csquotes}
+\usepackage[normalem]{ulem}
+\usepackage{float}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={ML One Network: A Many-Language Dataset of Psycholinguistic Norms and Semantic Priming},
-  pdfauthor={Erin M. Buchanan1 \& TODO: collaborators2},
+  pdfauthor={Erin M. Buchanan1, Addie Clark1, \& Savannah Lewis2},
   pdflang={en-EN},
-  pdfkeywords={semantic priming, norms, cross-language, lexical decision, psycholinguistics},
+  pdfkeywords={\xmpquote{semantic priming, norms, cross-language, lexical decision, psycholinguistics}},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
 \title{ML One Network: A Many-Language Dataset of Psycholinguistic Norms and Semantic Priming}
-\author{Erin M. Buchanan\textsuperscript{1} \& TODO: collaborators\textsuperscript{2}}
+\author{Erin M. Buchanan\textsuperscript{1}, Addie Clark\textsuperscript{1}, \& Savannah Lewis\textsuperscript{2}}
 \date{}
 
 
@@ -206,22 +212,17 @@
 
 \authornote{
 
-DRAFT SKELETON -- data descriptor outline. Priming research questions from the grant are separate papers. Numbers marked TODO are
-placeholders to be filled from the pipelines in \texttt{spaml2-private}.
+Pre-registration for data cleaning, data analysis, and results for the data descriptor paper(s). Authors include those who have contributed to the admin team of the project. Full author list will be added at the end of the project.
 
-Correspondence concerning this article should be addressed to Erin M. Buchanan, TODO. E-mail: \href{mailto:buchananlab@gmail.com}{\nolinkurl{buchananlab@gmail.com}}
+Correspondence concerning this article should be addressed to Erin M. Buchanan, 326 Market St., Harrisburg, PA, 17101. E-mail: \href{mailto:ebuchanan@harrisburgu.edu}{\uline{ebuchanan@harrisburgu.edu}}
 
 }
 
-\affiliation{\vspace{0.5cm}\textsuperscript{1} Harrisburg University of Science and Technology\\\textsuperscript{2} TODO}
+\affiliation{\vspace{0.5cm}\textsuperscript{1} Harrisburg University of Science and Technology\\\textsuperscript{2} University of Alabama - Tuscaloosa}
 
 \abstract{%
-TODO. We describe a many-language extension of the SPAML semantic priming
-project. We present (1) translated cue-target stimuli in 40+ languages, (2) subjective
-rating norms (age of acquisition, arousal, concreteness, familiarity,
-imageability, valence) collected for the same stimuli, and (3) the accompanying lexical
-decision data. We document the collection and processing pipeline and evaluate
-the quality of the norms.
+This project extends the Semantic Priming Across Many Languages project (SPAML, {Buchanan, Cuccolo, et al.}, 2026) to 46 languages and variants. Large-scale datasets of normed stimuli can be used to create controlled experimental tests, model linguistic networks, answer questions about the organization and structure of language, and develop new hypotheses. The SPAML Project investigated the strength and consistency of priming across languages, yet, very little research investigates why any individual item pair creates priming over another. The number of variables and data collection needed would be prohibitive for any individual research lab, as no comprehensive dataset across languages exists that does not suffer from missing data. Our study aims to address the gap by collecting a complete dataset of priming, linguistic, subjective, and similarity variables. This study includes (1) translated cue-target stimuli in 40+ languages, (2) subjective rating norms (age of acquisition, arousal, concreteness, familiarity, imageability, valence) collected for the same stimuli, and (3) the accompanying lexical decision data. We will document the collection and processing pipeline and evaluate the quality of the norms.
+Team note: This pre-registration covers the entire data collection. Given the scale of the data, we will likely split this manuscript into two papers: 1) priming data update, and 2) norming data.
 }
 
 
@@ -236,7 +237,7 @@ the quality of the norms.
 \item
   Norms for subjective word properties exist mainly for a few languages, and rarely for matched stimuli.
 \item
-  ML One Network extends the SPAML project (SPAML Team, 2025) with translated cue-target stimuli in many
+  This project extends the SPAML project ({Buchanan, Cuccolo, et al.}, 2026) with translated cue-target stimuli in many
   languages, rating norms for those stimuli, and lexical decision data on the same pairs.
 \item
   This paper is a \textbf{data descriptor}: it documents the stimuli, collection, processing, and
@@ -259,56 +260,72 @@ the quality of the norms.
 
 \section{Method}\label{method}
 
+\subsection{Ethical Approval}\label{ethical-approval}
+
+We will not collect any identifiable personal data as part of the experiment. Identifiers for sampling platforms (Prolific, BeSample, etc.) will be collected as part of study and payment procedures, which will be excluded from the final datasets. The project was approved by Harrisburg University of Science and Technology conforming to the Declaration of Helsinki, with special care to conform to the General Data Protection Regulation (GDPR; \href{https://eugdpr.org}{\uline{eugdpr.org}}) due to the targeted languages and locations. Research teams will obtain local ethical approval, submit documentation they can rely on the lead team approval, or provide documentation of no required ethical approval. The \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/lab_table.csv}{\uline{approval documents and a summary of the labs}} involved in data collection are available in our repository.
+
+\subsection{Participants}\label{participants}
+
+Participants will be sampled from online paid survey panels, local convenience samples, and individual recruitment via social media or internal platforms. Participants may take several parts of the study (see below), and no restrictions will be applied before completion. Participant level exclusions are described in the data processing section below.
+
+\subsection{Compensation}\label{compensation}
+
+Participants may be compensated for their participation by course credit or payment depending on individual lab resources. Labs will recruit participants via their own local resources. No exclusion criteria for participating in the study will be used, except for a minimum age requirement of 18 years (i.e., adult participants). We will include information about each sample/lab recruitment technique, along with information about payments given to participants. For an example, see the \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/compensation.csv}{\uline{compensation table}}. Compensation will be determined by local currency rates and customs. For paid samples in all languages, we will set payment using a country-specific fair-pay benchmark. We will choose a primary recruitment country for each language and will use that country's 2026 non-poverty hourly wage without health benefits (City of Milwaukee, 2026). The participant payment will be this hourly wage multiplied by the planned task length (15 minutes for 200 ratings and 30 minutes for the priming task), rounded up to the nearest 0.05 USD, with any platform minimum applied (e.g., 0.25 USD on Clickworker). Platform service fees (e.g., 40\% on Clickworker) will be paid in addition to the participant payment. When BeSample is used, BeSample will set the price for the sample (e.g., 0.50 USD for ratings and 1.44 USD for priming in Ukrainian).
+
+This project was funded by the National Science Foundation (Award Number 2438627), and the previous data collection was partially funded by Harrisburg University, the Leibniz Institute for Psychology (ZPID), and the Psychological Science Accelerator via the Einstein Foundation Award. Individual collaborators may provide funding when available, and these funds will be noted in the funding declaration of the original paper and this manuscript.
+
 \subsection{Stimuli}\label{stimuli}
 
-\textbf{Selection.} English cue-target pairs were drawn from subtitle-based word
-embeddings {[}subs2vec; Paridon and Thompson (2021){]}: for each language, the top 10,000 words
-by their top five cosine neighbours were the starting pool (\texttt{01-Translation/01\_stimuli\_selection}).
-Pairs were merged into one translation dictionary (initial Google Translate
-glosses), then English pairs with the most overlap across languages were
-selected, avoiding word reuse and direct orthographic cognates where possible.
-Three languages (Japanese, Simplified and Traditional Chinese) needed hand-built
-vector files, and Vietnamese was pre-populated; subs2vec downloads now require a login
-(June 2026), so this step is not fully re-runnable.
+\subsubsection{Related Cue-Target Pairs}\label{related-cue-target-pairs}
 
-\textbf{Translation.} Native-speaker translation teams reviewed
-\texttt{LANG\_translate.csv} files (cues, targets, Wuggy-style nonwords; no Wuggy for Chinese).
-Finalized translations were used to build \texttt{LANG\_trials\_final.csv}
-(\texttt{01-Translation/05\_final\_languages/\textless{}lang\textgreater{}}): unrelated pairs were created by
-re-pairing English-matched words and shuffling to minimize cosine similarity;
-related pairs were added; nonword pairs were randomly shuffled.
-Each final list has 5,000 pairs (1,000 per type; related, unrelated, and three nonword conditions).
-Consent forms and task materials were also translated.
+The {Buchanan, Cuccolo, et al.} (2026) manuscript describes the full selection of the stimuli for the original priming data collection in more detail. We first determined the top 10,000 most frequent nouns, verbs, adjectives, and adverbs for each language separately (as cues). Each of these cues was then paired with their top five most related targets (using cosine similarity) within the same part of speech categories using {van Paridon \& Thompson} (2021)'s subtitle fastText models. Pairs were merged into one translation dictionary (initial Google Translate glosses), then the cue-target pairs with the most overlap across languages were selected until 1,000 pairs were created. These words are used for the rating tasks and the related priming trials.
 
-\textbf{Per-language lexical variables.} \texttt{02-Stimuli/\textless{}lang\textgreater{}} holds unigram frequency, phonological
-information, semantic diversity, and embeddings, plus a \texttt{variables\_normed.csv}
-flagging which words already have norms from published studies
-(\texttt{lab\_variables\_target\_means.csv}), so only missing words are collected.
+\subsubsection{Unrelated Cue-Target Pairs}\label{unrelated-cue-target-pairs}
+
+Unrelated pairs were created by re-pairing the original cue-target pairs and shuffling to minimize cosine similarity within each language using the same fastText models. Therefore, 1,000 pairs were created to pair with the related word pairs for priming calculation.
+
+\subsubsection{Nonword Creation}\label{nonword-creation}
+
+Each cue and target will be given a matching nonword for the lexical decision task. We will first generate candidates using the Wuggy algorithm (Keuleers \& Brysbaert, 2010) implemented in \emph{semanticprimeR} (Buchanan, 2026). Words will be split into syllables using hyphenation rules for each language, and one syllable of a word will be replaced with a syllable that follows the same neighboring syllable in other words from that language's subtitle data. Candidates that matched an existing word in that list or spelling dictionaries will be removed. The remaining candidates will be ranked to keep the same number of letters or characters as the original word, then the closest transition frequency, then the smallest letter or character change. Chinese nonwords were sampled from the Chinese Lexicon Project (Tse et al., 2017). After initial data collection, we replaced nonwords that were real (or likely real) words or contained incorrect characters, using spelling dictionaries, subtitle counts, and participant accuracy. All changes are listed in online in our repository.
+
+\subsubsection{Translation}\label{translation}
+
+Native-speaker translation teams will review materials including cue-target pairs, nonword suggestions, instructions, and other online materials. During translation, cue-target pairs with the same cue and target will usually be modified by changing the cue, to do our best to match on the target across languages. For example, both words in the English pair \emph{trash--garbage} were first translated into Spanish as \emph{basura}, and the final pair was \emph{residuos--basura}. Individual words can be repeated across pairs, as some languages may not have separate words for concepts presented. For example, Spanish \emph{amigo} is both the target for \emph{colleague--friend} (\emph{colega--amigo}) and the cue for \emph{dude--bro} (\emph{amigo--compañero}).
+
+\subsection{Demographic Data}\label{demographic-data}
+
+Demographic questions will be included in both the rating and priming tasks. These will include native language, year of birth, gender, level of education attained, and handedness. These will be presented at the beginning of each task before instructions on how to complete the individual task.
 
 \subsection{Rating Tasks}\label{rating-tasks}
 
-Six self-paced rating tasks (JATOS, jsPsych/SurveyJS, 10 pages per list; 200 words per list):
+We will collect ratings primarily to fill gaps in the existing literature. For each language and rating task, we will first match the stimuli to published norms identified through the Linguistic Annotated Bibliography (LAB, Buchanan, Valentine, \& Maxwell, 2019). Only human ratings of the word in that language from native speakers will be counted. For example, ratings of translations, ratings from second language speakers, and values estimated by computational models will not be counted. Words with no published norm for a variable will be rated first, so the words rated will differ across tasks and languages. Sets for paid samples will be built from these words, and any set with fewer than 200 of them will be filled with other words from the stimuli. Samples recruited by labs will be given already normed words when there are not enough of these words below the maximum number of ratings to fill a set. For languages without published norms, all words will be rated. The sources considered for each language and task are listed in our repository.
 
-\begin{table}[tbp]
+The exact instructions in English can be found in the Appendix. Translations are provided on our repository. The rating tasks include six of the most common human rated norming variables (Buchanan et al., 2019): age of acquisition (Kuperman, Stadthagen-Gonzalez, \& Brysbaert, 2012), arousal (Bradley \& Lang, 1999), concreteness (Brysbaert, Warriner, \& Kuperman, 2014), familiarity (Su, Li, \& Li, 2023), imageability (Cortese \& Fugett, 2004), and valence (Bradley \& Lang, 1999). While the tasks were modeled after the included citations, each rating scale except age of acquisition, which will be rated in years, was transformed into a 1 (\emph{low end}) to 9 (\emph{high end}) scale for consistency across tasks. Table \ref{tab:task-table} includes each rating scale and end points. Every task but familiarity will include an option to mark a word as ``unknown''; for familiarity, unknown will instead be the low point of the scale, following the instructions of Su et al. (2023). We note this explicitly, as recommended by Montefinese et al. (2026), because a low rating may reflect either a rarely encountered word or an unknown one. The trials will be adaptively and randomly assigned (see below) to these 200 sets, and then randomly ordered within participant.
+
+\begin{table}[H]
 
 \begin{center}
 \begin{threeparttable}
 
 \caption{\label{tab:task-table}Rating tasks and response scales.}
 
+\footnotesize{
+
 \begin{tabular}{lll}
 \toprule
 Task & \multicolumn{1}{c}{Response} & \multicolumn{1}{c}{Unknown}\\
 \midrule
-Age of acquisition & Age in years (1--100) & Checkbox\\
+Age of Acquisition & Age in years (1--100) & Checkbox\\
 Arousal & 1 = very calm, 9 = very excited & X (don't know the word)\\
 Concreteness & 1 = very abstract, 9 = very concrete & X (don't know the word)\\
-Familiarity & 1 = very unfamiliar, 9 = very familiar & X (don't know the word)\\
+Familiarity & 1 = very unfamiliar/unknown, 9 = very familiar/known & None (rated as 1)\\
 Imageability & 1 = very difficult, 9 = very easy to imagine & X (don't know the word)\\
 Valence & 1 = very unpleasant, 9 = very pleasant & X (don't know the word)\\
 \bottomrule
 \addlinespace
 \end{tabular}
+
+}
 
 \begin{tablenotes}[para]
 \normalsize{\textit{Note.} Arousal and valence use the SAM figures.}
@@ -319,179 +336,497 @@ Valence & 1 = very unpleasant, 9 = very pleasant & X (don't know the word)\\
 
 \end{table}
 
-Word lists are generated from words that still need norms (via \texttt{create\_stimuli.ipynb}),
-translated through \texttt{translate\_build\_experiment.ipynb}, and built as JATOS
-templates under \texttt{03-Tasks/builds/\textless{}lang\textgreater{}/}. The target is \textbf{35 ratings per word}
-(responses of ``unknown'' count).
+Participants will first be given the instructions provided in the appendix with examples of how to complete each task. Participants will then rate 200 items by completing 20 items on each of 10 pages. At the end of the rating task, participants will be thanked and compensated, if necessary. These tasks were programmed using jsPsych 7.3.3 ({de Leeuw, Gilbert, \& Luchterhandt}, 2023) hosted via Just Another Tool for Online Studies (JATOS) version 3.11.3 (Lange, Kühn, \& Filevich, 2015).
 
 \subsection{Priming Task}\label{priming-task}
 
-Lexical decision with cue-target pairs (lab.js, labjs server with PHP/SQLite).
-Each participant completes 400 pairs (800 items) in 8 blocks of 50 pairs:
-150 nonword-nonword, 100 mixed, 75 related, and 75 unrelated word pairs. Practice trials precede the task and response
-keys are specified per language (\texttt{response\_keys.csv}, one left/right key pair per language).
-BeSample participants can be redirected back with a completion code. Stimulus
-assignment is \textbf{adaptive}: each run regenerates the embedded trial set to prioritize pairs
-with the fewest observations, then pairs not yet precise enough, and finished pairs only
-when a condition runs short.
+The priming task was programmed exactly as {Buchanan, Cuccolo, et al.} (2026) using lab.js 20.2.4 (Henninger, Shevchenko, Mertens, Kieslich, \& Hilbig, 2022). The demographic handedness question will be used to determine the key mapping for word and nonword keypresses, such that the word response will be tied to the indicated dominant hand (Proctor \& Cho, 2006). Participants will first complete an instruction and practice block that explains a lexical decision task and gives feedback on practice answers. After the practice block, participants will be given 800 trials (400 pairs) in blocks of 100 lexical decisions each. A fixation cross will be presented in the middle of the screen to indicate the start of a trial (500 ms). The word or nonword will then be presented in an Arial font in the middle of the screen for up to 3 seconds. The next fixation cross will follow once the participant answered or the trial timed out. Only practice trials will include a feedback screen between trials (500 ms for correct answers and 1,500 ms otherwise).
 
-\subsection{Participants and Recruitment}\label{participants-and-recruitment}
+The 400 pairs will include 150 nonword-nonword, 100 nonword-word or word-nonword, 75 related, and 75 unrelated word pairs. This combination was chosen to ensure a 50 percent yes/no response to the lexical decision. The study was programmed as a continuous lexical decision task, wherein both cue and target require a response. The pairing of stimuli will come from presenting them in order together within a block. The pairs will be adaptive but randomly assigned at the time of the start of the experiment (see below for selection) and randomly ordered within a participant.
 
-TODO: Ukrainian (pilot language) via BeSample and Clickworker; labs for other languages.
-Recruitment source is reported descriptively (BeSample, Clickworker, lab), not analyzed.
-Participant demographics (age, sex, native language) and counts are summarized per language and task in the Results.
+\subsection{Power}\label{power}
+
+We planned sample sizes with accuracy in parameter estimation (AIPE, Buchanan, Elsherif, et al., 2026), which sets a minimum sample size, a stopping rule based on the standard error (\emph{SE}) of items, and a maximum sample size.
+
+\subsubsection{Rating Tasks}\label{rating-tasks-1}
+
+For the rating tasks, we simulated published norming datasets that reported item means and standard deviations found in the LAB (Buchanan et al., 2019) and the new online collection of datasets at \href{https://manynorms.wordnorms.com}{\uline{ManyNorms}}. The recommended sample size per task averaged the sample size needed for 80\% precision and for 80\% split-half reliability, and we adopted the largest of these values (\emph{n} = 35) as the minimum for all tasks. The stopping rule for each task was the 4th decile of the item standard errors in each dataset, converted to our 1--9 scale (age of acquisition used only datasets rated in years), and then the median across datasets. The maximum was the median sample size needed for 95\% precision. Table \ref{tab:stopping-table} shows these values. Data collection for an item will be considered complete when it reaches the minimum number of answers (unknown + rated). The stopping rule and maximum will determine which items are sampled after the minimums are reached. The \href{https://github.com/SemanticPriming/ML-One-Network/tree/main/05-Power}{\uline{detailed power analysis}} is available in our repository.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:stopping-table}Sample size values for the rating tasks.}
+
+\begin{tabular}{llll}
+\toprule
+Task & Recommended N & Stopping Rule (SE) & Maximum N\\
+\midrule
+Age of Acquisition & 34 & 0.46 & 64\\
+Arousal & 30 & 0.36 & 53\\
+Concreteness & 33 & 0.34 & 58\\
+Familiarity & 34 & 0.32 & 60\\
+Imageability & 34 & 0.33 & 61\\
+Valence & 35 & 0.24 & 69\\
+\bottomrule
+\addlinespace
+\end{tabular}
+
+\begin{tablenotes}[para]
+\normalsize{\textit{Note.} The minimum was 35 for every task.}
+\end{tablenotes}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\subsubsection{Priming Task}\label{priming-task-1}
+
+For the priming task, we followed the power analysis of {Buchanan, Cuccolo, et al.} (2026). Using a similar AIPE procedure, we decided on a minimum of 50 answered trials per word pair, a stopping rule of \(Z_{SE}\) = .09, and a maximum of 320. Please see the \href{https://github.com/SemanticPriming/SPAML/tree/master/02_Power}{\uline{SPAML power analysis}} for a detailed description and code of the priming power estimation.
+
+\subsection{Adaptive Sampling}\label{adaptive-sampling}
+
+Both studies will use an adaptive sampling procedure that samples data proportional to the previously collected data. The algorithm that detects the number of included ratings or priming judgments will run once an hour due to the time involved in processing the data, and summaries will be created weekly to ensure that all data can be processed within an hour. The procedure for sampling for each task is described below.
+
+\subsubsection{Rating Tasks}\label{rating-tasks-2}
+
+For paid samples, we will create randomized sets of 200 that evenly split the individual words over ten versions of the study. While the 1,000 pairs can create up to 2,000 distinct words to norm, cues and/or targets can repeat (as noted above). Therefore, the 10th set of the paid samples will include filler words on a previous list that did not collect enough ratings in the first round. Each word will be rated (including numeric and unknown answers) by at least the minimum sample size from our power analysis (\emph{n} = 35, after exclusions, see data processing below). Participants in these samples can take multiple versions of the individual rating study, without word overlap. Further, participants can complete multiple rating studies. The online sample ids will be anonymized in a consistent manner to protect matching to a particular platform but can be mapped together. We chose this procedure to maximize limited online language communities (i.e., sampling platforms may have limited Japanese speakers, and this procedure allows them to complete multiple options).
+
+For non-paid samples and the final paid sample set, we will use an adaptive algorithm to collect data. The entire word set will be included for sampling at the start of the study. Words below the minimum sample size will be selected first, favoring those with the fewest ratings, followed by words that have not met the stopping rule (Table \ref{tab:stopping-table}) and have not reached the maximum sample size, then words that have met the stopping rule but not the maximum sample size, and finally all other words, least rated first. Words will be bucketed into these categories and then randomly selected from them, using the next category when necessary to ensure 200 ratings for each sample.
+
+\subsubsection{Priming Task}\label{priming-task-2}
+
+When using a paid sample that would be completed quickly due to fast recruitment, we will create randomized sets of stimuli and then randomly direct participants to a distinct version of the study. For example, 14 versions were created in the original Korean data collection, which allowed many participants to take the study at once without selecting all the same randomized word set present at the beginning of the study. Otherwise, stimuli will be sampled adaptively. A summarization task will run once an hour to count the answered trials for each word pair and to calculate each pair's \(Z_{SE}\) and total answered. Answered trials will be those with a response to the target before the time limit, so timeouts and test sessions will not be counted, and participants who do not indicate they are at least 18 years old will also never be counted, while the accuracy and trial-count exclusions will apply only to the \(Z_{SE}\). Word pairs will then be grouped into categories: have not met the minimum (\emph{n} = 50 answered), have met the minimum but not the stopping rule (\(Z_{SE}\) = .09) nor the maximum (\emph{n} = 320), and have met either the stopping rule or the maximum. A new stimulus set will then be filled separately for the related and unrelated pairs from these categories in order. When a category holds more pairs than are needed, pairs will be drawn at random, weighted toward those with fewer answers. Nonword pairs will always be sampled randomly.
 
 \section{Data Processing}\label{data-processing}
 
-Raw data: JATOS API / labjs SQLite -\textgreater{} \texttt{formatted/} CSVs -\textgreater{} QC -\textgreater{} app-ready files
-(\texttt{spaml2-private/pipeline}). Raw zips are committed as the backup.
+Participants will have to be at least 18 years old to take part in any task which will be checked against year of birth demographic data. Participants who did not indicate at least 18 years of age, including those with no year of birth, will be removed. This item will be required for continuing the study, as well as handedness for the priming task. For both the rating and priming tasks, we describe exclusions at the participant level, then the block level, and then the trial level.
 
-\subsection{Rating tasks}\label{rating-tasks-1}
+\subsection{Rating Tasks}\label{rating-tasks-3}
 
-Exclusion funnel, in order:
+\subsubsection{Participant Level}\label{participant-level}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Remove test/empty entries.
-\item
-  Keep participants with at least 40 trials.
-\item
-  Exclude participants who marked more than 50\% of words unknown.
-\item
-  Exclude straightliners (one distinct answer to every item).
-\item
-  Drop individual blocks with block RT more than 2 MADs below the task median.
-\end{enumerate}
+We will remove test sessions used to check the studies and sessions without any ratings. We will then remove participants who complete fewer than 40 trials, participants who do not indicate at least 18 years of age, participants who mark more than 50\% of words as unknown, and participants who give the same rating to every item, in that order. The familiarity task will be an exception to the last rule as participants who rate every word as 9 will be retained, because being highly familiar with all of the words is plausible.
 
-Exception: for familiarity only, participants who rated all items 9 are retained (high familiarity is plausible there).
-Character-encoding mismatches in stimuli are remapped before scoring.
+\subsubsection{Block Level}\label{block-level}
 
-\subsection{Priming task}\label{priming-task-1}
+We will remove individual pages of ratings that are completed unusually quickly, defined as a page time more than two median absolute deviations below the median page time for that language and task. The participant's other pages will be retained.
 
-Following SPAML-PSA summaries (processing only; no priming analyses in this paper):
+\subsubsection{Trial Level}\label{trial-level}
 
-\begin{itemize}
-\tightlist
-\item
-  Exclude participants under 18, with fewer than 100 real stimuli, or below 80\% correct (timeouts count as wrong).
-\item
-  Correct targets with RT \(\geq\) 160 ms are \emph{z}-scored within participant.
-\item
-  Per pair: mean \(z\) (\texttt{M\_Z}), \(SD_Z\), \(SE_Z\), and number of \(z\)-scored RTs; priming = unrelated minus related.
-\item
-  ``Done'': 50+ answered; \texttt{done\_both} = (50+ answered and \(SE \leq .09\)) or 320+ answered.
-\end{itemize}
+No individual ratings will be removed. Unknown responses will count toward the number of answers for a word but will not be included in its rating statistics. Differences in character encoding between versions of a word (e.g., apostrophes) will be matched before scoring.
 
-\subsection{Sample size}\label{sample-size}
+The \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/preprocess_ratings.R}{\uline{script for processing the rating tasks}} is available in our repository.
 
-Item-level sample sizes follow AIPE (accuracy in parameter estimation) simulations
-{[}\texttt{semanticprimeR}; Buchanan (n.d.){]} on the finalized SPAML datasets (\texttt{05-Power}): pilot sweep (n = 5--500, step 10)
-then a refined window (step 5, 100 simulations/step) with an n = 20 floor,
-reporting where precision and split-half reliability reach target.
+\subsection{Priming Task}\label{priming-task-3}
 
-\section{Planned Analyses: Norm Quality}\label{planned-analyses-norm-quality}
+We will follow the processing used by {Buchanan, Cuccolo, et al.} (2026) with \href{https://github.com/SemanticPriming/SPAML/tree/master/05_Data/data_processing}{\uline{example code in the SPAML repository}}.
 
-Only norm quality is analyzed here; priming analyses are out of scope.
-The priming data are described (Method, Data Processing) and released, not analyzed.
-The structure follows what established norming papers report (e.g., the Glasgow Norms): rater
-description, exclusions, descriptives, reliability, validity, and the structure among dimensions.
-All analyses are by task and language.
+\subsubsection{Participant Level}\label{participant-level-1}
 
-\subsection{Raters}\label{raters}
+We will remove test sessions, participants who do not indicate at least 18 years of age, participants who complete fewer than 100 trials in the main task, and participants who are less than 80\% correct, with timeouts counted as incorrect. Accuracy was calculated in two ways in the original manuscript due to a clarity issue in the pre-registration, so it will be scored both ways again in this reporting:
 
-\begin{itemize}
-\tightlist
-\item
-  Unique raters, ratings per word (M, SD, range), and demographics (age, sex, native language) by language and task.
-\item
-  Recruitment source reported descriptively only.
-\end{itemize}
+\[\text{Accuracy}_{seen} = \frac{N_{correct}}{N_{trials\ seen}}\]
 
-\subsection{Exclusions and coverage}\label{exclusions-and-coverage}
+\[\text{Accuracy}_{answered} = \frac{N_{correct}}{N_{trials\ answered}}\]
 
-\begin{itemize}
-\tightlist
-\item
-  Participants retained at each step of the exclusion funnel, with percent removed.
-\item
-  Percent of blocks dropped for rushing (block RT rule).
-\item
-  Unknown rate per task and language, and the number of words with high unknown rates.
-\item
-  Ratings per word against the 35-rating target.
-\end{itemize}
+As in the original study, participants will be excluded using \(\text{Accuracy}_{seen}\), which was the calculation in the pre-registered scripts and is the more conservative of the two. Both will be marked in the processed data for clarity and recalculation of different effects.
 
-\subsection{Item-level descriptives}\label{item-level-descriptives}
+\subsubsection{Block Level}\label{block-level-1}
 
-\begin{itemize}
-\tightlist
-\item
-  Table of M, SD, range, and N of word means per task and language, with scale and range.
-\item
-  Distribution of responses across scale points per task (response-count profile) and
-  AoA distribution in years.
-\item
-  Distribution of per-word SDs, to show rater agreement on each word.
-\end{itemize}
+No blocks will be removed.
 
-\subsection{Reliability}\label{reliability}
+\subsubsection{Trial Level}\label{trial-level-1}
 
-\begin{itemize}
-\tightlist
-\item
-  Split-half reliability (Spearman-Brown) of word means per task and language, from many random splits (report mean and interval), and ICC.
-\item
-  Compare achieved precision and reliability with the AIPE targets from the power analysis.
-\end{itemize}
+Trials with times faster than 160 ms or slower than 3000 ms will be removed. While we set a timeout of 3 s in labjs, we discovered that times longer than 3 s can be recorded. These trials will be excluded. Timeout trials do not record a latency and will therefore be removed. Incorrect trials will be removed for priming calculation and adaptive sampling testing.
 
-\subsection{Validity}\label{validity}
+\subsection{Priming Calculation}\label{priming-calculation}
 
-\begin{itemize}
-\tightlist
-\item
-  Convergent validity: correlate new norms with existing published norms (\texttt{lab\_variables\_target\_means.csv}) where words overlap; report number of norm sets and overlap \emph{n}.
-\item
-  Expected relations between norms (e.g., concreteness-imageability, valence-arousal, familiarity-AoA) and with frequency.
-\item
-  Cross-language agreement of norms for translation-equivalent words (descriptive).
-\end{itemize}
+Response latencies will be \emph{z}-scored within each participant's session following Faust, Balota, Spieler, and Ferraro (1999), using all correct word and nonword trials between 160 ms and 3000 ms outside of practice. Standardizing within participant controls for differences in overall response speed. For each target word, we will then average the \emph{z}-scored latencies from retained participants separately for the related and unrelated conditions. Priming for each target will be calculated as:
 
-\subsection{Structure among dimensions}\label{structure-among-dimensions}
+\[\text{Priming} = M_{Z\ unrelated} - M_{Z\ related}\]
 
-\begin{itemize}
-\tightlist
-\item
-  Correlation matrix among the six tasks within each language (words rated on multiple tasks).
-\item
-  Optional: principal component analysis per language, reported descriptively.
-\end{itemize}
+For example, the average latency to CAT after DOG (related) will be subtracted from the average latency to CAT after BUS (unrelated). Positive values indicate priming, as the target is responded to faster after a related cue. The same difference will also be provided for the raw response latencies in milliseconds.
+
+\section{Planned Analyses}\label{planned-analyses}
+
+All analyses are by task and language except where noted. The output shown below uses a small sample of the Ukrainian rating and priming data (\texttt{06-Data} in our repository) to illustrate the analyses; the priming examples also use published data for German, English, and Spanish from {Buchanan, Cuccolo, et al.} (2026). These are examples and not final results, and the code for them is in \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/manuscript/manuscript.Rmd}{\uline{\texttt{manuscript.Rmd}}} in our repository. Not all analyses will go into the main manuscript to avoid excessive length, but all analyses will be available via our repository.
+
+\subsection{Rating Tasks}\label{rating-tasks-4}
+
+\subsubsection{Sample and Item Descriptives}\label{sample-and-item-descriptives}
+
+We will report the number of unique raters, the number of ratings per word (\emph{M}, \emph{SD}, and range), and rater demographics (age, gender, and native language). Recruitment source will be reported descriptively only. We will show the number of participants retained at each exclusion step, the percent removed, and the percent of rating pages removed for rushing. We will also report the unknown rate, the number of words with high unknown rates, and the number of ratings per word compared to the target of 35.
+
+For each task, we will provide the \emph{M}, \emph{SD}, range, and \emph{N} of the word means along with the scale used. The distribution of responses across scale points (in years for age of acquisition) and the distribution of the \emph{SD} for each word will be shown to describe agreement between raters.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:descriptives-table}Example output: Item descriptives by task.}
+
+\footnotesize{
+
+\begin{tabular}{llllllll}
+\toprule
+Task & \multicolumn{1}{c}{Words} & \multicolumn{1}{c}{Ratings per Word} & \multicolumn{1}{c}{Mean} & \multicolumn{1}{c}{SD of Means} & \multicolumn{1}{c}{Minimum} & \multicolumn{1}{c}{Maximum} & \multicolumn{1}{c}{Unknown (\%)}\\
+\midrule
+Age of Acquisition & 50 & 46.46 & 9.39 & 2.71 & 4.18 & 17.69 & 2.25\\
+Arousal & 50 & 40.26 & 4.03 & 0.80 & 2.50 & 5.80 & 1.04\\
+Concreteness & 50 & 41.42 & 6.81 & 0.85 & 5.11 & 8.64 & 1.11\\
+Familiarity & 50 & 52.26 & 8.40 & 0.22 & 7.72 & 8.84 & 0.00\\
+Imageability & 50 & 41.34 & 7.24 & 0.73 & 5.16 & 8.41 & 0.79\\
+Valence & 50 & 43.28 & 6.29 & 0.99 & 3.59 & 8.22 & 0.80\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:raters-table}Example output: Raters by task.}
+
+\footnotesize{
+
+\begin{tabular}{llllll}
+\toprule
+Task & \multicolumn{1}{c}{Raters} & \multicolumn{1}{c}{Mean Age} & \multicolumn{1}{c}{Female (\%)} & \multicolumn{1}{c}{Ukrainian (\%)} & \multicolumn{1}{c}{Median Minutes}\\
+\midrule
+Age of Acquisition & 22 & 39.05 & 81.82 & 86.36 & 21.40\\
+Arousal & 16 & 36.44 & 87.50 & 81.25 & 11.30\\
+Concreteness & 10 & 36.60 & 100.00 & 80.00 & 12.00\\
+Familiarity & 20 & 36.65 & 80.00 & 85.00 & 8.75\\
+Imageability & 14 & 33.43 & 92.86 & 83.33 & 10.10\\
+Valence & 18 & 29.22 & 88.24 & 100.00 & 10.10\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\subsubsection{Reliability}\label{reliability}
+
+Split-half reliability of the word means will be calculated for each task and language using 100 random splits with the Spearman-Brown correction, and we will report the average and its interval.
+
+We will also calculate intraclass correlations (ICC) (McGraw \& Wong, 1996; Shrout \& Fleiss, 1979). Because participants only rate a subset of the words and words have different numbers of ratings, the ICC will be calculated from a mixed model with random intercepts for word and participant, fit separately for each task and language. The reliability of the word means is:
+
+\[ICC_k = \frac{\sigma^2_{word}}{\sigma^2_{word} + (\sigma^2_{participant} + \sigma^2_{residual}) / k}\]
+
+where \(k\) is the harmonic mean of the number of ratings per word. This calculation is an absolute agreement ICC, as differences in how participants use the scale are counted as error.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:reliability-table}Example output: Reliability by task.}
+
+\begin{tabular}{llllll}
+\toprule
+Task & \multicolumn{1}{c}{Split-Half} & \multicolumn{1}{c}{Lower} & \multicolumn{1}{c}{Upper} & \multicolumn{1}{c}{ICC (k)} & \multicolumn{1}{c}{ICC (1)}\\
+\midrule
+Age of Acquisition & 0.85 & 0.75 & 0.91 & 0.84 & 0.11\\
+Arousal & 0.76 & 0.63 & 0.86 & 0.75 & 0.07\\
+Concreteness & 0.80 & 0.66 & 0.89 & 0.79 & 0.09\\
+Familiarity & 0.18 & -0.43 & 0.56 & 0.23 & 0.01\\
+Imageability & 0.80 & 0.69 & 0.88 & 0.78 & 0.08\\
+Valence & 0.91 & 0.86 & 0.95 & 0.91 & 0.20\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\subsubsection{Validity}\label{validity}
+
+In languages where many words are already covered by published norms (e.g., English, German, and Spanish), we expect to fill the gaps because of previous recruitment of collaborators in these languages, and their samples will then rate words that already have norms. Convergent validity will be examined by correlating the new norms with existing published norms for these overlapping words when available, and we will report the number of norm sets and the number of overlapping words.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:coverage-table}Published norms available for the stimuli.}
+
+\begin{tabular}{lrrrr}
+\toprule
+Task & English Sources & English Words & German Sources & German Words\\
+\midrule
+Age of Acquisition & 36 & 1,954 (98\%) & 4 & 1,046 (54\%)\\
+Arousal & 10 & 1,878 (94\%) & 6 & 1,139 (59\%)\\
+Concreteness & 29 & 1,977 (99\%) & 1 & 279 (14\%)\\
+Familiarity & 39 & 1,756 (88\%) & 3 & 662 (34\%)\\
+Imageability & 44 & 1,805 (90\%) & 4 & 1,069 (55\%)\\
+Valence & 20 & 1,901 (95\%) & 6 & 1,139 (59\%)\\
+\bottomrule
+\addlinespace
+\end{tabular}
+
+\begin{tablenotes}[para]
+\normalsize{\textit{Note.} Sources = published norm files. Words = stimuli with at least one published value, with the percent of all stimuli in parentheses. No published norms were found for the Ukrainian stimuli.}
+\end{tablenotes}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+Once new ratings exist for words with published norms, each published set will be correlated with the new word means.
+
+We will also examine whether the new norms show the relations found in previous research. We expect concreteness and imageability to be strongly and positively correlated (Paivio, Yuille, \& Madigan, 1968). Words acquired earlier should be rated as more familiar and more imageable, so age of acquisition should be negatively correlated with both (Stadthagen-Gonzalez \& Davis, 2006). We expect a U-shaped relation between valence and arousal, with very negative and very positive words rated as more arousing than neutral words (Warriner, Kuperman, \& Brysbaert, 2013), which will be tested by adding a quadratic term. With word frequency, we expect familiarity to be positively related (Stadthagen-Gonzalez \& Davis, 2006), age of acquisition to be negatively related (Kuperman et al., 2012), and valence to be positively related, as positive words tend to be used more often (Warriner \& Kuperman, 2015).
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:validity-table}Example output: Expected and observed relations.}
+
+\begin{tabular}{lll}
+\toprule
+Relation & \multicolumn{1}{c}{Expected} & \multicolumn{1}{c}{r}\\
+\midrule
+Concreteness and Imageability & Positive & 0.72\\
+Age of Acquisition and Familiarity & Negative & -0.11\\
+Age of Acquisition and Imageability & Negative & -0.27\\
+Familiarity and Word Frequency & Positive & 0.42\\
+Age of Acquisition and Word Frequency & Negative & -0.48\\
+Valence and Word Frequency & Positive & 0.03\\
+\bottomrule
+\addlinespace
+\end{tabular}
+
+\begin{tablenotes}[para]
+\normalsize{\textit{Note.} The expected U-shaped relation between valence and arousal was tested by predicting arousal from valence and valence squared. A positive squared term indicates a U shape: \textit{b} = 0.173, \textit{SE} = 0.072.}
+\end{tablenotes}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+We will also show the correlations among all six tasks and word frequency for each language (see Figure \ref{fig:validity-heatmap} for an example).
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:validity-heatmap}Example output: Correlations among the six rating tasks and log word frequency. Boxes mark the relations expected from previous research.}]{manuscript_files/manuscript_files/figure-latex/validity-heatmap-1.pdf}}
+\caption{\label{fig:validity-heatmap}Example output: Correlations among the six rating tasks and log word frequency. Boxes mark the relations expected from previous research.}
+\end{figure}
+
+\subsection{Priming task}\label{priming-task-4}
+
+We will follow the analyses of {Buchanan, Cuccolo, et al.} (2026). All analyses are by language unless noted.
+
+\subsubsection{Sample and Item Descriptions}\label{sample-and-item-descriptions}
+
+We will report the number of sessions, participant demographics, completion time, and the number of participants retained at each exclusion step using both accuracy calculations. We will describe the number of trials for each cue-target pair and the number of pairs that reached the minimum sample size, the stopping rule, or the maximum sample size. Response latencies, \emph{z}-scored response latencies, standard errors, and accuracy will be reported for words and nonwords.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:sessions-table}Example output: Priming sessions.}
+
+\begin{tabular}{lllll}
+\toprule
+Sessions & \multicolumn{1}{c}{Retained (Seen)} & \multicolumn{1}{c}{80\% Correct (Answered)} & \multicolumn{1}{c}{Mean Accuracy} & \multicolumn{1}{c}{Median Minutes}\\
+\midrule
+189 & 143 & 162 & 0.80 & 19.20\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:items-table}Example output: Priming items by stimulus type.}
+
+\begin{tabular}{llllll}
+\toprule
+Type & \multicolumn{1}{c}{Stimuli} & \multicolumn{1}{c}{Mean N} & \multicolumn{1}{c}{Mean RT} & \multicolumn{1}{c}{Mean Z} & \multicolumn{1}{c}{Accuracy}\\
+\midrule
+Nonword & 100 & 24.81 & 883.11 & 0.43 & 0.88\\
+Word & 100 & 28.65 & 692.40 & -0.21 & 0.97\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\subsubsection{Overall Priming}\label{overall-priming}
+
+Semantic priming will be tested with an intercept-only regression model of the item-level \emph{z}-scored priming scores. An intercept above zero with a 95\% confidence interval that does not include zero will indicate priming. This model will be repeated after removing trials beyond \emph{z}-score cut-offs of 2.5 and 3.0, and for priming calculated from the raw response latencies.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:priming-table}Example output: Overall z-scored priming by language.}
+
+\begin{tabular}{llllll}
+\toprule
+Language & \multicolumn{1}{c}{Targets} & \multicolumn{1}{c}{Intercept} & \multicolumn{1}{c}{SE} & \multicolumn{1}{c}{Lower} & \multicolumn{1}{c}{Upper}\\
+\midrule
+German & 100 & 0.13 & 0.02 & 0.10 & 0.17\\
+English & 100 & 0.08 & 0.01 & 0.06 & 0.11\\
+Spanish & 100 & 0.08 & 0.02 & 0.05 & 0.12\\
+Ukrainian & 99 & 0.10 & 0.04 & 0.02 & 0.18\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\subsubsection{Variability Across Languages}\label{variability-across-languages}
+
+To examine whether priming differs across languages, we will add a random intercept for language to the overall model. If the AIC of this model is at least two points lower than the intercept-only model, we will conclude that priming varies across languages. The average priming effect and its confidence interval for each language will be shown in a forest plot.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:variability-table}Example output: Model comparison across languages.}
+
+\begin{tabular}{ll}
+\toprule
+Model & \multicolumn{1}{c}{AIC}\\
+\midrule
+Intercept Only & -1.79\\
+Random Language Intercept & 0.21\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:forest-plot}Example output: Average z-scored priming by language with 95\% confidence intervals.}]{manuscript_files/manuscript_files/figure-latex/forest-plot-1.pdf}}
+\caption{\label{fig:forest-plot}Example output: Average z-scored priming by language with 95\% confidence intervals.}
+\end{figure}
+
+\subsubsection{Reliability}\label{reliability-1}
+
+Item reliability will be calculated by randomly splitting the priming trials into halves, calculating priming for each half, and correlating the two scores across items. Participant reliability will be calculated in the same way by splitting each participant's related and unrelated trials. We will report the average and median Spearman-Brown corrected correlations from 100 random splits, and we will examine the relation between item sample size and reliability.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:priming-reliability-table}Example output: Split-half reliability of priming by language.}
+
+\begin{tabular}{lllll}
+\toprule
+Language & \multicolumn{1}{c}{Item Mean} & \multicolumn{1}{c}{Item Median} & \multicolumn{1}{c}{Participant Mean} & \multicolumn{1}{c}{Participant Median}\\
+\midrule
+German & 0.77 & 0.77 & -0.02 & -0.02\\
+English & 0.70 & 0.71 & -0.02 & -0.02\\
+Ukrainian & 0.11 & 0.12 & -0.06 & -0.05\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
 
 \section{Data Release and Data Dictionary}\label{data-release-and-data-dictionary}
 
+We will provide data at several levels for each language and task, following the structure of {Buchanan, Cuccolo, et al.} (2026). Data from participants and trials that meet an exclusion rule will be marked rather than deleted where possible, so that interested researchers can deviate from our exclusion rules. Descriptive statistics will be reported for both the full sample and the sample retained after exclusions. Platform identifiers and completion codes will be removed before release, and participant identifiers will be hashed. A small example of each file is in \texttt{06-Data} in our repository and linked below; these use a subset of the Ukrainian data.
+
+\subsection{Rating tasks}\label{rating-tasks-5}
+
+\subsubsection{Participant level}\label{participant-level-2}
+
+One row per session: demographic information (gender, year of birth, education, native language, and handedness), lab and recruitment source, session date, completion time, the number of words rated and marked unknown, and exclusion information.
+
+Example: \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_ratings_participants.csv}{\uline{\texttt{sample\_ratings\_participants.csv}}}.
+
+\subsubsection{Trial level}\label{trial-level-2}
+
+One row per rating: participant, word, rating (age in years for age of acquisition), whether the word was marked unknown, presentation order, and page.
+
+Example: \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_ratings_trials.csv}{\uline{\texttt{sample\_ratings\_trials.csv}}}.
+
+\subsubsection{Item level}\label{item-level}
+
+One row per word: the number of responses, the proportion of unknown responses, and the mean, standard deviation, and standard error of each rating. These can be merged with the lexical information for each language using \emph{semanticprimeR} (Buchanan, 2026).
+
+Example: \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_ratings_items.csv}{\uline{\texttt{sample\_ratings\_items.csv}}}.
+
+\subsection{Priming task}\label{priming-task-5}
+
+\subsubsection{Participant level}\label{participant-level-3}
+
+One row per session: demographic information, lab and recruitment source, browser and operating system information, completion time, the number of trials seen and answered, both accuracy calculations, and exclusion information.
+
+Example: \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_participants.csv}{\uline{\texttt{sample\_priming\_participants.csv}}}.
+
+\subsubsection{Trial level}\label{trial-level-3}
+
+One row per stimulus shown: participant, stimulus, stimulus type (word or nonword), response, accuracy, response latency, \emph{z}-scored response latency, presentation order, and columns marking timeouts and trial-level exclusions.
+
+Example: \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_trials.csv}{\uline{\texttt{sample\_priming\_trials.csv}}}.
+
+\subsubsection{Item level}\label{item-level-1}
+
+One row per stimulus: mean response latency, mean \emph{z}-scored response latency, sample size, standard errors, and accuracy rate. These statistics will also be calculated with trials beyond \emph{z}-score cut-offs of 2.5 and 3.0 removed.
+
+Example: \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_items.csv}{\uline{\texttt{sample\_priming\_items.csv}}}.
+
+\subsubsection{Priming level}\label{priming-level}
+
+Two files will be provided: 1) the trials in wide format, with each cue and target pair on one row, and 2) a summary for each target with the sample size, mean response latency, mean \emph{z}-scored response latency, and standard error in the related and unrelated conditions, along with the priming effect (unrelated minus related). Cosine similarity values from stimulus selection will be included for merging.
+
+Example: \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_pairs.csv}{\uline{\texttt{sample\_priming\_pairs.csv}}} (wide format) and \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/sample_priming_summary.csv}{\uline{\texttt{sample\_priming\_summary.csv}}} (target summary).
+
+\subsection{Materials and codebook}\label{materials-and-codebook}
+
 \begin{itemize}
 \tightlist
 \item
-  Word-level file per language: word, and for each task the mean, SD, N, and unknown rate.
+  Stimulus files for each language (e.g., \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/01-Translation/04_final_languages/uk/uk_trials_final.csv}{\uline{\texttt{uk\_trials\_final.csv}}}).
 \item
-  Stimulus files: cue, target, type, cosine, and nonwords (\texttt{\textless{}lang\textgreater{}\_trials\_final.csv}).
+  Instructions and scale anchors for each task and language (e.g., \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/01-Translation/04_final_languages/uk/uk_experiment.csv}{\uline{\texttt{uk\_experiment.csv}}}), and the consent forms (e.g., \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/01-Translation/04_final_languages/de/consent_de.docx}{\uline{\texttt{consent\_de.docx}}}).
 \item
-  Priming data summaries released alongside (not analyzed here).
-\item
-  Instructions and scale anchors for each task and language, and the consent forms.
-\item
-  Codebook describing every column and exclusion flag.
+  A codebook describing every file, column, and exclusion flag (e.g., \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/codebook.csv}{\uline{\texttt{codebook.csv}}}).
 \end{itemize}
 
-\section{Timeline and Status}\label{timeline-and-status}
-
-TODO: languages collected / in progress; Ukrainian pilot is furthest along.
-
-\section{Open Science}\label{open-science}
-
-Materials and code: \texttt{ML-One-Network} (public). Data processing code: \texttt{spaml2-private} (private; summaries
-pushed to the public repo as counts only). Ethics: Harrisburg University IRB (\texttt{04-Ethics}).
+The participant and trial examples are made with \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/make_sample.R}{\uline{\texttt{make\_sample.R}}}, and the item and priming summaries and the codebook with \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/06-Data/make_examples.R}{\uline{\texttt{make\_examples.R}}}, which can be run from the repository.
 
 \newpage
 
@@ -499,16 +834,269 @@ pushed to the public repo as counts only). Ethics: Harrisburg University IRB (\t
 
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{0}
-\bibitem[\citeproctext]{ref-semanticprimeR}
-Buchanan, E. M. (n.d.). \emph{semanticprimeR: Sample size planning for semantic norming variables}.
+\bibitem[\citeproctext]{ref-bradley1999}
+Bradley, M. M., \& Lang, P. J. (1999). \emph{Affective norms for {English} words ({ANEW}): Instruction manual and affective ratings} (No. C-1). University of Florida, Center for Research in Psychophysiology.
 
-\bibitem[\citeproctext]{ref-vanparidon2021}
-Paridon, J. van, \& Thompson, B. (2021). subs2vec: Word embeddings from subtitles in 55 languages. \emph{Behavior Research Methods}, \emph{53}, 629--655.
+\bibitem[\citeproctext]{ref-brysbaert2014}
+Brysbaert, M., Warriner, A. B., \& Kuperman, V. (2014). Concreteness ratings for 40 thousand generally known {English} word lemmas. \emph{Behavior Research Methods}, \emph{46}(3), 904--911. \url{https://doi.org/10.3758/s13428-013-0403-5}
+
+\bibitem[\citeproctext]{ref-semanticprimeR}
+Buchanan, E. M. (2026). \emph{semanticprimeR: Semantic priming across many languages and related projects}. Retrieved from \url{https://github.com/SemanticPriming/semanticprimeR}
 
 \bibitem[\citeproctext]{ref-spaml2025}
-SPAML Team. (2025). Semantic priming across many languages. \emph{Nature Human Behaviour}. \url{https://doi.org/10.1038/s41562-025-02254-x}
+{Buchanan, E. M., Cuccolo, K., Heyman, T., van Berkel, N., Coles, N. A., Iyer, A., \ldots{} Lewis, S. C.} (2026). Measuring the semantic priming effect across many languages. \emph{Nature Human Behaviour}, \emph{10}(1), 182--201. \url{https://doi.org/10.1038/s41562-025-02254-x}
+
+\bibitem[\citeproctext]{ref-buchanan2026}
+Buchanan, E. M., Elsherif, M. M., Geller, J., Aberson, C. L., Gurkan, N., Ambrosini, E., \ldots{} Lewis, S. C. (2026). Accuracy in parameter estimation and simulation approaches for sample-size planning accounting for item effects. \emph{Behavior Research Methods}, \emph{58}(2), 48. \url{https://doi.org/10.3758/s13428-025-02860-7}
+
+\bibitem[\citeproctext]{ref-buchanan2019}
+Buchanan, E. M., Valentine, K. D., \& Maxwell, N. P. (2019). {LAB}: {Linguistic Annotated Bibliography} -- a searchable portal for normed database information. \emph{Behavior Research Methods}, \emph{51}(4), 1878--1888. \url{https://doi.org/10.3758/s13428-018-1130-8}
+
+\bibitem[\citeproctext]{ref-milwaukee2026}
+City of Milwaukee. (2026). \emph{2026 non-poverty {GDP} table}. \url{https://city.milwaukee.gov/ImageLibrary/Groups/doaPurchasing/forms/2026-Non-Poverty-GDP-Table-from-City-Clerk-01.16.20261.pdf}.
+
+\bibitem[\citeproctext]{ref-cortese2004}
+Cortese, M. J., \& Fugett, A. (2004). Imageability ratings for 3,000 monosyllabic words. \emph{Behavior Research Methods, Instruments, \& Computers}, \emph{36}(3), 384--387. \url{https://doi.org/10.3758/BF03195585}
+
+\bibitem[\citeproctext]{ref-deleeuw2023}
+{de Leeuw, J. R., Gilbert, R. A., \& Luchterhandt, B.} (2023). {jsPsych}: Enabling an open-source collaborative ecosystem of behavioral experiments. \emph{Journal of Open Source Software}, \emph{8}(85), 5351. \url{https://doi.org/10.21105/joss.05351}
+
+\bibitem[\citeproctext]{ref-faust1999}
+Faust, M. E., Balota, D. A., Spieler, D. H., \& Ferraro, F. R. (1999). Individual differences in information-processing rate and amount: Implications for group differences in response latency. \emph{Psychological Bulletin}, \emph{125}(6), 777--799. \url{https://doi.org/10.1037/0033-2909.125.6.777}
+
+\bibitem[\citeproctext]{ref-henninger2022}
+Henninger, F., Shevchenko, Y., Mertens, U. K., Kieslich, P. J., \& Hilbig, B. E. (2022). Lab.js: A free, open, online study builder. \emph{Behavior Research Methods}, \emph{54}(2), 556--573. \url{https://doi.org/10.3758/s13428-019-01283-5}
+
+\bibitem[\citeproctext]{ref-keuleers2010}
+Keuleers, E., \& Brysbaert, M. (2010). Wuggy: A multilingual pseudoword generator. \emph{Behavior Research Methods}, \emph{42}(3), 627--633. \url{https://doi.org/10.3758/BRM.42.3.627}
+
+\bibitem[\citeproctext]{ref-kuperman2012}
+Kuperman, V., Stadthagen-Gonzalez, H., \& Brysbaert, M. (2012). Age-of-acquisition ratings for 30,000 {English} words. \emph{Behavior Research Methods}, \emph{44}(4), 978--990. \url{https://doi.org/10.3758/s13428-012-0210-4}
+
+\bibitem[\citeproctext]{ref-lange2015}
+Lange, K., Kühn, S., \& Filevich, E. (2015). "{Just Another Tool for Online Studies}" ({JATOS}): An easy solution for setup and management of web servers supporting online studies. \emph{PLOS ONE}, \emph{10}(6), e0130834. \url{https://doi.org/10.1371/journal.pone.0130834}
+
+\bibitem[\citeproctext]{ref-mcgraw1996}
+McGraw, K. O., \& Wong, S. P. (1996). Forming inferences about some intraclass correlation coefficients. \emph{Psychological Methods}, \emph{1}(1), 30--46. \url{https://doi.org/10.1037/1082-989X.1.1.30}
+
+\bibitem[\citeproctext]{ref-montefinese2026}
+Montefinese, M., Buchanan, E. M., Di Pietro, I., Viviani, G., Ulku, B., Benavides-Varela, S., \& Ambrosini, E. (2026). \emph{Word familiarity norms as a test case: Improving methodological standards in word norming research}. PsyArXiv. \url{https://doi.org/10.31234/osf.io/cdvwz_v2}
+
+\bibitem[\citeproctext]{ref-paivio1968}
+Paivio, A., Yuille, J. C., \& Madigan, S. A. (1968). Concreteness, imagery, and meaningfulness values for 925 nouns. \emph{Journal of Experimental Psychology}, \emph{76}(1, Pt. 2), 1--25. \url{https://doi.org/10.1037/h0025327}
+
+\bibitem[\citeproctext]{ref-proctor2006}
+Proctor, R. W., \& Cho, Y. S. (2006). Polarity correspondence: A general principle for performance of speeded binary classification tasks. \emph{Psychological Bulletin}, \emph{132}(3), 416--442. \url{https://doi.org/10.1037/0033-2909.132.3.416}
+
+\bibitem[\citeproctext]{ref-shrout1979}
+Shrout, P. E., \& Fleiss, J. L. (1979). Intraclass correlations: Uses in assessing rater reliability. \emph{Psychological Bulletin}, \emph{86}(2), 420--428. \url{https://doi.org/10.1037/0033-2909.86.2.420}
+
+\bibitem[\citeproctext]{ref-stadthagen2006}
+Stadthagen-Gonzalez, H., \& Davis, C. J. (2006). The {Bristol} norms for age of acquisition, imageability, and familiarity. \emph{Behavior Research Methods}, \emph{38}(4), 598--605. \url{https://doi.org/10.3758/BF03193891}
+
+\bibitem[\citeproctext]{ref-su2023}
+Su, Y., Li, Y., \& Li, H. (2023). Familiarity ratings for 24,325 simplified {Chinese} words. \emph{Behavior Research Methods}, \emph{55}(3), 1496--1509. \url{https://doi.org/10.3758/s13428-022-01878-5}
+
+\bibitem[\citeproctext]{ref-tse2017}
+Tse, C.-S., Yap, M. J., Chan, Y.-L., Sze, W. P., Shaoul, C., \& Lin, D. (2017). The {Chinese} {Lexicon} {Project}: A megastudy of lexical decision performance for 25,000+ traditional {Chinese} two-character compound words. \emph{Behavior Research Methods}, \emph{49}(4), 1503--1519. \url{https://doi.org/10.3758/s13428-016-0810-5}
+
+\bibitem[\citeproctext]{ref-vanparidon2021}
+{van Paridon, J., \& Thompson, B.} (2021). subs2vec: Word embeddings from subtitles in 55 languages. \emph{Behavior Research Methods}, \emph{53}, 629--655.
+
+\bibitem[\citeproctext]{ref-warriner2015}
+Warriner, A. B., \& Kuperman, V. (2015). Affective biases in {English} are bi-dimensional. \emph{Cognition and Emotion}, \emph{29}(7), 1147--1167. \url{https://doi.org/10.1080/02699931.2014.968098}
+
+\bibitem[\citeproctext]{ref-warriner2013}
+Warriner, A. B., Kuperman, V., \& Brysbaert, M. (2013). Norms of valence, arousal, and dominance for 13,915 {English} lemmas. \emph{Behavior Research Methods}, \emph{45}(4), 1191--1207. \url{https://doi.org/10.3758/s13428-012-0314-x}
 
 \end{CSLReferences}
+
+\newpage
+
+\appendix
+
+
+\section{Task Instructions}\label{task-instructions}
+
+The English text of each task is given below as shown to participants. Other languages will see translations of this text, and the exact translations are included in our GitHub repository (see each \href{https://github.com/SemanticPriming/ML-One-Network/tree/main/01-Translation/04_final_languages}{\uline{language folder}}).
+
+\subsection{Age of Acquisition}\label{age-of-acquisition}
+
+\begin{quote}
+Please rate the following words by entering the age in years at which you think you learned the word. An approximate age is good enough for this rating.
+
+By `learning a word', we mean the age at which you would have understood the word if somebody had used it in front of you, \textbf{EVEN IF YOU DID NOT} use, read, or write it at the time.
+
+If you do not know the word, please select the letter X for unknown.
+\end{quote}
+
+Reminder shown on each rating page:
+
+\begin{quote}
+For each word, enter the age (in years) when you think you learned it. An approximate age is good enough for this rating. If you do not know the word, please select the letter X for unknown.
+\end{quote}
+
+\subsection{Arousal}\label{arousal}
+
+\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio]{manuscript_files/a03f173ae9e3a055312205e9518e83056b7942b8.png}
+
+\begin{quote}
+The study being conducted today is investigating emotion, and how people respond to different types of words.
+
+We call this set of figures SAM, and you will be using these figures to rate how you felt while reading each word. SAM shows different kinds of feelings: calm versus excited.
+
+At one extreme of this scale you would feel completely relaxed, calm, sluggish, dull, sleepy, or unaroused. Indicate feeling calm by selecting the 1 on the left. Now look at the other end of the calm-excited scale, which is the completely opposite feeling. You would feel stimulated, excited, frenzied, jittery, wide-awake, or aroused. When you feel completely aroused, select the 9 on the right. The figures also allow you to describe intermediate feelings of calmness or excitedness by selecting any other number. If you are not excited nor at all calm, select the 5 in the middle.
+
+Please work at a rapid pace and don't spend too much time thinking about each word. Rather, make your ratings based on your first and immediate reaction as you read each word. If you do not know the word, please select the letter X for unknown.
+\end{quote}
+
+Reminder shown on each rating page:
+
+\begin{quote}
+Rating (1 = very calm/relaxed, 9 = very excited/activated) or X (Don't know the word)
+\end{quote}
+
+\subsection{Concreteness}\label{concreteness}
+
+\begin{quote}
+Some words refer to things or actions in reality, which you can experience directly through one of the five senses. We call these words concrete words. Other words refer to meanings that cannot be experienced directly but which we know because the meanings can be defined by other words. These are abstract words. Still other words fall in-between the two extremes, because we can experience them to some extent; and in addition, we rely on language to understand them. We want you to indicate how concrete the meaning of each word is for you by using a 9-point rating scale going from abstract to concrete. A concrete word comes with a higher rating and refers to something that exists in reality; you can have immediate experience of it through your senses (smelling, tasting, touching, hearing, seeing) and the actions you do.
+
+The easiest way to explain a word is by pointing to it or by demonstrating it (e.g., To explain `sweet' you could have someone eat sugar; To explain `jump' you could simply jump up and down or show people a movie clip about someone jumping up and down; To explain `couch', you could point to a couch or show a picture of a couch). An abstract word comes with a lower rating and refers to something you cannot experience directly through your senses or actions. Its meaning depends on language. The easiest way to explain it is by using other words (e.g., There is no simple way to demonstrate `justice'; but we can explain the meaning of the word by using other words that capture parts of its meaning).
+
+Always think of how concrete (experience based) the meaning of the word is to you. In all likelihood, you will encounter several words you do not know well enough to give a useful rating. This is informative to us too, as in our research we only want to use words known to people. We may also include one or two fake words which cannot be known by you. If you do not know the word, please select the letter X for unknown.
+\end{quote}
+
+Reminder shown on each rating page:
+
+\begin{quote}
+Rating (1 = very abstract, 9 = very concrete) or X (Don't know the word)
+\end{quote}
+
+\subsection{Familiarity}\label{familiarity}
+
+\begin{quote}
+In the following pages, you will see a series of target words. Your task is to rate how familiar or known each word is to you. If a word feels very familiar or well known, select 9 on the scale; if it feels hardly familiar or unknown, select 1. The numbers from 1 to 9 represent increasing levels of familiarity.
+\end{quote}
+
+Reminder shown on each rating page:
+
+\begin{quote}
+Rating (1 = very unfamiliar/unknown, 9 = very familiar/known)
+\end{quote}
+
+\subsection{Imageability}\label{imageability}
+
+\begin{quote}
+This is an experiment to find out how easy or difficult it is to imagine a mental picture of the word presented to you. You will be given a list of words, and you are to rate each one from how easy it is to picture the word (apple; high imagery) to words that may not be imagined easily (fact; low imagery).
+
+In this scale, 9 represents `easy to imagine,' there is no issue picturing intricate details of the word; while 1 represents `difficult to image,' that is, the word is more abstract and harder to picture.
+
+If you do not know the word, please select the letter X for unknown.
+\end{quote}
+
+Reminder shown on each rating page:
+
+\begin{quote}
+Rating (1 = very difficult to imagine, 9 = very easy to imagine) or X (Don't know the word)
+\end{quote}
+
+\subsection{Valence}\label{valence}
+
+\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio]{manuscript_files/eb29ede687398ec4a5c166755960e7c3aa442f3d.png}
+
+\begin{quote}
+The study being conducted today is investigating emotion, and how people respond to different types of words.
+
+We call this set of figures SAM, and you will be using these figures to rate how you feel while reading each word. The picture shows the unhappy-happy scale, which ranges from a frown to a smile. At one extreme of this scale, you feel completely unhappy, annoyed, unsatisfied, melancholic, despaired, or bored. You can indicate feeling completely unhappy by selecting the 1 on the left. The other end of the scale, you feel happy, pleased, satisfied, contented, or hopeful. When you feel completely happy you should indicate this by selecting the 9 on the right. The figures also allow you to describe intermediate feelings of pleasure, by selecting any values in the middle. If you feel completely neutral, neither happy nor sad, select the 5 in the middle.
+
+Please work at a rapid pace and don't spend too much time thinking about each word. Rather, make your ratings based on your first and immediate reaction as you read each word. If you do not know the word, please select the letter X for unknown.
+\end{quote}
+
+Reminder shown on each rating page:
+
+\begin{quote}
+Rating (1 = very unpleasant/unhappy, 9 = very pleasant/happy) or X (Don't know the word)
+\end{quote}
+
+\subsection{Lexical Decision (Priming)}\label{lexical-decision-priming}
+
+The response keys shown as \emph{{[}word key{]}} and \emph{{[}nonword key{]}} differed by language.
+
+\textbf{Before practice}
+
+\begin{quote}
+This experiment is concerned with how people process words. You will be asked to view words and judge them.
+
+The words will be presented in the middle of the screen. You should ask yourself if the word on the screen is a real word or a fake word.
+
+If you recognize the word on the screen like \textbf{COLD}, please press the \emph{{[}word key{]}} key for real word. If the word is made-up nonsense, like \textbf{WERM}, please press \emph{{[}nonword key{]}} for fake word. During practice, we will give you feedback.
+
+We'd like to ask you to respond as quickly as you can while remaining accurate. You have three seconds to respond to every word.
+
+Please press the Space Bar to try a few for practice.
+\end{quote}
+
+On each trial, the footer read:
+
+\begin{quote}
+Please press \emph{{[}word key{]}} if the above is a real word, and \emph{{[}nonword key{]}} if it is a fake word.
+\end{quote}
+
+\textbf{After practice}
+
+\begin{quote}
+Great job! Remember you should use the \emph{{[}word key{]}} key for real word, and the \emph{{[}nonword key{]}} for fake word.
+
+You will now complete the real task, remember to go as quickly as possible while getting the correct answer. You will not see any feedback during this section.
+
+Please press the Space Bar to continue.
+\end{quote}
+
+\textbf{Breaks between blocks}
+
+\begin{quote}
+Take a short break.
+
+Remember you should use the \emph{{[}word key{]}} key for real word, and the \emph{{[}nonword key{]}} for fake word.
+
+Please press the Space Bar to continue or wait until this page disappears.
+\end{quote}
+
+\section{Software Environment}\label{software-environment}
+
+Analyses and this manuscript use R 4.5.3. Package versions for the public repository are recorded with \emph{renv} in \href{https://github.com/SemanticPriming/ML-One-Network/blob/main/renv.lock}{\uline{\texttt{renv.lock}}}, which lists 144 packages. After cloning the repository, \texttt{renv::restore()} installs the recorded versions. The main packages are shown in Table \ref{tab:renv-table}.
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:renv-table}Main R packages and the versions recorded in renv.}
+
+\begin{tabular}{lll}
+\toprule
+Package & \multicolumn{1}{c}{Version} & \multicolumn{1}{c}{Use}\\
+\midrule
+papaja & 0.1.5 & Manuscript preparation\\
+rmarkdown & 2.31 & Manuscript preparation\\
+knitr & 1.51 & Manuscript preparation\\
+dplyr & 1.2.1 & Data processing\\
+tidyr & 1.3.2 & Data processing\\
+readr & 2.2.0 & Data processing\\
+rio & 1.2.3 & Data import and export\\
+ggplot2 & 4.0.3 & Figures\\
+lme4 & 2.1-0 & Intraclass correlations\\
+nlme & 3.1-168 & Priming across languages\\
+semanticprimeR & 0.1.0 & Stimuli and lexical information\\
+hunspell & 3.0.6 & Nonword checks\\
+openssl & 2.4.2 & Hashing identifiers\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
 
 
 \end{document}

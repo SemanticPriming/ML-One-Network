@@ -16,6 +16,7 @@ layouts; they are not the release and should not be used for results.
 | `sample_priming_items.csv` | stimulus, for 100 words and 100 nonwords | `make_sample.R` |
 | `sample_priming_summary.csv` | target, related and unrelated | `make_examples.R` |
 | `sample_spaml_targets.csv` | German, English and Spanish targets from the published SPAML data, for the across-language example only | `make_sample.R` |
+| `sample_spaml_trials.csv` | correct German and English trial for those targets, from the published SPAML data | `make_spaml_trials.R` |
 
 `make_sample.R` reads private files. Participant IDs are hashed with a salt that
 is not saved; platform IDs, completion codes, user-agent strings and free-text
