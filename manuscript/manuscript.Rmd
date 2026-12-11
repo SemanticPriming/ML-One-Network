@@ -331,7 +331,10 @@ descriptives <- items %>%
 
 ```{r descriptives-table}
 apa_table(label_tasks(descriptives), font_size = "footnotesize",
-          caption = "Example output: Item descriptives by task.")
+          col.names = c("Task", "Words", "With Mean", "Answers", "Numeric",
+                        "M", "SD", "Min", "Max", "Pct. Unknown"),
+          caption = "Example output: Item descriptives by task.",
+          note = "With Mean = words with at least one numeric rating. Answers and Numeric = mean number of answers and of numeric ratings per word. M, SD, Min, and Max describe the word means.")
 ```
 
 ```{r raters-code}
@@ -762,8 +765,11 @@ priming_reliability <- trials %>%
 ```
 
 ```{r priming-reliability-table}
-apa_table(priming_reliability,
-          caption = "Example output: Split-half reliability of priming by language.")
+apa_table(priming_reliability, font_size = "footnotesize",
+          col.names = c("Language", "Item Splits", "Item M", "Item Mdn",
+                        "Participant Splits", "Participant M", "Participant Mdn"),
+          caption = "Example output: Split-half reliability of priming by language.",
+          note = "Splits = number of usable random splits. M and Mdn = mean and median corrected correlation.")
 ```
 
 # Data Release and Data Dictionary

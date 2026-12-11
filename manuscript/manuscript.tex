@@ -487,7 +487,7 @@ For each word, we will report the total number of answers, including unknown res
 
 \begin{tabular}{llllllllll}
 \toprule
-Task & \multicolumn{1}{c}{Words} & \multicolumn{1}{c}{Words With a Mean} & \multicolumn{1}{c}{Answers per Word} & \multicolumn{1}{c}{Numeric Ratings per Word} & \multicolumn{1}{c}{Mean} & \multicolumn{1}{c}{SD of Means} & \multicolumn{1}{c}{Minimum} & \multicolumn{1}{c}{Maximum} & \multicolumn{1}{c}{Unknown (\%)}\\
+Task & Words & With Mean & Answers & Numeric & M & SD & Min & Max & Pct. Unknown\\
 \midrule
 Age of Acquisition & 50 & 50 & 46.46 & 45.40 & 9.39 & 2.71 & 4.18 & 17.69 & 2.25\\
 Arousal & 50 & 50 & 40.26 & 39.86 & 4.03 & 0.80 & 2.50 & 5.80 & 1.04\\
@@ -496,9 +496,14 @@ Familiarity & 50 & 50 & 52.26 & 52.26 & 8.40 & 0.22 & 7.72 & 8.84 & 0.00\\
 Imageability & 50 & 50 & 41.34 & 41.02 & 7.24 & 0.73 & 5.16 & 8.41 & 0.79\\
 Valence & 50 & 50 & 43.28 & 42.94 & 6.29 & 0.99 & 3.59 & 8.22 & 0.80\\
 \bottomrule
+\addlinespace
 \end{tabular}
 
 }
+
+\begin{tablenotes}[para]
+\normalsize{\textit{Note.} With Mean = words with at least one numeric rating. Answers and Numeric = mean number of answers and of numeric ratings per word. M, SD, Min, and Max describe the word means.}
+\end{tablenotes}
 
 \end{threeparttable}
 \end{center}
@@ -793,15 +798,24 @@ Item reliability will be calculated by randomly splitting the priming trials int
 
 \caption{\label{tab:priming-reliability-table}Example output: Split-half reliability of priming by language.}
 
+\footnotesize{
+
 \begin{tabular}{lllllll}
 \toprule
-Language & \multicolumn{1}{c}{Usable Item Splits} & \multicolumn{1}{c}{Item Mean} & \multicolumn{1}{c}{Item Median} & \multicolumn{1}{c}{Usable Participant Splits} & \multicolumn{1}{c}{Participant Mean} & \multicolumn{1}{c}{Participant Median}\\
+Language & Item Splits & Item M & Item Mdn & Participant Splits & Participant M & Participant Mdn\\
 \midrule
 German & 100 & 0.77 & 0.77 & 100 & -0.02 & -0.02\\
 English & 100 & 0.70 & 0.71 & 100 & -0.02 & -0.02\\
 Ukrainian & 100 & 0.09 & 0.10 & 100 & -0.06 & -0.05\\
 \bottomrule
+\addlinespace
 \end{tabular}
+
+}
+
+\begin{tablenotes}[para]
+\normalsize{\textit{Note.} Splits = number of usable random splits. M and Mdn = mean and median corrected correlation.}
+\end{tablenotes}
 
 \end{threeparttable}
 \end{center}
