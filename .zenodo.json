@@ -1,0 +1,33 @@
+{
+  "title": "Preregistration: ML One Network: A Many-Language Dataset of Psycholinguistic Norms and Semantic Priming",
+  "upload_type": "publication",
+  "publication_type": "other",
+  "description": "<p>Preregistration of data collection, data cleaning, and planned analyses for ML One Network, with the materials, stimuli, tasks, and code. The preregistration document is <code>manuscript/manuscript.pdf</code>.</p><p>The project extends Semantic Priming Across Many Languages (SPAML) to 46 languages and variants. It includes translated cue-target stimuli, subjective rating norms (age of acquisition, arousal, concreteness, familiarity, imageability, and valence) collected for the same stimuli, and lexical decision data.</p>",
+  "creators": [
+    {
+      "name": "Buchanan, Erin M.",
+      "orcid": "0000-0002-9689-4189",
+      "affiliation": "Harrisburg University of Science and Technology"
+    },
+    {
+      "name": "Clark, Addie",
+      "orcid": "0000-0002-4031-0033",
+      "affiliation": "Harrisburg University of Science and Technology"
+    },
+    {
+      "name": "Lewis, Savannah",
+      "orcid": "0000-0002-9948-1195",
+      "affiliation": "University of Alabama - Tuscaloosa"
+    }
+  ],
+  "keywords": [
+    "preregistration",
+    "semantic priming",
+    "norms",
+    "cross-language",
+    "lexical decision",
+    "psycholinguistics"
+  ],
+  "access_right": "open",
+  "license": "mit"
+}

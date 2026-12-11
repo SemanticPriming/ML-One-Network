@@ -22,6 +22,8 @@ affiliation:
 authornote: |
   Pre-registration for data cleaning, data analysis, and results for the data descriptor paper(s). Authors include those who have contributed to the admin team of the project. Full author list will be added at the end of the project. 
 
+  ORCID iDs: Erin M. Buchanan, [https://orcid.org/0000-0002-9689-4189](https://orcid.org/0000-0002-9689-4189); Addie Clark, [https://orcid.org/0000-0002-4031-0033](https://orcid.org/0000-0002-4031-0033); Savannah Lewis, [https://orcid.org/0000-0002-9948-1195](https://orcid.org/0000-0002-9948-1195).
+
 abstract: |
   This project extends the Semantic Priming Across Many Languages project [SPAML, @spaml2025] to 46 languages and variants. Large-scale datasets of normed stimuli can be used to create controlled experimental tests, model linguistic networks, answer questions about the organization and structure of language, and develop new hypotheses. The SPAML Project investigated the strength and consistency of priming across languages, yet, very little research investigates why any individual item pair creates priming over another. The number of variables and data collection needed would be prohibitive for any individual research lab, as no comprehensive dataset across languages exists that does not suffer from missing data. Our study aims to address the gap by collecting a complete dataset of priming, linguistic, subjective, and similarity variables. This study includes (1) translated cue-target stimuli in 40+ languages, (2) subjective rating norms (age of acquisition, arousal, concreteness, familiarity, imageability, valence) collected for the same stimuli, and (3) the accompanying lexical decision data. We will document the collection and processing pipeline and evaluate the quality of the norms.
   Team note: This pre-registration covers the entire data collection. Given the scale of the data, we will likely split this manuscript into two papers: 1) priming data update, and 2) norming data. 
@@ -90,6 +92,10 @@ label_tasks <- function(d) {
     3. Evaluate the quality of the norms.
 
 # Method
+
+## Data Collection Status
+
+At the time of preregistration, Ukrainian rating and priming data collection had begun. We used a subset of these data for the example output, and reviewed the Ukrainian age-of-acquisition ratings before adding the 3 *SD* rule. No planned analyses have been run on the full dataset. We will also use data previously collected in SPAML [@spaml2025].
 
 ## Ethical Approval
 

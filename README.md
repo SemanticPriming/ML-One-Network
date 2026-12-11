@@ -16,6 +16,10 @@ This repository contains the materials, stimuli, and tasks for the ML One Networ
 
 **[06-Data](06-Data/)** — Collected data (stored externally; see folder for access details).
 
+## License
+
+The code and materials created for this project are released under the [MIT License](LICENSE). Third-party files in this repository, such as spelling dictionaries, published norms, word frequencies, and embeddings, keep their original licenses and terms of use, and the MIT License does not apply to them.
+
 ## Notes
 
 **R environment**: This project uses `renv` for reproducible package management. Run `renv::restore()` after cloning to install all packages. `sylly.fr` is sourced from a custom repository (`https://undocumeantit.github.io/repos/l10n/`) and is included in the lockfile.
