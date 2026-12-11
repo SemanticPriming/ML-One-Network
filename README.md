@@ -1,5 +1,7 @@
 # ML One Network
 
+[![Preregistration DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25075096.svg)](https://doi.org/10.5281/zenodo.25075096)
+
 This repository contains the materials, stimuli, and tasks for the ML One Network project — a many-languages extension of the SPAML semantic priming project.
 
 ## Folders
