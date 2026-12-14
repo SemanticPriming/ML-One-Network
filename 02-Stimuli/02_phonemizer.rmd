@@ -168,7 +168,9 @@ subs = r.subs_DF_final
 sep = Separator(phone=" ", syllable="", word="")  # ← phone tokens separated by spaces
 
 words = subs["unigram"].tolist()
-EXTRA = {}
+# espeak-ng marks a word it reads as another language with "(en) ... (it)".
+# Keep that pronunciation but drop the markers, which would count as phones
+EXTRA = {"language_switch": "remove-flags"}
 if r.lang_code == "ja":
     # espeak-ng cannot read kanji: pronounce each word's kana reading, with hand
     # corrections from ja/ja_readings.csv. Unreadable words are left blank
@@ -176,7 +178,7 @@ if r.lang_code == "ja":
     sys.path.insert(0, ".")
     import ja_text
     words = [w or "" for w in ja_text.readings(words, "ja/ja_readings.csv")]
-    EXTRA = {"preserve_empty_lines": True, "language_switch": "remove-flags"}
+    EXTRA["preserve_empty_lines"] = True
 
 phon_all = []
 for i in range(0, len(subs), CHUNK_SIZE):
