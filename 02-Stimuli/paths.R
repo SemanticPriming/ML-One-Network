@@ -96,3 +96,15 @@ split_elided <- function(x, lang) {
     x, paste0("(?<=\\p{L})['\u2019](", alt(f$after), ")(?![\\p{L}'\u2019])"),
     " $1", case_insensitive = TRUE)
 }
+
+# The trial list of a language. Some sit in a subfolder of another's, and the
+# Brazilian list names its columns pt_cue, pt_target.
+trials_path <- function(lang, final = "../01-Translation/04_final_languages") {
+  folder <- c(br_pt = "pt/br_pt", zh = "zh/simplified", zh_hk = "zh/traditional")
+  folder <- if (lang %in% names(folder)) folder[[lang]] else lang
+  file.path(final, folder, paste0(lang, "_trials_final.csv"))
+}
+trials_prefix <- function(lang) if (lang == "br_pt") "pt" else lang
+
+# language code for stopword lists, which have no regional versions
+stopword_lang <- function(lang) sub("^br_", "", sub("_hk$", "", lang))

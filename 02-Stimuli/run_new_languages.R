@@ -23,7 +23,7 @@
 # Logs: 02-Stimuli/logs/<start time>/
 
 # languages whose <lang>.Rmd has been rewritten; add each one as it is done
-ready_to_combine <- c("af", "bg", "ca", "en", "it", "ja", "uk")
+ready_to_combine <- c("af", "bg", "br_pt", "ca", "en", "it", "ja", "pt", "uk")
 
 # where the folder code differs from the OPUS or espeak-ng code
 opus_codes <- c(br_pt = "pt_BR", zh = "zh_CN")
@@ -54,7 +54,7 @@ corpus_dir <- function(l) {
 }
 out_file <- function(l, name) file.path(stim, l, paste0(l, "_", name))
 trials_file <- function(l) {
-  file.path(root, "01-Translation", "04_final_languages", l, paste0(l, "_trials_final.csv"))
+  trials_path(l, file.path(root, "01-Translation", "04_final_languages"))
 }
 
 outputs <- list(

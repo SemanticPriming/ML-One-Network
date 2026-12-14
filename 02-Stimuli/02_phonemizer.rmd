@@ -78,12 +78,11 @@ cutoff <- subs_DF %>%
 # and pronunciation. Items of more than one word are split into their words,
 # and Arabic words with vowel marks are added without them (as ar.Rmd looks them up)
 study_words <- character()
-trials_path <- paste0("../01-Translation/04_final_languages/", lang_code, "/",
-                      lang_code, "_trials_final.csv")
-if (file.exists(trials_path)) {
-  trials <- import_words(trials_path) %>%
+trials_file <- trials_path(lang_code)
+if (file.exists(trials_file)) {
+  trials <- import_words(trials_file) %>%
     filter(type == "related")
-  study_words <- unlist(trials[paste0(lang_code, c("_cue", "_target"))])
+  study_words <- unlist(trials[paste0(trials_prefix(lang_code), c("_cue", "_target"))])
   study_words <- unlist(strsplit(trimws(tolower(study_words)), "\\s+"))
   unmarked <- gsub("[\u064b-\u065f\u0670\u0640\u200c-\u200f]", "",
                    stringi::stri_trans_nfkc(study_words))

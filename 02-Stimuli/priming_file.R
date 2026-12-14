@@ -16,7 +16,8 @@
 # "word" holds another related or unrelated cue than the row here. Nothing in
 # SPAML ties one of the two related cues to one of the two unrelated cues.
 
-write_priming_file <- function(lang, priming = TRUE) {
+# `spaml` is the name SPAML gave the language's priming file, where it differs
+write_priming_file <- function(lang, priming = TRUE, spaml = lang) {
   dt <- data.table::fread
   # as compared between SPAML and our lists
   # (some files double a quote mark inside a word, as in Hebrew DNA)
@@ -93,7 +94,7 @@ write_priming_file <- function(lang, priming = TRUE) {
 
   pairs$human_avgZ_prime <- NA_real_
   pairs$human_avgRT_prime <- NA_real_
-  summary_file <- spaml_output(paste0("priming_data/", lang, "_prime_summary.csv"))
+  summary_file <- spaml_output(paste0("priming_data/", spaml, "_prime_summary.csv"))
   if (priming && file.exists(summary_file)) {
     S <- dt(summary_file, encoding = "UTF-8", data.table = FALSE)
     number_part <- function(x) {

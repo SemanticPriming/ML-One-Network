@@ -96,7 +96,7 @@ build_context_space <- function(
     langs_unique <- unique(na.omit(langs))
     sw_union <- character(0)
     for (L in langs_unique) {
-      swL <- tryCatch(stopwords::stopwords(L, source = "stopwords-iso"),
+      swL <- tryCatch(stopwords::stopwords(stopword_lang(L), source = "stopwords-iso"),
                       error = function(e) character(0))
       if (length(swL)) sw_union <- unique(c(sw_union, swL))
     }
@@ -474,10 +474,9 @@ file_list <- list.files(path = chunks_dir,
 # read the word list straight from the finalized trials rather than a
 # separate item_data intermediate -- keeps this in sync with whatever
 # uk.Rmd (and its per-language equivalents) actually use as the item set
-my_keep <- import_words(paste0("../01-Translation/04_final_languages/",
-                              language, "/", language, "_trials_final.csv")) %>%
+my_keep <- import_words(trials_path(language)) %>%
   filter(type == "related") %>%
-  select(all_of(c(paste0(language, "_cue"), paste0(language, "_target")))) %>%
+  select(all_of(paste0(trials_prefix(language), c("_cue", "_target")))) %>%
   pivot_longer(cols = everything(),
                names_to = "word_role",
                values_to = "word") %>%
@@ -535,7 +534,7 @@ need <- need[need > 0]
 cat(sprintf("%d of %d study words have fewer than %d sampled passages\n",
             length(need), length(n_have), min_passages), file = stderr())
 
-sw <- tryCatch(stopwords::stopwords(language, source = "stopwords-iso"), error = function(e) character(0))
+sw <- tryCatch(stopwords::stopwords(stopword_lang(language), source = "stopwords-iso"), error = function(e) character(0))
 sw <- setdiff(norm_term(c(sw, unlist(elided_forms[[language]]))), norm_term(my_keep))
 
 found <- list()
