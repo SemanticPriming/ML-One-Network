@@ -69,9 +69,9 @@ In `LANG_lexical.csv`:
 - `corpus_tokens` is the total number of words counted in the whole corpus (tokens with at least one letter), not the 2 GB sample used for diversity.
 - `freq_per_million` is `unigram_freq / corpus_tokens * 1,000,000`. Use this to compare languages.
 
-### Apostrophes in Catalan
+### Apostrophes in Catalan and Italian
 
-Catalan joins articles and pronouns to words with an apostrophe (`l'home`, `d'or`, `dona'm`). These are split into two words before counting and before semantic diversity, so the word keeps all its uses (`split_elided()` in `paths.R`). French and Italian elide too but are not split yet.
+Catalan joins articles and pronouns to words with an apostrophe (`l'home`, `d'or`, `dona'm`). These are split into two words before counting and before semantic diversity, so the word keeps all its uses (`split_elided()` in `paths.R`). Italian is split the same way for elided first words (`l'isola`, `dell'acqua`, `c'è`). French elides too but is not split yet.
 
 ### Hindi uses web text, not subtitles
 

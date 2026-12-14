@@ -67,12 +67,21 @@ import_words <- function(...) {
 }
 
 # Articles and pronouns joined to a word by an apostrophe are separate words:
-# l'home -> l home, dona'm -> dona m. Without this the word's frequency misses
+# l'home -> l home, dona'm -> dona m, dell'isola -> dell isola. Without this the word's frequency misses
 # those uses. Only languages listed here are changed; 01_subs_count and
 # 03_diversity both use it. The pieces split off are function words.
 elided_forms <- list(
   ca = list(before = c("l", "d", "s", "m", "n", "t"),        # l'home, d'or
-            after = c("ls", "ns", "l", "m", "n", "s", "t"))  # dona'm, veure'ls
+            after = c("ls", "ns", "l", "m", "n", "s", "t")),  # dona'm, veure'ls
+  # Italian elides only the first word (l'isola, c'è); the list is the prefixes
+  # found before an apostrophe in the subtitles, without the English ones
+  it = list(before = c("l", "un", "d", "c", "n", "m", "t", "s", "v", "ch", "gl",
+                       "gliel", "all", "dall", "dell", "nell", "sull", "coll",
+                       "quell", "quegl", "quest", "quel", "qual", "bell", "sant",
+                       "tutt", "mezz", "anch", "neanch", "senz", "cos", "com",
+                       "dov", "quand", "quant", "dev", "nient", "qualcos",
+                       "qualcun", "nessun", "sott", "vent", "trent", "grand",
+                       "brav", "pover", "prim"))
 )
 
 split_elided <- function(x, lang) {
@@ -82,6 +91,7 @@ split_elided <- function(x, lang) {
   x <- stringi::stri_replace_all_regex(
     x, paste0("(?<![\\p{L}\u00b7'\u2019])(", alt(f$before), ")['\u2019](?=\\p{L})"),
     "$1 ", case_insensitive = TRUE)
+  if (is.null(f$after)) return(x)
   stringi::stri_replace_all_regex(
     x, paste0("(?<=\\p{L})['\u2019](", alt(f$after), ")(?![\\p{L}'\u2019])"),
     " $1", case_insensitive = TRUE)
