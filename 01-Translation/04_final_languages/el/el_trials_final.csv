@@ -137,7 +137,7 @@ ufo,εξωγήινο,related,word,word,0.432122856644264
 βαρώνος,κόμισσα,related,word,word,0.295524101843459
 βασανιστήριο,βασανίζω,related,word,word,0.493490570804959
 βάση,κεντρικά γραφεία,related,word,word,
-oυάσιγκτoν,βοστώνη,related,word,word,
+ουάσιγκτον,βοστώνη,related,word,word,
 βασιλικός,βασίλειο,related,word,word,0.373590988245936
 βασίλισσα,βασιλιάς,related,word,word,0.658591718731243
 βάτραχος,σαύρα,related,word,word,0.328939603527778
@@ -1622,7 +1622,7 @@ ufo,νεροχύτης,unrelated,word,word,-0.000485815461544304
 διεθνές,μοναχικός,unrelated,word,word,0.0255471566012112
 επιπλέον,ζωγράφος,unrelated,word,word,0.0496262561475231
 αφρική,οξυγόνο,unrelated,word,word,0.127771354498752
-oυάσιγκτoν,βιολογικός,unrelated,word,word,
+ουάσιγκτον,βιολογικός,unrelated,word,word,
 κρασί,σκοτάδι,unrelated,word,word,0.112746428491322
 θάνατος,πρόβλημα,unrelated,word,word,0.121106573049322
 φτιαχνω,υπηρέτης,unrelated,word,word,0.135294222843233
@@ -3657,7 +3657,7 @@ dvd,τιτιότητα,nonword,word,nonword,
 φίλε,σκάβη,nonword,word,nonword,
 κέτσαπ,αρκτρία,nonword,word,nonword,
 θάμνος,κάμψς,nonword,word,nonword,
-oυάσιγκτoν,τρόμοιω,nonword,word,nonword,
+ουάσιγκτον,τρόμοιω,nonword,word,nonword,
 ufo,δολοφότες,nonword,word,nonword,
 τελικός,φορτίε,nonword,word,nonword,
 δικαστήριο,κομψίνα,nonword,word,nonword,
