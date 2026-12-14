@@ -1,0 +1,97 @@
+category,file,variable,excluded,covered
+aoa,DellAcqua2000_2.csv,aoa_mean,duplicate of Dellacqua2000_1,39
+aoa,Lotto2010.csv,aoa_mean_lr,"estimated by a model, not rated",54
+aoa,Lotto2010.csv,aoa_mean_objective,"from children's picture naming, not rated",56
+aoa,Barbarotto2005.csv,aoa_mean_objective,"from children's picture naming, not rated",15
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_english,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_finnish,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_russian,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_spanish,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_turkish,ratings of another language,115
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,114
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,103
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,103
+aoa,DellAcqua2000_2.csv,aoa_mean_italian,values from a different study,39
+aoa,Montefinese2019.csv,aoa_mean,,701
+aoa,Barca2002.csv,aoa_mean,,242
+aoa,Borsa2025.csv,aoa_mean,,208
+aoa,DellaRosa2010.csv,aoa_mean,,193
+aoa,Luniewska2016.csv,aoa_mean_italian,,114
+aoa,Navarrete2019.csv,aoa_mean,,82
+aoa,Borelli2018.csv,aoa_mean_all,,77
+aoa,Borelli2018.csv,aoa_mean_female,,77
+aoa,Borelli2018.csv,aoa_mean_male,,77
+aoa,Morucci2019.csv,aoa_mean,,73
+aoa,Dellacqua2000_1.csv,aoa_mean,,66
+aoa,Lotto2010.csv,aoa_mean_subjective,,58
+aoa,Falcinelli2024.csv,aoa_mean,,57
+aoa,Barbarotto2005.csv,aoa_mean_subjective,,31
+aoa,Barbarotto2005.csv,aoa_mean_subjective_female,,31
+aoa,Barbarotto2005.csv,aoa_mean_subjective_male,,31
+arousal,Montefinese2014.csv,arousal_mean,,451
+arousal,Montefinese2014.csv,arousal_mean_female,,451
+arousal,Montefinese2014.csv,arousal_mean_male,,451
+arousal,Borsa2025.csv,arousal_mean,,208
+arousal,Borelli2018.csv,arousal_mean_all,,77
+arousal,Borelli2018.csv,arousal_mean_female,,77
+arousal,Borelli2018.csv,arousal_mean_male,,77
+arousal,Falcinelli2024.csv,arousal_mean,,57
+concrete,Montefinese2014.csv,concrete_mean,,451
+concrete,Barca2002.csv,concrete_mean,,242
+concrete,Borsa2025.csv,concrete_mean,,208
+concrete,DellaRosa2010.csv,concrete_mean,,193
+concrete,Montefinese2023_it.csv,concrete_mean,,80
+concrete,Borelli2018.csv,concrete_mean_all,,77
+concrete,Borelli2018.csv,concrete_mean_female,,77
+concrete,Borelli2018.csv,concrete_mean_male,,77
+concrete,Falcinelli2024.csv,concrete_mean,,57
+familiar,DellAcqua2000_2.csv,familiar_mean,duplicate of Dellacqua2000_1,39
+familiar,DellAcqua2000_2.csv,familiar_mean_italian,values from a different study,39
+familiar,Montefinese2014.csv,familiar_mean,,451
+familiar,Barca2002.csv,familiar_mean,,242
+familiar,Borsa2025.csv,familiar_mean,,208
+familiar,DellaRosa2010.csv,familiar_mean,,193
+familiar,Torrance2018_it.csv,familiar_mean,,107
+familiar,Navarrete2019.csv,familiar_mean,,82
+familiar,Borelli2018.csv,familiar_mean_all,,76
+familiar,Borelli2018.csv,familiar_mean_female,,76
+familiar,Borelli2018.csv,familiar_mean_male,,76
+familiar,Morucci2019.csv,familiar_mean,,73
+familiar,Dellacqua2000_1.csv,familiar_mean,,66
+familiar,Lotto2010.csv,familiar_mean,,58
+familiar,Falcinelli2024.csv,familiar_mean,,57
+familiar,Montefinese2013_words.csv,familiar_mean,,48
+image,Montefinese2014.csv,imagine_mean,,451
+image,Barca2002.csv,imagine_mean,,242
+image,Rinaldi2004.csv,imagine_mean,,239
+image,Borsa2025.csv,imagine_mean,,208
+image,DellaRosa2010.csv,imagine_mean,,193
+image,Borelli2018.csv,imagine_mean_all,,77
+image,Borelli2018.csv,imagine_mean_female,,77
+image,Borelli2018.csv,imagine_mean_male,,77
+image,Falcinelli2024.csv,imagine_mean,,57
+valence,Falcinelli2024.csv,social_valence_mean,"social valence, not valence",57
+valence,Montefinese2014.csv,valence_mean,,451
+valence,Montefinese2014.csv,valence_mean_female,,451
+valence,Montefinese2014.csv,valence_mean_male,,451
+valence,Borsa2025.csv,valence_mean,,208
+valence,Borelli2018.csv,valence_mean_all,,77
+valence,Borelli2018.csv,valence_mean_female,,77
+valence,Borelli2018.csv,valence_mean_male,,77
+valence,Falcinelli2024.csv,valence_mean,,57
