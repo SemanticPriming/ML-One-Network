@@ -9,7 +9,7 @@ This folder builds the word-level variables for each language and the word lists
 | 01 | `01_subs_count.rmd` | Downloads the OpenSubtitles2024 text for a language and counts the words | `LANG/LANG_unigram_frequency.csv.gz` |
 | 02 | `02_phonemizer.rmd` | Adds pronunciations to the counted words | `LANG/LANG_subs_phono.csv` |
 | 03 | `03_diversity.rmd` | Computes semantic diversity from the subtitle text; it can take a long time | `LANG/LANG_semantic_diversity.csv` |
-| 04 | `LANG/LANG.Rmd` | Combines the lexical variables, existing norms, priming and embeddings for one language | `LANG/LANG_variables_normed.csv`, `LANG/LANG_lexical.csv` (calculated variables only) |
+| 04 | `LANG/LANG.Rmd` | Combines the lexical variables, existing norms, priming and embeddings for one language | `LANG/LANG_variables_normed.csv`, `LANG/LANG_lexical.csv` (calculated variables only), `LANG/LANG_priming.csv` (one row per pair) |
 | 05 | `05_create_stimuli.ipynb` | Builds rating lists from the words that have not been normed, and new lists after collection starts. Only needed for paid samples | `LANG/TASK/TASK_list_N.csv` |
 
 `LANG` stands for the language code, such as `en` or `uk`, and `TASK` for a rating task, such as `aoa` or `valence`.
@@ -101,6 +101,7 @@ A finished language folder should contain:
 | `LANG_variables_normed.csv` | 04 | One row per word, with a TRUE/FALSE column for each rating task (`aoa`, `image`, `concrete`, `valence`, `arousal`, `familiar`). TRUE means no existing norm covers the word, so it still needs ratings. Step 05 reads this file |
 | `LANG_lexical.csv` | 04 | One row per word with only the values we calculated: length, frequency, pronunciation, neighbors, semantic diversity |
 | `LANG_embeddings.csv.gz` | 04 | Embeddings and related and unrelated cue-target cosines |
+| `LANG_priming.csv` | 04 | One row per related/unrelated pair (1,000): cue-target cosines, `embedding_cosine` and human priming |
 | `LANG_norm_sources.csv` | 04 | The existing norm datasets considered for each rating task, their coverage and whether they were excluded |
 | `TASK/TASK_list_N.csv` | 05 | Rating lists, in one folder per task (paid samples only) |
 | `LANG_completion_summary.csv` | `spaml2-private` | Progress of rating collection, which step 05 reads when making new lists |
@@ -111,6 +112,30 @@ Some folders also have:
 |---|---|---|
 | `LANG_second_corpus.csv` | `03_second_corpus.py`, `03_cc100_passages.py` | Backup text for rare words, with the source of each passage (see "Backup text for rare words") |
 | `LANG_stand_ins.csv` | by hand | Words that take their values from a standard spelling, and why |
+
+## Priming by pair
+
+`LANG_priming.csv` is written by `priming_file.R`, called at the end of each
+`LANG.Rmd`. Some words are the target in two pairs, so priming is kept by pair
+and is not joined onto the word-level files. `LANG_lexical.csv` stays one row
+per word.
+
+Columns that identify a row:
+
+| Column | What it is |
+|---|---|
+| `word` | the target word |
+| `spaml_target` | its name in SPAML's published `LANG_prime_summary.csv`; the priming scores are that row's |
+| `trial_unique_related`, `trial_unique_unrelated` | the `target_word_unique` row of `LANG_trial_unique.csv` holding each cue |
+| `cue_related`, `cue_unrelated` | the two cues |
+| `word_combo_related`, `word_combo_unrelated` | cue and target joined, the code used in the trial files |
+
+SPAML numbers a repeated target (`word`, `word.1`) by cue in character-code
+order, which is not the dictionary order of `LANG_trial_unique.csv`, so these
+names can differ for targets with accented or capitalized cues.
+
+Blank priming means no SPAML data for that language or pair, or priming not yet
+finished (fa, fi, he, hi).
 
 ## Getting a language ready for the tasks
 

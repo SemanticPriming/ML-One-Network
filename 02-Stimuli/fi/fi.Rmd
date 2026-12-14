@@ -272,27 +272,7 @@ DF <- add_subjective(DF, "familiar")
 
 ### Human Prime
 
-Finnish data collection did not finish by the official rules, so its priming is not joined here yet. Set `priming_finished <- TRUE` once the data count as finished (one row per target).
-
-```{r human-prime}
-priming_finished <- FALSE
-prime_file <- spaml_output("priming_data/fi_prime_summary.csv")
-if (priming_finished && file.exists(prime_file)) {
-  fi_prime <- rio::import(prime_file) %>%
-    mutate(word = sub("\\.[0-9]+$", "", target_word_unique)) %>%
-    mutate(word = tolower(word)) %>%
-    group_by(word) %>%
-    summarize(human_avgZ_prime = mean(avgZ_prime, na.rm = TRUE),
-              human_avgRT_prime = mean(avgRT_prime, na.rm = TRUE),
-              .groups = "drop")
-  DF <- DF %>% mutate(word_key = tolower(word)) %>%
-  left_join(rename(fi_prime, word_key = word), by = "word_key") %>%
-  select(-word_key)
-  print(sum(!is.na(DF$human_avgZ_prime)))
-} else {
-  message("no SPAML priming file for fi yet -- skipping")
-}
-```
+Priming belongs to a pair, not a word, so it is not joined onto `DF`: it is written to `fi_priming.csv`, one row per pair, at the end of the embeddings section. SPAML priming for this language is not finished, so the priming columns are left empty (`priming = FALSE` below).
 
 ### BERT Priming
 
@@ -388,29 +368,13 @@ embeddings_DF <- bind_cols(
 rio::export(embeddings_DF, "fi_embeddings.csv.gz")
 ```
 
-### Cue-Target Cosine Similarity
+### Priming File
 
-For each pair, the cosine similarity between the target's contextual embedding in the related sentence and the unrelated sentence captures how much a related vs. unrelated prime shifts the model's representation of the target. `DF` has one row per word (not per pair), and a handful of targets show up in more than one pair, so those get averaged before the single `embedding_cosine` column is joined in.
+One row per related/unrelated pair: the cue-target cosines, `embedding_cosine` (similarity of the target's vector in the related and unrelated sentences) and human priming. Targets used in two pairs keep a row for each. `fi_lexical.csv` stays one row per word.
 
-```{r embedding-cosine}
-cosine_sim <- function(a, b) {
-  if (anyNA(a) || anyNA(b)) return(NA_real_)
-  sum(a * b) / (sqrt(sum(a^2)) * sqrt(sum(b^2)))
-}
-
-embedding_cosine_DF <- tibble(
-  word = llm_embed$word,
-  embedding_cosine = vapply(
-    seq_len(nrow(llm_embed)),
-    function(i) cosine_sim(embedded$context_related[i, ], embedded$context_unrelated[i, ]),
-    numeric(1)
-  )
-) %>%
-  group_by(word) %>%
-  summarize(embedding_cosine = mean(embedding_cosine, na.rm = TRUE), .groups = "drop")
-
-DF <- DF %>%
-  left_join(embedding_cosine_DF, by = "word")
+```{r priming-file}
+source("../priming_file.R")
+write_priming_file("fi", priming = FALSE)
 ```
 
 ## Output Variable Match
