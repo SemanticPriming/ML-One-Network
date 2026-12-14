@@ -116,7 +116,7 @@ colSums(is.na(DF))
 
 Candidate sources are found automatically from `lab_variables_target_means.csv`: any row whose `word_column` is `word_portuguese`. Each row is matched to one of the six subjective categories by keyword in its `variable` name, and the matching file is loaded and averaged by word. Each source keeps its own column, named `{category}_{file}__{variable}`, so it's traceable which dataset a value came from.
 
-Check each source's scale before combining it with our ratings. Sources are excluded automatically when they are ratings of another language, of second-language learners (`_l2`), estimated by a model (`extrapolated`, `_lsa`), values copied from a different study (variable names ending in a year), picture agreement, or ratings of a translation. Norms from European and Brazilian Portuguese both count. `DeLima2021` is taken to be Brazilian (not confirmed) and the rest European; set `count_other_variety` to FALSE to use only this version's norms. Each column names its file, so the two can be told apart. Which sources counted and which were excluded is written to `pt_norm_sources.csv`.
+Check each source's scale before combining it with our ratings. Sources are excluded automatically when they are ratings of another language, of second-language learners (`_l2`), estimated by a model (`extrapolated`, `_lsa`), values copied from a different study (variable names ending in a year), picture agreement, or ratings of a translation. Norms from European and Brazilian Portuguese both count, for either version. Each column names its source file. Which sources counted and which were excluded is written to `pt_norm_sources.csv`.
 
 ```{r subjective-functions}
 labData <- rio::import("../lab_variables_target_means.csv") %>%
@@ -133,15 +133,12 @@ categories <- c(
 )
 
 # why a source does not count; NA = counts
-count_other_variety <- TRUE   # FALSE: only European Portuguese norms
-
 exclusion_reason <- function(file, variable) {
   v <- tolower(variable)
   other_languages <- paste0(
     "afrikaans|catalan|danish|dutch|english|finnish|french|german|greek|hebrew|hungarian|icelandic|irish|isixhosa|italian|lithuanian|luxembourgish|maltese|polish|russian|serbian|slovak|spanish|swedish|turkish"
   )
   case_when(
-    !count_other_variety & file == "DeLima2021.csv" ~ "ratings from the other Portuguese variety",
     grepl(other_languages, v)                   ~ "ratings of another language",
     grepl("^translate_", v)                     ~ "ratings of the translation, not the word",
     grepl("_lsa$|latent", v)                    ~ "estimated by a model, not rated",
