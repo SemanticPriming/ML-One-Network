@@ -12,7 +12,12 @@ dic <- dictionary(dic_file)
 # consonant clusters seen in real words (skipped when vowels is blank) -------
 vowels <- ifelse(is.na(cfg$vowels), "", cfg$vowels)
 if (nzchar(vowels)) {
-  dic_words <- readLines(dic_file, encoding = "UTF-8")[-1]
+  # the .aff SET line gives the .dic encoding (et is ISO8859-15, not UTF-8)
+  aff_set <- grep("^SET ", readLines(sub("\\.dic$", ".aff", dic_file), n = 50, warn = FALSE),
+                  value = TRUE)
+  dic_enc <- if (length(aff_set)) sub("^SET\\s+(\\S+).*$", "\\1", aff_set[1]) else "UTF-8"
+  dic_enc <- sub("^ISO8859", "ISO-8859", dic_enc)
+  dic_words <- iconv(readLines(dic_file, warn = FALSE)[-1], from = dic_enc, to = "UTF-8")
   dic_words <- tolower(sub("/.*$", "", dic_words))
   dic_words <- dic_words[!grepl("[[:space:][:digit:][:punct:]]", dic_words)]
   cons_re <- paste0("[^", vowels, "]+")
