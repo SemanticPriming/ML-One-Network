@@ -1,0 +1,23 @@
+category,file,variable,excluded,covered
+aoa,Nishimoto2012.csv,aoa_mean,duplicate of Nishimoto2005,45
+aoa,Nishimoto2012.csv,aoa_mean,duplicate of Nishimoto2005,44
+aoa,Mochizuki2025.csv,aoa_mean,,757
+aoa,Allen2014.csv,aoa_mean_japanese_l1,,65
+aoa,Nishimoto2005.csv,aoa_mean,,44
+concrete,Allen2014.csv,concrete_mean_japanese_l1,,65
+familiar,Nishimoto2012.csv,familiar_mean,duplicate of Nishimoto2005,45
+familiar,Nishimoto2012.csv,familiar_mean,duplicate of Nishimoto2005,44
+familiar,Asahara2019.csv,familiar_mean_listen,"frequency of use, not familiarity",1544
+familiar,Asahara2019.csv,familiar_mean_production,"frequency of use, not familiarity",1544
+familiar,Asahara2019.csv,familiar_mean_read,"frequency of use, not familiarity",1544
+familiar,Asahara2019.csv,familiar_mean_reception,"frequency of use, not familiarity",1544
+familiar,Asahara2019.csv,familiar_mean_speak,"frequency of use, not familiarity",1544
+familiar,Asahara2019.csv,familiar_mean_spoken,"frequency of use, not familiarity",1544
+familiar,Asahara2019.csv,familiar_mean_writing,"frequency of use, not familiarity",1544
+familiar,Asahara2019.csv,familiar_mean_written,"frequency of use, not familiarity",1544
+familiar,Allen2014.csv,familiar_mean_english_l2,second-language ratings of English,65
+familiar,Asahara2019.csv,familiar_mean_know,,1544
+familiar,Nishimoto2005.csv,familiar_mean,,44
+image,Nishimoto2012.csv,imagine_mean,duplicate of Nishimoto2005,45
+image,Nishimoto2012.csv,imagine_mean,duplicate of Nishimoto2005,44
+image,Nishimoto2005.csv,imagine_mean,,44
