@@ -43,7 +43,9 @@ def whole(text, m):
     return not any(unicodedata.category(c)[0] == "M" for c in near)
 
 def passages_for(lang, word):
-    pat = re.compile(r"(?<!\w)" + re.escape(word) + r"(?!\w)", re.I)
+    # Japanese has no spaces around words; 03_diversity checks the segmentation
+    edges = ("", "") if lang == "ja" else (r"(?<!\w)", r"(?!\w)")
+    pat = re.compile(edges[0] + re.escape(word) + edges[1], re.I)
     found, seen = [], set()
     for site in SITES:
         d = api(lang, site, list="search", srsearch=f'"{word}"', srlimit=20, srnamespace=0)

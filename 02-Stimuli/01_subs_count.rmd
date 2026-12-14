@@ -89,28 +89,21 @@ Default path is Unicode-aware word extraction (`stringi::stri_extract_all_words`
 
 In Catalan and Italian, articles and pronouns joined by an apostrophe (`l'home`, `dona'm`, `dell'isola`) are first split off as separate words (`split_elided()` in `paths.R`).
 
-Chinese and Japanese don't get spaces *or* a working ICU dictionary segmenter: ICU splits Chinese into character-ish fragments (e.g. it cuts `图书馆` "library" into `图书` + `馆`) and mangles Japanese verb conjugations. Those two get a real segmenter instead, via reticulate: `jieba` for Chinese, `fugashi` (MeCab) for Japanese. `fugashi` segments at the morpheme level (standard practice for Japanese frequency lists -- e.g. it'll split a conjugated verb into stem + inflection), which is expected, not a bug.
+Chinese and Japanese don't get spaces *or* a working ICU dictionary segmenter: ICU splits Chinese into character-ish fragments (e.g. it cuts `图书馆` "library" into `图书` + `馆`) and mangles Japanese verb conjugations. Those two get a real segmenter instead, via reticulate: `jieba` for Chinese, `fugashi` (MeCab) for Japanese. `fugashi` segments at the morpheme level (standard practice for Japanese frequency lists -- e.g. it'll split a conjugated verb into stem + inflection), which is expected, not a bug. Japanese is counted by `ja_text.py`, which 02 and 03 also use. A study word cut into several pieces (お金) is additionally counted as one unit, in `ja/ja_unit_counts.csv`; the piece counts are not changed. **A changed Japanese real word therefore needs this step again, not only 02 and 03.**
 
 ```{r python-tokenizers}
 library(reticulate)
 py_require(c("jieba", "fugashi", "unidic-lite"))
 
 jieba <- NULL
-ja_tagger <- NULL
 
 if (lang_code %in% c("zh", "zh_cn", "zh_tw", "zh_hk")) {
   jieba <- import("jieba")
-} else if (lang_code == "ja") {
-  fugashi <- import("fugashi")
-  ja_tagger <- fugashi$Tagger()
 }
 
 tokenize_lines <- function(lines) {
   if (!is.null(jieba)) {
     words <- unlist(jieba$lcut(paste(lines, collapse = " ")))
-  } else if (!is.null(ja_tagger)) {
-    words <- vapply(ja_tagger$`__call__`(paste(lines, collapse = " ")),
-                    function(w) w$surface, character(1))
   } else {
     words <- unlist(stringi::stri_extract_all_words(split_elided(lines, lang_code)))
   }
@@ -125,29 +118,41 @@ tokenize_lines <- function(lines) {
 Processed in chunks and tabulated with `data.table` for speed on a multi-million-line file; drops tokens with no letters (pure numbers/punctuation survivors). For `zh`/`ja`, `chunk_size` may need to come down from the default if a single joined chunk gets too large for `jieba`/`fugashi` to process comfortably.
 
 ```{r tokenize-count}
-con <- file(txt_path, "rt", encoding = "UTF-8")
-chunk_size <- 200000
-freq_chunks <- list()
-lines_seen <- 0
+if (lang_code == "ja") {
+  # counted entirely in Python (ja_text.py), line by line
+  ja_text <- import_from_path("ja_text", path = ".")
+  trials <- import_words("../01-Translation/04_final_languages/ja/ja_trials_final.csv",
+                         encoding = "UTF-8")
+  trials <- trials[trials$type == "related", ]
+  ja_text$count_corpus(txt_path, count_path, paste0(lang_dir, "ja_unit_counts.csv"),
+                       unique(trimws(c(trials$ja_cue, trials$ja_target))))
+  freq_all <- as.data.table(utils::read.csv(count_path, encoding = "UTF-8"))
+} else {
+  con <- file(txt_path, "rt", encoding = "UTF-8")
+  chunk_size <- 200000
+  freq_chunks <- list()
+  lines_seen <- 0
 
-repeat {
-  lines <- readLines(con, n = chunk_size, encoding = "UTF-8")
-  if (length(lines) == 0) break
-  lines_seen <- lines_seen + length(lines)
+  repeat {
+    lines <- readLines(con, n = chunk_size, encoding = "UTF-8")
+    if (length(lines) == 0) break
+    lines_seen <- lines_seen + length(lines)
 
-  words <- tokenize_lines(lines)
+    words <- tokenize_lines(lines)
 
-  if (length(words)) {
-    dt <- data.table(unigram = words)[, .N, by = unigram]
-    freq_chunks[[length(freq_chunks) + 1]] <- dt
+    if (length(words)) {
+      dt <- data.table(unigram = words)[, .N, by = unigram]
+      freq_chunks[[length(freq_chunks) + 1]] <- dt
+    }
+
+    message("processed ", lines_seen, " lines")
   }
+  close(con)
 
-  message("processed ", lines_seen, " lines")
+  freq_all <- rbindlist(freq_chunks)[, .(unigram_freq = sum(N)), by = unigram]
+  setorder(freq_all, -unigram_freq)
+
 }
-close(con)
-
-freq_all <- rbindlist(freq_chunks)[, .(unigram_freq = sum(N)), by = unigram]
-setorder(freq_all, -unigram_freq)
 
 nrow(freq_all)
 head(freq_all, 20)

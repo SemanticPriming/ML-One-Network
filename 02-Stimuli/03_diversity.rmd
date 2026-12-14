@@ -77,6 +77,11 @@ build_context_space <- function(
     if (!length(ln)) return("")
     keep <- !tolower(trimws(ln)) %in% tolower(exclude_lines)
     ln <- ln[keep]
+    # Japanese has no spaces: cut as 01_subs_count does (ja_text.py), with study
+    # words that are split also added as one unit
+    if (language == "ja") {
+      return(paste(ja_text$segment_lines(ln, keep_always), collapse = " "))
+    }
     # lowercase line by line with stringi: base tolower() on one long non-ASCII
     # string takes quadratic time (minutes per 100,000-line chunk)
     stringi::stri_trans_nfc(paste(split_elided(stringi::stri_trans_tolower(ln), language),
@@ -108,7 +113,8 @@ build_context_space <- function(
     )
     toks <- quanteda::tokens(
       corp,
-      what           = "word",
+      # Japanese is already cut; "word" would cut it again, differently
+      what           = if (language == "ja") "fastestword" else "word",
       remove_punct   = TRUE,
       remove_symbols = TRUE,
       remove_numbers = TRUE
@@ -401,6 +407,10 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # .Renviron sits at the project root, so load it if this session didn't
 if (!nzchar(Sys.getenv("RESEARCH_DATA_DIR")) && file.exists("../.Renviron")) readRenviron("../.Renviron")
 source("paths.R")
+if (language == "ja") {
+  reticulate::py_require(c("fugashi", "unidic-lite"))
+  ja_text <- reticulate::import_from_path("ja_text", path = ".")
+}
 path <- corpus_dir(language)  # cc100 for hi (see paths.R), else open_subs
 
 # OpenSubtitles2024 ships as one monolithic file per language (see
@@ -610,8 +620,12 @@ if (file.exists(second_file)) {
   sec <- sec[n_now(sec$word_n) < 2L, , drop = FALSE]
   for (w in unique(sec$word_n)) {
     for (psg in sec$passage[sec$word_n == w]) {
-      v <- as.character(quanteda::tokens(norm_term(psg), what = "word", remove_punct = TRUE,
-                                         remove_symbols = TRUE, remove_numbers = TRUE)[[1]])
+      v <- if (language == "ja") {
+        unlist(strsplit(ja_text$segment_lines(psg, my_keep), " "))
+      } else {
+        as.character(quanteda::tokens(norm_term(psg), what = "word", remove_punct = TRUE,
+                                      remove_symbols = TRUE, remove_numbers = TRUE)[[1]])
+      }
       v <- v[!v %in% sw]
       pos <- which(v == w)
       if (!length(pos)) next

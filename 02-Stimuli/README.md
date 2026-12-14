@@ -73,6 +73,17 @@ In `LANG_lexical.csv`:
 
 Catalan joins articles and pronouns to words with an apostrophe (`l'home`, `d'or`, `dona'm`). These are split into two words before counting and before semantic diversity, so the word keeps all its uses (`split_elided()` in `paths.R`). Italian is split the same way for elided first words (`l'isola`, `dell'acqua`, `c'è`). French elides too but is not split yet.
 
+### Japanese
+
+Japanese is written without spaces, so `ja_text.py` handles its text for steps 01 to 03.
+
+- Text is cut into pieces by `fugashi` (MeCab, unidic-lite), the same way in 01 and 03.
+- A study word cut into several pieces (お金) is also counted as one unit wherever whole pieces spell it. The pieces are still counted, so other words don't change. The unit counts are in `ja/ja_unit_counts.csv`; step 02 adds them to the word's frequency.
+- Only the form shown in the trials is counted, not other conjugations.
+- espeak-ng can't read kanji, so step 02 pronounces each word's kana reading. Readings are automatic; corrections go in `ja/ja_readings.csv`, and `ja/ja_readings_check.csv` lists the study words' readings for checking by a speaker.
+- If a real word changes, run 01 again as well as 02 and 03.
+- The rare-word top-up does not handle Japanese. It isn't needed, because the subtitle file (about 0.1 GB) is used in full.
+
 ### Hindi uses web text, not subtitles
 
 The OPUS OpenSubtitles v2024 Hindi file is corrupted upstream: the vowel signs ा ि ी ो are mostly missing, so common words are misspelled (our download is byte-identical to the server's file). Hindi is therefore counted, phonemized and semantically modelled from CC-100 web text (`cc100/hi/hi.txt` in the shared data folder, <https://data.statmt.org/cc-100/hi.txt.xz>, downloaded 2026-12-07). `paths.R` `corpus_dir()` is the one place that picks the corpus per language, and all three steps use it. Frequencies and diversity for Hindi therefore describe web text (news, forums, Wikipedia-like prose), not spoken-style subtitle language, and should be described that way in methods. The sampling rules above apply unchanged. `run_new_languages.R` defines its own `corpus_dir()` that only knows `open_subs`; for Hindi, run the three steps directly with `SPAML_LANG=hi`.

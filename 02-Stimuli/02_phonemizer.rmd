@@ -11,6 +11,8 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 library(reticulate)
 py_require(c("phonemizer", "python-dotenv", "pandas"))
+# Japanese pronunciations are made from kana readings (ja_text.py)
+if (Sys.getenv("SPAML_LANG") == "ja") py_require(c("fugashi", "unidic-lite"))
 # brew install espeak-ng
 
 library(rio)
@@ -99,6 +101,16 @@ if (file.exists(trials_path)) {
   study_words <- unique(c(study_words, sub("^-+|-+$", "", study_words)))
 }
 
+# Japanese: add the counts of study words that the segmenter cuts into several
+# pieces (made by 01_subs_count.rmd), so they have a frequency. Text is not
+# searched again below, because every study word then has a row
+if (lang_code == "ja") {
+  units <- import_words(paste0(lang_dir, "ja_unit_counts.csv"), encoding = "UTF-8")
+  subs_DF <- bind_rows(distinct(subs_DF, unigram, unigram_freq), units) %>%
+    group_by(unigram) %>%
+    summarise(unigram_freq = sum(unigram_freq), .groups = "drop")
+}
+
 # A study word that is not in the counts is counted directly in the text, so that
 # it gets either its real frequency or a true 0, and a pronunciation. The word
 # counts split at hyphens, so a hyphenated word (German "e-mail") is never
@@ -155,16 +167,27 @@ subs = r.subs_DF_final
 # 2) Phonemize (space-separated phones for token-level edit distance)
 sep = Separator(phone=" ", syllable="", word="")  # ← phone tokens separated by spaces
 
+words = subs["unigram"].tolist()
+EXTRA = {}
+if r.lang_code == "ja":
+    # espeak-ng cannot read kanji: pronounce each word's kana reading, with hand
+    # corrections from ja/ja_readings.csv. Unreadable words are left blank
+    import sys
+    sys.path.insert(0, ".")
+    import ja_text
+    words = [w or "" for w in ja_text.readings(words, "ja/ja_readings.csv")]
+    EXTRA = {"preserve_empty_lines": True, "language_switch": "remove-flags"}
+
 phon_all = []
 for i in range(0, len(subs), CHUNK_SIZE):
-    chunk = subs.iloc[i : i + CHUNK_SIZE]
     ph = phonemize(
-        chunk["unigram"].tolist(),
+        words[i : i + CHUNK_SIZE],
         language=LANG,
         backend="espeak",
         strip=True,
         with_stress=KEEP_STRESS,
         separator=sep,
+        **EXTRA,
     )
     phon_all.extend(ph)
 
