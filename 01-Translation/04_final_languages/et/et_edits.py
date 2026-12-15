@@ -124,7 +124,7 @@ EDITS = {
     433: (None, "laskma", "lasta is da-infinitive"),
     434: (None, "pakkuma", "esitama = present/submit; provide is pakkuma"),
     436: (None, "kirjutamine", "kirjandus = literature; writing is kirjutamine"),
-    440: ("kuu", "päike", "lunar is English; päikeseenergia = solar energy; nouns moon/sun"),
+    440: ("kuuvalgus", "päikesevalgus", "lunar/solar; kuu/päike already used for moon/sun, so moonlight/sunlight"),
     445: (None, "võlur", "viisard is not a word; wizard is võlur"),
     453: ("küngas", None, "cue and target were both mägi; hill -> küngas"),
     457: ("post", None, "mail is English; post"),
