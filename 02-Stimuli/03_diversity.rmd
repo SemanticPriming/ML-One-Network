@@ -84,7 +84,7 @@ build_context_space <- function(
     }
     # lowercase line by line with stringi: base tolower() on one long non-ASCII
     # string takes quadratic time (minutes per 100,000-line chunk)
-    stringi::stri_trans_nfc(paste(split_elided(stringi::stri_trans_tolower(ln), language),
+    stringi::stri_trans_nfc(paste(split_elided(lower_text(ln, language), language),
                                   collapse = " "))
   }
 
@@ -500,6 +500,9 @@ if (file.exists(stand_in_file)) {
 my_keep <- unique(c(my_keep, gsub("[\u064b-\u065f\u0670\u0640\u200c-\u200f]", "",
                                   stringi::stri_trans_nfkc(my_keep))))
 
+# Turkish, Romanian and Serbian study words are spelled as in the counts
+if (language %in% c("ro", "sr", "tr")) my_keep <- unique(lower_text(my_keep, language))
+
 # 1) Build the context space (LSA)
 ctx_space <- build_context_space(
   file_list,
@@ -523,7 +526,7 @@ ctx_space <- build_context_space(
 X0 <- methods::as(ctx_space$X, "CsparseMatrix")
 vocab <- ctx_space$vocab
 norm_term <- function(x) {
-  split_elided(stringi::stri_trans_nfc(stringi::stri_trans_tolower(x)), language)
+  split_elided(stringi::stri_trans_nfc(lower_text(x, language)), language)
 }
 single <- unique(norm_term(my_keep)); single <- single[!grepl("\\s", single)]
 col <- match(single, vocab)

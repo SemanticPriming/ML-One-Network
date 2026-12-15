@@ -73,6 +73,10 @@ In `LANG_lexical.csv`:
 
 Catalan joins articles and pronouns to words with an apostrophe (`l'home`, `d'or`, `dona'm`). These are split into two words before counting and before semantic diversity, so the word keeps all its uses (`split_elided()` in `paths.R`). Italian is split the same way for elided first words (`l'isola`, `dell'acqua`, `c'è`). French elides too but is not split yet.
 
+### Turkish, Romanian and Serbian
+
+`lower_text()` in `paths.R` lowercases them for the counts, semantic diversity and norm matching: Turkish with its own I/ı and İ/i, Romanian with the cedilla and comma forms of ș and ț joined, and Serbian with Cyrillic turned into Latin, since both scripts are used in the text and the norms are in Latin. Serbian function words come from the Croatian stopword list.
+
 ### Japanese
 
 Japanese is written without spaces, so `ja_text.py` handles its text for steps 01 to 03.

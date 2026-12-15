@@ -83,7 +83,7 @@ if (file.exists(trials_file)) {
   trials <- import_words(trials_file) %>%
     filter(type == "related")
   study_words <- unlist(trials[paste0(trials_prefix(lang_code), c("_cue", "_target"))])
-  study_words <- unlist(strsplit(trimws(tolower(study_words)), "\\s+"))
+  study_words <- unlist(strsplit(trimws(lower_text(study_words, lang_code)), "\\s+"))
   unmarked <- gsub("[\u064b-\u065f\u0670\u0640\u200c-\u200f]", "",
                    stringi::stri_trans_nfkc(study_words))
   # a rare word written with vowel marks is left to the unmarked spelling, which

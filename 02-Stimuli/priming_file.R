@@ -57,6 +57,8 @@ write_priming_file <- function(lang, priming = TRUE, spaml = lang) {
   number <- function(cue, combo) {
     order_key <- paste0(as_spaml(cue), as_spaml(word))
     o <- order(word, order_key, method = "radix")
+    # Korean has unrelated pairs with no related cue (blank in that column)
+    o <- o[!is.na(cue[o]) & nzchar(cue[o])]
     data.frame(word = word[o], cue = cue[o], target = make.unique(word[o]),
                # the row of trial_unique that holds this cue
                trial_unique = U$target_word_unique[o], combo = combo[o])

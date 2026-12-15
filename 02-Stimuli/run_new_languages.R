@@ -23,12 +23,13 @@
 # Logs: 02-Stimuli/logs/<start time>/
 
 # languages whose <lang>.Rmd has been rewritten; add each one as it is done
-ready_to_combine <- c("af", "bg", "br_pt", "ca", "en", "it", "ja", "pt", "uk")
+ready_to_combine <- c("af", "bg", "br_pt", "ca", "en", "et", "eu", "gl", "it", "ja", "ko", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "tr", "uk")
 
 # where the folder code differs from the OPUS or espeak-ng code
 opus_codes <- c(br_pt = "pt_BR", zh = "zh_CN")
 espeak_codes <- c(en = "en-us", fr = "fr-fr", no = "nb", br_pt = "pt-br",
-                  zh = "cmn", zh_hk = "yue")
+                  zh = "cmn", zh_hk = "yue",
+                  gl = "es")  # no Galician voice in espeak-ng; see gl/gl.Rmd
 
 args <- commandArgs(trailingOnly = TRUE)
 flags <- args[startsWith(args, "--")]

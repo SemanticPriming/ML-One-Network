@@ -107,7 +107,7 @@ tokenize_lines <- function(lines) {
   } else {
     words <- unlist(stringi::stri_extract_all_words(split_elided(lines, lang_code)))
   }
-  words <- stringi::stri_trans_tolower(words)
+  words <- lower_text(words, lang_code)
   words <- words[!is.na(words)]
   words[stringi::stri_detect_regex(words, "\\p{L}")]
 }

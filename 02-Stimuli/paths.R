@@ -97,6 +97,25 @@ split_elided <- function(x, lang) {
     " $1", case_insensitive = TRUE)
 }
 
+# Lowercase as the counts, semantic diversity and norm matching need it. Three
+# languages need more than plain lowercasing:
+#   tr  I -> ı and İ -> i
+#   ro  the cedilla letters ş ţ and the comma letters ș ț are both in use
+#   sr  text is in both Cyrillic and Latin; everything is turned into Latin
+lower_text <- function(x, lang) {
+  x <- if (lang == "tr") stringi::stri_trans_tolower(x, locale = "tr") else
+    stringi::stri_trans_tolower(x)
+  if (lang == "ro") x <- chartr("\u015f\u0163", "\u0219\u021b", x)
+  if (lang == "sr") {
+    x <- stringi::stri_replace_all_fixed(x,
+      strsplit("абвгдђежзијклљмнњопрстћуфхцчџш", "")[[1]],
+      c("a","b","v","g","d","đ","e","ž","z","i","j","k","l","lj","m","n","nj",
+        "o","p","r","s","t","ć","u","f","h","c","č","dž","š"),
+      vectorize_all = FALSE)
+  }
+  x
+}
+
 # The trial list of a language. Some sit in a subfolder of another's, and the
 # Brazilian list names its columns pt_cue, pt_target.
 trials_path <- function(lang, final = "../01-Translation/04_final_languages") {
@@ -107,4 +126,5 @@ trials_path <- function(lang, final = "../01-Translation/04_final_languages") {
 trials_prefix <- function(lang) if (lang == "br_pt") "pt" else lang
 
 # language code for stopword lists, which have no regional versions
-stopword_lang <- function(lang) sub("^br_", "", sub("_hk$", "", lang))
+# stopwords-iso has no Serbian list; the Croatian one is the closest
+stopword_lang <- function(lang) sub("^br_", "", sub("_hk$", "", sub("^sr$", "hr", lang)))

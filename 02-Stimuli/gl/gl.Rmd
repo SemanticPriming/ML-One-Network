@@ -120,11 +120,11 @@ colSums(is.na(DF))
 
 Candidate sources are found automatically from `lab_variables_target_means.csv`: any row whose `word_column` is `word_galician`. Each row is matched to one of the six subjective categories by keyword in its `variable` name, and the matching file is loaded and averaged by word. Each source keeps its own column, named `{category}_{file}__{variable}`, so it's traceable which dataset a value came from.
 
-Only ratings by Galician speakers count. Any column that rates the word in another language is in the source table but left out, because it rates the translation, not the Galician word.
+Only ratings of the word in this language count. Columns that rate it in another language, standard deviations and model estimates are left out.
 
 ```{r subjective-functions}
 labData <- rio::import("../lab_variables_target_means.csv") %>%
-  filter(word_column == "word_galician")
+  filter(word_column %in% c("word_galician", "word_galician_form"))
 
 # keyword(s) in `variable` for each category
 categories <- c(
@@ -136,11 +136,13 @@ categories <- c(
   familiar = "familiar"
 )
 
-# why a source does not count; NA = counts. Only the Galician raters count
+# why a source does not count; NA = counts
 exclusion_reason <- function(file, variable) {
   v <- tolower(variable)
   case_when(
-    !grepl("galician", v) ~ "ratings from speakers of another language"
+    file == "Luniewska2016.csv" & v != "aoa_mean_galician" ~ "ratings of another language",
+    grepl("_sd(_|$)", v)                        ~ "a standard deviation, not a rating",
+    grepl("_lsa$|latent", v)                    ~ "estimated by a model, not rated"
   )
 }
 
