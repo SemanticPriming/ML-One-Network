@@ -132,11 +132,13 @@ categories <- c(
   familiar = "familiar"
 )
 
-# why a source does not count; NA = counts. Only the Estonian raters count
+# why a source does not count; NA = counts
 exclusion_reason <- function(file, variable) {
   v <- tolower(variable)
   case_when(
-    !grepl("estonian", v) ~ "ratings from speakers of another language"
+    file == "Luniewska2016.csv" & v != "aoa_mean_estonian" ~ "ratings of another language",
+    grepl("_sd(_|$)", v)                        ~ "a standard deviation, not a rating",
+    grepl("_lsa$|latent", v)                    ~ "estimated by a model, not rated"
   )
 }
 
@@ -178,6 +180,13 @@ sources <- imap_dfr(categories, function(pattern, category) {
     )
   })
 })
+
+# with no sources listed for this language the table has no columns; give it
+# them, so the rest runs and every word is marked as needing a rating
+if (!nrow(sources)) {
+  sources <- tibble(category = character(), file = character(), variable = character(),
+                    excluded = character(), covered = integer(), data = list())
+}
 
 # one column per counted source, for one category
 combine_subjective <- function(category_name) {
