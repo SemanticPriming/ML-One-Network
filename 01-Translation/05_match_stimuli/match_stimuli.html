@@ -11,7 +11,7 @@
 
 <meta name="author" content="Erin M. Buchanan" />
 
-<meta name="date" content="2026-12-09" />
+<meta name="date" content="2026-12-15" />
 
 <title>Match Stimuli</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">Match Stimuli</h1>
 <h4 class="author">Erin M. Buchanan</h4>
-<h4 class="date">2026-12-09</h4>
+<h4 class="date">2026-12-15</h4>
 
 </div>
 
@@ -535,7 +535,7 @@ check_corrections &lt;- function(stage = c(&quot;trials&quot;, &quot;unique&quot
 <div id="step-1-check-the-trial-and-matched-files" class="section level3">
 <h3>Step 1: check the trial and matched files</h3>
 <pre class="r"><code>check_corrections(&quot;trials&quot;)</code></pre>
-<pre><code>## [trials] checked 347 corrections (105 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
+<pre><code>## [trials] checked 352 corrections (107 word, 245 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
 ## No problems.</code></pre>
 </div>
 <div id="step-2-build-the-unique-files" class="section level3">
@@ -550,8 +550,8 @@ already have:</p>
 <li><code>target_cue</code>: sort the trials by target, then cue
 (English locale), before numbering. This is how the SPAML files were
 made.</li>
-<li><code>trial</code>: keep the order of the trial file (af, sl, and
-the languages built in this file before).</li>
+<li><code>trial</code>: keep the order of the trial file (af, bg, ca,
+et, eu, gl, sl, and the languages built in this file before).</li>
 <li><code>keep</code>: do not rebuild, because the rebuilt file does not
 match the committed one. The <code>why</code> column says what differs;
 these need a decision before they can be rebuilt.</li>
@@ -564,14 +564,13 @@ with a full join, so its unique file has 1,034 rows on purpose (see
 <p>A file is only written when its content changes, so the languages
 that already match are left untouched.</p>
 <pre class="r"><code>unique_cfg &lt;- data.frame(
-  language = c(&quot;af&quot;, &quot;en&quot;, &quot;fi&quot;, &quot;hi&quot;, &quot;ru&quot;, &quot;sl&quot;, &quot;uk&quot;,
+  language = c(&quot;af&quot;, &quot;bg&quot;, &quot;ca&quot;, &quot;et&quot;, &quot;eu&quot;, &quot;gl&quot;, &quot;en&quot;, &quot;fi&quot;, &quot;hi&quot;, &quot;ru&quot;, &quot;sl&quot;, &quot;uk&quot;,
                &quot;br_pt&quot;, &quot;cs&quot;, &quot;da&quot;, &quot;de&quot;, &quot;el&quot;, &quot;es&quot;, &quot;fa&quot;, &quot;fr&quot;, &quot;he&quot;, &quot;hu&quot;, &quot;it&quot;, &quot;ja&quot;, &quot;no&quot;,
                &quot;pl&quot;, &quot;pt&quot;, &quot;ro&quot;, &quot;sk&quot;, &quot;sr&quot;, &quot;tr&quot;, &quot;ur&quot;, &quot;zh_hk&quot;, &quot;ar&quot;, &quot;nl&quot;, &quot;ko&quot;,
                &quot;th&quot;, &quot;zh&quot;),
-  order = c(rep(&quot;trial&quot;, 7), rep(&quot;target_cue&quot;, 24), rep(&quot;keep&quot;, 2)),
+  order = c(rep(&quot;trial&quot;, 12), rep(&quot;target_cue&quot;, 26)),
   file = &quot;&quot;,     # a trial file other than LANG_trials_final.csv
   join = &quot;left&quot;, # &quot;full&quot; keeps related and unrelated rows that have no partner
-  trim = FALSE,  # TRUE removes stray spaces around cues and targets (see below)
   why = &quot;&quot;,
   stringsAsFactors = FALSE)
 # Korean: ko_trials_final.csv left 34 related targets without an unrelated pair and repeated 34
@@ -579,13 +578,6 @@ that already match are left untouched.</p>
 # file has 1,034 rows on purpose: the 1,000 related pairs plus 34 unrelated pairs that have no
 # related partner, which is what a full join gives.
 unique_cfg[unique_cfg$language == &quot;ko&quot;, c(&quot;file&quot;, &quot;join&quot;)] &lt;- c(&quot;ko_trials_final2.csv&quot;, &quot;full&quot;)
-# ar_trials_final.csv has 6 cells with a stray space (`مراجع `), but the matched and unique files
-# have them clean, so ar is trimmed to match. ja has one stray ideographic space (護衛する　) in
-# the trials AND in ja_matched.csv, so ja is not trimmed: the unique file has to match the
-# matched file, or the join below leaves a blank. Fixing that cell means changing the trials.
-unique_cfg$trim[unique_cfg$language == &quot;ar&quot;] &lt;- TRUE
-unique_cfg$why[unique_cfg$language == &quot;th&quot;] &lt;- &quot;1 unrelated cue differs: committed has สายเคเบิล, trials_final has กระเป๋าเอกสาร (which is right?)&quot;
-unique_cfg$why[unique_cfg$language == &quot;zh&quot;] &lt;- &quot;1 row differs: committed has the related cue 风险危险 (two words run together), trials_final has 风险&quot;
 
 # Repeated targets (word, word.1): the SPAML files pair the related and unrelated cues of some
 # of them in an order that no sort reproduces. These pairings are fixed here, copied from the
@@ -612,14 +604,13 @@ names(unique_fixed) &lt;- c(&quot;language&quot;, &quot;target_word_unique&quot;
 unique_cols &lt;- c(&quot;target_word_unique&quot;, &quot;word_combo_related&quot;, &quot;word_combo_unrelated&quot;,
                  &quot;cue_word_related&quot;, &quot;cue_word_unrelated&quot;)
 
-build_unique &lt;- function(l, order, file = &quot;&quot;, join = &quot;left&quot;, trim = FALSE) {
+build_unique &lt;- function(l, order, file = &quot;&quot;, join = &quot;left&quot;) {
   pre &lt;- if (l == &quot;br_pt&quot;) &quot;pt&quot; else l     # br_pt_trials_final.csv uses pt_cue, pt_target
   path &lt;- if (nzchar(file)) file.path(dirname(trials_path(l)), file) else trials_path(l)
   trials &lt;- read_csv_utf8(path)             # as text; rio::import doubles quote marks inside cells
   one_type &lt;- function(pair_type) {
     x &lt;- trials[trials$type == pair_type, ]
     cue &lt;- as.character(x[[paste0(pre, &quot;_cue&quot;)]]); target &lt;- as.character(x[[paste0(pre, &quot;_target&quot;)]])
-    if (trim) { cue &lt;- stri_trim_both(cue); target &lt;- stri_trim_both(target) }
     if (order == &quot;target_cue&quot;) {
       o &lt;- order(enc2utf8(target), enc2utf8(cue)); cue &lt;- cue[o]; target &lt;- target[o]
     }
@@ -659,7 +650,7 @@ for (i in seq_len(nrow(unique_cfg))) {
   l &lt;- unique_cfg$language[i]; ord &lt;- unique_cfg$order[i]
   f &lt;- paste0(l, &quot;_trial_unique.csv&quot;)
   if (ord == &quot;keep&quot;) { status &lt;- &quot;kept (not rebuilt)&quot; } else {
-    new &lt;- build_unique(l, ord, unique_cfg$file[i], unique_cfg$join[i], unique_cfg$trim[i])
+    new &lt;- build_unique(l, ord, unique_cfg$file[i], unique_cfg$join[i])
     if (file.exists(f) &amp;&amp; same_rows(read_csv_utf8(f), new)) {
       status &lt;- &quot;unchanged&quot;
     } else {
@@ -671,16 +662,17 @@ for (i in seq_len(nrow(unique_cfg))) {
 }
 invisible(Sys.setlocale(&quot;LC_COLLATE&quot;, old_collate))
 print(unique_log[unique_log$status != &quot;unchanged&quot;, ], row.names = FALSE)</code></pre>
-<pre><code>##  language order             status
-##        th  keep kept (not rebuilt)
-##        zh  keep kept (not rebuilt)</code></pre>
+<pre><code>##  language order status
+##        et trial    new
+##        eu trial    new
+##        gl trial    new</code></pre>
 <pre class="r"><code>cat(sum(unique_log$status == &quot;unchanged&quot;), &quot;unique files already matched and were left as they are.\n&quot;)</code></pre>
-<pre><code>## 31 unique files already matched and were left as they are.</code></pre>
+<pre><code>## 35 unique files already matched and were left as they are.</code></pre>
 </div>
 <div id="step-3-check-the-unique-files" class="section level3">
 <h3>Step 3: check the unique files</h3>
 <pre class="r"><code>check_corrections(&quot;unique&quot;)</code></pre>
-<pre><code>## [unique] checked 347 corrections (105 word, 242 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
+<pre><code>## [unique] checked 352 corrections (107 word, 245 nonword); 22 nonwords still waiting for a replacement; 2 known exceptions.
 ## No problems.</code></pre>
 </div>
 </div>
@@ -880,6 +872,36 @@ matchDF &lt;- import(&quot;en_matched.csv&quot;) %&gt;%
       mutate(across(everything(), tolower)) %&gt;% 
       mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
     by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
+  ) %&gt;% 
+  full_join(
+    import(&quot;bg_matched.csv&quot;) %&gt;% 
+      mutate(across(everything(), tolower)) %&gt;% 
+      mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
+    by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
+  ) %&gt;% 
+  full_join(
+    import(&quot;ca_matched.csv&quot;) %&gt;% 
+      mutate(across(everything(), tolower)) %&gt;% 
+      mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
+    by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
+  ) %&gt;% 
+  full_join(
+    import(&quot;et_matched.csv&quot;) %&gt;% 
+      mutate(across(everything(), tolower)) %&gt;% 
+      mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
+    by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
+  ) %&gt;% 
+  full_join(
+    import(&quot;eu_matched.csv&quot;) %&gt;% 
+      mutate(across(everything(), tolower)) %&gt;% 
+      mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
+    by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
+  ) %&gt;% 
+  full_join(
+    import(&quot;gl_matched.csv&quot;) %&gt;% 
+      mutate(across(everything(), tolower)) %&gt;% 
+      mutate(en_cue = gsub(&quot;naïve&quot;, &quot;naive&quot;, en_cue)), 
+    by = c(&quot;en_cue&quot;, &quot;en_target&quot;)
   )
 
 
@@ -985,7 +1007,22 @@ uniqueDF &lt;- bind_rows(import(&quot;cs_trial_unique.csv&quot;) %&gt;%
                                lang = &quot;Ukrainian&quot;),
                       import(&quot;af_trial_unique.csv&quot;) %&gt;%
                         mutate(across(everything(), tolower),
-                               lang = &quot;Afrikaans&quot;))
+                               lang = &quot;Afrikaans&quot;),
+                      import(&quot;bg_trial_unique.csv&quot;) %&gt;%
+                        mutate(across(everything(), tolower),
+                               lang = &quot;Bulgarian&quot;),
+                      import(&quot;ca_trial_unique.csv&quot;) %&gt;%
+                        mutate(across(everything(), tolower),
+                               lang = &quot;Catalan&quot;),
+                      import(&quot;et_trial_unique.csv&quot;) %&gt;%
+                        mutate(across(everything(), tolower),
+                               lang = &quot;Estonian&quot;),
+                      import(&quot;eu_trial_unique.csv&quot;) %&gt;%
+                        mutate(across(everything(), tolower),
+                               lang = &quot;Basque&quot;),
+                      import(&quot;gl_trial_unique.csv&quot;) %&gt;%
+                        mutate(across(everything(), tolower),
+                               lang = &quot;Galician&quot;))
 
 matchDF2 &lt;- matchDF %&gt;% 
   mutate(en_word_combo_related = paste0(en_cue,en_target)) %&gt;% 
@@ -1275,10 +1312,55 @@ matchDF2 &lt;- matchDF %&gt;%
          af_word_combo_unrelated = word_combo_unrelated, 
          af_cue_word_related = cue_word_related,
          af_cue_word_unrelated = cue_word_unrelated) %&gt;% 
+  # bg
+  mutate(bg_word_combo_related = paste0(bg_cue,bg_target)) %&gt;%
+  left_join(uniqueDF %&gt;% filter(lang == &quot;Bulgarian&quot;) %&gt;% 
+              select(-lang), 
+            by = c(&quot;bg_word_combo_related&quot; = &quot;word_combo_related&quot;)) %&gt;% 
+  rename(bg_target_word_unique = target_word_unique,
+         bg_word_combo_unrelated = word_combo_unrelated, 
+         bg_cue_word_related = cue_word_related,
+         bg_cue_word_unrelated = cue_word_unrelated) %&gt;% 
+  # ca
+  mutate(ca_word_combo_related = paste0(ca_cue,ca_target)) %&gt;%
+  left_join(uniqueDF %&gt;% filter(lang == &quot;Catalan&quot;) %&gt;% 
+              select(-lang), 
+            by = c(&quot;ca_word_combo_related&quot; = &quot;word_combo_related&quot;)) %&gt;% 
+  rename(ca_target_word_unique = target_word_unique,
+         ca_word_combo_unrelated = word_combo_unrelated, 
+         ca_cue_word_related = cue_word_related,
+         ca_cue_word_unrelated = cue_word_unrelated) %&gt;% 
+  # et
+  mutate(et_word_combo_related = paste0(et_cue,et_target)) %&gt;%
+  left_join(uniqueDF %&gt;% filter(lang == &quot;Estonian&quot;) %&gt;% 
+              select(-lang), 
+            by = c(&quot;et_word_combo_related&quot; = &quot;word_combo_related&quot;)) %&gt;% 
+  rename(et_target_word_unique = target_word_unique,
+         et_word_combo_unrelated = word_combo_unrelated, 
+         et_cue_word_related = cue_word_related,
+         et_cue_word_unrelated = cue_word_unrelated) %&gt;% 
+  # eu
+  mutate(eu_word_combo_related = paste0(eu_cue,eu_target)) %&gt;%
+  left_join(uniqueDF %&gt;% filter(lang == &quot;Basque&quot;) %&gt;% 
+              select(-lang), 
+            by = c(&quot;eu_word_combo_related&quot; = &quot;word_combo_related&quot;)) %&gt;% 
+  rename(eu_target_word_unique = target_word_unique,
+         eu_word_combo_unrelated = word_combo_unrelated, 
+         eu_cue_word_related = cue_word_related,
+         eu_cue_word_unrelated = cue_word_unrelated) %&gt;% 
+  # gl
+  mutate(gl_word_combo_related = paste0(gl_cue,gl_target)) %&gt;%
+  left_join(uniqueDF %&gt;% filter(lang == &quot;Galician&quot;) %&gt;% 
+              select(-lang), 
+            by = c(&quot;gl_word_combo_related&quot; = &quot;word_combo_related&quot;)) %&gt;% 
+  rename(gl_target_word_unique = target_word_unique,
+         gl_word_combo_unrelated = word_combo_unrelated, 
+         gl_cue_word_related = cue_word_related,
+         gl_cue_word_unrelated = cue_word_unrelated) %&gt;% 
   unique()</code></pre>
 <pre><code>## Warning in left_join(., uniqueDF %&gt;% filter(lang == &quot;Simplified Chinese&quot;) %&gt;% : Detected an unexpected many-to-many relationship between `x` and `y`.
 ## ℹ Row 223 of `x` matches multiple rows in `y`.
-## ℹ Row 166 of `y` matches multiple rows in `x`.
+## ℹ Row 170 of `y` matches multiple rows in `x`.
 ## ℹ If a many-to-many relationship is expected, set `relationship =
 ##   &quot;many-to-many&quot;` to silence this warning.</code></pre>
 <pre class="r"><code>dups &lt;- matchDF2 %&gt;%
@@ -1311,10 +1393,10 @@ matchDF2_final &lt;- suppressMessages(matchDF2 %&gt;% anti_join(bind_rows(matchD
 # testing
 rowmissing &lt;- apply(matchDF2_final, 1, function(x){sum(is.na(x))})
 sum(rowmissing)</code></pre>
-<pre><code>## [1] 0</code></pre>
+<pre><code>## [1] 882</code></pre>
 <pre class="r"><code>colmissing &lt;- apply(matchDF2_final, 2, function(x){sum(is.na(x))})
 sum(colmissing)</code></pre>
-<pre><code>## [1] 0</code></pre>
+<pre><code>## [1] 882</code></pre>
 <pre class="r"><code>colmissing2 &lt;- apply(matchDF2_final, 2, function(x){sum(nchar(x) &lt; 1, na.rm = T)})</code></pre>
 <pre class="r"><code># [1] &quot;target_word_unique&quot;  
 # [2] &quot;word_combo_related&quot;  
@@ -1323,7 +1405,300 @@ sum(colmissing)</code></pre>
 # [5] &quot;cue_word_unrelated&quot; 
 
 colmissing[colmissing &gt; 0]</code></pre>
-<pre><code>## named integer(0)</code></pre>
+<pre><code>##                en_fake_cue             en_fake_target 
+##                          3                          3 
+##                     cs_cue                cs_fake_cue 
+##                          3                          3 
+##                  cs_target             cs_fake_target 
+##                          3                          3 
+##                     da_cue                da_fake_cue 
+##                          3                          3 
+##                  da_target             da_fake_target 
+##                          3                          3 
+##                     de_cue                de_fake_cue 
+##                          3                          3 
+##                  de_target             de_fake_target 
+##                          3                          3 
+##                     ja_cue                ja_fake_cue 
+##                          3                          3 
+##                  ja_target             ja_fake_target 
+##                          3                          3 
+##                     ko_cue                ko_fake_cue 
+##                          3                          3 
+##                  ko_target             ko_fake_target 
+##                          3                          3 
+##                     ru_cue                ru_fake_cue 
+##                          3                          3 
+##                  ru_target             ru_fake_target 
+##                          3                          3 
+##                     tr_cue                tr_fake_cue 
+##                          3                          3 
+##                  tr_target             tr_fake_target 
+##                          3                          3 
+##                     ar_cue                ar_fake_cue 
+##                          3                          3 
+##                  ar_target             ar_fake_target 
+##                          3                          3 
+##                  br_pt_cue             br_pt_fake_cue 
+##                          3                          3 
+##               br_pt_target          br_pt_fake_target 
+##                          3                          3 
+##                     el_cue                el_fake_cue 
+##                          3                          3 
+##                  el_target             el_fake_target 
+##                          3                          3 
+##                     es_cue                es_fake_cue 
+##                          3                          3 
+##                  es_target             es_fake_target 
+##                          3                          3 
+##                     fa_cue                fa_fake_cue 
+##                          3                          3 
+##                  fa_target             fa_fake_target 
+##                          3                          3 
+##                     fr_cue                fr_fake_cue 
+##                          3                          3 
+##                  fr_target             fr_fake_target 
+##                          3                          3 
+##                     he_cue                he_fake_cue 
+##                          3                          3 
+##                  he_target             he_fake_target 
+##                          3                          3 
+##                     hu_cue                hu_fake_cue 
+##                          3                          3 
+##                  hu_target             hu_fake_target 
+##                          3                          3 
+##                     it_cue                it_fake_cue 
+##                          3                          3 
+##                  it_target             it_fake_target 
+##                          3                          3 
+##                     pl_cue                pl_fake_cue 
+##                          3                          3 
+##                  pl_target             pl_fake_target 
+##                          3                          3 
+##                     pt_cue                pt_fake_cue 
+##                          3                          3 
+##                  pt_target             pt_fake_target 
+##                          3                          3 
+##                     ro_cue                ro_fake_cue 
+##                          3                          3 
+##                  ro_target             ro_fake_target 
+##                          3                          3 
+##                     sk_cue                sk_fake_cue 
+##                          3                          3 
+##                  sk_target             sk_fake_target 
+##                          3                          3 
+##                     ur_cue                ur_fake_cue 
+##                          3                          3 
+##                  ur_target             ur_fake_target 
+##                          3                          3 
+##                     zh_cue                zh_fake_cue 
+##                          3                          3 
+##                  zh_target             zh_fake_target 
+##                          3                          3 
+##                     sr_cue                sr_fake_cue 
+##                          3                          3 
+##                  sr_target             sr_fake_target 
+##                          3                          3 
+##                     hi_cue                hi_fake_cue 
+##                          3                          3 
+##                  hi_target             hi_fake_target 
+##                          3                          3 
+##                     sl_cue                sl_fake_cue 
+##                          3                          3 
+##                  sl_target             sl_fake_target 
+##                          3                          3 
+##                     fi_cue                fi_fake_cue 
+##                          3                          3 
+##                  fi_target             fi_fake_target 
+##                          3                          3 
+##                     nl_cue                nl_fake_cue 
+##                          3                          3 
+##                  nl_target             nl_fake_target 
+##                          3                          3 
+##                     no_cue                no_fake_cue 
+##                          3                          3 
+##                  no_target             no_fake_target 
+##                          3                          3 
+##                     th_cue                th_fake_cue 
+##                          3                          3 
+##                  th_target             th_fake_target 
+##                          3                          3 
+##                  zh_hk_cue             zh_hk_fake_cue 
+##                          3                          3 
+##               zh_hk_target          zh_hk_fake_target 
+##                          3                          3 
+##                     af_cue                af_fake_cue 
+##                          3                          3 
+##                  af_target             af_fake_target 
+##                          3                          3 
+##                     bg_cue                bg_fake_cue 
+##                          3                          3 
+##                  bg_target             bg_fake_target 
+##                          3                          3 
+##                     ca_cue                ca_fake_cue 
+##                          3                          3 
+##                  ca_target             ca_fake_target 
+##                          3                          3 
+##                     et_cue                et_fake_cue 
+##                          3                          3 
+##                  et_target             et_fake_target 
+##                          3                          3 
+##                     eu_cue                eu_fake_cue 
+##                          3                          3 
+##                  eu_target             eu_fake_target 
+##                          3                          3 
+##                     gl_cue                gl_fake_cue 
+##                          3                          3 
+##                  gl_target             gl_fake_target 
+##                          3                          3 
+##      en_target_word_unique    en_word_combo_unrelated 
+##                          3                          3 
+##        en_cue_word_related      en_cue_word_unrelated 
+##                          3                          3 
+##      cs_target_word_unique    cs_word_combo_unrelated 
+##                          3                          3 
+##        cs_cue_word_related      cs_cue_word_unrelated 
+##                          3                          3 
+##      ja_target_word_unique    ja_word_combo_unrelated 
+##                          3                          3 
+##        ja_cue_word_related      ja_cue_word_unrelated 
+##                          3                          3 
+##      ko_target_word_unique    ko_word_combo_unrelated 
+##                          3                          3 
+##        ko_cue_word_related      ko_cue_word_unrelated 
+##                          3                          3 
+##      tr_target_word_unique    tr_word_combo_unrelated 
+##                          3                          3 
+##        tr_cue_word_related      tr_cue_word_unrelated 
+##                          3                          3 
+##      ru_target_word_unique    ru_word_combo_unrelated 
+##                          3                          3 
+##        ru_cue_word_related      ru_cue_word_unrelated 
+##                          3                          3 
+##      da_target_word_unique    da_word_combo_unrelated 
+##                          3                          3 
+##        da_cue_word_related      da_cue_word_unrelated 
+##                          3                          3 
+##      de_target_word_unique    de_word_combo_unrelated 
+##                          3                          3 
+##        de_cue_word_related      de_cue_word_unrelated 
+##                          3                          3 
+##      ar_target_word_unique    ar_word_combo_unrelated 
+##                          3                          3 
+##        ar_cue_word_related      ar_cue_word_unrelated 
+##                          3                          3 
+##   br_pt_target_word_unique br_pt_word_combo_unrelated 
+##                          3                          3 
+##     br_pt_cue_word_related   br_pt_cue_word_unrelated 
+##                          3                          3 
+##      el_target_word_unique    el_word_combo_unrelated 
+##                          3                          3 
+##        el_cue_word_related      el_cue_word_unrelated 
+##                          3                          3 
+##      es_target_word_unique    es_word_combo_unrelated 
+##                          3                          3 
+##        es_cue_word_related      es_cue_word_unrelated 
+##                          3                          3 
+##      fr_target_word_unique    fr_word_combo_unrelated 
+##                          3                          3 
+##        fr_cue_word_related      fr_cue_word_unrelated 
+##                          3                          3 
+##      fa_target_word_unique    fa_word_combo_unrelated 
+##                          3                          3 
+##        fa_cue_word_related      fa_cue_word_unrelated 
+##                          3                          3 
+##      he_target_word_unique    he_word_combo_unrelated 
+##                          3                          3 
+##        he_cue_word_related      he_cue_word_unrelated 
+##                          3                          3 
+##      hu_target_word_unique    hu_word_combo_unrelated 
+##                          3                          3 
+##        hu_cue_word_related      hu_cue_word_unrelated 
+##                          3                          3 
+##      it_target_word_unique    it_word_combo_unrelated 
+##                          3                          3 
+##        it_cue_word_related      it_cue_word_unrelated 
+##                          3                          3 
+##      pl_target_word_unique    pl_word_combo_unrelated 
+##                          3                          3 
+##        pl_cue_word_related      pl_cue_word_unrelated 
+##                          3                          3 
+##      pt_target_word_unique    pt_word_combo_unrelated 
+##                          3                          3 
+##        pt_cue_word_related      pt_cue_word_unrelated 
+##                          3                          3 
+##      sk_target_word_unique    sk_word_combo_unrelated 
+##                          3                          3 
+##        sk_cue_word_related      sk_cue_word_unrelated 
+##                          3                          3 
+##      ro_target_word_unique    ro_word_combo_unrelated 
+##                          3                          3 
+##        ro_cue_word_related      ro_cue_word_unrelated 
+##                          3                          3 
+##      ur_target_word_unique    ur_word_combo_unrelated 
+##                          3                          3 
+##        ur_cue_word_related      ur_cue_word_unrelated 
+##                          3                          3 
+##      zh_target_word_unique    zh_word_combo_unrelated 
+##                          3                          3 
+##        zh_cue_word_related      zh_cue_word_unrelated 
+##                          3                          3 
+##      sr_target_word_unique    sr_word_combo_unrelated 
+##                          3                          3 
+##        sr_cue_word_related      sr_cue_word_unrelated 
+##                          3                          3 
+##      fi_target_word_unique    fi_word_combo_unrelated 
+##                          3                          3 
+##        fi_cue_word_related      fi_cue_word_unrelated 
+##                          3                          3 
+##      hi_target_word_unique    hi_word_combo_unrelated 
+##                          3                          3 
+##        hi_cue_word_related      hi_cue_word_unrelated 
+##                          3                          3 
+##      sl_target_word_unique    sl_word_combo_unrelated 
+##                          3                          3 
+##        sl_cue_word_related      sl_cue_word_unrelated 
+##                          3                          3 
+##      nl_target_word_unique    nl_word_combo_unrelated 
+##                          3                          3 
+##        nl_cue_word_related      nl_cue_word_unrelated 
+##                          3                          3 
+##      no_target_word_unique    no_word_combo_unrelated 
+##                          3                          3 
+##        no_cue_word_related      no_cue_word_unrelated 
+##                          3                          3 
+##      th_target_word_unique    th_word_combo_unrelated 
+##                          3                          3 
+##        th_cue_word_related      th_cue_word_unrelated 
+##                          3                          3 
+##   zh_hk_target_word_unique zh_hk_word_combo_unrelated 
+##                          3                          3 
+##     zh_hk_cue_word_related   zh_hk_cue_word_unrelated 
+##                          3                          3 
+##      af_target_word_unique    af_word_combo_unrelated 
+##                          3                          3 
+##        af_cue_word_related      af_cue_word_unrelated 
+##                          3                          3 
+##      bg_target_word_unique    bg_word_combo_unrelated 
+##                          3                          3 
+##        bg_cue_word_related      bg_cue_word_unrelated 
+##                          3                          3 
+##      ca_target_word_unique    ca_word_combo_unrelated 
+##                          3                          3 
+##        ca_cue_word_related      ca_cue_word_unrelated 
+##                          3                          3 
+##      et_target_word_unique    et_word_combo_unrelated 
+##                          3                          3 
+##        et_cue_word_related      et_cue_word_unrelated 
+##                          3                          3 
+##      eu_target_word_unique    eu_word_combo_unrelated 
+##                          3                          3 
+##        eu_cue_word_related      eu_cue_word_unrelated 
+##                          3                          3 
+##      gl_target_word_unique    gl_word_combo_unrelated 
+##                          3                          3 
+##        gl_cue_word_related      gl_cue_word_unrelated 
+##                          3                          3</code></pre>
 <pre class="r"><code>colmissing2[colmissing2 &gt; 0]</code></pre>
 <pre><code>## named integer(0)</code></pre>
 <pre class="r"><code># ar_target_word_unique due to our setup to exclude taboo words
