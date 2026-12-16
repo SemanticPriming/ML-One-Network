@@ -95,7 +95,9 @@ if (file.exists("sl_semantic_diversity.csv")) {
   DF <- DF %>%
     left_join(
       rio::import("sl_semantic_diversity.csv") %>%
-        select(-V1),
+        select(-V1) %>%
+        # the words here are lowercase at this point, terms such as "NLP" are not
+        mutate(term = lower_text(term, "sl")),
       by = c("word" = "term")
     )
 } else {
