@@ -1,4 +1,4 @@
-ru_cue,ru_target,type,cue_type,target_type,ru_cosine_original
+ru_cue,ru_target,type,cue_type,target_type,ru_cosine
 позвоночный,брюшной,related,word,word,0.524445123573039
 нелепый,абсурдный,related,word,word,0.614233540440178
 инцидент,несчастный случай,related,word,word,
@@ -265,8 +265,8 @@ ru_cue,ru_target,type,cue_type,target_type,ru_cosine_original
 открытие,закрытие,related,word,word,0.750245145103356
 заблокированный,закрытый,related,word,word,0.56910933110461
 заменять,замена,related,word,word,0.552351825635048
-исккючительный,выдающийся,related,word,word,0.478321799584691
-ккюч,задвижка,related,word,word,0.311470374346293
+исключительный,выдающийся,related,word,word,0.478321799584691
+ключ,задвижка,related,word,word,0.311470374346293
 дворец,замок,related,word,word,0.532570071837037
 таять,замерзать,related,word,word,0.490428305444623
 южный,западный,related,word,word,0.584791556733859
@@ -635,8 +635,8 @@ ru_cue,ru_target,type,cue_type,target_type,ru_cosine_original
 шпион,предатель,related,word,word,0.553499344260334
 выдвигать,предлагать,related,word,word,0.417760309095085
 слово,предложение,related,word,word,0.22020396329361
-вккючать,предоставлять,related,word,word,0.376290947841241
-заккючение,предположение,related,word,word,0.435920113785031
+включать,предоставлять,related,word,word,0.376290947841241
+заключение,предположение,related,word,word,0.435920113785031
 миллионер,предприниматель,related,word,word,0.46118338387839
 шоу,представление,related,word,word,0.431782323201616
 канцлер,президент,related,word,word,0.365403553391581
@@ -1660,7 +1660,7 @@ ru_cue,ru_target,type,cue_type,target_type,ru_cosine_original
 турнир,тянуть,unrelated,word,word,0.124426770862529
 статья,дух,unrelated,word,word,0.0680081429762106
 создавать,трудный,unrelated,word,word,0.103151486808768
-исккючительный,взрываться,unrelated,word,word,0.080767660610619
+исключительный,взрываться,unrelated,word,word,0.080767660610619
 паб,стратегия,unrelated,word,word,0.0873912608988046
 драматический,посылка,unrelated,word,word,0.0693254611606715
 сенсационный,поддерживать,unrelated,word,word,0.0707905570543502
@@ -2726,7 +2726,7 @@ prать,закрытый,nonword,nonword,word,
 лопаться,арбатывать,nonword,word,nonword,
 краска,арцах,nonword,word,nonword,
 радар,артезать,nonword,word,nonword,
-исккючительный,ароформлерия,nonword,word,nonword,
+исключительный,ароформлерия,nonword,word,nonword,
 похожий,архитекгнать,nonword,word,nonword,
 кольцо,ассирознь,nonword,word,nonword,
 журналистка,атангшка,nonword,word,nonword,
@@ -2742,7 +2742,7 @@ prать,закрытый,nonword,nonword,word,
 спид,безтентность,nonword,word,nonword,
 медленно,бездартный,nonword,word,nonword,
 свежий,безответнесносный,nonword,word,nonword,
-вккючать,бейсзим,nonword,word,nonword,
+включать,бейсзим,nonword,word,nonword,
 могила,бесер,nonword,word,nonword,
 ирония,беременство,nonword,word,nonword,
 сбегать,бесубодный,nonword,word,nonword,
@@ -3446,7 +3446,7 @@ prать,закрытый,nonword,nonword,word,
 консервативный,сантиманго,nonword,word,nonword,
 чип,свалубь,nonword,word,nonword,
 название,теет,nonword,word,nonword,
-ккюч,одича,nonword,word,nonword,
+ключ,одича,nonword,word,nonword,
 рот,показандрество,nonword,word,nonword,
 ромео,свибер,nonword,word,nonword,
 экран,брист,nonword,word,nonword,
@@ -3620,7 +3620,7 @@ prать,закрытый,nonword,nonword,word,
 влагалище,фестичиль,nonword,word,nonword,
 марс,физиченость,nonword,word,nonword,
 планета,фисем,nonword,word,nonword,
-заккючение,финансировательство,nonword,word,nonword,
+заключение,финансировательство,nonword,word,nonword,
 генерал,супсидироватитет,nonword,word,nonword,
 мост,финансучий,nonword,word,nonword,
 пустой,фивак,nonword,word,nonword,
@@ -4816,7 +4816,7 @@ aeм,миллистье,nonword,nonword,nonword,
 помада,прибор,unrelated,word,word,0.119919042475968
 тренер,трагический,unrelated,word,word,0.138746906670773
 адвокат,массаж,unrelated,word,word,0.131452262276658
-вккючать,полковник,unrelated,word,word,0.128442602964308
+включать,полковник,unrelated,word,word,0.128442602964308
 цезарь,подпись,unrelated,word,word,0.026816514978046
 суп,четверть,unrelated,word,word,0.134053017361562
 спасать,микроскоп,unrelated,word,word,0.0785239706958475
@@ -4865,7 +4865,7 @@ aeм,миллистье,nonword,nonword,nonword,
 правый,вертолет,unrelated,word,word,0.116395001110881
 сержант,либеральный,unrelated,word,word,0.0912723529862889
 эскорт,сразить,unrelated,word,word,0.0574432559620794
-заккючение,нездоровый,unrelated,word,word,0.119707807331629
+заключение,нездоровый,unrelated,word,word,0.119707807331629
 комната,патруль,unrelated,word,word,0.0629706732175743
 промышленность,окончательный,unrelated,word,word,0.145825085686834
 открытый,одобрение,unrelated,word,word,0.141638043909418
@@ -4913,7 +4913,7 @@ aeм,миллистье,nonword,nonword,nonword,
 тихоокеанский,поступок,unrelated,word,word,0.128992151113377
 руководитель,музыка,unrelated,word,word,0.130761297207182
 никогда,сердитый,unrelated,word,word,0.14637352574183
-ккюч,брак,unrelated,word,word,0.109124987819247
+ключ,брак,unrelated,word,word,0.109124987819247
 положительный,венера,unrelated,word,word,0.125278513781068
 фактически,покупатель,unrelated,word,word,0.108050300976408
 смерть,снайпер,unrelated,word,word,0.12169840124728

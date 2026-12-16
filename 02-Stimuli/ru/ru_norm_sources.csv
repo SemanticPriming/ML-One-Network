@@ -1,0 +1,50 @@
+category,file,variable,excluded,covered
+aoa,Grigoriev2013.csv,aoa_objective_mean_months,"from children's picture naming, not rated",114
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_english,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_finnish,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_spanish,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_turkish,ratings of another language,102
+aoa,Luniewska2016.csv,aoa_mean_italian,ratings of another language,101
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,101
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,91
+aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,91
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,91
+aoa,Grigoriev2026.csv,aoa_mean,,1809
+aoa,Miklashevsky2018.csv,aoa_mean,,126
+aoa,Luniewska2016.csv,aoa_mean_russian,,102
+aoa,Tsaparina2011.csv,aoa_mean,,95
+aoa,Tsaparina2011.csv,aoa_mean,,94
+arousal,Volskaya2026.csv,arousal_mean,,387
+concrete,Grigoriev2026.csv,concrete_mean_grigoriev2022,,254
+concrete,Grigoriev2026.csv,concrete_mean_soloviev2022_500,,170
+familiar,Grigoriev2026.csv,familiar_mean_tsaparina2011,copied from Tsaparina2011,91
+familiar,Grigoriev2013.csv,familiar_mean,,115
+familiar,Grigoriev2026.csv,familiar_mean_grigoriev2010,,113
+familiar,Torrance2018_ru.csv,familiar_mean,,98
+familiar,Tsaparina2011.csv,familiar_mean,,95
+familiar,Tsaparina2011.csv,familiar_mean,,94
+familiar,Grigoriev2026.csv,familiar_mean_pashneva2014,,51
+image,Grigoriev2026.csv,imagine_mean_tsaparina2011,copied from Tsaparina2011,91
+image,Grigoriev2026.csv,imagine_mean_akinina2014,values do not fit a rating scale; check the source,261
+image,Grigoriev2026.csv,imagine_mean_grigoriev2009,,198
+image,Miklashevsky2018.csv,imagine_mean,,126
+image,Grigoriev2013.csv,imagine_mean,,113
+image,Tsaparina2011.csv,imagine_mean,,95
+image,Tsaparina2011.csv,imagine_mean,,94
+image,Grigoriev2026.csv,imagine_mean_pashneva2014,,51
+valence,Volskaya2026.csv,valence_mean,,387
