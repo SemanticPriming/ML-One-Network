@@ -378,7 +378,7 @@ gâscă,rață,related,word,word,0.39949441717493
 bârfă,scandal,related,word,word,0.431175830809801
 guvernator,senator,related,word,word,0.669703022629804
 apuca,prinde,related,word,word,0.358294045880816
-cereale,auină,related,word,word,0.546167024910837
+cereale,făină,related,word,word,0.546167024910837
 bunic,bunică,related,word,word,0.641593022555364
 nepot,copil,related,word,word,0.500117577436288
 recunoscător,mulțumire,related,word,word,0.385816757634919
@@ -2496,7 +2496,7 @@ regilroy,dimineaţă,nonword,nonword,word,
 retamânal,prototip,nonword,nonword,word,
 relament,acolo,nonword,nonword,word,
 relament,fantezie,nonword,nonword,word,
-înloulea,auină,nonword,nonword,word,
+înloulea,făină,nonword,nonword,word,
 radreaptare,rece,nonword,nonword,word,
 reflecter,armă,nonword,nonword,word,
 prinvare,bogat,nonword,nonword,word,
@@ -4865,7 +4865,7 @@ declanșa,bogat,unrelated,word,word,0.0693110243389478
 surpriză,menţinere,unrelated,word,word,0.109832249843815
 isteț,sat,unrelated,word,word,0.145202723865817
 flata,seară,unrelated,word,word,0.106776275655538
-jura,auină,unrelated,word,word,0.138450135173347
+jura,făină,unrelated,word,word,0.138450135173347
 spectacol,locotenent,unrelated,word,word,0.106197760468593
 text,căsătorit,unrelated,word,word,0.117773731101262
 delicat,patru,unrelated,word,word,0.0849278561945562
