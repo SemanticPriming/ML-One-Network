@@ -77,7 +77,7 @@ assinar,formulárioassinar,encéfaloassinar,formulário,encéfalo
 assinatura,carimboassinatura,comumassinatura,carimbo,comum
 assistente,secretárioassistente,maldiçãoassistente,secretário,maldição
 assistir,vejaassistir,tioassistir,veja,tio
-assistência,"apoio, suporteassistência",charmeassistência,"apoio, suporte",charme
+assistência,"apoioassistência",charmeassistência,"apoio",charme
 assobiar,buzinaassobiar,universoassobiar,buzina,universo
 assustador,apavoranteassustador,maridoassustador,apavorante,marido
 ataque,invasãoataque,caracolataque,invasão,caracol
@@ -402,7 +402,7 @@ fechado,trancadofechado,somafechado,trancado,soma
 fechar,abrirfechar,heróifechar,abrir,herói
 fecho,aberturafecho,cãofecho,abertura,cão
 federação,colôniafederação,chuvafederação,colônia,chuva
-feio,digustingfeio,verificafeio,digusting,verifica
+feio,nojentofeio,verificafeio,nojento,verifica
 feliz,satisfeitofeliz,álcoolfeliz,satisfeito,álcool
 feminino,masculinofeminino,quebrafeminino,masculino,quebra
 feriado,natalferiado,filosofiaferiado,natal,filosofia
@@ -482,7 +482,7 @@ habilidade,capacidadehabilidade,pastahabilidade,capacidade,pasta
 hamburger,sanduíchehamburger,políticahamburger,sanduíche,política
 harmonia,equilíbrioharmonia,embaixadaharmonia,equilíbrio,embaixada
 helicóptero,ambulânciahelicóptero,pesohelicóptero,ambulância,peso
-hematoma,"coçar, arranhãohematoma",interromperhematoma,"coçar, arranhão",interromper
+hematoma,"arranhãohematoma",interromperhematoma,"arranhão",interromper
 herdar,herançaherdar,diplomaherdar,herança,diploma
 heroína,cocaínaheroína,orgulhosoheroína,cocaína,orgulhoso
 hidrogênio,carbonohidrogênio,imagemhidrogênio,carbono,imagem
@@ -572,7 +572,7 @@ livro,bíblialivro,respeitolivro,bíblia,respeito
 lixo,lixeiralixo,pousarlixo,lixeira,pousar
 lobo,ursolobo,atrasadolobo,urso,atrasado
 local,regionallocal,prazerlocal,regional,prazer
-localização,"lugar, colocarlocalização",lésbicalocalização,"lugar, colocar",lésbica
+localização,"lugarlocalização",lésbicalocalização,"lugar",lésbica
 louco,paranoicolouco,cobrirlouco,paranoico,cobrir
 lutador,campeãolutador,acionarlutador,campeão,acionar
 lutar,combatelutar,redelutar,combate,rede
@@ -634,7 +634,7 @@ montanha,colinamontanha,escutarmontanha,colina,escutar
 montante,somamontante,bajularmontante,soma,bajular
 morada,númeromorada,frentemorada,número,frente
 morango,bananamorango,administraçãomorango,banana,administração
-morfina,aspirinamorfina,"lugar, colocarmorfina",aspirina,"lugar, colocar"
+morfina,aspirinamorfina,"lugarmorfina",aspirina,"lugar"
 morrer,soframorrer,fenômenomorrer,sofra,fenômeno
 morta,vivomorta,inserirmorta,vivo,inserir
 mosca,terramosca,pulsomosca,terra,pulso
@@ -680,7 +680,7 @@ ofender,insultoofender,primeiroofender,insulto,primeiro
 oferta,leilãooferta,classeoferta,leilão,classe
 oficial,oficialmenteoficial,rabooficial,oficialmente,rabo
 ontem,hojeontem,engolirontem,hoje,engolir
-oponente,inimigooponente,"coçar, arranhãooponente",inimigo,"coçar, arranhão"
+oponente,inimigooponente,"arranhãooponente",inimigo,"arranhão"
 opção,escolhaopção,serviçoopção,escolha,serviço
 orelha,olhoorelha,caixãoorelha,olho,caixão
 organizar,arranjoorganizar,válvulaorganizar,arranjo,válvula
@@ -767,7 +767,7 @@ preparar,prontopreparar,probabilidadepreparar,pronto,probabilidade
 presente,elogiopresente,impressionantepresente,elogio,impressionante
 presidente,chancelerpresidente,ridículopresidente,chanceler,ridículo
 pressione,botãopressione,distânciapressione,botão,distância
-pressão,pulsopressão,digustingpressão,pulso,digusting
+pressão,pulsopressão,nojentopressão,pulso,nojento
 preto,brancopreto,espionagempreto,branco,espionagem
 preço,valorpreço,realpreço,valor,real
 primo,relativoprimo,evoluçãoprimo,relativo,evolução
@@ -970,7 +970,7 @@ valioso,merecervalioso,carnavalvalioso,merecer,carnaval
 vampiro,zumbivampiro,palestravampiro,zumbi,palestra
 vaqueiro,rodeiovaqueiro,químicovaqueiro,rodeio,químico
 vela,lumináriavela,construçãovela,luminária,construção
-velejar,âncoravelejar,"apoio, suportevelejar",âncora,"apoio, suporte"
+velejar,âncoravelejar,"apoiovelejar",âncora,"apoio"
 velozes,devagarvelozes,realidadevelozes,devagar,realidade
 velório,caixãovelório,créditovelório,caixão,crédito
 vencedora,fracassadovencedora,suavevencedora,fracassado,suave

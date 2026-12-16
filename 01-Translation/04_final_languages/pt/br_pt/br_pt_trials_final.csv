@@ -77,7 +77,7 @@ suicídio,assassinato,related,word,word,0.543533364908521
 mercenário,assassino,related,word,word,0.4016405673837
 assassino,homicida,related,word,word,0.692776183836709
 carimbo,assinatura,related,word,word,0.402658246668289
-"apoio, suporte",assistência,related,word,word,
+"apoio",assistência,related,word,word,
 secretário,assistente,related,word,word,0.326975177584742
 veja,assistir,related,word,word,0.214599730610749
 buzina,assobiar,related,word,word,0.342850054413669
@@ -410,7 +410,7 @@ trancado,fechado,related,word,word,0.682846649335891
 abrir,fechar,related,word,word,0.737872121803846
 abertura,fecho,related,word,word,0.385173719994541
 colônia,federação,related,word,word,0.355500574414126
-digusting,feio,related,word,word,
+nojento,feio,related,word,word,
 satisfeito,feliz,related,word,word,0.607718841886636
 masculino,feminino,related,word,word,0.779190219522151
 natal,feriado,related,word,word,0.59482955593394
@@ -489,7 +489,7 @@ capacidade,habilidade,related,word,word,0.746180037237946
 sanduíche,hamburger,related,word,word,0.549808811746305
 equilíbrio,harmonia,related,word,word,0.502179086105714
 ambulância,helicóptero,related,word,word,0.490254673636482
-"coçar, arranhão",hematoma,related,word,word,
+"arranhão",hematoma,related,word,word,
 herança,herdar,related,word,word,0.539723783203622
 cocaína,heroína,related,word,word,0.765715675951756
 carbono,hidrogênio,related,word,word,0.587800798737463
@@ -582,7 +582,7 @@ bíblia,livro,related,word,word,0.513886460043611
 lixeira,lixo,related,word,word,0.60913400813482
 urso,lobo,related,word,word,0.614419718821071
 regional,local,related,word,word,0.221824467035227
-"lugar, colocar",localização,related,word,word,
+"lugar",localização,related,word,word,
 paranoico,louco,related,word,word,0.572541692543321
 campeão,lutador,related,word,word,0.573539070702122
 combate,lutar,related,word,word,0.483708438480155
@@ -1040,7 +1040,7 @@ menina,análise,unrelated,word,word,0.137965408959114
 quebra,feminino,unrelated,word,word,0.0630930205225553
 noivo,frase,unrelated,word,word,0.127082237242022
 parceiro,democracia,unrelated,word,word,0.0656018909972336
-"coçar, arranhão",oponente,unrelated,word,word,
+"arranhão",oponente,unrelated,word,word,
 construção,vela,unrelated,word,word,0.0872174551319264
 indústria,alfa,unrelated,word,word,0.0862611501813981
 mel,calcular,unrelated,word,word,0.0998576454205855
@@ -1394,7 +1394,7 @@ círculo,amável,unrelated,word,word,0.134325911541363
 segunda-feira,falso,unrelated,word,word,
 frango,aconselhar,unrelated,word,word,0.01713253625035
 caracol,ataque,unrelated,word,word,0.0529307798480191
-digusting,pressão,unrelated,word,word,
+nojento,pressão,unrelated,word,word,
 de repente,boston,unrelated,word,word,
 desconfortável,menino,unrelated,word,word,0.0990817104257314
 sangue,adolescente,unrelated,word,word,0.136579649567645
@@ -1433,7 +1433,7 @@ motivo,flor,unrelated,word,word,0.131288836110495
 ovni,pia,unrelated,word,word,-0.0128194053401739
 autópsia,fortemente,unrelated,word,word,0.0360523656334416
 natural,grupo,unrelated,word,word,0.0352202357450273
-"apoio, suporte",velejar,unrelated,word,word,
+"apoio",velejar,unrelated,word,word,
 secretário,artificial,unrelated,word,word,0.125177096584086
 vítima,fiel,unrelated,word,word,0.0869091736024768
 opinião,cadáver,unrelated,word,word,0.0856625754470784
@@ -1776,7 +1776,7 @@ ingênuo,semana,unrelated,word,word,0.0230263073930602
 homem,primário,unrelated,word,word,0.0732462480870546
 agora,fatal,unrelated,word,word,0.0907768872946779
 direita,francês,unrelated,word,word,0.149047056484868
-"lugar, colocar",morfina,unrelated,word,word,
+"lugar",morfina,unrelated,word,word,
 vejo,epidemia,unrelated,word,word,0.0669258837793412
 um,tortura,unrelated,word,word,0.135462348755861
 entender,ministério,unrelated,word,word,0.148255188156673
@@ -2960,7 +2960,7 @@ boa,perma,nonword,word,nonword,
 incomum,agrepanhe,nonword,word,nonword,
 guerra,acertagem,nonword,word,nonword,
 multidão,chaguá,nonword,word,nonword,
-"apoio, suporte",querruto,nonword,word,nonword,
+"apoio",querruto,nonword,word,nonword,
 piano,liffe,nonword,word,nonword,
 navegação,chafo de coselati,nonword,word,nonword,
 previdência,toeio,nonword,word,nonword,
@@ -3740,7 +3740,7 @@ incidente,trabrosidor,nonword,word,nonword,
 legal,trabakers,nonword,word,nonword,
 ilegal,ladicional,nonword,word,nonword,
 galeria,emergico,nonword,word,nonword,
-"coçar, arranhão",rengo,nonword,word,nonword,
+"arranhão",rengo,nonword,word,nonword,
 raiva,alardor,nonword,word,nonword,
 veja,transís,nonword,word,nonword,
 proteger,aprenferir,nonword,word,nonword,
@@ -3766,7 +3766,7 @@ construção,vasubooso,nonword,word,nonword,
 boneca,anespiro,nonword,word,nonword,
 boca,vagensro,nonword,word,nonword,
 conclusão,touila,nonword,word,nonword,
-digusting,veletics,nonword,word,nonword,
+nojento,veletics,nonword,word,nonword,
 oxidado,velóções,nonword,word,nonword,
 apelido,veloving,nonword,word,nonword,
 advogado,aguarcedora,nonword,word,nonword,
@@ -3784,7 +3784,7 @@ brinde,jitka,nonword,word,nonword,
 janela,voluntexiphan,nonword,word,nonword,
 população,nyo,nonword,word,nonword,
 hospital,sunto,nonword,word,nonword,
-"lugar, colocar",watroid,nonword,word,nonword,
+"lugar",watroid,nonword,word,nonword,
 invasão,panna,nonword,word,nonword,
 engoethe,cópiaratha,nonword,nonword,nonword,
 prestato,assisguem,nonword,nonword,nonword,
