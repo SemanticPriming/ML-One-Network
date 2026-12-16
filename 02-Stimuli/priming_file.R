@@ -107,11 +107,30 @@ write_priming_file <- function(lang, priming = TRUE, spaml = lang) {
     i <- match(key(pairs$spaml_target), paste0(respelled, number_part(S$target_word_unique)))
     pairs$human_avgZ_prime <- S$avgZ_prime[i]
     pairs$human_avgRT_prime <- S$avgRT_prime[i]
-    # a word replaced here without carrying SPAML's data has none
+    # a pair with a word replaced here without carrying SPAML's data has none.
+    # Cues are matched on what SPAML showed in that pair, because the new word
+    # can also be a good cue of other pairs (br_pt "nojento"). The unrelated
+    # cue counts too: a cue people did not take for a word distorts priming
     new <- utils::read.csv(paste0(stimuli, "word_corrections.csv"),
                            encoding = "UTF-8", colClasses = "character")
-    new <- key(new$corrected_word[new$language == lang & new$carry_over_spaml_data != "TRUE"])
-    replaced <- key(pairs$cue_related) %in% new | key(pairs$word) %in% new
+    new <- new[new$language == lang & new$carry_over_spaml_data != "TRUE", ]
+    new_cue <- key(new$corrected_word)
+    old_cue <- key(new$spaml_word)
+    replaced <- key(pairs$word) %in% new_cue
+    if (nrow(new) && any(key(c(pairs$cue_related, pairs$cue_unrelated)) %in% new_cue)) {
+      # which cue SPAML showed before which target, from its trial data (the
+      # summary does not say in every copy of it)
+      trials <- dt(sub("_summary\\.csv$", "_trials.csv", summary_file), encoding = "UTF-8",
+                   select = c("cue_word", "target_word"), data.table = FALSE)
+      shown <- unique(paste(key(trials$cue_word), key(trials$target_word), sep = "\r"))
+      target <- key(as_spaml(pairs$word))
+      for (cue in list(key(pairs$cue_related), key(pairs$cue_unrelated))) {
+        for (k in seq_along(new_cue)) {
+          replaced <- replaced | (cue %in% new_cue[k] &
+                                    paste(old_cue[k], target, sep = "\r") %in% shown)
+        }
+      }
+    }
     pairs$human_avgZ_prime[replaced] <- NA
     pairs$human_avgRT_prime[replaced] <- NA
   }

@@ -119,7 +119,9 @@ build_context_space <- function(
       remove_symbols = TRUE,
       remove_numbers = TRUE
     )
-    if (length(sw_union)) toks <- quanteda::tokens_remove(toks, sw_union)
+    # "fixed": some lists hold "*" or "?" (ko), which would match every word as a
+    # wildcard
+    if (length(sw_union)) toks <- quanteda::tokens_remove(toks, sw_union, valuetype = "fixed")
 
     # contexts of ~context_tokens
     toks_ch <- chunk_tokens(toks, size = context_tokens)
