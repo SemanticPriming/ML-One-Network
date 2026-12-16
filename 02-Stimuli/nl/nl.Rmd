@@ -63,6 +63,9 @@ Needs `nl_subs_phono.csv` in this folder, made by `01_subs_count.rmd` and then `
 # keep the spelling in the trials for later joins
 trial_word <- DF$word
 DF$word <- lower_text(DF$word, "nl")
+# a word shown with a hyphen at its edge (a combining form such as "zonne-") is
+# looked up without the hyphen; its original form is restored afterwards
+DF$word <- sub("^-+|-+$", "", DF$word)
 
 # length
 DF$length <- nchar(DF$word)

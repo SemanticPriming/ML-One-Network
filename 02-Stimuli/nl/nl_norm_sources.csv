@@ -1,0 +1,87 @@
+category,file,variable,excluded,covered
+aoa,Bernabeu2018.csv,aoa_mean_brysbaertetal2014,copied from Brysbaert2014a,247
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_english,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_finnish,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_russian,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_spanish,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_turkish,ratings of another language,98
+aoa,Luniewska2016.csv,aoa_mean_italian,ratings of another language,97
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,97
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,86
+aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,86
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,86
+aoa,Speed2024.csv,aoa_mean,,1829
+aoa,Brysbaert2014a.csv,aoa_mean,,950
+aoa,Moors2013.csv,aoa_mean,,915
+aoa,Moors2013.csv,aoa_mean_male,,915
+aoa,Moors2013.csv,aoa_mean_male_female,,915
+aoa,Ghyselinck2000.csv,aoa_mean,,362
+aoa,Ghyselinck2003.csv,aoa_mean,,310
+aoa,Verheyen2020.csv,aoa_mean,,227
+aoa,Shao2016.csv,aoa_mean,,108
+aoa,Shao2016.csv,aoa_mean,,100
+aoa,Luniewska2016.csv,aoa_mean_dutch,,98
+aoa,DeDeyne2008.csv,aoa_mean,,76
+aoa,Ruts2004.csv,aoa_mean,,58
+aoa,Shao2014.csv,aoa_mean_years,,23
+arousal,Roest2017.csv,arousal_mean_moors,copied from Moors2013,131
+arousal,Speed2024.csv,arousal_mean,,1829
+arousal,Moors2013.csv,arousal_mean,,915
+arousal,Moors2013.csv,arousal_mean_male,,915
+arousal,Moors2013.csv,arousal_mean_male_female,,915
+arousal,Jasmin2012.csv,arousal_mean,,349
+arousal,Verheyen2020.csv,arousal_mean,,227
+arousal,Roest2017.csv,arousal_mean,,140
+arousal,Roest2017.csv,arousal_mean_men,,140
+arousal,Roest2017.csv,arousal_mean_nonreligious,,140
+arousal,Roest2017.csv,arousal_mean_religious,,140
+arousal,Roest2017.csv,arousal_mean_women,,140
+arousal,Speed2017.csv,arousal_mean,,127
+concrete,Bernabeu2018.csv,concrete_mean_brysbaertetal2014,copied from Brysbaert2014a,247
+concrete,Brysbaert2014a.csv,concrete_mean,,1840
+concrete,Speed2024.csv,concrete_mean,,1829
+concrete,Jasmin2012.csv,concrete_mean,,350
+concrete,Verheyen2020.csv,concrete_mean,,227
+concrete,VanderGoten1999.csv,concrete_mean,,186
+familiar,Hermans1994.csv,familiar_mean,,228
+familiar,Verheyen2020.csv,familiar_mean,,227
+familiar,Shao2016.csv,familiar_mean,,108
+familiar,Torrance2018_nl.csv,familiar_mean,,102
+familiar,Shao2016.csv,familiar_mean,,100
+familiar,DeDeyne2008.csv,familiar_mean,,76
+familiar,Shao2014.csv,familiar_mean,,23
+image,Speed2024.csv,imagine_mean,,1175
+image,Jasmin2012.csv,imagine_mean,,347
+image,Verheyen2020.csv,imagine_mean,,227
+image,Shao2016.csv,imagine_mean,,108
+image,Shao2016.csv,imagine_mean,,100
+image,DeDeyne2008.csv,imagine_mean,,76
+image,Shao2014.csv,imagine_mean,,23
+valence,Roest2017.csv,valence_mean_moors,copied from Moors2013,131
+valence,Speed2024.csv,valence_mean,,1829
+valence,Moors2013.csv,valence_mean,,915
+valence,Moors2013.csv,valence_mean_male,,915
+valence,Moors2013.csv,valence_mean_male_female,,915
+valence,Jasmin2012.csv,valence_mean,,349
+valence,Verheyen2020.csv,valence_mean,,227
+valence,VanderGoten1999.csv,valence_mean,,186
+valence,Roest2017.csv,valence_mean,,140
+valence,Roest2017.csv,valence_mean_men,,140
+valence,Roest2017.csv,valence_mean_nonreligious,,140
+valence,Roest2017.csv,valence_mean_religious,,140
+valence,Roest2017.csv,valence_mean_women,,140
+valence,Speed2017.csv,valence_mean,,127
