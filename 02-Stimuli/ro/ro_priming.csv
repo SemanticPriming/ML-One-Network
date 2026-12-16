@@ -78,7 +78,6 @@
 "atlantic","atlantic","atlantic","atlantic","pacific","celebritate","pacificatlantic","celebritateatlantic",0.707536812270759,0.348890281064838,0.935450107549458,0.175728646231564,84.588679519381
 "atmosferă","atmosferă","atmosferă","atmosferă","mediu","valoros","mediuatmosferă","valorosatmosferă",0.585594785779347,0.386368057776746,0.986181962319261,0.0111256719429628,2.85384316899228
 "atrage","atrage","atrage","atrage","atenţie","luptă","atenţieatrage","luptăatrage",0.488911520035193,0.442867723493169,0.955743117915417,-0.00844231855211136,15.890554655984
-"auină","auină","auină","auină","cereale","jura","cerealeauină","juraauină",0.397741429596826,0.471772636278191,0.968672294457244,-1.75565391296487,-583.646499986614
 "autobuz","autobuz","autobuz","autobuz","tren","nepot","trenautobuz","nepotautobuz",0.604525286890008,0.445338224733414,0.961451469996102,0.291827586419932,49.2409123273879
 "autoritate","autoritate","autoritate","autoritate","jurisdicție","vacă","jurisdicțieautoritate","vacăautoritate",0.795780317959121,0.423771124759126,0.932767740508686,-0.054209456667391,-75.2205909804393
 "autostradă","autostradă","autostradă","autostradă","drum","cuvânt","drumautostradă","cuvântautostradă",0.3200878080324,0.476080995010917,0.989193805639243,0.126889826043083,4.57459282512718
@@ -378,6 +377,7 @@
 "furniza","furniza","furniza","furniza","permite","fulger","permitefurniza","fulgerfurniza",0.673129656579836,0.549438492706847,0.978405604852631,0.260721491240599,115.385178054934
 "furtun","furtun","furtun","furtun","pompa","firmă","pompafurtun","firmăfurtun",0.336265093671119,0.448885900584992,0.965342864254979,0.282676344495176,113.664177806064
 "furtună","furtună","furtună","furtună","vânt","privilegiu","vântfurtună","privilegiufurtună",0.78095798317729,0.393536029693186,0.977880441860866,-0.094010299157774,-8.949437367163
+"făină","făină","făină","făină","cereale","jura","cerealefăină","jurafăină",0.710570074778809,0.421864721226249,0.950023804183629,NA,NA
 "fără putere","fără putere","fără putere","fără putere","neajutorat","poate","neajutoratfără putere","poatefără putere",0.667765471570637,0.474230379986543,0.988203686406343,0.128991859038778,22.7152126101644
 "fără valoare","fără valoare","fără valoare","fără valoare","inutil","ceașcă","inutilfără valoare","ceașcăfără valoare",0.84870244145779,0.466755667242351,0.973467471342138,0.354768453160918,57.3656326359247
 "galaxie","galaxie","galaxie","galaxie","univers","gol","universgalaxie","golgalaxie",0.567006332129488,0.39799490802001,0.992090385700928,0.0803724604959783,47.043233888857
