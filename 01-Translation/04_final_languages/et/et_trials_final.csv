@@ -745,7 +745,7 @@ sensatsiooniline,vaatemänguline,related,word,word,0.290354118061996,FALSE
 siduma,köitma,related,word,word,0.349122397278658,FALSE
 september,oktoober,related,word,word,0.745413907255246,FALSE
 šerif,linnapea,related,word,word,0.346927978602469,FALSE
-šerlokk,watson,related,word,word,0,FALSE
+sherlock,watson,related,word,word,0,FALSE
 laskur,snaiper,related,word,word,0.420982757556644,FALSE
 siid,puuvill,related,word,word,0.402565035050581,FALSE
 siin,seal,related,word,word,0.582419745638512,FALSE
@@ -2595,7 +2595,7 @@ huul,sekud,nonword,word,nonword,,FALSE
 supp,elekvinna,nonword,word,nonword,,FALSE
 paak,skient,nonword,word,nonword,,FALSE
 mees,kurivõistgu,nonword,word,nonword,,FALSE
-šerlokk,väägel,nonword,word,nonword,,FALSE
+sherlock,väägel,nonword,word,nonword,,FALSE
 sisenema,oun,nonword,word,nonword,,FALSE
 dna,mouut,nonword,word,nonword,,FALSE
 kannatlikkus,pasi,nonword,word,nonword,,FALSE
@@ -4394,7 +4394,7 @@ enamus,telkimine,unrelated,word,word,0.0443481021011161,FALSE
 kandidaat,meeldiv,unrelated,word,word,0.13209592742918,FALSE
 sõdur,tegevus,unrelated,word,word,0.114289972222584,FALSE
 puhas,erektsioon,unrelated,word,word,0.0865223576778625,FALSE
-šerlokk,lahing,unrelated,word,word,0,FALSE
+sherlock,lahing,unrelated,word,word,0,FALSE
 aare,merevägi,unrelated,word,word,0.139821930301299,FALSE
 püstol,ülemaailmne,unrelated,word,word,-0.0204592029973651,FALSE
 kitsas,igavesti,unrelated,word,word,0.056820493402568,FALSE
