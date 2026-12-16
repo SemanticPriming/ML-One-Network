@@ -134,3 +134,4 @@
 "ko","욕을하다","욕하다",TRUE,"spelling or form corrected; same word, so its data carries over"
 "ko","~에 대한","에 대한",TRUE,"stray ~ removed; same word, so its data carries over"
 "et","šerlokk","sherlock",TRUE,"spelled as Estonian writes the name; SPAML did not run Estonian, so there is no old data"
+"ko","할수있게하다","할 수 있게 하다",TRUE,"spacing added; same words, so its data carries over"

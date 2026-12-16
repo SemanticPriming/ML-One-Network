@@ -826,7 +826,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 교수형,실행,related,word,word,0.270946539498829
 감자,토마토,related,word,word,0.436971506415517
 갤러리,전시회,related,word,word,0.418835694558377
-할수있게하다,제공하다,related,word,word,
+할 수 있게 하다,제공하다,related,word,word,
 질,성기,related,word,word,0.273356656730357
 비싼,싼,related,word,word,0.451741053268664
 가난,고통,related,word,word,
@@ -1348,7 +1348,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 맥박,파리,unrelated,word,word,0.141079144255641
 수도사,우아한,unrelated,word,word,0
 상표,관대 한,unrelated,word,word,0
-할수있게하다,과장하다,unrelated,word,word,0
+할 수 있게 하다,과장하다,unrelated,word,word,0
 여우,수리하다,unrelated,word,word,0
 생쥐,사진 작가,unrelated,word,word,0
 단지,보조,unrelated,word,word,0.112613199783284
@@ -2696,7 +2696,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 국제적인,충룽적 인,nonword,word,nonword,
 천사,멋진부시,nonword,word,nonword,
 상태,고상민,nonword,word,nonword,
-할수있게하다,하냐 조달,nonword,word,nonword,
+할 수 있게 하다,하냐 조달,nonword,word,nonword,
 상황,매힝테다,nonword,word,nonword,
 용량,트씨,nonword,word,nonword,
 갑자기,적일,nonword,word,nonword,

@@ -99,12 +99,32 @@ write_priming_file <- function(lang, priming = TRUE, spaml = lang) {
   summary_file <- spaml_output(paste0("priming_data/", spaml, "_prime_summary.csv"))
   if (priming && file.exists(summary_file)) {
     S <- dt(summary_file, encoding = "UTF-8", data.table = FALSE)
-    number_part <- function(x) {
-      ifelse(grepl("\\.[0-9]+$", x), sub("^.*(\\.[0-9]+)$", "\\1", x), "")
+    # which pairs SPAML showed, from its trial data
+    shown <- character(0)
+    changed <- c(fixes$corrected_word, utils::read.csv(paste0(stimuli, "word_corrections.csv"),
+                                                       encoding = "UTF-8", colClasses = "character")$corrected_word)
+    if (any(key(c(pairs$word, pairs$cue_related, pairs$cue_unrelated)) %in% key(changed))) {
+      trials <- dt(sub("_summary\\.csv$", "_trials.csv", summary_file), encoding = "UTF-8",
+                   select = c("cue_word", "target_word"), data.table = FALSE)
+      shown <- unique(paste(key(trials$cue_word), key(trials$target_word), sep = "\r"))
     }
-    respelled <- swap(sub("\\.[0-9]+$", "", S$target_word_unique),
-                      fixes$spaml_word, fixes$corrected_word)
-    i <- match(key(pairs$spaml_target), paste0(respelled, number_part(S$target_word_unique)))
+    # SPAML's spelling of each pair's target. A respelled word can now equal a
+    # target that was always spelled that way ("belirtmek"), so the two are told
+    # apart by the cue they were shown with
+    spaml_word <- key(pairs$word)
+    for (j in which(key(pairs$word) %in% key(fixes$corrected_word))) {
+      cue <- key(pairs$cue_related[j])
+      cue <- c(cue, key(fixes$spaml_word[key(fixes$corrected_word) == cue]))
+      if (any(paste(cue, spaml_word[j], sep = "\r") %in% shown)) next
+      for (old in key(fixes$spaml_word[key(fixes$corrected_word) == spaml_word[j]])) {
+        if (any(paste(cue, old, sep = "\r") %in% shown)) {
+          spaml_word[j] <- old
+          break
+        }
+      }
+    }
+    # numbered as SPAML numbered repeated targets
+    i <- match(make.unique(spaml_word), key(S$target_word_unique))
     pairs$human_avgZ_prime <- S$avgZ_prime[i]
     pairs$human_avgRT_prime <- S$avgRT_prime[i]
     # a pair with a word replaced here without carrying SPAML's data has none.
@@ -118,12 +138,7 @@ write_priming_file <- function(lang, priming = TRUE, spaml = lang) {
     old_cue <- key(new$spaml_word)
     replaced <- key(pairs$word) %in% new_cue
     if (nrow(new) && any(key(c(pairs$cue_related, pairs$cue_unrelated)) %in% new_cue)) {
-      # which cue SPAML showed before which target, from its trial data (the
-      # summary does not say in every copy of it)
-      trials <- dt(sub("_summary\\.csv$", "_trials.csv", summary_file), encoding = "UTF-8",
-                   select = c("cue_word", "target_word"), data.table = FALSE)
-      shown <- unique(paste(key(trials$cue_word), key(trials$target_word), sep = "\r"))
-      target <- key(as_spaml(pairs$word))
+      target <- spaml_word
       for (cue in list(key(pairs$cue_related), key(pairs$cue_unrelated))) {
         for (k in seq_along(new_cue)) {
           replaced <- replaced | (cue %in% new_cue[k] &
