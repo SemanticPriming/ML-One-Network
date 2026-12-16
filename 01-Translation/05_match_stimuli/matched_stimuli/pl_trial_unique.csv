@@ -60,7 +60,7 @@ broda,włosybroda,badaniebroda,włosy,badanie
 bronić,chronićbronić,stworzeniebronić,chronić,stworzenie
 broń,pistoletbroń,plusbroń,pistolet,plus
 brudny,ohydnybrudny,statusbrudny,ohydny,status
-brzuszny,grzebietowybrzuszny,waszyngtonbrzuszny,grzebietowy,waszyngton
+brzuszny,grzbietowybrzuszny,waszyngtonbrzuszny,grzbietowy,waszyngton
 brzydki,obrzydliwybrzydki,ofiarabrzydki,obrzydliwy,ofiara
 budować,budowabudować,kamerabudować,budowa,kamera
 budynek,wieżabudynek,ciepłybudynek,wieża,ciepły
@@ -149,7 +149,7 @@ dziecko,bobasdziecko,powierzchniadziecko,bobas,powierzchnia
 dziedziczyć,spadekdziedziczyć,postępdziedziczyć,spadek,postęp
 dzielnica,powiatdzielnica,zabójcadzielnica,powiat,zabójca
 dziennikarz,reporterdziennikarz,drogidziennikarz,reporter,drogi
-dziewczyny,chłopcy.dziewczyny,przekupstwodziewczyny,chłopcy.,przekupstwo
+dziewczyny,chłopcydziewczyny,przekupstwodziewczyny,chłopcy,przekupstwo
 dziwny,niezwykłedziwny,diamentdziwny,niezwykłe,diament
 dziękować,wdzięcznydziękować,zachód słońcadziękować,wdzięczny,zachód słońca
 dzwonek,brzdękdzwonek,tutajdzwonek,brzdęk,tutaj
@@ -233,7 +233,7 @@ hrabina,baronhrabina,mocnyhrabina,baron,mocny
 idiota,głupiecidiota,wskazaćidiota,głupiec,wskazać
 ilość,sumailość,prawyilość,suma,prawy
 imperium,dynastiaimperium,komisjaimperium,dynastia,komisja
-imponować,pochlebiaćimponować,grzebietowyimponować,pochlebiać,grzebietowy
+imponować,pochlebiaćimponować,grzbietowyimponować,pochlebiać,grzbietowy
 impreza,przyjęcieimpreza,tytońimpreza,przyjęcie,tytoń
 indyk,kurczakindyk,dumaindyk,kurczak,duma
 infekcja,wirusinfekcja,dowódcainfekcja,wirus,dowódca
@@ -391,7 +391,7 @@ miłosierdzie,przebaczeniemiłosierdzie,roślinamiłosierdzie,przebaczenie,rośl
 miłość,nienawiśćmiłość,środowiskomiłość,nienawiść,środowisko
 mocz,krewmocz,ryzykownymocz,krew,ryzykowny
 mokry,suchymokry,ryzykomokry,suchy,ryzyko
-monitor,ekranmonitor,chłopcy.monitor,ekran,chłopcy.
+monitor,ekranmonitor,chłopcymonitor,ekran,chłopcy
 morderca,zabójcamorderca,krzewmorderca,zabójca,krzew
 morderstwo,samobójstwomorderstwo,imponującymorderstwo,samobójstwo,imponujący
 morfina,aspirynamorfina,miejscemorfina,aspiryna,miejsce

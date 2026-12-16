@@ -65,7 +65,7 @@ włosy,broda,related,word,word,0.462728136449995
 pistolet,broń,related,word,word,0.673493507153867
 chronić,bronić,related,word,word,0.695330127291923
 ohydny,brudny,related,word,word,0.575221741433334
-grzebietowy,brzuszny,related,word,word,
+grzbietowy,brzuszny,related,word,word,
 obrzydliwy,brzydki,related,word,word,0.674244975535349
 wieża,budynek,related,word,word,0.29842055104651
 bankowość,finansowy,related,word,word,0.409800066231076
@@ -161,7 +161,7 @@ spadek,dziedziczyć,related,word,word,0.425578099997902
 wdzięczny,dziękować,related,word,word,0.638979716743357
 powiat,dzielnica,related,word,word,0.377652502062999
 reporter,dziennikarz,related,word,word,0.802732591864307
-chłopcy.,dziewczyny,related,word,word,
+chłopcy,dziewczyny,related,word,word,
 niezwykłe,dziwny,related,word,word,0.376697747774433
 straszny,upiorny,related,word,word,0.502514705816264
 hałas,dźwięk,related,word,word,0.61245898166339
@@ -1146,7 +1146,7 @@ bawić się,faks,unrelated,word,word,
 kolekcjonować,cisza,unrelated,word,word,0.0504660562228334
 oczywiście,miliard,unrelated,word,word,0.11607641655222
 miękki,zwycięzca,unrelated,word,word,0.129252331512278
-chłopcy.,monitor,unrelated,word,word,
+chłopcy,monitor,unrelated,word,word,
 krajowy,kopia,unrelated,word,word,0.057998875726438
 wchodzić,szyja,unrelated,word,word,0.00456313267339135
 administracja,zatrzymać,unrelated,word,word,0.114489276532842
@@ -1382,7 +1382,7 @@ zasługiwać,specjalista,unrelated,word,word,0.0969590610177737
 czytać,gabinet,unrelated,word,word,0.0915999459245868
 w porządku,często,unrelated,word,word,
 czerwony,dyrektor,unrelated,word,word,0.0794586028259712
-grzebietowy,imponować,unrelated,word,word,
+grzbietowy,imponować,unrelated,word,word,
 porwać,pomyłka,unrelated,word,word,0.13316725062572
 obecność,spagetti,unrelated,word,word,0.0401867800877121
 terminal,dawać,unrelated,word,word,0.0341501397637476
@@ -3504,7 +3504,7 @@ szacunek,zmyba,nonword,word,nonword,
 zmęczony,świanado,nonword,word,nonword,
 dom,przyjturować,nonword,word,nonword,
 medyczny,towarzyniesz,nonword,word,nonword,
-chłopcy.,tradystansny,nonword,word,nonword,
+chłopcy,tradystansny,nonword,word,nonword,
 jurysdykcja,traczalny,nonword,word,nonword,
 kradzież,trójleh,nonword,word,nonword,
 orkiestra,phon,nonword,word,nonword,
@@ -3622,7 +3622,7 @@ tatuaż,wysoberg,nonword,word,nonword,
 katolik,czyowyszczający,nonword,word,nonword,
 rzeka,wywprowa,nonword,word,nonword,
 dobroczynność,wysiąt,nonword,word,nonword,
-grzebietowy,wyzłeś,nonword,word,nonword,
+grzbietowy,wyzłeś,nonword,word,nonword,
 pierwszy,wyosobnie,nonword,word,nonword,
 tłum,ksztazakałtować,nonword,word,nonword,
 południe,neb,nonword,word,nonword,
