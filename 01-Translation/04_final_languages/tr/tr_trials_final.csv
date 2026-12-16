@@ -29,7 +29,7 @@ yazar,aktör,related,word,word,0.460989016042855
 alan,bölge,related,word,word,0.400182468650002
 tetikte,alarm,related,word,word,0.282766251945525
 naif,alaycı,related,word,word,0.346991201428272
-generavite,albay,related,word,word,
+general,albay,related,word,word,
 atme,alev,related,word,word,0.144560202367092
 bravo,alfa,related,word,word,0.465307411960181
 güdü,mazeret,related,word,word,0.216769283929792
@@ -106,7 +106,7 @@ aniden,ansızın,related,word,word,0.683580132894052
 dosya,belge,related,word,word,0.515848530507251
 cesaret,kararlılık,related,word,word,0.593079650792452
 işaret etmek,belirtmek,related,word,word,
-federal,"belirtmek, bildirmek",related,word,word,
+federal,"belirtmek",related,word,word,
 inatçı,bencil,related,word,word,0.537339091562783
 boyamak,çizmek,related,word,word,0.595832679776061
 dehşetli,korkunç,related,word,word,0.600197118648371
@@ -117,7 +117,7 @@ raporlamak,bilgilendirmek,related,word,word,0.54801554620659
 yazılım,bilgisayar,related,word,word,0.621008511287133
 teknoloji,bilim,related,word,word,0.550797702857744
 dahi,bilim insanı,related,word,word,
-kaos,"bilinç bulanıklığı, konfüzyon",related,word,word,
+kaos,"konfüzyon",related,word,word,
 anonim,bilinmeyen,related,word,word,0.324603819969034
 şimdi,bilmek,related,word,word,0.132889266327707
 kule,bina,related,word,word,0.516771063262352
@@ -422,7 +422,7 @@ damga,imza,related,word,word,0.40160321551808
 umut,inanç,related,word,word,0.500519766706653
 güvenmek,inanmak,related,word,word,0.62710104771462
 sorgulama,teftiş,related,word,word,0.245939037088014
-kapsül,"incelemek, bulmak",related,word,word,
+kapsül,"incelemek",related,word,word,
 yaralanma,sakatlık,related,word,word,0.604162819237347
 adam,insan,related,word,word,0.456727450041663
 nüfus,insanlar,related,word,word,0.247606251261329
@@ -653,7 +653,7 @@ ikincil,birincil,related,word,word,0.791223949664119
 üye,lider,related,word,word,0.390307498771425
 anlam,önem,related,word,word,0.51302534537561
 değerli,önemli,related,word,word,0.578591207966924
-"teklif etmek, önermek",önermek,related,word,word,
+"teklif etmek",önermek,related,word,word,
 ayrıcalık,onur,related,word,word,0.52810210325694
 burada,orada,related,word,word,0.784019894687309
 kaz,ördek,related,word,word,0.469747904120635
@@ -1095,7 +1095,7 @@ protesto,hayatta kalmak,unrelated,word,word,
 varış,goril,unrelated,word,word,0.0124701144019404
 kader,pastırma,unrelated,word,word,0.0767512591851631
 ajan,batılı,unrelated,word,word,0.0938598245084969
-cesaret,"incelemek, bulmak",unrelated,word,word,
+cesaret,"incelemek",unrelated,word,word,
 ilerleme,hristiyan,unrelated,word,word,0.138331723506311
 çip,sürmek,unrelated,word,word,0.137756314393093
 acı çekmek,alımlı,unrelated,word,word,
@@ -1353,7 +1353,7 @@ muz,öfkelenmek,unrelated,word,word,0.102149243722584
 delilik,liman,unrelated,word,word,0.143995167334066
 yer değiştirmek,penis,unrelated,word,word,
 yeterli,millet,unrelated,word,word,0.0670206651281611
-"teklif etmek, önermek",gram,unrelated,word,word,
+"teklif etmek",gram,unrelated,word,word,
 cumartesi,ürün,unrelated,word,word,0.0998550208899675
 ameliyat etmek,sokak,unrelated,word,word,
 suda boğulmak,büyücü,unrelated,word,word,
@@ -1395,7 +1395,7 @@ ay,savaşçı,unrelated,word,word,0.134837450669171
 günlük,bağış,unrelated,word,word,0.116252805825586
 dar,ebedi,unrelated,word,word,0.125405904733936
 edinmek,uçuş,unrelated,word,word,0.143390961295292
-kablo,"bilinç bulanıklığı, konfüzyon",unrelated,word,word,
+kablo,"konfüzyon",unrelated,word,word,
 lanet,kargo,unrelated,word,word,0.103605159224731
 dul,kamyonet,unrelated,word,word,0.124256209657942
 meslek,kas,unrelated,word,word,0.137333933489049
@@ -1612,7 +1612,7 @@ kahverengi,halat,unrelated,word,word,0.14575129897182
 yönetici,özgür,unrelated,word,word,0.109493600345545
 tatlı,mal sahibi,unrelated,word,word,
 köpek,kapanış,unrelated,word,word,0.137772518126981
-generavite,maksimum,unrelated,word,word,
+general,maksimum,unrelated,word,word,
 itiraf etmek,misyon,unrelated,word,word,
 rodeo,gelişim,unrelated,word,word,0.130563273491129
 günah,doğum günü,unrelated,word,word,
@@ -1682,7 +1682,7 @@ akıllı,talihsizlik,unrelated,word,word,0.0597746579981645
 omuz,güzellik,unrelated,word,word,0.12781620743712
 kılıç,bireysel,unrelated,word,word,0.137615939034216
 kredi,cenaze,unrelated,word,word,0.148911689571062
-yavaşça,"belirtmek, bildirmek",unrelated,word,word,
+yavaşça,"belirtmek",unrelated,word,word,
 krema,akşam,unrelated,word,word,0.1273023062175
 araştırma,cani,unrelated,word,word,0.0531720116035811
 semptom,köy,unrelated,word,word,0.114481869670482
@@ -2111,7 +2111,7 @@ likte,çatal,nonword,nonword,word,
 hakazanç,etkinleştirmek,nonword,nonword,word,
 çarezerv,bilim insanı,nonword,nonword,word,
 aldur,sembol,nonword,nonword,word,
-ug,"incelemek, bulmak",nonword,nonword,word,
+ug,"incelemek",nonword,nonword,word,
 ay yildburgh,uzunluk,nonword,nonword,word,
 güçiftli,sokak,nonword,nonword,word,
 kasıl,hüsran,nonword,nonword,word,
@@ -2142,7 +2142,7 @@ napol,çocukluk,nonword,nonword,word,
 çıkta,strateji,nonword,nonword,word,
 yahle,bilgi,nonword,nonword,word,
 hamiş,sürücü,nonword,nonword,word,
-kırtmak,"belirtmek, bildirmek",nonword,nonword,word,
+kırtmak,"belirtmek",nonword,nonword,word,
 kahew,kovmak,nonword,nonword,word,
 termiting,destek olmak,nonword,nonword,word,
 augustaniye,egzersiz,nonword,nonword,word,
@@ -2169,7 +2169,7 @@ açıkhaba,yatırımcı,nonword,nonword,word,
 dışaomingda,yağ,nonword,nonword,word,
 kertmek,balık,nonword,nonword,word,
 gih,sezgi,nonword,nonword,word,
-yomış,"bilinç bulanıklığı, konfüzyon",nonword,nonword,word,
+yomış,"konfüzyon",nonword,nonword,word,
 bedeceklemek,yazın,nonword,nonword,word,
 binlük,müzik,nonword,nonword,word,
 ineli,suçlama,nonword,nonword,word,
@@ -2417,7 +2417,7 @@ ikinrer,batılı,nonword,nonword,word,
 bse,nadiren,nonword,nonword,word,
 ancik,mezun olmak,nonword,nonword,word,
 dekompli,orman,nonword,nonword,word,
-"desteklif etmek, önermek",kolye,nonword,nonword,word,
+"desteklif etmek",kolye,nonword,nonword,word,
 ayrıcaworth,uzak,nonword,nonword,word,
 prograda,yenilemek,nonword,nonword,word,
 ltz,aptal,nonword,nonword,word,
@@ -2848,7 +2848,7 @@ stadyum,balek,nonword,word,nonword,
 rahat,baağırlık,nonword,word,nonword,
 anlam,bamus,nonword,word,nonword,
 imzalamak,bazım yopmak,nonword,word,nonword,
-"teklif etmek, önermek",baman,nonword,word,nonword,
+"teklif etmek",baman,nonword,word,nonword,
 kaybeden,bazık kutma,nonword,word,nonword,
 teknoloji,kesyo,nonword,word,nonword,
 asker,barıwell,nonword,word,nonword,
@@ -2870,7 +2870,7 @@ kimyasal,belediye başkanılar,nonword,word,nonword,
 hata,tange,nonword,word,nonword,
 evren,beprensleme,nonword,word,nonword,
 bomba,beöpüşmek,nonword,word,nonword,
-ızdırap,"kaybelirtmek, bildirmek",nonword,word,nonword,
+ızdırap,"kaybelirtmek",nonword,word,nonword,
 nobel,bençen,nonword,word,nonword,
 galeri,bezabere,nonword,word,nonword,
 başkent,berliz,nonword,word,nonword,
@@ -2881,7 +2881,7 @@ kumar,bipgi yermek,nonword,word,nonword,
 tebrik etmek,bilgisaşecek,nonword,word,nonword,
 sorgulama,bimez,nonword,word,nonword,
 kültür,bilim insterfly,nonword,word,nonword,
-değer,"edebilinç bulanıklığı, konfüzyon",nonword,word,nonword,
+değer,"edekonfüzyon",nonword,word,nonword,
 meslek,bitecekmeyen,nonword,word,nonword,
 pound,bilğim,nonword,word,nonword,
 çalı,bena,nonword,word,nonword,
@@ -3186,7 +3186,7 @@ dönüş,sanza,nonword,word,nonword,
 zafer,innoç,nonword,word,nonword,
 sınıf,inancıy,nonword,word,nonword,
 kılıç,inhardtleme,nonword,word,nonword,
-eşek,"eroincelemek, bulmak",nonword,word,nonword,
+eşek,"eroincelemek",nonword,word,nonword,
 gençlik,inönerme,nonword,word,nonword,
 arena,inyim,nonword,word,nonword,
 çamur,inaçıklar,nonword,word,nonword,
@@ -3547,7 +3547,7 @@ hiçbir şey,inangili,nonword,word,nonword,
 sıklık,semertli,nonword,word,nonword,
 nezle,muttan,nonword,word,nonword,
 komut,bosgi,nonword,word,nonword,
-generavite,testdetle,nonword,word,nonword,
+general,testdetle,nonword,word,nonword,
 lezbiyen,tayre,nonword,word,nonword,
 masa,omurgara,nonword,word,nonword,
 değişim,sihirrell,nonword,word,nonword,
@@ -3791,7 +3791,7 @@ zly,kuza,nonword,nonword,nonword,
 kiyum,martleer,nonword,nonword,nonword,
 yai,ilişsizlik,nonword,nonword,nonword,
 rabil,och,nonword,nonword,nonword,
-güçlu,"edebilinç bulanıklığı, konfüzyon",nonword,nonword,nonword,
+güçlu,"edekonfüzyon",nonword,nonword,nonword,
 büyükelrecek,işedilme,nonword,nonword,nonword,
 norlık,taeverglamak,nonword,nonword,nonword,
 beek,aknik,nonword,nonword,nonword,
@@ -4488,7 +4488,7 @@ beek,fazı,nonword,nonword,nonword,
 renklamak,bağız,nonword,nonword,nonword,
 girsi,yamaz,nonword,nonword,nonword,
 muhawell,ather,nonword,nonword,nonword,
-müsmak,"kaybelirtmek, bildirmek",nonword,nonword,nonword,
+müsmak,"kaybelirtmek",nonword,nonword,nonword,
 elektdirici,irre,nonword,nonword,nonword,
 pennsylcâdele etmek,unutlamak,nonword,nonword,nonword,
 dantup,taurantsizlik,nonword,nonword,nonword,
@@ -4530,7 +4530,7 @@ kığip,kibaya bermek,nonword,nonword,nonword,
 kidets,ebzili,nonword,nonword,nonword,
 açkü,öfkeöidürmek,nonword,nonword,nonword,
 bal araring,defe,nonword,nonword,nonword,
-"desteklif etmek, önermek",tuinançlamak,nonword,nonword,nonword,
+"desteklif etmek",tuinançlamak,nonword,nonword,nonword,
 eleşmatik,azkadaş pezlısı,nonword,nonword,nonword,
 enrış,çodostluk,nonword,nonword,nonword,
 karining,sorron,nonword,nonword,nonword,
@@ -4663,7 +4663,7 @@ fıksasyonel,yırol,nonword,nonword,nonword,
 decep,gönöpüşmek,nonword,nonword,nonword,
 becerikyecek,güçiftlik,nonword,nonword,nonword,
 elçim,kamaz,nonword,nonword,nonword,
-gönku,"eroincelemek, bulmak",nonword,nonword,nonword,
+gönku,"eroincelemek",nonword,nonword,nonword,
 ilşim,havku,nonword,nonword,nonword,
 ltz,müliş,nonword,nonword,nonword,
 uyaki,sebeto,nonword,nonword,nonword,

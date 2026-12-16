@@ -20,7 +20,7 @@ akışkan,sıvıakışkan,tek başınaakışkan,sıvı,tek başına
 akşam,geceakşam,kremaakşam,gece,krema
 alarm,tetiktealarm,cehaletalarm,tetikte,cehalet
 alaycı,naifalaycı,izinalaycı,naif,izin
-albay,generavitealbay,anlaşmazlıkalbay,generavite,anlaşmazlık
+albay,generalalbay,anlaşmazlıkalbay,general,anlaşmazlık
 alet,çipalet,edeplialet,çip,edepli
 alev,atmealev,dönüşalev,atme,dönüş
 alfa,bravoalfa,sanayialfa,bravo,sanayi
@@ -95,7 +95,7 @@ başparmak,parmakbaşparmak,haşmetbaşparmak,parmak,haşmet
 belediye başkanı,şerifbelediye başkanı,korumakbelediye başkanı,şerif,korumak
 belge,dosyabelge,dozbelge,dosya,doz
 belirtmek,işaret etmekbelirtmek,hilebelirtmek,işaret etmek,hile
-"belirtmek, bildirmek","federalbelirtmek, bildirmek","yavaşçabelirtmek, bildirmek",federal,yavaşça
+"belirtmek","federalbelirtmek","yavaşçabelirtmek",federal,yavaşça
 bencil,inatçıbencil,demirbencil,inatçı,demir
 besbelli,açıkçabesbelli,çavuşbesbelli,açıkça,çavuş
 beyzbol,stadyumbeyzbol,melekbeyzbol,stadyum,melek
@@ -107,7 +107,7 @@ bilgisayar,yazılımbilgisayar,daimabilgisayar,yazılım,daima
 bilim,teknolojibilim,kapmakbilim,teknoloji,kapmak
 bilim insanı,dahibilim insanı,açlıkbilim insanı,dahi,açlık
 bilinmeyen,anonimbilinmeyen,hazırlıkbilinmeyen,anonim,hazırlık
-"bilinç bulanıklığı, konfüzyon","kaosbilinç bulanıklığı, konfüzyon","kablobilinç bulanıklığı, konfüzyon",kaos,kablo
+"konfüzyon","kaoskonfüzyon","kablokonfüzyon",kaos,kablo
 bilmek,şimdibilmek,görevbilmek,şimdi,görev
 bilmek.1,tanımakbilmek,rozetbilmek,tanımak,rozet
 bina,kulebina,ılıkbina,kule,ılık
@@ -294,7 +294,7 @@ gitmek,girmekgitmek,nicelikgitmek,girmek,nicelik
 gizem,gizligizem,patlamakgizem,gizli,patlamak
 gizlilik,mahremgizlilik,araçgizlilik,mahrem,araç
 goril,maymungoril,varışgoril,maymun,varış
-gram,kilogram,"teklif etmek, önermekgram",kilo,"teklif etmek, önermek"
+gram,kilogram,"teklif etmekgram",kilo,"teklif etmek"
 grup,çetegrup,doğalgrup,çete,doğal
 gök gürültüsü,şimşekgök gürültüsü,edepsizgök gürültüsü,şimşek,edepsiz
 göl,nehirgöl,sekretergöl,nehir,sekreter
@@ -385,7 +385,7 @@ imza,damgaimza,sıradanimza,damga,sıradan
 imzalamak,formimzalamak,beyinimzalamak,form,beyin
 inanmak,güvenmekinanmak,dehşetinanmak,güvenmek,dehşet
 inanç,umutinanç,minginanç,umut,ming
-"incelemek, bulmak","kapsülincelemek, bulmak","cesaretincelemek, bulmak",kapsül,cesaret
+"incelemek","kapsülincelemek","cesaretincelemek",kapsül,cesaret
 insan,adaminsan,komisyoninsan,adam,komisyon
 insanlar,nüfusinsanlar,kapaninsanlar,nüfus,kapan
 inşa etmek,inşaatinşa etmek,kamerainşa etmek,inşaat,kamera
@@ -527,7 +527,7 @@ madalya,ganimetmadalya,güzergahmadalya,ganimet,güzergah
 madalyon,esermadalyon,bankacılıkmadalyon,eser,bankacılık
 mahkum,rehinmahkum,dedikodumahkum,rehin,dedikodu
 makine,robotmakine,ışıltımakine,robot,ışıltı
-maksimum,minimummaksimum,generavitemaksimum,minimum,generavite
+maksimum,minimummaksimum,generalmaksimum,minimum,general
 makul,adilmakul,romamakul,adil,roma
 mal sahibi,emlakmal sahibi,tatlımal sahibi,emlak,tatlı
 manastır,tapınakmanastır,cevapmanastır,tapınak,cevap
@@ -956,7 +956,7 @@ zırh,kalkanzırh,reklâmzırh,kalkan,reklâm
 ölümcül,ölümüneölümcül,şimdiölümcül,ölümüne,şimdi
 önem,anlamönem,dadıönem,anlam,dadı
 önemli,değerliönemli,işkenceönemli,değerli,işkence
-önermek,"teklif etmek, önermekönermek",katolikönermek,"teklif etmek, önermek",katolik
+önermek,"teklif etmekönermek",katolikönermek,"teklif etmek",katolik
 ördek,kazördek,milyonördek,kaz,milyon
 özgür,özgürceözgür,yöneticiözgür,özgürce,yönetici
 özveri,sadakâtözveri,hırsızözveri,sadakât,hırsız

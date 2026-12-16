@@ -1,0 +1,1001 @@
+"word","spaml_target","trial_unique_related","trial_unique_unrelated","cue_related","cue_unrelated","word_combo_related","word_combo_unrelated","cosine_related","cosine_unrelated","embedding_cosine","human_avgZ_prime","human_avgRT_prime"
+"abartmak","abartmak","abartmak","abartmak","azımsamak","atık","azımsamakabartmak","atıkabartmak",0.710836596591831,0.432685538497335,0.964425650072967,0.0741450080626812,11.0438917391594
+"abi","abi","abi","abi","abla","yorum","ablaabi","yorumabi",0.637117278857004,0.46482837271271,0.896912746160106,0.185331264857219,39.0851407112948
+"absürt","absürt","absürt","absürt","saçma","veri","saçmaabsürt","veriabsürt",0.523057197796736,0.446467472858147,0.920058584013316,0.0672925381440303,-8.54088300838225
+"aciliyet","aciliyet","aciliyet","aciliyet","acil","model","acilaciliyet","modelaciliyet",0.798296091263922,0.331563090354902,0.903342301830415,0.248319404402537,49.3565691767993
+"acıkmış","acıkmış","acıkmış","acıkmış","yorgun","yazılım","yorgunacıkmış","yazılımacıkmış",0.736497995088026,0.331678432467511,0.90284782059481,0.160459707306912,7.83539266871151
+"acımasız","acımasız","acımasız","acımasız","vahşi","teknoloji","vahşiacımasız","teknolojiacımasız",0.620340022619743,0.334384009191396,0.935835157859893,0.0714313247140712,8.56230332151074
+"acınası","acınası","acınası","acınası","zavallı","deney","zavallıacınası","deneyacınası",0.701087129924016,0.396612836772407,0.936410205312689,0.159348540027085,53.9170383787761
+"adalet","adalet","adalet","adalet","intikam","etkinleştirme","intikamadalet","etkinleştirmeadalet",0.459826012143245,0.424182051794537,0.852932845373334,0.283835593437906,76.6795431485549
+"adrenalin","adrenalin","adrenalin","adrenalin","hormon","boyamak","hormonadrenalin","boyamakadrenalin",0.567101390891852,0.31139830450171,0.927464413182907,0.172295958279747,36.2293802302294
+"adres","adres","adres","adres","numara","sincap","numaraadres","sincapadres",0.615933391595486,0.370064278778787,0.901708970497884,-0.053479003276397,-19.1450788927947
+"aile","aile","aile","aile","kabile","hava","kabileaile","havaaile",0.587308524347276,0.512270550225439,0.941727542398926,0.0243425538880592,7.64079634761231
+"ajans","ajans","ajans","ajans","firma","evre","firmaajans","evreajans",0.702662258573379,0.405615341590878,0.947259026495843,0.057525562742988,22.1127875222107
+"aksan","aksan","aksan","aksan","ses","süvari","sesaksan","süvariaksan",0.491034072000616,0.301734173305463,0.889964378267929,0.120447602606572,28.4563736658952
+"aksatmak","aksatmak","aksatmak","aksatmak","engellemek","kasırga","engellemekaksatmak","kasırgaaksatmak",0.712172130390051,0.522540847420617,0.927368755222034,0.125635123029436,48.2808577457311
+"aksine","aksine","aksine","aksine","zıt","yüzyıl","zıtaksine","yüzyılaksine",0.714275773845697,0.408366520712907,0.918144842592046,0.0317740083564075,-8.00284667817175
+"aktivite","aktivite","aktivite","aktivite","aktif","asker","aktifaktivite","askeraktivite",0.771287245359969,0.404172694475933,0.928069314892469,-0.130877168750081,-62.4765767128741
+"aktör","aktör","aktör","aktör","yazar","kıç","yazaraktör","kıçaktör",0.661781890515977,0.4131462525601,0.95099236992807,0.24918293954621,77.8976212895177
+"akışkan","akışkan","akışkan","akışkan","sıvı","tek başına","sıvıakışkan","tek başınaakışkan",0.866833309757854,0.44016384566703,0.922254604838174,0.0339600450532669,-7.80915948496215
+"akşam","akşam","akşam","akşam","gece","krema","geceakşam","kremaakşam",0.909818549693015,0.424454263569449,0.862243903670409,0.103204325507152,21.5537925551366
+"alarm","alarm","alarm","alarm","tetikte","cehalet","tetiktealarm","cehaletalarm",0.396610084711038,0.387527346712049,0.945901245400775,0.143697793770209,30.3071364098369
+"alaycı","alaycı","alaycı","alaycı","naif","izin","naifalaycı","izinalaycı",0.738651758805092,0.364447578960981,0.913900186893815,-0.029331997856199,-7.25645095461243
+"albay","albay","albay","albay","generavite","anlaşmazlık","generavitealbay","anlaşmazlıkalbay",0.303527127931191,0.407602186861357,0.931072546161911,-0.206594065203143,-44.5960008884681
+"alet","alet","alet","alet","çip","edepli","çipalet","edeplialet",0.527579865332066,0.518616500234256,0.832068018639758,-0.0411375395014585,-14.806917247716
+"alev","alev","alev","alev","atme","dönüş","atmealev","dönüşalev",0.500569183214426,0.433225223183187,0.957013131741424,-0.165965394173613,-40.3696602064251
+"alfa","alfa","alfa","alfa","bravo","sanayi","bravoalfa","sanayialfa",0.391538361428725,0.327182059324046,0.920001632313046,-0.191980056171818,-29.0403083328733
+"alt","alt","alt","alt","üst","denetlemek","üstalt","denetlemekalt",0.675354465377158,0.394266144774253,0.822094902003114,0.408365067844093,107.598700920263
+"alçakgönüllü","alçakgönüllü","alçakgönüllü","alçakgönüllü","mütevazı","taksi","mütevazıalçakgönüllü","taksialçakgönüllü",0.817619786466814,0.305113545547962,0.939225076078107,0.0551708274168263,-20.2465222484605
+"alıcı","alıcı","alıcı","alıcı","satıcı","pasifik","satıcıalıcı","pasifikalıcı",0.732567500224949,0.376334165233022,0.876316927636464,0.10657389531466,22.9622701349421
+"alıkoymak","alıkoymak","alıkoymak","alıkoymak","kaçırmak","ganimet","kaçırmakalıkoymak","ganimetalıkoymak",0.785762763763559,0.366436100785309,0.900438652519358,0.020367328234246,6.60297815197248
+"alımlı","alımlı","alımlı","alımlı","çekici","acı çekmek","çekicialımlı","acı çekmekalımlı",0.71769586345434,0.41004999529356,0.956995018712719,0.227313526449764,78.4183050765174
+"ameliyat","ameliyat","ameliyat","ameliyat","ameliyat etmek","ev","ameliyat etmekameliyat","evameliyat",0.901276437676105,0.451879199610568,0.892758964794298,-0.0924251537805681,-29.8269470976217
+"amerika","amerika","amerika","amerika","afrika","çapa","afrikaamerika","çapaamerika",0.702371296671721,0.495506611051588,0.945668107166068,0.249091338076938,48.036305929905
+"analiz","analiz","analiz","analiz","otopsi","kız","otopsianaliz","kızanaliz",0.578537488678432,0.413855928322461,0.961539931042834,0.0495098569278364,18.6391132821241
+"anayasa","anayasa","anayasa","anayasa","kanun","romeo","kanunanayasa","romeoanayasa",0.516942302346804,0.363296379979358,0.918215976731681,0.353146401402392,82.1046181339052
+"anlamak","anlamak","anlamak","anlamak","fark etmek","yaralanma","fark etmekanlamak","yaralanmaanlamak",0.763933332101862,0.412430466340268,0.967208479251233,-0.077148956280177,-19.6898911615064
+"anlatmak","anlatmak","anlatmak","anlatmak","söylemek","hanedan","söylemekanlatmak","hanedananlatmak",0.851032239360541,0.436574041273101,0.950857672729422,0.00116917418652307,-19.9448712669391
+"anlaşma","anlaşma","anlaşma","anlaşma","sözleşme","bitki","sözleşmeanlaşma","bitkianlaşma",0.94436041663497,0.497723103022081,0.953094973235247,-0.0258708236394937,-24.0553064748221
+"anne","anne","anne","anne","baba","ritüel","babaanne","ritüelanne",0.693257806312839,0.372172994797707,0.850003162979504,0.396768822562096,82.8329411481486
+"ansızın","ansızın","ansızın","ansızın","aniden","dosya","anidenansızın","dosyaansızın",0.897990223401758,0.346775923073687,0.948858533391268,0.494282973874154,139.728384917949
+"apartman","apartman","apartman","apartman","ev","sıvı","evapartman","sıvıapartman",0.61752577380611,0.446901603863536,0.945273607764551,-0.0365920968813794,-11.5224485570285
+"aptal","aptal","aptal","aptal","toy","limonata","toyaptal","limonataaptal",0.461056933712654,0.248612788855742,0.948336822427758,-0.11174451360147,-45.2708049257811
+"aptallık","aptallık","aptallık","aptallık","delilik","metin","delilikaptallık","metinaptallık",0.779219954874678,0.366785910131034,0.920866375643769,0.276422621535839,68.9247709608208
+"araba","araba","araba","araba","araç","merhaba","araçaraba","merhabaaraba",0.859684994020137,0.380524658561935,0.919754521201046,0.2092873162768,52.4631011262416
+"aralık","aralık","aralık","aralık","kasım","kumar","kasımaralık","kumararalık",0.472006688381827,0.301795600806266,0.87007762970595,0.233299644500796,38.4011505860391
+"araştırmacı","araştırmacı","araştırmacı","araştırmacı","analist","etek","analistaraştırmacı","etekaraştırmacı",0.765551178327619,0.335509716338972,0.943730534964454,-0.0189644560605553,7.96012055529968
+"araştırmak","araştırmak","araştırmak","araştırmak","incelemek","dvd","incelemekaraştırmak","dvdaraştırmak",0.849803883329756,0.346030878014087,0.952380987047636,0.480834239523597,131.55320152867
+"arka","arka","arka","arka","ön","amatör","önarka","amatörarka",0.582931671319432,0.413594481963023,0.906096740134522,0.4257435891968,130.463673490447
+"arkadaş","arkadaş","arkadaş","arkadaş","iş arkadaşı","toplam","iş arkadaşıarkadaş","toplamarkadaş",0.85169691642397,0.437801536901861,0.932132765955309,0.100650646896646,39.4481454600882
+"arkadaşlık","arkadaşlık","arkadaşlık","arkadaşlık","ilişki","oda","ilişkiarkadaşlık","odaarkadaşlık",0.686739493588354,0.3867041612914,0.971681377709967,0.112515977555524,36.263346082378
+"asabi","asabi","asabi","asabi","endişeli","kültür","endişeliasabi","kültürasabi",0.690843946298138,0.332585504781527,0.903605587838544,0.20328141379304,45.2007070775782
+"asistan","asistan","asistan","asistan","sekreter","bot","sekreterasistan","botasistan",0.584539711470807,0.455549088327078,0.948393914926838,0.0662802856432146,22.42532786575
+"askeri","askeri","askeri","askeri","sivil","esprili","sivilaskeri","espriliaskeri",0.737846372883778,0.453742043881843,0.942651047740484,0.183784387407005,19.0845452151046
+"aslan","aslan","aslan","aslan","ejderha","anonim","ejderhaaslan","anonimaslan",0.319831340372833,0.349869270225615,0.890445366789906,0.00319573876211154,2.2667049598922
+"at","at","at","at","eşek","rahat","eşekat","rahatat",0.427623145299756,0.380007775043917,0.866996554622903,0.0682907516848663,12.0020784097496
+"atardamar","atardamar","atardamar","atardamar","toplardamar","gençlik","toplardamaratardamar","gençlikatardamar",0.457962130806281,0.352126851611547,0.902594272902283,0.61601549204446,126.259589586316
+"ateş","ateş","ateş","ateş","öksürük","madde","öksürükateş","maddeateş",0.548740402271271,0.567756084024722,0.870695287127734,0.00263035123771249,-2.00800774640174
+"ateşlemek","ateşlemek","ateşlemek","ateşlemek","atış","boyut","atışateşlemek","boyutateşlemek",0.716061741383672,0.420680736553198,0.968607954772943,0.0640484142996621,15.7701843571728
+"ateşli silah","ateşli silah","ateşli silah","ateşli silah","tüfek","müfettiş","tüfekateşli silah","müfettişateşli silah",0.841343453390387,0.373295875075167,0.945855873025403,0.0782804392688074,26.2272190728327
+"atlantik","atlantik","atlantik","atlantik","pasifik","sabır","pasifikatlantik","sabıratlantik",0.566224975495893,0.33784821308612,0.932051469243675,0.541692748047381,139.990042388477
+"atmosfer","atmosfer","atmosfer","atmosfer","çevre","değerli","çevreatmosfer","değerliatmosfer",0.72030931245748,0.408822009901905,0.874391195338717,-0.0493062027952618,4.39391500706017
+"avcı","avcı","avcı","avcı","av","ritim","avavcı","ritimavcı",0.445119684576736,0.412358547884841,0.894889995498435,0.0390822162336952,21.1681971225536
+"ay ile ilgili","ay ile ilgili","ay ile ilgili","ay ile ilgili","güneş ile ilgili","yük","güneş ile ilgiliay ile ilgili","yükay ile ilgili",0.738744341763872,0.372157833148695,0.913863901398033,1.17588264161902,303.313898228086
+"ayakkabı","ayakkabı","ayakkabı","ayakkabı","bot","geç","botayakkabı","geçayakkabı",0.530893115649664,0.421968988215359,0.957645721705557,0.0707738499273975,13.8246139971579
+"aydınlık","aydınlık","aydınlık","aydınlık","karanlık","hesaba katmak","karanlıkaydınlık","hesaba katmakaydınlık",0.675586512080332,0.379620760173509,0.872354393406538,0.18773410943018,46.2240608430722
+"aylık maaş","aylık maaş","aylık maaş","aylık maaş","emekli maaşı","terapi","emekli maaşıaylık maaş","terapiaylık maaş",0.735234201998498,0.36493548545525,0.898837354079956,0.546975502662507,129.915261784362
+"ayna","ayna","ayna","ayna","yansıma","fikir","yansımaayna","fikirayna",0.576312471077137,0.503481792665989,0.975389925937479,-0.0380360617226059,12.2335923940695
+"azaltmak","azaltmak","azaltmak","azaltmak","arttırmak","ingilizce","arttırmakazaltmak","ingilizceazaltmak",0.627317173782683,0.379314663101901,0.939376343108144,0.0761935457572464,28.3404899859902
+"ağ","ağ","ağ","ağ","internet","ruh","internetağ","ruhağ",0.657097977128784,0.468448672102261,0.883753732108628,-0.21607594746089,-49.4412075814544
+"ağaç","ağaç","ağaç","ağaç","çalı","gerçeklik","çalıağaç","gerçeklikağaç",0.629392045958887,0.477832968280074,0.927179241456292,0.193289329304302,38.137954582945
+"ağır şekilde","ağır şekilde","ağır şekilde","ağır şekilde","ağır","kaz","ağırağır şekilde","kazağır şekilde",0.821968194310851,0.358222065583662,0.911287097700645,0.25320444860039,56.5318520094459
+"aşk","aşk","aşk","aşk","nefret","çevre","nefretaşk","çevreaşk",0.684540212661792,0.465640122917626,0.921796441292185,0.0951510958140131,24.7990209963289
+"aşı","aşı","aşı","aşı","panzehir","ağır","panzehiraşı","ağıraşı",0.358885520388203,0.312938169990821,0.886314551059388,-0.0250706806313108,-14.746327915058
+"baba","baba","baba","baba","amca","iyimser","amcababa","iyimserbaba",0.536891086642133,0.395612362179257,0.880618107193838,0.13015611817215,47.2813323287103
+"baba","baba.1","baba.1","baba.1","anne","meydana gelmek","annebaba","meydana gelmekbaba",0.693257806312839,0.436492756149122,0.953874484644688,0.34445404210493,73.3351277605798
+"bakan","bakan","bakan","bakan","büyükelçi","geri","büyükelçibakan","geribakan",0.47649651392234,0.519009372369743,0.893769826144782,0.102805892776083,8.4397230271237
+"bakanlık","bakanlık","bakanlık","bakanlık","elçilik","fark etmek","elçilikbakanlık","fark etmekbakanlık",0.659683241264708,0.431245804713549,0.87783608192174,0.282819838243144,61.6374963015071
+"bakım","bakım","bakım","bakım","hizmet","köşe","hizmetbakım","köşebakım",0.70139023505628,0.462355102633292,0.96416933023399,0.178480578808443,24.8608066850825
+"balık","balık","balık","balık","köpek balığı","çekici","köpek balığıbalık","çekicibalık",0.796613659479967,0.386503725764845,0.905103798675112,0.148968627896671,28.2759136544694
+"balıkçılık","balıkçılık","balıkçılık","balıkçılık","avcılık","sessiz","avcılıkbalıkçılık","sessizbalıkçılık",0.864679480959021,0.403436616272717,0.89540218110937,0.286529272207685,81.5357751243533
+"bando","bando","bando","bando","orkestra","parçalamak","orkestrabando","parçalamakbando",0.616866033082104,0.440710345363287,0.927881429867126,0.315352110940179,104.265704209039
+"banyo","banyo","banyo","banyo","duş","şans","duşbanyo","şansbanyo",0.835542908449842,0.420180805430497,0.945078341613694,0.171615993827937,45.1881038721251
+"bar","bar","bar","bar","kulüp","zihinsel","kulüpbar","zihinselbar",0.614790610107314,0.292213180422868,0.919693624138989,-0.047590621166282,-15.2161535128314
+"barınak","barınak","barınak","barınak","sığınak","karbon","sığınakbarınak","karbonbarınak",0.751088811716061,0.398117066451499,0.93769804679384,0.091681834307598,19.8691486806515
+"basmak","basmak","basmak","basmak","buton","mesafe","butonbasmak","mesafebasmak",0.648424352375445,0.379149836757796,0.951129436337485,0.05008326730672,20.4369057153069
+"basınç","basınç","basınç","basınç","nabız","iğrenç","nabızbasınç","iğrençbasınç",0.440328338170343,0.369190437544407,0.863928464294531,-0.0311088890302769,0.384844514774272
+"batman","batman","batman","batman","süpermen","dinlenmek","süpermenbatman","dinlenmekbatman",0.579302875039527,0.32724984234944,0.878008132875286,0.109895454568031,30.7294034624671
+"batılı","batılı","batılı","batılı","güneyli","ajan","güneylibatılı","ajanbatılı",0.858971406466848,0.381474310849255,0.925039227122489,0.199665008351437,69.453435257928
+"bavul","bavul","bavul","bavul","iş çantası","kolej","iş çantasıbavul","kolejbavul",0.548869976690293,0.405494457026446,0.904931421887998,0.162534058336436,59.0524645738275
+"bağlamak","bağlamak","bağlamak","bağlamak","sarmak","deneyim","sarmakbağlamak","deneyimbağlamak",0.701781534491847,0.407075455307927,0.964427320102749,0.0155976334489422,13.2307978968785
+"bağış","bağış","bağış","bağış","hayırseverlik","günlük","hayırseverlikbağış","günlükbağış",0.672621500728903,0.433838772932138,0.84816311616057,0.0259916410054143,15.6650933786401
+"başarmak","başarmak","başarmak","başarmak","halletmek","nefret","halletmekbaşarmak","nefretbaşarmak",0.774805654969418,0.411385140783114,0.928717216559863,-0.147123425736938,-48.5053869931693
+"başarısızlık","başarısızlık","başarısızlık","başarısızlık","başarı","duş","başarıbaşarısızlık","duşbaşarısızlık",0.763020147006348,0.391244740875845,0.929891034255771,0.220103099893207,67.4315957206677
+"başparmak","başparmak","başparmak","başparmak","parmak","haşmet","parmakbaşparmak","haşmetbaşparmak",0.537233821916072,0.567839338414928,0.933504391414185,0.294355139862036,75.0078959921074
+"belediye başkanı","belediye başkanı","belediye başkanı","belediye başkanı","şerif","korumak","şerifbelediye başkanı","korumakbelediye başkanı",0.340402458720297,0.34519667254958,0.968554686865509,0.166446691200117,42.3280076171158
+"belge","belge","belge","belge","dosya","doz","dosyabelge","dozbelge",0.653977376858844,0.296475866076817,0.94043513550188,0.070714692576939,35.5204894958355
+"belirtmek","belirtmek","belirtmek","belirtmek","işaret etmek","hile","işaret etmekbelirtmek","hilebelirtmek",0.893544750463955,0.29962450794333,0.977458760122658,0.215317642898745,59.8844690330443
+"belirtmek, bildirmek","belirtmek, bildirmek","belirtmek, bildirmek","belirtmek, bildirmek","federal","yavaşça","federalbelirtmek, bildirmek","yavaşçabelirtmek, bildirmek",0.364113385497465,0.352060666948662,0.96118035384949,0.244742853088296,42.0693943579141
+"bencil","bencil","bencil","bencil","inatçı","demir","inatçıbencil","demirbencil",0.48644548439566,0.455723332407291,0.921935659024425,0.188406475997389,47.7132481461889
+"besbelli","besbelli","besbelli","besbelli","açıkça","çavuş","açıkçabesbelli","çavuşbesbelli",0.405257327329606,0.387021474478211,0.932019072117718,0.00287690748920211,13.2511460738041
+"beyzbol","beyzbol","beyzbol","beyzbol","stadyum","melek","stadyumbeyzbol","melekbeyzbol",0.37092009450541,0.325309813776317,0.935396889529099,0.14376715335404,22.0380295144873
+"bilerek","bilerek","bilerek","bilerek","kazara","köprü","kazarabilerek","köprübilerek",0.34168151003194,0.290095756473291,0.95779000211197,0.113521631482337,39.6761746655786
+"bilgi","bilgi","bilgi","bilgi","deneyim","jeep","deneyimbilgi","jeepbilgi",0.58700662640569,0.381850305840411,0.892314344039745,0.405227541615706,123.796618000381
+"bilgi","bilgi.1","bilgi.1","bilgi.1","veri","öksürük","veribilgi","öksürükbilgi",0.590912804866427,0.346371866372377,0.929883357666911,0.143563240095022,36.4798188435841
+"bilgilendirmek","bilgilendirmek","bilgilendirmek","bilgilendirmek","raporlamak","korkutucu","raporlamakbilgilendirmek","korkutucubilgilendirmek",0.753393327225069,0.444320419876784,0.936366859982458,0.0520073776421938,10.3730027106192
+"bilgisayar","bilgisayar","bilgisayar","bilgisayar","yazılım","daima","yazılımbilgisayar","daimabilgisayar",0.623812108360746,0.449641381577175,0.963818393576433,0.136962661296337,45.5553846491792
+"bilim","bilim","bilim","bilim","teknoloji","kapmak","teknolojibilim","kapmakbilim",0.674370606768244,0.415942240354296,0.920263536591282,-0.0122580952148386,-0.296880234293667
+"bilim insanı","bilim insanı","bilim insanı","bilim insanı","dahi","açlık","dahibilim insanı","açlıkbilim insanı",0.356523936331159,0.338652670502578,0.921486637849649,0.062041756476292,20.6158356084072
+"bilinmeyen","bilinmeyen","bilinmeyen","bilinmeyen","anonim","hazırlık","anonimbilinmeyen","hazırlıkbilinmeyen",0.78017604723384,0.372385483186679,0.940926967330187,-0.0931155883759225,-10.6485085697046
+"bilinç bulanıklığı, konfüzyon","bilinç bulanıklığı, konfüzyon","bilinç bulanıklığı, konfüzyon","bilinç bulanıklığı, konfüzyon","kaos","kablo","kaosbilinç bulanıklığı, konfüzyon","kablobilinç bulanıklığı, konfüzyon",0.480334673224773,0.236176404713894,0.967944858061446,-0.206889353252662,-24.0254902624304
+"bilmek","bilmek","bilmek.1","bilmek","tanımak","görev","tanımakbilmek","görevbilmek",0.878591040600299,0.509222901254486,0.939655875388312,-0.105032599197984,-22.2564704899322
+"bilmek","bilmek.1","bilmek","bilmek.1","şimdi","rozet","şimdibilmek","rozetbilmek",0.503476859245699,0.3945646812838,0.919688254309061,0.174974127265145,54.1032364436351
+"bina","bina","bina","bina","kule","ılık","kulebina","ılıkbina",0.561804926795617,0.441626472815214,0.865063627404797,-0.0496875715252331,-10.9236105914044
+"bir yerde","bir yerde","bir yerde","bir yerde","başka yerde","hırsızlık","başka yerdebir yerde","hırsızlıkbir yerde",0.850945523774675,0.305123304371415,0.918533620620256,0.40663298279033,114.358635849621
+"bir şey","bir şey","bir şey","bir şey","hiçbir şey","talihsiz","hiçbir şeybir şey","talihsizbir şey",0.814040909901364,0.424321728553909,0.945255959002822,0.172261051339705,7.24388375251374
+"bira","bira","bira","bira","içmek","tipik","içmekbira","tipikbira",0.656729933626911,0.390748115152049,0.963977580327546,-0.056547065342175,-34.7913049274385
+"bireysel","bireysel","bireysel","bireysel","kişi","kılıç","kişibireysel","kılıçbireysel",0.728244530608486,0.408481749357316,0.953439239435123,-0.0175827183437429,-13.5202574505273
+"birincil","birincil","birincil","birincil","ikincil","adam","ikincilbirincil","adambirincil",0.689726000113667,0.486009323172763,0.933047202124845,0.262016604674097,92.3698343102336
+"bitiş","bitiş","bitiş","bitiş","son","mafya","sonbitiş","mafyabitiş",0.53650502381101,0.337599333573841,0.916516484592742,0.024622438394701,16.6025190505372
+"biyoloji","biyoloji","biyoloji","biyoloji","kimya","dansçı","kimyabiyoloji","dansçıbiyoloji",0.605201110230253,0.387797635939978,0.886926205376203,0.0593685484266567,31.0996960410007
+"biyolojik","biyolojik","biyolojik","biyolojik","kimyasal","boynuz","kimyasalbiyolojik","boynuzbiyolojik",0.68341281631589,0.420869224216214,0.888545737402583,0.249793631924533,45.6885004889132
+"borç","borç","borç","borç","kredi","koy","krediborç","koyborç",0.788442076861151,0.507642200559577,0.922310013235302,0.147584190482444,41.6099228866732
+"boston","boston","boston","boston","washington","aniden","washingtonboston","anidenboston",0.64735376642186,0.336095540024996,0.901862593514075,0.239147936686603,73.3073252361908
+"bot","bot","bot","bot","denizaltı","nihayet","denizaltıbot","nihayetbot",0.465310631866838,0.308485244345666,0.807386844219578,0.355433180087246,78.8436229897212
+"boyun","boyun","boyun","boyun","boğaz","girmek","boğazboyun","girmekboyun",0.738535590822386,0.406740928998156,0.876170619065624,0.0816007662039029,14.9549027953658
+"bulmak","bulmak","bulmak","bulmak","aramak","savaş","aramakbulmak","savaşbulmak",0.793477556118764,0.47289320684436,0.96053785746204,0.138554245054666,43.2961968526749
+"bulundurmak","bulundurmak","bulundurmak","bulundurmak","tutmak","yönetim","tutmakbulundurmak","yönetimbulundurmak",0.863416373357922,0.547923994306199,0.967909834844531,-0.00889028181813113,-2.7133132500295
+"burun","burun","burun","burun","ağız","nehir","ağızburun","nehirburun",0.800753829770614,0.592159917213363,0.902587865501353,0.151580079807043,42.4886937706764
+"böcek","böcek","böcek","böcek","örümcek","büyükelçi","örümcekböcek","büyükelçiböcek",0.737374139999,0.355602768675518,0.935393635493485,0.0951314298067573,24.1185715886868
+"bölge","bölge","bölge","bölge","alan","playboy","alanbölge","playboybölge",0.761740796145308,0.434086054951539,0.840157316544844,0.284169920016686,95.0349934285681
+"bölme","bölme","bölme","bölme","ünite","incelemek","ünitebölme","incelemekbölme",0.608943627861079,0.519504520429369,0.956556589727263,0.0757279739791625,10.3950782427806
+"bölüm","bölüm","bölüm","bölüm","dizi","tonbalığı","dizibölüm","tonbalığıbölüm",0.60974949410491,0.381783245215626,0.969610104864117,0.352592504632883,96.9597683923118
+"büyücü","büyücü","büyücü","büyücü","büyü","suda boğulmak","büyübüyücü","suda boğulmakbüyücü",0.829921152594498,0.387903262083349,0.904822759476154,0.168242254106357,71.7491118662675
+"bıçak","bıçak","bıçak","bıçak","kılıç","zafer","kılıçbıçak","zaferbıçak",0.726573415407875,0.374002943610923,0.929070280224435,-0.0172265884833769,16.8804149154447
+"cadı","cadı","cadı","cadı","lanet","beton","lanetcadı","betoncadı",0.433169658713379,0.326910160028288,0.932984962886531,-0.134023685240452,-44.8596627278038
+"cani","cani","cani","cani","katil","araştırma","katilcani","araştırmacani",0.491499595513803,0.375306390367587,0.92050671007103,0.20547262023986,75.3111274700539
+"cehennem","cehennem","cehennem","cehennem","cennet","müsaade","cennetcehennem","müsaadecehennem",0.560850954890745,0.398712761284178,0.966197185016705,0.214074124782635,66.0977363542727
+"ceket","ceket","ceket","ceket","gömlek","vali","gömlekceket","valiceket",0.859175740799217,0.502826550044673,0.901635019756901,0.00688979905898951,2.01815481766266
+"cenaze","cenaze","cenaze","cenaze","tabut","kredi","tabutcenaze","kredicenaze",0.504098605868308,0.386715803528069,0.93895236705766,0.00850277383074566,-14.9998821240097
+"ceset","ceset","ceset","ceset","gövde","görüş","gövdeceset","görüşceset",0.647006758379757,0.415320573802279,0.94193552124162,-0.0709378465150778,-7.3503725372093
+"cesur","cesur","cesur","cesur","soylu","form","soylucesur","formcesur",0.52229025540896,0.39884548336943,0.921542253303239,0.0717903304177748,6.45996265138956
+"cezbetmek","cezbetmek","cezbetmek","cezbetmek","dikkat","mücâdele etmek","dikkatcezbetmek","mücâdele etmekcezbetmek",0.441914949537904,0.7708409702169,0.949708260826047,-0.289698741238905,-83.8136221271582
+"cinayet","cinayet","cinayet","cinayet","intihar","etkileyici","intiharcinayet","etkileyicicinayet",0.734787185095823,0.33801153456059,0.926669954199424,-0.0397150661302231,2.1226225786852
+"cumhurbaşkanı","cumhurbaşkanı","cumhurbaşkanı","cumhurbaşkanı","şansölye","içermek","şansölyecumhurbaşkanı","içermekcumhurbaşkanı",0.377125408101536,0.422771387186835,0.930596340494413,0.187933755216922,51.7335383484206
+"cömert","cömert","cömert","cömert","şefkâtli","marka","şefkâtlicömert","markacömert",0.837961382674781,0.384630845831676,0.866927927532536,0.0755118988138735,11.317832795832
+"cümle","cümle","cümle","cümle","kelime","üretici","kelimecümle","üreticicümle",0.822349250092965,0.412534975051247,0.967435137358083,0.0304029518538526,-0.559441485875595
+"cüzdan","cüzdan","cüzdan","cüzdan","cep","ayrılmak","cepcüzdan","ayrılmakcüzdan",0.422331576266478,0.406331081285568,0.920843418238053,0.246073755025113,71.3514954533969
+"daima","daima","daima","daima","asla","şeker","asladaima","şekerdaima",0.786424472774641,0.42137291282313,0.869603208141022,0.132870882859032,48.7628187510992
+"dakika","dakika","dakika","dakika","saniye","denizaltı","saniyedakika","denizaltıdakika",0.747529994380087,0.384522780987626,0.879275128798921,0.181146237834763,59.7503232169248
+"dans","dans","dans","dans","dansçı","avukat","dansçıdans","avukatdans",0.783602620813236,0.428905934922865,0.891943195813914,-0.0268606141951904,-11.1850628258985
+"davranmak","davranmak","davranmak","davranmak","jest","yol","jestdavranmak","yoldavranmak",0.519437055121763,0.521660941394616,0.951626179622386,-0.00522975256187747,-15.8322745296928
+"dağ","dağ","dağ","dağ","tepe","dinlemek","tepedağ","dinlemekdağ",0.713280128924231,0.479832746109552,0.826554988874993,0.149169668667369,51.618081071928
+"dedektif","dedektif","dedektif","dedektif","ajan","faydasız","ajandedektif","faydasızdedektif",0.362254270228319,0.315663917194218,0.939030779513589,-0.273607795368572,-97.36302799477
+"deli","deli","deli","deli","paranoyak","örtmek","paranoyakdeli","örtmekdeli",0.396232965493428,0.452054286207309,0.871933100116351,0.104496422549211,25.3549820252179
+"delik","delik","delik","delik","çatlak","şair","çatlakdelik","şairdelik",0.657431913450032,0.376477848290276,0.913532238535972,0.130571748592057,14.6086207146822
+"demokrasi","demokrasi","demokrasi","demokrasi","özgürlük","erkek","özgürlükdemokrasi","erkekdemokrasi",0.579996070713631,0.375850845695074,0.942366245187405,0.250687251895173,73.2424348004968
+"denizci","denizci","denizci","denizci","korsan","şov","korsandenizci","şovdenizci",0.690931817248733,0.406126499292155,0.934621427633084,0.132848199789907,26.9977847267538
+"depresyon","depresyon","depresyon","depresyon","stres","parmak","stresdepresyon","parmakdepresyon",0.695173851498942,0.377275299732641,0.948251338269554,0.19398753662265,49.2535011790258
+"dergah","dergah","dergah","dergah","yetimhane","yalan","yetimhanedergah","yalandergah",0.439521371781742,0.478038417948834,0.94054145004796,0.129168249877784,47.5317142286125
+"dergi","dergi","dergi","dergi","playboy","yöntem","playboydergi","yöntemdergi",0.384333724995116,0.402406730846103,0.845300351155071,-0.379637539217335,-101.900683793006
+"ders","ders","ders","ders","seminer","doğaüstü","seminerders","doğaüstüders",0.44645964970878,0.398941079684241,0.913566183766493,0.148638211159322,49.6213424202165
+"ders çalışma","ders çalışma","ders çalışma","ders çalışma","araştırma","gölge","araştırmaders çalışma","gölgeders çalışma",0.665694862713266,0.447261146873955,0.935938370452801,0.0197692873764153,9.40650530824212
+"destek olmak","destek olmak","destek olmak","destek olmak","yardım etmek","pompa","yardım etmekdestek olmak","pompadestek olmak",0.861963232826259,0.441262415425403,0.949529279914179,0.323318995593357,116.241332870047
+"devam etmek","devam etmek","devam etmek","devam etmek","ilerlemek","kabin","ilerlemekdevam etmek","kabindevam etmek",0.879588243085869,0.373144984352977,0.956899532361433,0.0455776746284112,7.59979788121348
+"devralmak","devralmak","devralmak","devralmak","miras","diploma","mirasdevralmak","diplomadevralmak",0.440245217504626,0.403107739775752,0.952517133753813,-0.191267541303942,-58.2684504440729
+"devriye","devriye","devriye","devriye","koruma","açıklama","korumadevriye","açıklamadevriye",0.477642186768126,0.432671790167612,0.981239670961876,0.117542666855637,15.1302373601122
+"deyiş","deyiş","deyiş","deyiş","sözlük","bütçe","sözlükdeyiş","bütçedeyiş",0.530068011058742,0.470719210715779,0.972526917721138,0.109308791683588,48.960239153547
+"değerlendirme","değerlendirme","değerlendirme","değerlendirme","gözlem","tercih etmek","gözlemdeğerlendirme","tercih etmekdeğerlendirme",0.628985618420058,0.543399128565117,0.963708651720035,-0.175422052348785,-51.6007797977103
+"değersiz","değersiz","değersiz","değersiz","faydasız","fincan","faydasızdeğersiz","fincandeğersiz",0.893265022838041,0.442748096587351,0.938829234823698,0.0882744159127404,24.3790596693533
+"dilek","dilek","dilek","dilek","arzu","pratik","arzudilek","pratikdilek",0.784159892133514,0.493652525544407,0.950162286177038,0.0782248611236762,21.0088837833338
+"din","din","din","din","felsefe","ambulans","felsefedin","ambulansdin",0.381401534123542,0.304928018924011,0.816724728506772,-0.0144197130552949,-4.75531471154773
+"dinamit","dinamit","dinamit","dinamit","barut","ticari","barutdinamit","ticaridinamit",0.350099470092739,0.371096745714482,0.952031647133721,0.128130904417881,47.2700736790606
+"direnmek","direnmek","direnmek","direnmek","direnç","yarım","dirençdirenmek","yarımdirenmek",0.799906205606609,0.373915322137064,0.94957072080869,0.0752203457491818,27.689034353759
+"diz","diz","diz","diz","omuz","metres","omuzdiz","metresdiz",0.600950953908059,0.423091778965817,0.860380990422822,0.233766561687225,53.3786802372418
+"diş","diş","diş","diş","tırnak","dönmek","tırnakdiş","dönmekdiş",0.712076221107946,0.404123811129192,0.937043987501482,-0.0410723026441353,-0.809909574163839
+"dişi","dişi","dişi","dişi","erkek","resepsiyon","erkekdişi","resepsiyondişi",0.784485621797538,0.413451057944389,0.880384254685923,0.216049602139495,74.1487173729834
+"doktor","doktor","doktor","doktor","cerrah","daire","cerrahdoktor","dairedoktor",0.487885657133243,0.463075297637933,0.926360129377243,0.00646953966331876,-3.29355208934737
+"doku","doku","doku","doku","deri","nobel","deridoku","nobeldoku",0.645450867173451,0.350051661692776,0.87287732394974,0.154354344560732,31.1113025313716
+"dolap","dolap","dolap","dolap","kabin","anarşi","kabindolap","anarşidolap",0.69422121419264,0.308403386430534,0.942691683042711,-0.0673287922833781,-21.6552772038492
+"dolar","dolar","dolar","dolar","pound","yazar","pounddolar","yazardolar",0.574228723832153,0.391425873121234,0.898357264638674,-0.334809537416269,-71.3367850295025
+"dolu","dolu","dolu","dolu","boş","konuşma","boşdolu","konuşmadolu",0.756234503119349,0.437957005118777,0.937104746871775,0.0833168158274039,24.411830177125
+"domates","domates","domates","domates","patates","çoktan","patatesdomates","çoktandomates",0.763626161665954,0.366132713786579,0.935581577469382,0.215282773159838,34.7775837424108
+"domuz","domuz","domuz","domuz","inek","kapasite","inekdomuz","kapasitedomuz",0.565959067406185,0.36663558964504,0.873177758261995,0.0922501997078724,31.2898187806968
+"donanma","donanma","donanma","donanma","denizci","zehir","denizcidonanma","zehirdonanma",0.649899240549611,0.364257243656586,0.905746322183443,0.280216284489388,93.6254662567343
+"donatmak","donatmak","donatmak","donatmak","teçhizat","dışarıda","teçhizatdonatmak","dışarıdadonatmak",0.552991516379239,0.43074996672195,0.946764874099766,0.142671673890064,28.8128405192535
+"donmak","donmak","donmak","donmak","erimek","parlamento","erimekdonmak","parlamentodonmak",0.623528008663719,0.312246063825529,0.889650527930692,0.329919331827089,70.1073708917617
+"dostane","dostane","dostane","dostane","kibar","plan","kibardostane","plandostane",0.397700792779115,0.451639356955585,0.875022083949565,0.138607683328763,20.6722251807955
+"doğru","doğru","doğru","doğru","yanlış","fizik","yanlışdoğru","fizikdoğru",0.697927852479484,0.440651011654441,0.895765188113617,-0.0138384372491503,-5.35462159743622
+"doğrulamak","doğrulamak","doğrulamak","doğrulamak","denetlemek","hizmet","denetlemekdoğrulamak","hizmetdoğrulamak",0.694657865124308,0.439088816434281,0.983552917119244,0.0763550603738872,49.9658960690414
+"doğu","doğu","doğu","doğu","batı","ceza","batıdoğu","cezadoğu",0.849085422620392,0.392348775606271,0.8680710261339,0.361376745986946,82.7194695107717
+"doğum günü","doğum günü","doğum günü","doğum günü","yıl dönümü","günah","yıl dönümüdoğum günü","günahdoğum günü",0.856929896540119,0.463229315611518,0.929814098769001,0.126039504782204,13.4323344001391
+"durdurmak","durdurmak","durdurmak","durdurmak","engellemek","hücre","engellemekdurdurmak","hücredurdurmak",0.86392347407274,0.366016576158857,0.963620343827631,0.30964263003781,80.1934953222532
+"duygusal","duygusal","duygusal","duygusal","zihinsel","güvenlik","zihinselduygusal","güvenlikduygusal",0.784210385625884,0.441976049169447,0.90914624690764,-0.0023618450496542,-11.6073280953182
+"duymak","duymak","duymak","duymak","dinlemek","gözlük","dinlemekduymak","gözlükduymak",0.943687839447497,0.409138848384046,0.930054407419651,-0.0122257868046902,0.129290419647532
+"döndürmek","döndürmek","döndürmek","döndürmek","dönüş","lejyon","dönüşdöndürmek","lejyondöndürmek",0.869015078113298,0.369623227812469,0.937562077746918,0.146364367348575,39.7456004415985
+"dönem","dönem","dönem","dönem","evre","maymun","evredönem","maymundönem",0.507848011314355,0.32816301569318,0.847916680612265,0.201395673919357,95.9698412947976
+"dönmek","dönmek","dönmek","dönmek","geri","kazara","geridönmek","kazaradönmek",0.832394768651275,0.400344700534279,0.942941945312906,0.0100882114730032,4.27072204537717
+"dördüncü","dördüncü","dördüncü","dördüncü","üçüncü","değişim","üçüncüdördüncü","değişimdördüncü",0.784200021742134,0.469157897711688,0.923471454868094,0.317765731443897,102.567341428059
+"dört","dört","dört","dört","iki","popüler","ikidört","popülerdört",0.598710449281,0.476407016017967,0.88299539458898,0.287661265047946,63.4257961323686
+"dün","dün","dün","dün","bugün","yutmak","bugündün","yutmakdün",0.741851075634311,0.423671602474404,0.916134543346085,0.152070023523929,45.6990904691864
+"dünya","dünya","dünya","dünya","uluslararası","çimento","uluslararasıdünya","çimentodünya",0.726170757933233,0.455247900048924,0.880998059433096,0.0309937779027935,-6.8588916740124
+"düpedüz","düpedüz","düpedüz","düpedüz","doğrudan","heyecanlı","doğrudandüpedüz","heyecanlıdüpedüz",0.531172826373406,0.651798031130306,0.940429095032825,0.0638381547294894,40.4834809283474
+"dürüst","dürüst","dürüst","dürüst","edepli","teçhizat","edeplidürüst","teçhizatdürüst",0.539699098605449,0.412531145949355,0.86986127002367,0.263492915409982,77.8743307774033
+"dürüstlük","dürüstlük","dürüstlük","dürüstlük","bağlılık","bankacı","bağlılıkdürüstlük","bankacıdürüstlük",0.639713807101694,0.374106645612671,0.916717991760304,0.0179096836769694,13.5400679025787
+"düğün","düğün","düğün","düğün","nişan","solucan","nişandüğün","solucandüğün",0.610545538065613,0.309411150312764,0.953827042820326,0.258024620146844,56.6934088749828
+"düşünmek","düşünmek","düşünmek","düşünmek","hesaba katmak","kaynak","hesaba katmakdüşünmek","kaynakdüşünmek",0.71883184084723,0.399665107219681,0.973022609515854,0.0692509458229268,67.3781963651305
+"ebedi","ebedi","ebedi","ebedi","ilelebet","dar","ilelebetebedi","darebedi",0.538451724355683,0.604240750003299,0.952645267387692,0.300132531200324,75.1323700790524
+"ebeveyn","ebeveyn","ebeveyn","ebeveyn","yetişkin","yarın","yetişkinebeveyn","yarınebeveyn",0.543483725025812,0.414511744348954,0.953172650587825,0.213045537095578,59.448839061539
+"efsane","efsane","efsane","efsane","söylence","kurtulmak","söylenceefsane","kurtulmakefsane",0.451412347827268,0.407387475029725,0.958930506250463,-0.101520207070203,-43.5620075190229
+"egzersiz","egzersiz","egzersiz","egzersiz","pratik","deniz","pratikegzersiz","denizegzersiz",0.66832680665001,0.416826320423891,0.919868257339035,0.182103735313909,23.9454831506531
+"ekim","ekim","ekim","ekim","eylül","panzehir","eylülekim","panzehirekim",0.640928743683579,0.319591130969989,0.869450037193245,0.134769969376945,35.2527774003614
+"eksi","eksi","eksi","eksi","artı","dövme","artıeksi","dövmeeksi",0.540697981713053,0.419810123740249,0.884720636958872,0.196789776047519,57.1873903556003
+"eksiksiz","eksiksiz","eksiksiz","eksiksiz","toplam","pişirmek","toplameksiksiz","pişirmekeksiksiz",0.697888869031087,0.426898198473596,0.97624679245847,0.29837096976841,73.6095783590104
+"elbise","elbise","elbise","elbise","etek","dostum","etekelbise","dostumelbise",0.698243304479433,0.465109886448349,0.901696276057934,0.00420702333831446,-7.07996007863119
+"elektrik","elektrik","elektrik","elektrik","akım","kaybeden","akımelektrik","kaybedenelektrik",0.608345718413651,0.395261786236004,0.956096959177222,0.218024276058528,56.728480967873
+"elektrikli","elektrikli","elektrikli","elektrikli","manyetik","üs","manyetikelektrikli","üselektrikli",0.427708318460413,0.392871084633612,0.928603750972665,0.172095508215013,34.5833014507546
+"elverişli","elverişli","elverişli","elverişli","yeterli","antrenör","yeterlielverişli","antrenörelverişli",0.753475092187848,0.478720713438055,0.945344873020831,0.124669399944153,57.7228843425894
+"emir","emir","emir","emir","komut","manyetik","komutemir","manyetikemir",0.637738398308852,0.272755299106461,0.876473753992047,0.0697781032187992,15.3020729612308
+"emniyet","emniyet","emniyet","emniyet","güvenlik","istila","güvenlikemniyet","istilaemniyet",0.958607381768882,0.455990103408826,0.935996100381632,0.119359915738992,1.93402693081885
+"enerji","enerji","enerji","enerji","güç","toplum","güçenerji","toplumenerji",0.84484210797929,0.517040472706458,0.972278353983754,0.00609223243640855,2.05578783962153
+"enfeksiyon","enfeksiyon","enfeksiyon","enfeksiyon","virüs","komutan","virüsenfeksiyon","komutanenfeksiyon",0.662823776243949,0.350610188666855,0.949431325212569,0.0698912765718705,35.4350803825148
+"enfes","enfes","enfes","enfes","lezzetli","büyü","lezzetlienfes","büyüenfes",0.395761381101949,0.371999007782372,0.935570649453205,0.0272685096963343,3.83535573496476
+"enjeksiyon","enjeksiyon","enjeksiyon","enjeksiyon","doz","bazen","dozenjeksiyon","bazenenjeksiyon",0.630602512729182,0.379669599477919,0.965483313915324,0.321244376649937,82.0310650206392
+"enstrüman","enstrüman","enstrüman","enstrüman","alet","üzücü","aletenstrüman","üzücüenstrüman",0.527075716149327,0.425531760674988,0.956347801199086,0.0982938266279464,14.9386556884358
+"epidemi","epidemi","epidemi","epidemi","veba","görmek","vebaepidemi","görmekepidemi",0.351622720604949,0.297038065258804,0.920183097990867,0.335750553198018,65.5934658651522
+"ereksiyon","ereksiyon","ereksiyon","ereksiyon","orgazm","temizlemek","orgazmereksiyon","temizlemekereksiyon",0.694055057054542,0.361866114719507,0.934349413399976,0.506824355140572,157.091212507231
+"ergen","ergen","ergen","ergen","genç","kan","gençergen","kanergen",0.531789277395569,0.463795258579576,0.935435350773779,0.0733579673679435,34.9159585349348
+"erken","erken","erken","erken","geç","ekran","geçerken","ekranerken",0.747854708583025,0.468890912662347,0.864395009193375,0.222130189646203,35.9463712064922
+"eroin","eroin","eroin","eroin","kokain","gururlu","kokaineroin","gururlueroin",0.51637274180287,0.437935410352352,0.904899576956067,0.644472532103665,164.803884690522
+"esinlenmek","esinlenmek","esinlenmek","esinlenmek","ilham vermek","bebek","ilham vermekesinlenmek","bebekesinlenmek",0.683501216396774,0.382859677514665,0.922221575103603,0.497961236671248,99.1048656108233
+"et","et","et","et","domuz","seminer","domuzet","semineret",0.39051549824628,0.331746516544753,0.787714170527935,0.148560133634129,67.4598866749186
+"etki","etki","etki","etki","tesir","ipek","tesiretki","ipeketki",0.602115676733969,0.512577695833895,0.896997560773993,-0.0469027452620102,-18.2732674765238
+"etkili","etkili","etkili","etkili","kullanışlı","yorgun","kullanışlıetkili","yorgunetkili",0.748966811749675,0.460917114324933,0.969566906222368,-0.0306134678212043,-16.2071008722634
+"etkinleştirmek","etkinleştirmek","etkinleştirmek","etkinleştirmek","tetiklemek","resmen","tetiklemeketkinleştirmek","resmenetkinleştirmek",0.704210189709334,0.513036240809707,0.979706367427546,0.214616704242868,37.6147130480919
+"etmek","etmek","etmek","etmek","yapmak","üçüncü","yapmaketmek","üçüncüetmek",0.96190262350996,0.536788162164219,0.933954993732681,0.268438312501774,82.736263767367
+"etrafında","etrafında","etrafında","etrafında","dönmek","jest","dönmeketrafında","jestetrafında",0.612248917235842,0.501903356416555,0.972680330896734,0.0114344531341205,0.734049711179864
+"ev sahibi","ev sahibi","ev sahibi","ev sahibi","kiracı","refakat etmek","kiracıev sahibi","refakat etmekev sahibi",0.663205651699424,0.442585547243719,0.923244307589342,0.00940125053933344,5.29738753797778
+"evet","evet","evet","evet","tamam","güvence","tamamevet","güvenceevet",0.719473993707274,0.449754316264618,0.934743756933386,0.10657703817398,37.3230404858229
+"evli","evli","evli","evli","bekar","kaşık","bekarevli","kaşıkevli",0.573405712667829,0.346977408666495,0.888955608915183,0.159276733904711,24.7614273210387
+"evlilik","evlilik","evlilik","evlilik","boşanmak","ünite","boşanmakevlilik","üniteevlilik",0.693799443715606,0.420288362782389,0.915529185280304,-0.0168018622967591,-0.561979389769704
+"eziyet","eziyet","eziyet","eziyet","işkence","bir","işkenceeziyet","bireziyet",0.61571697437662,0.436064765595534,0.949252348773999,0.0474932587517528,18.0747710911058
+"eğitim","eğitim","eğitim","eğitim","sağlık","numara","sağlıkeğitim","numaraeğitim",0.542307295050406,0.418061340552047,0.817569984627225,-0.111052454424508,-38.6041627971495
+"eğlenceli","eğlenceli","eğlenceli","eğlenceli","esprili","gökyüzü","esprilieğlenceli","gökyüzüeğlenceli",0.473999852867858,0.399131810828356,0.924163679374981,-0.0274894984188381,0.424070705794406
+"eşlik etmek","eşlik etmek","eşlik etmek","eşlik etmek","refakat etmek","mezar","refakat etmekeşlik etmek","mezareşlik etmek",0.679379624013213,0.379734958756667,0.954582036721042,0.488776731727923,129.478272440715
+"eşsiz","eşsiz","eşsiz","eşsiz","özel","jeneratör","özeleşsiz","jeneratöreşsiz",0.752799778481679,0.348952006092274,0.878583625427941,0.0944827944209552,14.4379843164821
+"faks","faks","faks","faks","posta","oynamak","postafaks","oynamakfaks",0.660385636098499,0.333074421606444,0.908825611172307,0.0400939151389784,-6.83778245996859
+"farklı","farklı","farklı","farklı","benzer","umut","benzerfarklı","umutfarklı",0.614662621667704,0.41341833085906,0.872479799173065,0.0856019172213891,28.387286734048
+"fazladan","fazladan","fazladan","fazladan","ekstra","yanılsama","ekstrafazladan","yanılsamafazladan",0.829133527726527,0.386255565640323,0.955395493515695,-0.0647558425176834,0.337570078779663
+"federasyon","federasyon","federasyon","federasyon","koloni","yağmur","kolonifederasyon","yağmurfederasyon",0.40483728925711,0.407185421480955,0.929580163672035,-0.0986192938844966,-40.1413282685365
+"festival","festival","festival","festival","karnaval","koşmak","karnavalfestival","koşmakfestival",0.782278460923926,0.359867075090706,0.91908233371039,0.0568035257589215,3.95662219469739
+"fidye","fidye","fidye","fidye","adam kaçıran","mil","adam kaçıranfidye","milfidye",0.335689710868727,0.375738785879329,0.899418280936444,0.247870475123021,80.5214894275091
+"film","film","film","film","porno","sadakât","pornofilm","sadakâtfilm",0.562466757013989,0.441796142160553,0.848912019739373,-0.125625867393611,-17.4951813591275
+"filo","filo","filo","filo","denizcilik","hayal gücü","denizcilikfilo","hayal gücüfilo",0.416848784607199,0.347957589701246,0.87705995629495,0.0761103295483094,23.1387996428515
+"finansal","finansal","finansal","finansal","bankacılık","yarışma","bankacılıkfinansal","yarışmafinansal",0.656250016115821,0.443721976083651,0.928291907277302,0.0772635847709784,22.0534641476836
+"finansman","finansman","finansman","finansman","finansal","çöl","finansalfinansman","çölfinansman",0.847901462690517,0.329215394813031,0.946990511453707,0.20658215803835,34.9965087326045
+"firari","firari","firari","firari","mülteci","barut","mültecifirari","barutfirari",0.520430839983983,0.406600026961702,0.951386594847834,0.1749031715491,39.1779250632145
+"fiyat","fiyat","fiyat","fiyat","değer","asil","değerfiyat","asilfiyat",0.746762474867048,0.407975831488227,0.922739116035819,0.0372156818547882,20.6333781994256
+"fiziksel","fiziksel","fiziksel","fiziksel","cinsel","gaz","cinselfiziksel","gazfiziksel",0.634708903222872,0.512551775736282,0.930063396118962,0.0213237869041839,16.6191764833454
+"fonksiyonel","fonksiyonel","fonksiyonel","fonksiyonel","operasyonel","isim","operasyonelfonksiyonel","isimfonksiyonel",0.766829952380123,0.473188960107541,0.94701061958058,0.102643864271459,46.7184055568407
+"fonlama","fonlama","fonlama","fonlama","bütçe","tırmanmak","bütçefonlama","tırmanmakfonlama",0.458127899793553,0.395087019034764,0.950458647664274,-0.0272927514409441,3.95232700963368
+"fotoğraf","fotoğraf","fotoğraf","fotoğraf","resim","paslı","resimfotoğraf","paslıfotoğraf",0.875891912930736,0.398418872650932,0.95942076645816,0.142147436841614,30.723629631092
+"fotoğrafçı","fotoğrafçı","fotoğrafçı","fotoğrafçı","imzalamak","fare","imzalamakfotoğrafçı","farefotoğrafçı",0.432152627875006,0.474568447906533,0.932557007398196,-0.198373208463609,-51.9154916713032
+"fransızca","fransızca","fransızca","fransızca","ingilizce","sağ","ingilizcefransızca","sağfransızca",0.765521891300624,0.479776156521544,0.964166056055391,0.344740459069336,95.4168467641474
+"futbol","futbol","futbol","futbol","basketbol","kazmak","basketbolfutbol","kazmakfutbol",0.687467411090483,0.343653078529423,0.894394479875365,0.10848323236214,27.6996202949938
+"füze","füze","füze","füze","roket","yetersizlik","roketfüze","yetersizlikfüze",0.570827804901865,0.363798697145756,0.871600803941782,0.236217189133162,49.4599161509545
+"fırtına","fırtına","fırtına","fırtına","rüzgâr","ayrıcalık","rüzgârfırtına","ayrıcalıkfırtına",0.63709166986231,0.3514819986276,0.886193771462101,0.0836864807257997,25.7479847010252
+"galaksi","galaksi","galaksi","galaksi","evren","olumlu","evrengalaksi","olumlugalaksi",0.381195197321082,0.312225443696655,0.928763925872472,0.189714310800334,39.3523899536409
+"garaj","garaj","garaj","garaj","çalıştay","eylül","çalıştaygaraj","eylülgaraj",0.430130553246395,0.385826733752341,0.8897746171725,-0.20720103786964,-41.7411521609554
+"gazete","gazete","gazete","gazete","makale","bağlılık","makalegazete","bağlılıkgazete",0.620840677547583,0.413314779720541,0.97151485301244,0.0525463234094445,39.5990297957611
+"gazeteci","gazeteci","gazeteci","gazeteci","muhabir","pahalı","muhabirgazeteci","pahalıgazeteci",0.553695720762433,0.44882807009864,0.936879684901397,0.182121004283739,40.7402764489154
+"geleneksel","geleneksel","geleneksel","geleneksel","modern","saniye","moderngeleneksel","saniyegeleneksel",0.614590462782752,0.339497593174929,0.919613781851169,0.0556299892158834,21.0268974418266
+"gelin","gelin","gelin","gelin","damat","sıkıca","damatgelin","sıkıcagelin",0.695943321911351,0.355064970437799,0.851339866723423,0.261483375470269,79.3833636078182
+"gelir","gelir","gelir","gelir","kâr","faktör","kârgelir","faktörgelir",0.472738282379174,0.522187025138204,0.876234400408396,0.118081767689993,57.6602713286654
+"gelişim","gelişim","gelişim","gelişim","değişim","hastane","değişimgelişim","hastanegelişim",0.620582428968038,0.439690581995085,0.946714037414087,0.183771099996009,61.7469289857664
+"gelişim","gelişim.1","gelişim.1","gelişim.1","ilerleme","rodeo","ilerlemegelişim","rodeogelişim",0.828060146475089,0.364320634214238,0.962216114105471,0.162121011325412,25.4811882724279
+"gelmek","gelmek","gelmek","gelmek","varmak","astronot","varmakgelmek","astronotgelmek",0.617437622788831,0.255075200552971,0.911537871785742,0.243547993082472,59.6763952619598
+"gemi","gemi","gemi","gemi","mürettebat","canlı","mürettebatgemi","canlıgemi",0.756417514368766,0.420262734814148,0.915904813246574,0.0501793716847153,19.3040534545999
+"genel olarak","genel olarak","genel olarak","genel olarak","doğal olarak","rüzgâr","doğal olarakgenel olarak","rüzgârgenel olarak",0.664859571780369,0.329930875723705,0.883408701352103,0.296158560122211,55.2475504875852
+"genellikle","genellikle","genellikle","genellikle","normalde","robot","normaldegenellikle","robotgenellikle",0.779442516682189,0.321091760657322,0.969114213932077,0.0981587681690423,24.1104076614985
+"geniş","geniş","geniş","geniş","dar","ayık","dargeniş","ayıkgeniş",0.550279657328488,0.493610565082731,0.964824157671348,0.0499564882491123,15.38763975313
+"genç","genç","genç","genç","yaşlı","yasadışı","yaşlıgenç","yasadışıgenç",0.716410761863625,0.451411888652603,0.883411797436185,0.0655355108837816,15.753545854657
+"gerçek","gerçek","gerçek","gerçek","doğru","kıdemli","doğrugerçek","kıdemligerçek",0.75137928143521,0.487607733042903,0.889717424008123,-0.0703078790329461,-10.0987445462314
+"gerçekten","gerçekten","gerçekten","gerçekten","aslında","ön","aslındagerçekten","öngerçekten",0.888265101753876,0.467549147817639,0.963313475418052,0.274404270822333,67.496817103663
+"gerçekçi","gerçekçi","gerçekçi","gerçekçi","iyimser","kapsül","iyimsergerçekçi","kapsülgerçekçi",0.572321367842274,0.336207389385047,0.881528794461737,-0.0425049606585532,-2.56916282681038
+"gey","gey","gey","gey","lezbiyen","koloni","lezbiyengey","kolonigey",0.462331476498076,0.390269896948235,0.861154433155936,0.675821866619278,162.554808151164
+"gezinmek","gezinmek","gezinmek","gezinmek","şekerleme yapmak","kanal","şekerleme yapmakgezinmek","kanalgezinmek",0.489704849475445,0.437573101693164,0.97234984484348,-0.0236971254260739,-10.9079130729265
+"geçenlerde","geçenlerde","geçenlerde","geçenlerde","demin","zombi","demingeçenlerde","zombigeçenlerde",0.363151239541748,0.251477602470501,0.953995602306988,0.414687073094962,115.61070433432
+"geçmiş","geçmiş","geçmiş","geçmiş","gelecek","dahi","gelecekgeçmiş","dahigeçmiş",0.666826065467159,0.487757753471604,0.911592723204353,0.0839351599996522,24.5877397144408
+"giriş","giriş","giriş","giriş","çıkış","çorba","çıkışgiriş","çorbagiriş",0.723566820015292,0.345536229814241,0.956470854571302,0.00923591426647941,11.8543470661165
+"girişim","girişim","girişim","girişim","denemek","römork","denemekgirişim","römorkgirişim",0.584188791861789,0.378950627818674,0.893171015709524,0.253693837277424,71.8027657920659
+"girişimci","girişimci","girişimci","girişimci","milyoner","asmak","milyonergirişimci","asmakgirişimci",0.499221216377574,0.40864372524799,0.926077539450054,0.084462965953015,9.04560269820979
+"gitar","gitar","gitar","gitar","piyano","komplo","piyanogitar","komplogitar",0.643465306642637,0.344639653894773,0.927340969498423,0.103284218161185,14.8691756021101
+"gitmek","gitmek","gitmek","gitmek","girmek","nicelik","girmekgitmek","nicelikgitmek",0.761623535477568,0.426707875114759,0.939145482393332,0.101956052530873,-17.7875643717019
+"gizem","gizem","gizem","gizem","gizli","patlamak","gizligizem","patlamakgizem",0.655315207924129,0.375123897118271,0.93443184730168,0.0146376683055249,9.30651955513792
+"gizlilik","gizlilik","gizlilik","gizlilik","mahrem","araç","mahremgizlilik","araçgizlilik",0.344341801494369,0.371849803777596,0.905980298531323,-0.0585014332004408,-12.1149324489695
+"goril","goril","goril","goril","maymun","varış","maymungoril","varışgoril",0.557640644442952,0.367275060119342,0.904570586220649,0.20662804215549,46.2828918534647
+"gram","gram","gram","gram","kilo","teklif etmek, önermek","kilogram","teklif etmek, önermekgram",0.600459497503243,0.22662541288977,0.808819094052317,0.156173311253153,52.6477723022045
+"grup","grup","grup","grup","çete","doğal","çetegrup","doğalgrup",0.742486650010534,0.434896808890356,0.974511706663402,0.281286409425574,61.5946032443242
+"gök gürültüsü","gök gürültüsü","gök gürültüsü","gök gürültüsü","şimşek","edepsiz","şimşekgök gürültüsü","edepsizgök gürültüsü",0.640374533913227,0.312439198902182,0.935475644214828,0.137659421899526,29.3800281321853
+"göl","göl","göl","göl","nehir","sekreter","nehirgöl","sekretergöl",0.57961221810129,0.352125704111856,0.889189651625514,0.0654272355164688,19.6791081654578
+"gömmek","gömmek","gömmek","gömmek","kazmak","protein","kazmakgömmek","proteingömmek",0.750952878929663,0.302093140053056,0.885479694919918,0.323325094222941,89.4023197153065
+"göndermek","göndermek","göndermek","göndermek","getirmek","gece yarısı","getirmekgöndermek","gece yarısıgöndermek",0.691494283090899,0.344200397145194,0.930838488193948,0.077097207961627,32.5112106094326
+"gönüllüce","gönüllüce","gönüllüce","gönüllüce","gönüllü","geçit","gönüllügönüllüce","geçitgönüllüce",0.934325819483789,0.30861621382613,0.947171862459052,-0.00597511606642115,-1.61011479375247
+"görev","görev","görev","görev","sorumluluk","beyaz","sorumlulukgörev","beyazgörev",0.78310417837466,0.429845675285355,0.922663950455692,0.0780323109052266,18.0943456406618
+"görkem","görkem","görkem","görkem","görkemli","atış","görkemligörkem","atışgörkem",0.698111907324592,0.48864958640017,0.878856443723106,0.199231708165561,55.2847534145391
+"görüş","görüş","görüş","görüş","vahiy","toplardamar","vahiygörüş","toplardamargörüş",0.530823008683822,0.37037940940252,0.850495732943584,0.171651202470365,49.8652420785406
+"gösteri","gösteri","gösteri","gösteri","protesto","affetmek","protestogösteri","affetmekgösteri",0.633921018985677,0.48700159873419,0.902497744579902,-0.0500604400293564,-0.0967946838936768
+"gösteri","gösteri.1","gösteri.1","gösteri.1","şov","ırkçı","şovgösteri","ırkçıgösteri",0.74834280581523,0.412917075600358,0.94749919024589,0.0610410585926502,9.92265708468597
+"gözlemek","gözlemek","gözlemek","gözlemek","ekran","erkekler","ekrangözlemek","erkeklergözlemek",0.474236229297952,0.384657016586634,0.938527596371104,-0.0585976506809101,-9.08591262337427
+"göğüs","göğüs","göğüs","göğüs","mide","halletmek","midegöğüs","halletmekgöğüs",0.706482802767258,0.421088260965574,0.841132875141235,0.14074120593198,35.9414195656808
+"gücendirmek","gücendirmek","gücendirmek","gücendirmek","aşağılamak","ilk","aşağılamakgücendirmek","ilkgücendirmek",0.630352695542274,0.421524566720798,0.969344282469637,0.149351139330459,23.1062144934617
+"gümüş","gümüş","gümüş","gümüş","altın","sinir","altıngümüş","sinirgümüş",0.91902226846377,0.398874977743608,0.862311905202346,0.0178621776754415,-4.85881222302794
+"günah çıkartmak","günah çıkartmak","günah çıkartmak","günah çıkartmak","itiraf etmek","düşük","itiraf etmekgünah çıkartmak","düşükgünah çıkartmak",0.623083455494093,0.395898459842223,0.971972295123263,0.297784077339826,80.5713071552274
+"güneş","güneş","güneş","güneş","ay","tat","aygüneş","tatgüneş",0.500434572327496,0.444732631626804,0.93797294508798,-0.00449605796432639,3.18304804057811
+"güven","güven","güven","güven","saygı","özel","saygıgüven","özelgüven",0.601667778250717,0.470422810187771,0.923526163950952,-0.0641557398449957,-13.2668999556823
+"güvenli","güvenli","güvenli","güvenli","güvenilir","aslında","güvenilirgüvenli","aslındagüvenli",0.833862563825146,0.4875983964898,0.946046219192376,0.0370386470459443,23.4280896421531
+"güverte","güverte","güverte","güverte","kamara","aktif","kamaragüverte","aktifgüverte",0.590144398364042,0.371523363854469,0.930107805176812,-0.102470808605992,-57.4515113798111
+"güzel","güzel","güzel","güzel","hoş","operasyonel","hoşgüzel","operasyonelgüzel",0.878092580423648,0.441911242041688,0.920339292111967,0.230576046767449,84.4679265392934
+"güzellik","güzellik","güzellik","güzellik","cazibe","omuz","cazibegüzellik","omuzgüzellik",0.54110076082212,0.3854970718189,0.93017632530905,0.0321094011633292,22.0166320581827
+"güçsüz","güçsüz","güçsüz","güçsüz","çaresiz","belki","çaresizgüçsüz","belkigüçsüz",0.76133280725107,0.467354541317062,0.944504454345086,0.221975462500157,66.7406507768259
+"haberler","haberler","haberler","haberler","kanal","biraz","kanalhaberler","birazhaberler",0.452267465643288,0.446358729934734,0.948313529185265,-0.0123027954721075,-11.1794194516043
+"hademe","hademe","hademe","hademe","köle","yapmak","kölehademe","yapmakhademe",0.483157760657224,0.496098722718934,0.893329709296744,-0.0937847608426893,-24.302120524973
+"hafta","hafta","hafta","hafta","ay","naif","ayhafta","naifhafta",0.50548027053613,0.454766318999143,0.877755881192903,0.105235009580155,37.2852519245051
+"haftalık","haftalık","haftalık","haftalık","günlük","taç","günlükhaftalık","taçhaftalık",0.732088623881037,0.413328943680832,0.929335228493946,0.18066601062222,38.2514527248126
+"hain","hain","hain","hain","casus","kokain","casushain","kokainhain",0.408639959498077,0.385439883243829,0.92478739461545,-0.00676513697899273,-31.8133425597443
+"hakim","hakim","hakim","hakim","mahkeme","güzel","mahkemehakim","güzelhakim",0.842991750705222,0.423260662877584,0.859335051536278,-0.0401320894650908,23.2868846195728
+"hakkında","hakkında","hakkında","hakkında","dışında","kemik","dışındahakkında","kemikhakkında",0.608057337557045,0.330337410137837,0.945613120581884,0.110802145977709,43.0467697688122
+"haksız","haksız","haksız","haksız","adaletsiz","kalkan","adaletsizhaksız","kalkanhaksız",0.915532968839577,0.403407004119714,0.931773530660047,-0.0635079615893814,-30.4023632484012
+"halat","halat","halat","halat","zincir","kahverengi","zincirhalat","kahverengihalat",0.518311330928892,0.3928369637627,0.872277941900317,0.258531152780803,51.5272332348754
+"halüsinasyon","halüsinasyon","halüsinasyon","halüsinasyon","yanılsama","açılış","yanılsamahalüsinasyon","açılışhalüsinasyon",0.556450289645723,0.416324192867536,0.973787803725624,0.298703249239213,66.5804805893123
+"halı","halı","halı","halı","zemin","ülke","zeminhalı","ülkehalı",0.651444262812178,0.459414751424802,0.965251207797568,0.0520754680196939,30.8616283633562
+"hamburger","hamburger","hamburger","hamburger","sandviç","politika","sandviçhamburger","politikahamburger",0.510701250712889,0.259443997459969,0.953171114651079,0.0317277882222767,7.06800436853644
+"hamilelik","hamilelik","hamilelik","hamilelik","doğum","pusula","doğumhamilelik","pusulahamilelik",0.750088148348734,0.337801682432161,0.932022816421498,-0.0241011424035957,3.61938847845954
+"hanımefendi","hanımefendi","hanımefendi","hanımefendi","beyefendi","bulut","beyefendihanımefendi","buluthanımefendi",0.602640823131172,0.413580773112643,0.9521980555767,0.195881461922102,53.3629441992059
+"hapishane","hapishane","hapishane","hapishane","hücre","inek","hücrehapishane","inekhapishane",0.478921186590746,0.401447425935025,0.951025730372695,0.0215383533766107,-7.49146641537391
+"harcamak","harcamak","harcamak","harcamak","israf","coşku","israfharcamak","coşkuharcamak",0.749826881272707,0.42894968259449,0.964397781003218,0.164641561541763,45.5906117966899
+"harici","harici","harici","harici","dahili","aramak","dahiliharici","aramakharici",0.814528945748291,0.463547790427228,0.933699356771685,0.180899232839878,60.9053180988149
+"harika","harika","harika","harika","etkileyici","deri","etkileyiciharika","deriharika",0.69424315488121,0.41073483639221,0.955918468777077,0.0345999539975778,29.4565970884502
+"harika","harika.1","harika.1","harika.1","müthiş","nişan","müthişharika","nişanharika",0.954693199054646,0.389028700731625,0.962296605369966,-0.0542095285186773,0.0508306178543307
+"harita","harita","harita","harita","pusula","adil","pusulaharita","adilharita",0.400081362152494,0.44334889490362,0.925096327528921,0.0476686247458019,27.008848896167
+"hassas","hassas","hassas","hassas","narin","karakter","narinhassas","karakterhassas",0.545035513147148,0.477012581077087,0.902973450044245,-0.00436824741929098,-9.2477096596183
+"hasta","hasta","hasta","hasta","illet","sözlük","illethasta","sözlükhasta",0.598531015166959,0.359218531038829,0.91597592992176,0.046672594116429,12.8459503568483
+"hastalık","hastalık","hastalık","hastalık","nezle","buton","nezlehastalık","butonhastalık",0.480652669148719,0.421671688944015,0.877706573533871,0.0790641598712451,37.6705116108617
+"hatırlamak","hatırlamak","hatırlamak","hatırlamak","unutmak","acil","unutmakhatırlamak","acilhatırlamak",0.833312105145715,0.476824110031603,0.945158870631708,0.128239809607174,40.319461429034
+"havalandırma","havalandırma","havalandırma","havalandırma","valf","resmi olarak","valfhavalandırma","resmi olarakhavalandırma",0.373865574475215,0.407096837452992,0.947804567337267,-0.31861614286954,-100.634975976004
+"havalimanı","havalimanı","havalimanı","havalimanı","terminal","müthiş","terminalhavalimanı","müthişhavalimanı",0.616188885753711,0.420396836411835,0.929712666946808,0.186337254073258,55.5778421817942
+"havlu","havlu","havlu","havlu","battaniye","denizcilik","battaniyehavlu","denizcilikhavlu",0.330849757919272,0.442774442254035,0.87622792866838,-0.00206155434854705,2.68733196596929
+"hayal","hayal","hayal","hayal","gerçeklik","çete","gerçeklikhayal","çetehayal",0.560889891615228,0.424050223659774,0.903154168384819,0.0147188342529669,-5.02124010012017
+"hayatta kalmak","hayatta kalmak","hayatta kalmak","hayatta kalmak","canlı","protesto","canlıhayatta kalmak","protestohayatta kalmak",0.754081477721542,0.348561062261261,0.961342652070861,-0.0730747042841773,-37.2381418185604
+"hayran bırakmak","hayran bırakmak","hayran bırakmak","hayran bırakmak","methetmek","omurga","methetmekhayran bırakmak","omurgahayran bırakmak",0.610359452552746,0.250739599234915,0.950232312421068,0.35353693519855,109.123744686272
+"hayvan","hayvan","hayvan","hayvan","canavar","tebrik etmek","canavarhayvan","tebrik etmekhayvan",0.549908312204448,0.390971276706007,0.9108700900506,0.0471743505815042,10.3842039411351
+"hazırlamak","hazırlamak","hazırlamak","hazırlamak","hazır","olasılık","hazırhazırlamak","olasılıkhazırlamak",0.784127654161006,0.464024493079556,0.942239788444025,0.132149834793559,35.9984619588693
+"hediye","hediye","hediye","hediye","iltifat","dışında","iltifathediye","dışındahediye",0.444730771237127,0.431837563836998,0.96621060316545,-0.0381025170973505,-16.9063651139747
+"helikopter","helikopter","helikopter","helikopter","ambulans","ağırlık","ambulanshelikopter","ağırlıkhelikopter",0.534766532774125,0.331102988719488,0.894914206540926,-0.125734031906469,-36.1969571218319
+"hesaplamak","hesaplamak","hesaplamak","hesaplamak","saymak","bal","saymakhesaplamak","balhesaplamak",0.910240359359002,0.474891777326281,0.965023488604672,0.0827011230800306,29.5141979565967
+"heyecanlı","heyecanlı","heyecanlı","heyecanlı","gururlu","kaya","gururluheyecanlı","kayaheyecanlı",0.687787970674938,0.464102575076187,0.921238252921546,0.0562263216034383,45.425288404353
+"heykel","heykel","heykel","heykel","anıt","kalmak","anıtheykel","kalmakheykel",0.733792848435495,0.422596240419646,0.970736789536866,0.229502801152212,62.6900126449327
+"hidrojen","hidrojen","hidrojen","hidrojen","karbon","resim","karbonhidrojen","resimhidrojen",0.472150467591315,0.399051016885697,0.917323653760497,0.153881588188803,26.6688296985803
+"hindi","hindi","hindi","hindi","tavuk","soylu","tavukhindi","soyluhindi",0.491419122560819,0.367389375107432,0.950071650607026,0.163747283333739,52.7311954492152
+"his","his","his","his","izlenim","piknik","izlenimhis","piknikhis",0.490762671122442,0.300554964128334,0.902188905377487,-0.0521023031285555,-25.2813982515639
+"hiv","hiv","hiv","hiv","aids","analist","aidshiv","analisthiv",0.407335498712756,0.193965421875543,0.892594097419849,0.960495693338601,296.748750009249
+"hizmetçi","hizmetçi","hizmetçi","hizmetçi","dadı","paranoyak","dadıhizmetçi","paranoyakhizmetçi",0.473993366558815,0.384927265417799,0.92976289603664,-0.00439363399201448,-30.0588987433092
+"hortum","hortum","hortum","hortum","kasırga","firma","kasırgahortum","firmahortum",0.616522261706473,0.533635478268529,0.941738205206218,0.1730659065004,79.7234905028192
+"hortum","hortum.1","hortum.1","hortum.1","pompa","köle","pompahortum","kölehortum",0.473188322865923,0.520889116342736,0.925861081577705,0.0655498683578912,24.5507928332795
+"hoş","hoş","hoş","hoş","rahat","aday","rahathoş","adayhoş",0.571612308353232,0.430758543468999,0.910473001068218,-0.0657323211278044,-33.7493471712918
+"hoşçakal","hoşçakal","hoşçakal","hoşçakal","merhaba","böbrek","merhabahoşçakal","böbrekhoşçakal",0.841769240267949,0.2811775045196,0.930451635104412,0.0777071454516692,3.6877848147393
+"hristiyan","hristiyan","hristiyan","hristiyan","katolik","ilerleme","katolikhristiyan","ilerlemehristiyan",0.790713297199105,0.364399745755936,0.907285373306821,0.263309973535954,58.527670665839
+"hâlâ","hâlâ","hâlâ","hâlâ","çoktan","doğum","çoktanhâlâ","doğumhâlâ",0.663064736848106,0.438935064225897,0.943836039107815,0.136728477264832,31.2975942294697
+"hükümet","hükümet","hükümet","hükümet","yönetim","yavaş","yönetimhükümet","yavaşhükümet",0.722556771558423,0.430836649112822,0.917812026277689,0.0934357410790876,14.8501317088368
+"hüsran","hüsran","hüsran","hüsran","sürpriz","alet","sürprizhüsran","alethüsran",0.524382625043843,0.368630681254047,0.944035896590553,-0.223269799723187,-62.9702984161587
+"hızlı","hızlı","hızlı","hızlı","yavaş","iki","yavaşhızlı","ikihızlı",0.767769073754068,0.537417662716996,0.942985465554897,0.0360031439172723,3.5245532264347
+"hızlıca","hızlıca","hızlıca","hızlıca","yavaşça","anatomi","yavaşçahızlıca","anatomihızlıca",0.775004609294063,0.28150618686307,0.898734842745761,0.0869416951701799,15.9395835551516
+"idam","idam","idam","idam","asmak","değer","asmakidam","değeridam",0.566412894645217,0.446618347760201,0.961805935364492,0.0843928622403486,17.8234978513291
+"idrar","idrar","idrar","idrar","kan","riskli","kanidrar","riskliidrar",0.410220646301428,0.264268655252277,0.920983187324808,-0.0761682943079825,-35.2784668714332
+"ifade","ifade","ifade","ifade","yorum","posta","yorumifade","postaifade",0.595583265935777,0.556722880357754,0.962404105563944,0.162353721453974,41.8846033216394
+"ifade etmek","ifade etmek","ifade etmek","ifade etmek","betimlemek","masum","betimlemekifade etmek","masumifade etmek",0.761193889522131,0.396379230946841,0.924427080268547,0.110431875775757,28.3026782480739
+"ihtiyaç duymak","ihtiyaç duymak","ihtiyaç duymak","ihtiyaç duymak","gerekli","misafirperverlik","gerekliihtiyaç duymak","misafirperverlikihtiyaç duymak",0.850374938695661,0.43552963272526,0.926362224803612,-0.267834080062937,-78.359789980141
+"ilaç","ilaç","ilaç","ilaç","tablet","bağışlama","tabletilaç","bağışlamailaç",0.675470671976906,0.470646279327197,0.921520933739831,0.109527570400203,12.7730527583337
+"iletişim","iletişim","iletişim","iletişim","irtibat","bardak","irtibatiletişim","bardakiletişim",0.875641394995738,0.367101762430269,0.951494444564805,-0.0600607084383324,1.95442128713125
+"iletişim","iletişim.1","iletişim.1","iletişim.1","navigasyon","mütevazı","navigasyoniletişim","mütevazıiletişim",0.507820475999494,0.368373557090681,0.938020080397989,0.205110169382379,74.5288101985681
+"ilginç","ilginç","ilginç","ilginç","heyecanlı","şirket","heyecanlıilginç","şirketilginç",0.826833509846464,0.465978812820536,0.923364470324303,-0.0760730519072066,0.577941709357447
+"imparator","imparator","imparator","imparator","emperyal","yetişkin","emperyalimparator","yetişkinimparator",0.53676582146547,0.430391374359796,0.948128503463544,0.0269472839837613,1.18799423120356
+"imparatorluk","imparatorluk","imparatorluk","imparatorluk","hanedan","lamba","hanedanimparatorluk","lambaimparatorluk",0.518799182903338,0.351685446453056,0.913256285599797,0.139486601430311,43.7989049484256
+"imza","imza","imza","imza","damga","sıradan","damgaimza","sıradanimza",0.623031226957661,0.39510806857079,0.960677137027726,0.0383645429743033,19.1977139550289
+"imzalamak","imzalamak","imzalamak","imzalamak","form","beyin","formimzalamak","beyinimzalamak",0.583073153082563,0.401961348750268,0.935869408973312,-0.156962251475024,-51.9608860634372
+"inanmak","inanmak","inanmak","inanmak","güvenmek","dehşet","güvenmekinanmak","dehşetinanmak",0.904827640494052,0.425850249287492,0.928086581327172,-0.0622114162962145,-34.0971055321147
+"inanç","inanç","inanç","inanç","umut","ming","umutinanç","minginanç",0.661651943448987,0.405659121782578,0.88019588772562,0.420524374569463,93.8320432986869
+"incelemek, bulmak","incelemek, bulmak","incelemek, bulmak","incelemek, bulmak","kapsül","cesaret","kapsülincelemek, bulmak","cesaretincelemek, bulmak",0.41261360025041,0.370656666576339,0.957437215494374,-0.142974821816858,-44.9610829478207
+"insan","insan","insan","insan","adam","komisyon","adaminsan","komisyoninsan",0.86864618513428,0.420829649659339,0.871488541353791,0.110948941157823,40.9556259897286
+"insanlar","insanlar","insanlar","insanlar","nüfus","kapan","nüfusinsanlar","kapaninsanlar",0.725568835691483,0.475295204756258,0.941002049847703,0.00193061045786846,-5.62273604338486
+"inşa etmek","inşa etmek","inşa etmek","inşa etmek","inşaat","kamera","inşaatinşa etmek","kamerainşa etmek",0.831557373236742,0.42718505182787,0.911903595755046,-0.0467097545109068,-6.72054268664488
+"ironik","ironik","ironik","ironik","ironi","tahıl","ironiironik","tahılironik",0.876850169754987,0.414093523790162,0.924712932175432,0.101757263093471,8.59841018669374
+"ispat","ispat","ispat","ispat","kanıt","cennet","kanıtispat","cennetispat",0.515256044117781,0.320310362346913,0.899362009646358,0.0622964743307064,24.4554030079852
+"istasyon","istasyon","istasyon","istasyon","platform","başarı","platformistasyon","başarıistasyon",0.571245815188299,0.436960182188922,0.960695094530437,0.000500783868294857,-23.4289494403752
+"istek","istek","istek","istek","talep","ekmek","talepistek","ekmekistek",0.938684343675331,0.470104197729866,0.907321071330822,0.00867762939281486,1.65702857414942
+"itibar","itibar","itibar","itibar","gurur","yeşil","gururitibar","yeşilitibar",0.570857104121282,0.412219167399422,0.889624779174651,0.0888817380891236,26.3285354613174
+"iyi","iyi","iyi","iyi","harika","mars","harikaiyi","marsiyi",0.722872458857062,0.359800320137125,0.861130792161832,0.0450044226558383,1.14143991298226
+"iyileşmek","iyileşmek","iyileşmek","iyileşmek","kurtulmak","kombinasyon","kurtulmakiyileşmek","kombinasyoniyileşmek",0.70661969640162,0.454726979976965,0.951040850382171,0.0171899643046922,-17.9830299430776
+"izin","izin","izin","izin","müsaade","katman","müsaadeizin","katmanizin",0.681876868647359,0.306834067562953,0.876348264371182,-0.0218926813086791,0.399505864192179
+"izlemek","izlemek","izlemek","izlemek","bakmak","amca","bakmakizlemek","amcaizlemek",0.869798440084408,0.374824852374391,0.949951493648591,-0.0158248456668889,10.1788983258607
+"izleyici","izleyici","izleyici","izleyici","kalabalık","kiralama","kalabalıkizleyici","kiralamaizleyici",0.480085363234557,0.393214363176479,0.930641402878123,-0.179634329253651,-46.5513052695884
+"içeride","içeride","içeride","içeride","dışarıda","aşağılamak","dışarıdaiçeride","aşağılamakiçeride",0.743476663784132,0.440109560778182,0.913992649946387,0.217809484328315,70.2645732797339
+"içerik","içerik","içerik","içerik","içermek","elma","içermekiçerik","elmaiçerik",0.732134355180401,0.326020274470745,0.878375880416956,0.11609200310813,48.4121767768263
+"iğrenç","iğrenç","iğrenç","iğrenç","kirli","deprem","kirliiğrenç","depremiğrenç",0.60516078715973,0.332797348096037,0.936063320295118,0.000723568597657653,-1.92457349072367
+"iş","iş","iş","iş","meslek","tatlı","meslekiş","tatlıiş",0.83489963863029,0.476382434744837,0.927397013030303,-0.0579351911382264,-13.4129211324367
+"işletme","işletme","işletme","işletme","sanayi","tanrı","sanayiişletme","tanrıişletme",0.669343471218513,0.392038155125744,0.94280506443506,0.171127148490584,30.5171558795215
+"işçi","işçi","işçi","işçi","çiftçi","elemek","çiftçiişçi","elemekişçi",0.654827224008369,0.448701464407077,0.897821280989054,-0.0079771324659077,-0.233562566627029
+"juliet","juliet","juliet","juliet","romeo","talep","romeojuliet","talepjuliet",0.381969402084393,0.420624861347266,0.932997335565693,1.37871426578267,392.151266678664
+"kabiliyet","kabiliyet","kabiliyet","kabiliyet","kapasite","iş çantası","kapasitekabiliyet","iş çantasıkabiliyet",0.91606399220565,0.420320645162274,0.962154586768347,0.145412084821603,38.843075277233
+"kabul","kabul","kabul","kabul","reddetmek","kule","reddetmekkabul","kulekabul",0.683873630169039,0.479603263933842,0.89918176582598,0.0701045990401762,19.7149318049172
+"kadın","kadın","kadın","kadın","dul","üst","dulkadın","üstkadın",0.491396753989235,0.511026271045072,0.951509361656549,0.107673317515564,9.40575237143082
+"kadın garson","kadın garson","kadın garson","kadın garson","erkek garson","toplam","erkek garsonkadın garson","toplamkadın garson",0.84805089856541,0.276855679197353,0.915958904493352,1.04515632677501,273.433974028764
+"kafatası","kafatası","kafatası","kafatası","kemik","baba","kemikkafatası","babakafatası",0.645975841516417,0.465349690136001,0.918223442724646,0.0661874501324469,12.0446808435594
+"kahkaha","kahkaha","kahkaha","kahkaha","gülümsemek","emperyal","gülümsemekkahkaha","emperyalkahkaha",0.844641045765178,0.377960174450246,0.924713386559504,0.0102784557475922,25.9970756375274
+"kahvaltı","kahvaltı","kahvaltı","kahvaltı","akşam yemegi","güneyli","akşam yemegikahvaltı","güneylikahvaltı",0.752478152950066,0.454705331644884,0.914651611139257,-0.531659970475768,-132.55858242885
+"kahve","kahve","kahve","kahve","fincan","güç","fincankahve","güçkahve",0.708193203533619,0.463638568469117,0.935441779658363,0.0369725507167913,13.1518970940679
+"kale","kale","kale","kale","saray","denemek","saraykale","denemekkale",0.445661962902439,0.352323010704391,0.852007751802453,0.170749673236318,32.8340559915838
+"kalem","kalem","kalem","kalem","kağıt","denizci","kağıtkalem","denizcikalem",0.585082978471964,0.417160997841474,0.849530028914364,-0.0405765277283998,-15.6062007086646
+"kalkış","kalkış","kalkış","kalkış","varış","domuz","varışkalkış","domuzkalkış",0.771237085026253,0.449965445302648,0.920897269972931,0.155731862704328,31.9112368350936
+"kalın","kalın","kalın","kalın","ince","drama","incekalın","dramakalın",0.757849201655721,0.333243953996032,0.880173197752776,-0.023251610719289,-12.8528006381132
+"kamp","kamp","kamp","kamp","piknik","çoğunluk","piknikkamp","çoğunlukkamp",0.561524199006633,0.446084970445145,0.880624489657825,0.204008564110767,45.3571443228406
+"kamyon","kamyon","kamyon","kamyon","jeep","gözyaşı","jeepkamyon","gözyaşıkamyon",0.524133790112939,0.40530276789641,0.927043432050402,-0.0858057540044891,-60.3171594392375
+"kamyonet","kamyonet","kamyonet","kamyonet","römork","dul","römorkkamyonet","dulkamyonet",0.717785014083098,0.420629817849967,0.936448582176251,-0.218184732567559,-57.5133761748224
+"kanser","kanser","kanser","kanser","tümör","hoş","tümörkanser","hoşkanser",0.775706033256844,0.396548439597372,0.930277267602783,-0.145932528205896,-35.9615513529792
+"kapalı","kapalı","kapalı","kapalı","kilitli","sarımsak","kilitlikapalı","sarımsakkapalı",0.817625374728457,0.369881014518384,0.859065111288554,0.15232622341465,20.0475752868589
+"kapanış","kapanış","kapanış","kapanış","açılış","köpek","açılışkapanış","köpekkapanış",0.690375843614367,0.446123084549032,0.906202992661275,0.125874355249944,37.1431658442059
+"kapatmak","kapatmak","kapatmak","kapatmak","açmak","kahraman","açmakkapatmak","kahramankapatmak",0.742966240725979,0.353926525070074,0.931327506657744,0.122399183438731,41.4660082303283
+"kapitalizm","kapitalizm","kapitalizm","kapitalizm","anarşi","iniş","anarşikapitalizm","inişkapitalizm",0.421833438595374,0.307190560174983,0.976211517722076,0.162536835457826,37.9863600223002
+"kaplumbağa","kaplumbağa","kaplumbağa","kaplumbağa","salyangoz","işlem","salyangozkaplumbağa","işlemkaplumbağa",0.679229251078375,0.355403394477151,0.924485910787794,0.267433039952976,57.1610759700042
+"kaptan","kaptan","kaptan","kaptan","komutan","görüş","komutankaptan","görüşkaptan",0.703078823014534,0.39695619901246,0.886497792976043,0.138153632794607,26.7439470797447
+"kapı","kapı","kapı","kapı","geçit","iltifat","geçitkapı","iltifatkapı",0.703094875905731,0.449508304946735,0.9453652810283,0.0477435155953294,12.4195838268305
+"kapı","kapı.1","kapı.1","kapı.1","pencere","ishal","pencerekapı","ishalkapı",0.772350820324175,0.414767022350712,0.906872650119457,0.148156267015355,43.6184432767312
+"kar","kar","kar","kar","yağmur","adam kaçıran","yağmurkar","adam kaçırankar",0.360915353923783,0.366161204746744,0.772753107347569,0.294705146681497,58.3214479980471
+"karaciğer","karaciğer","karaciğer","karaciğer","böbrek","düşman","böbrekkaraciğer","düşmankaraciğer",0.832495629612849,0.40902926313382,0.902186868703124,-0.0566931934260916,-26.3106890846178
+"karanlık","karanlık","karanlık","karanlık","gölge","lazanya","gölgekaranlık","lazanyakaranlık",0.766977062008199,0.364050843732945,0.882815330627511,0.00968166502092349,9.92126140541768
+"karargah","karargah","karargah","karargah","üs","bugün","üskarargah","bugünkarargah",0.335150567526825,0.375610182523376,0.952576806943555,0.0892727075741954,-12.4534793001261
+"kararlılık","kararlılık","kararlılık","kararlılık","cesaret","zincir","cesaretkararlılık","zincirkararlılık",0.757636804741252,0.39019746997629,0.845563872281431,0.15760246070217,32.1746205706875
+"karayolu","karayolu","karayolu","karayolu","yol","iyi","yolkarayolu","iyikarayolu",0.806476707000569,0.476523471770497,0.930926901176615,-0.156962025063624,-41.2898836817831
+"kardeş","kardeş","kardeş","kardeş","dostum","kaos","dostumkardeş","kaoskardeş",0.733375081431159,0.440791380043401,0.900166662933734,0.056097464197294,6.78267831227083
+"kardinal","kardinal","kardinal","kardinal","piskopos","kutu","piskoposkardinal","kutukardinal",0.345661844850855,0.325496643508604,0.872574580202917,0.213880647115095,63.0069810318839
+"kargo","kargo","kargo","kargo","yük","lanet","yükkargo","lanetkargo",0.791994065451071,0.469438602477306,0.93271169689498,0.140854063292951,19.4825803944649
+"kartel","kartel","kartel","kartel","mafya","piyano","mafyakartel","piyanokartel",0.450909100105482,0.279403374884828,0.912143344891402,0.0653386186168838,5.92232808002097
+"karı","karı","karı","karı","koca","roket","kocakarı","roketkarı",0.728933685613112,0.360949071970757,0.90395978256439,0.328316070444356,92.9414217443177
+"karın","karın","karın","karın","omurga","kimyasal","omurgakarın","kimyasalkarın",0.65677819118381,0.395031523231929,0.844810219359184,0.171333094934675,55.349039006256
+"karınca","karınca","karınca","karınca","arı","pencere","arıkarınca","pencerekarınca",0.650935722430521,0.390932537174864,0.902481244561105,0.133569373002665,57.7326923403491
+"karışım","karışım","karışım","karışım","kombinasyon","kasım","kombinasyonkarışım","kasımkarışım",0.842443695533599,0.439783324989229,0.897513085873631,0.0157571082226875,-11.1572299727763
+"kas","kas","kas","kas","sinir","meslek","sinirkas","meslekkas",0.43635248611562,0.473659569864653,0.884704231132306,0.116779443359224,22.564969336985
+"kasket","kasket","kasket","kasket","gözlük","raporlamak","gözlükkasket","raporlamakkasket",0.629734851674411,0.381045649870822,0.922482310575173,0.0140895983382456,-1.26865038989627
+"kavga etmek","kavga etmek","kavga etmek","kavga etmek","mücâdele etmek","ağ","mücâdele etmekkavga etmek","ağkavga etmek",0.707144448571521,0.417428733313759,0.934382817306532,0.241025769856304,72.7318146022687
+"kaybolma","kaybolma","kaybolma","kaybolma","ölüm","şarap","ölümkaybolma","şarapkaybolma",0.552386790042157,0.321249068039235,0.951484323137715,0.0575980891900312,2.13002540718924
+"kaydetme","kaydetme","kaydetme","kaydetme","kayıt","moda","kayıtkaydetme","modakaydetme",0.911602753859105,0.430442943371534,0.929514883117427,0.254733598648914,74.3513154468432
+"kaygı","kaygı","kaygı","kaygı","endişe","gömlek","endişekaygı","gömlekkaygı",0.973234021825727,0.470280550643859,0.90561558746674,0.100519707538879,16.3939654065629
+"kaza","kaza","kaza","kaza","hadise","teklif","hadisekaza","teklifkaza",0.634045590697276,0.470364347338956,0.90938673165138,0.0442511841283662,3.4087560077885
+"kazanan","kazanan","kazanan","kazanan","kaybeden","yumuşak","kaybedenkazanan","yumuşakkazanan",0.738039032235013,0.411709082913746,0.929575789001726,0.249918170042048,52.6607354740573
+"kazanmak","kazanmak","kazanmak","kazanmak","edinmek","intihar","edinmekkazanmak","intiharkazanmak",0.865008517198425,0.446452197799373,0.90700717700551,0.228447780662808,47.3013936255757
+"kaçmak","kaçmak","kaçmak","kaçmak","tüymek","kibar","tüymekkaçmak","kibarkaçmak",0.606018986350529,0.436829524752448,0.914099356343177,-0.0339287038103893,-1.06379855062687
+"kedi","kedi","kedi","kedi","köpek","stres","köpekkedi","streskedi",0.88319353977353,0.343437160114111,0.898001319230642,0.16445911421294,39.731846289799
+"kertenkele","kertenkele","kertenkele","kertenkele","kurbağa","orkestra","kurbağakertenkele","orkestrakertenkele",0.492157941432518,0.421724637521588,0.956363567204396,0.148658631285124,34.1410077662154
+"kesik","kesik","kesik","kesik","gözyaşı","teleskop","gözyaşıkesik","teleskopkesik",0.396106987240689,0.317713871186584,0.904304298004616,0.156712519256851,34.1510995389367
+"keskin nişancı","keskin nişancı","keskin nişancı","keskin nişancı","atıcı","kurtarmak","atıcıkeskin nişancı","kurtarmakkeskin nişancı",0.630778410335084,0.336919977803039,0.972224744399653,0.113891483299175,19.4011108486582
+"keyifsiz","keyifsiz","keyifsiz","keyifsiz","rahatsız","varmak","rahatsızkeyifsiz","varmakkeyifsiz",0.726630417106121,0.350605846077222,0.96010837282325,-0.00261929300122099,-2.52876197231433
+"kibir","kibir","kibir","kibir","cehalet","oluşturmak","cehaletkibir","oluşturmakkibir",0.443816470372502,0.355877276215866,0.920680872007999,0.181372114279868,46.3537441039438
+"kilit","kilit","kilit","kilit","anahtar","battaniye","anahtarkilit","battaniyekilit",0.909074929772014,0.348264768088117,0.853610516719287,0.0888004520156999,46.0576596222859
+"kira","kira","kira","kira","kiralama","kızgınlık","kiralamakira","kızgınlıkkira",0.534038942392115,0.407113699428749,0.854403246160087,0.172154180188676,47.138789278615
+"kitap","kitap","kitap","kitap","kutsal kitap","gövde","kutsal kitapkitap","gövdekitap",0.770873826486262,0.5074417325928,0.867044889035897,0.0134580106801225,-16.1597555627485
+"kişilik","kişilik","kişilik","kişilik","karakter","kör","karakterkişilik","körkişilik",0.77228158513108,0.476842588528336,0.936857251692645,-0.0134209682556843,26.8919327694873
+"klasik","klasik","klasik","klasik","tipik","kulüp","tipikklasik","kulüpklasik",0.685007992825838,0.511934756098938,0.961271424871084,0.118940083889946,32.0464027497062
+"klinik","klinik","klinik","klinik","hastane","damga","hastaneklinik","damgaklinik",0.771720411616406,0.308202962122539,0.919126729392289,-0.017501235234078,-5.403625600846
+"kocaman","kocaman","kocaman","kocaman","büyük","kız evlat","büyükkocaman","kız evlatkocaman",0.945881938007705,0.372818426038338,0.90668509418637,-0.205209003654878,-81.8893206048175
+"kod","kod","kod","kod","kodu","köpek balığı","kodukod","köpek balığıkod",0.798839248229313,0.350930777190901,0.887210269144856,0.0871726347521814,15.4660599592504
+"koku","koku","koku","koku","tat","adaletsiz","tatkoku","adaletsizkoku",0.473608933561367,0.295963567467474,0.902281409815143,0.280448322701381,50.9667390823535
+"kol","kol","kol","kol","el","potansiyel","elkol","potansiyelkol",0.601188542877038,0.365649982613865,0.843064812115337,0.153912436741957,43.7041959220634
+"kolay","kolay","kolay","kolay","imkansız","sinema","imkansızkolay","sinemakolay",0.54731290726444,0.406740475244773,0.920945859416764,0.108979072454651,57.5393677300144
+"kolye","kolye","kolye","kolye","yüzük","ilçe","yüzükkolye","ilçekolye",0.781281644860475,0.41002584949954,0.931918199039215,0.227647813731466,54.752276239892
+"komedi","komedi","komedi","komedi","drama","nesne","dramakomedi","nesnekomedi",0.738396610734589,0.406984007666939,0.959663232786337,0.103932111901204,21.3366094259328
+"komisyon üyesi","komisyon üyesi","komisyon üyesi","komisyon üyesi","müfettiş","yiyecek","müfettişkomisyon üyesi","yiyecekkomisyon üyesi",0.531796345422885,0.361481110183367,0.93295961957883,-0.177264039456391,-26.8867574849999
+"komite","komite","komite","komite","komisyon","golf","komisyonkomite","golfkomite",0.797255001630197,0.320122285316307,0.913143040943062,0.0775154719680799,16.7315396046449
+"komünist","komünist","komünist","komünist","ırkçı","basketbol","ırkçıkomünist","basketbolkomünist",0.637698766775116,0.329184615094756,0.932767264089309,0.0700332346539513,27.968762011386
+"konsantrasyon","konsantrasyon","konsantrasyon","konsantrasyon","odaklanma","torun","odaklanmakonsantrasyon","torunkonsantrasyon",0.85953287764906,0.357101936437834,0.929268240717463,0.35166195477669,88.7883077537692
+"konser","konser","konser","konser","tur","engellemek","turkonser","engellemekkonser",0.536093003063906,0.422576762521143,0.967188638452378,0.040955963601072,7.32300383985728
+"kontes","kontes","kontes","kontes","baron","kural","baronkontes","kuralkontes",0.319185984317956,0.481620690483009,0.860312167899637,0.339850426063297,103.869452448355
+"konu","konu","konu","konu","nesne","imzalamak","nesnekonu","imzalamakkonu",0.532093544390768,0.468988375757866,0.900318643091294,0.1443743475383,31.2922193711003
+"konum","konum","konum","konum","mekan","canavar","mekankonum","canavarkonum",0.673466949960173,0.291985263720666,0.945183871191444,0.0985758374652477,6.89321655864558
+"konuşmak","konuşmak","konuşmak","konuşmak","sohbet","gezegen","sohbetkonuşmak","gezegenkonuşmak",0.781218059018944,0.433276947758747,0.946234038305222,-0.0613243458351279,-23.7055783402642
+"konyak","konyak","konyak","konyak","rom","sorumluluk","romkonyak","sorumlulukkonyak",0.422016370025523,0.358213842855961,0.927288559891907,0.0743084185481946,-14.3145646124693
+"kopya","kopya","kopya","kopya","orijinal","ulusal","orijinalkopya","ulusalkopya",0.584699867209345,0.415598382574784,0.966956659017838,-0.0755620518684562,-17.7872804580888
+"korku","korku","korku","korku","dehşet","proje","dehşetkorku","projekorku",0.742720620881972,0.483989727635747,0.928752892855425,-0.00647300750112412,11.3725786396526
+"korkunç","korkunç","korkunç","korkunç","dehşetli","koruma","dehşetlikorkunç","korumakorkunç",0.919863890106843,0.430469275828103,0.9000526472454,0.092544416950873,23.2273494466773
+"korkutmak","korkutmak","korkutmak","korkutmak","ürkütmek","porno","ürkütmekkorkutmak","pornokorkutmak",0.614084910847597,0.367970466695867,0.909796392699348,0.44410468263088,147.398837560745
+"korumak","korumak","korumak","korumak","kurtarmak","taze","kurtarmakkorumak","tazekorumak",0.829422899063908,0.447265957144884,0.95325142569627,0.0907377010996047,25.1847721736311
+"kovalamak","kovalamak","kovalamak","kovalamak","takip etmek","yansıma","takip etmekkovalamak","yansımakovalamak",0.827798757303512,0.49597214247103,0.97538948623663,0.16827056253138,22.7194358750568
+"kovboy","kovboy","kovboy","kovboy","rodeo","hasta","rodeokovboy","hastakovboy",0.38879942438738,0.365356175494359,0.90966139295275,0.0211998881409332,-15.6187927950749
+"kovmak","kovmak","kovmak","kovmak","istifa","ağız","istifakovmak","ağızkovmak",0.542550238416444,0.481589976025484,0.922207426996558,-0.0837848916870303,-15.3778712951449
+"koymak","koymak","koymak","koymak","sokmak","tanık","sokmakkoymak","tanıkkoymak",0.872110855300479,0.475195555180146,0.95859759649552,0.0618383562161429,4.56917150156232
+"kral","kral","kral","kral","kraliçe","tütün","kraliçekral","tütünkral",0.834924433452446,0.313849023681334,0.907565262104976,-0.0717490651803093,-11.1224264309769
+"krallık","krallık","krallık","krallık","asil","navigasyon","asilkrallık","navigasyonkrallık",0.528538676331812,0.3919446795025,0.922250496519029,0.0138919650944033,5.59107699111416
+"kriz","kriz","kriz","kriz","durum","sensör","durumkriz","sensörkriz",0.632613730946431,0.413598649640193,0.967738038855291,0.292158051501002,73.2806282775473
+"kulak","kulak","kulak","kulak","göz","harika","gözkulak","harikakulak",0.606846313732912,0.378610675249299,0.853443854244771,0.0737984270107932,39.157014869635
+"kullanmak","kullanmak","kullanmak","kullanmak","uygulamak","sandviç","uygulamakkullanmak","sandviçkullanmak",0.812468677832494,0.253255525989931,0.969980176935119,0.123352680509398,14.6259142987378
+"kum","kum","kum","kum","çamur","paralı asker","çamurkum","paralı askerkum",0.607194756350033,0.260825954939795,0.826868911682324,-0.0200643859904167,-8.7143285759463
+"kurt","kurt","kurt","kurt","ayı","aşağıdaki","ayıkurt","aşağıdakikurt",0.397042152504429,0.418401305759399,0.929109330967252,0.093195298648384,21.5466914193805
+"kurtarıcı","kurtarıcı","kurtarıcı","kurtarıcı","kahraman","büyük","kahramankurtarıcı","büyükkurtarıcı",0.540342585351282,0.446988621370236,0.954679658781698,0.0578193916831387,27.4893704284891
+"kutsal","kutsal","kutsal","kutsal","gökyüzü","emlak","gökyüzükutsal","emlakkutsal",0.515006332339404,0.356121585279401,0.973011179882054,0.0231568845013972,-3.41181921147597
+"kutsal","kutsal.1","kutsal.1","kutsal.1","tanrı","yaz","tanrıkutsal","yazkutsal",0.725778807972788,0.440991952682783,0.965945971722793,0.0829172914859164,27.7315322167802
+"kuvvet","kuvvet","kuvvet","kuvvet","güç","bekar","güçkuvvet","bekarkuvvet",0.97101482967896,0.419081955018824,0.87288841071732,0.0630494763619026,15.2558219653014
+"kuzen","kuzen","kuzen","kuzen","akraba","evrim","akrabakuzen","evrimkuzen",0.701736923842709,0.493785888969327,0.918061536702553,0.0504948708888343,30.0734510500788
+"kuzey","kuzey","kuzey","kuzey","güney","irtibat","güneykuzey","irtibatkuzey",0.880467055497304,0.446512783544184,0.863853877471232,0.0566476327332192,5.18890018743491
+"kuş","kuş","kuş","kuş","kelebek","komut","kelebekkuş","komutkuş",0.71397257518612,0.468071045007527,0.831950669455843,0.0619184886375728,0.483708583785415
+"kötü","kötü","kötü","kötü","iyi","cazibe","iyikötü","cazibekötü",0.738422278873363,0.472400455575511,0.868279206706305,0.285250100889248,83.3406114487119
+"köy","köy","köy","köy","kamp","semptom","kampköy","semptomköy",0.624597235096065,0.39017715212643,0.913873233486852,0.0984761279123084,32.719497815805
+"küresel","küresel","küresel","küresel","ulusal","tabanca","ulusalküresel","tabancaküresel",0.703744999513995,0.427830593384004,0.908690904818955,-0.0529380829787082,-26.7305507359391
+"küçük","küçük","küçük","küçük","biraz","kamp","birazküçük","kampküçük",0.803663131707223,0.392414700759498,0.907411739080623,0.0339425649186115,52.4219449605875
+"kıdemsiz","kıdemsiz","kıdemsiz","kıdemsiz","kıdemli","betimlemek","kıdemlikıdemsiz","betimlemekkıdemsiz",0.464557071566483,0.402556589443318,0.897636607532329,0.560662703078126,148.086404306654
+"kırmak","kırmak","kırmak","kırmak","parçalamak","stadyum","parçalamakkırmak","stadyumkırmak",0.928240827061624,0.353035284350606,0.863862145300219,0.120942514800602,30.5808995155603
+"kıyı","kıyı","kıyı","kıyı","plaj","caz","plajkıyı","cazkıyı",0.825438862655373,0.456268800102601,0.932698495294429,0.213372976211766,73.6711461539905
+"kızgın","kızgın","kızgın","kızgın","kıskanç","fragman","kıskançkızgın","fragmankızgın",0.914637036416406,0.412644524200341,0.898335275954352,0.102382675591148,12.9882221348345
+"kızlar","kızlar","kızlar","kızlar","erkekler","rüşvet","erkeklerkızlar","rüşvetkızlar",0.661487752586184,0.40851240593621,0.857109114846753,0.165716111366968,42.0797143684249
+"kış","kış","kış","kış","yaz","amaç","yazkış","amaçkış",0.738349581523431,0.459545008840996,0.905156455235402,0.0816567795005974,33.309015078866
+"lavabo","lavabo","lavabo","lavabo","tuvalet","ufo","tuvaletlavabo","ufolavabo",0.91519918112735,0.275670891120241,0.942670722493009,0.200263694731618,65.9290394805113
+"liberal","liberal","liberal","liberal","tutucu","boğaz","tutuculiberal","boğazliberal",0.264385654316124,0.232258322682227,0.947849136499149,-0.0732821868963705,-22.4381432912162
+"lider","lider","lider","lider","üye","dehşetli","üyelider","dehşetlilider",0.564733195522022,0.430542699549255,0.924625803401174,0.0933451341336905,14.0740274777799
+"liman","liman","liman","liman","koy","delilik","koyliman","delilikliman",0.50060804568364,0.310653158931011,0.932456646942794,-0.00869036391431194,-0.435787537538317
+"limuzin","limuzin","limuzin","limuzin","taksi","hiçbir şey","taksilimuzin","hiçbir şeylimuzin",0.517093460658809,0.256630426982851,0.938026333384292,0.115545649120577,31.224544348653
+"ling","ling","ling","ling","ming","felsefe","mingling","felsefeling",0.653714642835222,0.349033625902183,0.741449940968083,-0.561855437158456,-123.957064711728
+"lokal","lokal","lokal","lokal","bölgesel","zevk","bölgesellokal","zevklokal",0.85583410841265,0.431621391314068,0.912981940264638,0.0402396023540744,8.5375621142673
+"madalya","madalya","madalya","madalya","ganimet","güzergah","ganimetmadalya","güzergahmadalya",0.474744060380471,0.427343658705781,0.88158445335606,0.181477510844511,40.1974314119208
+"madalyon","madalyon","madalyon","madalyon","eser","bankacılık","esermadalyon","bankacılıkmadalyon",0.382795018492879,0.306274072898651,0.953451825513248,-0.0213835256647102,9.74591163056471
+"mahkum","mahkum","mahkum","mahkum","rehin","dedikodu","rehinmahkum","dedikodumahkum",0.428682703991986,0.42525529949371,0.935451613291115,0.103183412815591,48.3033303859775
+"makine","makine","makine","makine","robot","ışıltı","robotmakine","ışıltımakine",0.636858680846734,0.398791268666936,0.930403309122574,0.194818326540885,51.6111912824498
+"maksimum","maksimum","maksimum","maksimum","minimum","generavite","minimummaksimum","generavitemaksimum",0.764702011223193,0.397986593964008,0.922589151620921,0.357694437828965,98.3963262765672
+"makul","makul","makul","makul","adil","roma","adilmakul","romamakul",0.738807572859082,0.380810582668359,0.909210734754713,0.0554565334622678,13.4143375188123
+"mal sahibi","mal sahibi","mal sahibi","mal sahibi","emlak","tatlı","emlakmal sahibi","tatlımal sahibi",0.409557006896582,0.391986381857878,0.942791615944394,0.0461909766792421,13.3897325798225
+"manastır","manastır","manastır","manastır","tapınak","cevap","tapınakmanastır","cevapmanastır",0.847311802998473,0.408550466957298,0.907796317942954,0.00160325274966787,12.2045794865288
+"manipule etmek","manipule etmek","manipule etmek","manipule etmek","kontrol","duvar","kontrolmanipule etmek","duvarmanipule etmek",0.658015682572762,0.40704925475406,0.962257006785514,0.158793115141704,27.8593266060283
+"mantıklı","mantıklı","mantıklı","mantıklı","açıklama","iş arkadaşı","açıklamamantıklı","iş arkadaşımantıklı",0.526646354367207,0.392350348531846,0.987475124207174,0.174953407152472,19.6951615077121
+"masaj","masaj","masaj","masaj","yoga","kısa","yogamasaj","kısamasaj",0.525962246826361,0.325479023854559,0.904665084514951,-0.000207900357774848,-19.6744179687903
+"matematik","matematik","matematik","matematik","fizik","dükkan","fizikmatematik","dükkanmatematik",0.659251635226568,0.407521069274427,0.909579007044454,0.201987328529494,50.7063819677835
+"mavi","mavi","mavi","mavi","kahverengi","dizi","kahverengimavi","dizimavi",0.812819604729802,0.393145835996735,0.864832097646083,-0.0781110291610274,-14.5239236722255
+"mayonez","mayonez","mayonez","mayonez","ketçap","ilerlemek","ketçapmayonez","ilerlemekmayonez",0.226906537359685,0.27961922315193,0.90096417400792,0.183761827859867,69.2280150221117
+"mazeret","mazeret","mazeret","mazeret","güdü","şampiyon","güdümazeret","şampiyonmazeret",0.411763570044864,0.375283856559522,0.922814048816713,0.0811167936615672,3.96353914424458
+"maç","maç","maç","maç","turnuva","çaresiz","turnuvamaç","çaresizmaç",0.64711672714852,0.420862088644616,0.812895820106695,-0.11399612930184,-0.664440458888748
+"mağaza","mağaza","mağaza","mağaza","dükkan","sonuç","dükkanmağaza","sonuçmağaza",0.858148004945242,0.402599618479263,0.920120400302201,0.134546445367278,34.4760693297435
+"mağlubiyet","mağlubiyet","mağlubiyet","mağlubiyet","zafer","soyunmuş","zafermağlubiyet","soyunmuşmağlubiyet",0.774121033644912,0.528355865711389,0.943624004084542,0.12622393749714,35.5854929066275
+"medeniyet","medeniyet","medeniyet","medeniyet","kültür","gizli","kültürmedeniyet","gizlimedeniyet",0.870807261708422,0.368009029880892,0.931901987039467,-0.0460929076267337,-11.3321382247958
+"mekanik","mekanik","mekanik","mekanik","teknik","lezbiyen","teknikmekanik","lezbiyenmekanik",0.733091267147529,0.391822334813272,0.892351953357938,0.267218505290506,49.4433884517013
+"mektup","mektup","mektup","mektup","telgraf","kömür","telgrafmektup","kömürmektup",0.459503133109972,0.439284901126747,0.948398780009324,-0.133181727374067,-27.9868559128868
+"mendil","mendil","mendil","mendil","kumaş","ninja","kumaşmendil","ninjamendil",0.395313673367892,0.397489997774045,0.915175454731696,0.109769671003096,-6.11926128291975
+"merhamet","merhamet","merhamet","merhamet","bağışlama","işaret etmek","bağışlamamerhamet","işaret etmekmerhamet",0.579496803433029,0.36770704982643,0.97022486122282,-0.00108041243004969,8.46797381911597
+"merhamet","merhamet.1","merhamet.1","merhamet.1","sabır","piramit","sabırmerhamet","piramitmerhamet",0.671931941683124,0.338590158235126,0.936117195771435,-0.0439319650141389,-1.40960812262654
+"mermi","mermi","mermi","mermi","kalibre","gurur","kalibremermi","gururmermi",0.414342382999891,0.434715212464415,0.880089238569377,0.106808455651356,43.0003355156983
+"mesaj","mesaj","mesaj","mesaj","uyarı","yoksulluk","uyarımesaj","yoksullukmesaj",0.709639127528599,0.34600630052719,0.880575655788222,0.087091047833882,25.1364058198725
+"metal","metal","metal","metal","demir","izlenim","demirmetal","izlenimmetal",0.789653267306332,0.335108592900919,0.874308333118791,0.139361688744314,23.7530629871973
+"metre","metre","metre","metre","kilometre","albüm","kilometremetre","albümmetre",0.705316281408453,0.301546914168753,0.837216140701176,0.0253401329794414,25.4312242648193
+"meydan okumak","meydan okumak","meydan okumak","meydan okumak","engel","internet","engelmeydan okumak","internetmeydan okumak",0.398107808766847,0.345859797781667,0.967829062339858,0.0628197066251685,13.4346486158914
+"meyve","meyve","meyve","meyve","elma","kullanışlı","elmameyve","kullanışlımeyve",0.633463996214157,0.488084289310104,0.893672912080943,0.195252211295921,34.6960788916477
+"meyve suyu","meyve suyu","meyve suyu","meyve suyu","süt","dahili","sütmeyve suyu","dahilimeyve suyu",0.554584196894635,0.389327900906568,0.951269392447466,0.108956686197176,21.3138433255792
+"mezarlık","mezarlık","mezarlık","mezarlık","mezar","uygulamak","mezarmezarlık","uygulamakmezarlık",0.90011374763993,0.287358413677585,0.906834365329764,0.206451166553306,59.524394972979
+"mezun olmak","mezun olmak","mezun olmak","mezun olmak","diploma","cephanelik","diplomamezun olmak","cephanelikmezun olmak",0.652748718360366,0.327552852869293,0.925429845051156,0.0676736888202293,14.9970805993642
+"mide bulantısı","mide bulantısı","mide bulantısı","mide bulantısı","ishal","zorlu","ishalmide bulantısı","zorlumide bulantısı",0.592866982571796,0.354245213864933,0.917694122749632,0.173696823637841,42.7047685013415
+"mikrofon","mikrofon","mikrofon","mikrofon","kamera","azımsamak","kameramikrofon","azımsamakmikrofon",0.594906097073401,0.355576441228901,0.944384186644181,0.0187053293854222,16.2926226257472
+"mikroskop","mikroskop","mikroskop","mikroskop","teleskop","saçma","teleskopmikroskop","saçmamikroskop",0.673510544224286,0.322568769234591,0.874584705218087,0.293723739099463,65.0689370480095
+"miktar","miktar","miktar","miktar","toplam","methetmek","toplammiktar","methetmekmiktar",0.663784753687556,0.454664248027262,0.952142608650893,0.234880948321995,56.0223887491819
+"millet","millet","millet","millet","ülke","yeterli","ülkemillet","yeterlimillet",0.457328355843718,0.326831015461473,0.892830703493312,0.0375072965124171,11.6187593520489
+"milyar","milyar","milyar","milyar","milyon","doğal olarak","milyonmilyar","doğal olarakmilyar",0.899109139390071,0.300868625118492,0.870460196478612,0.245234205933702,79.9451097298642
+"mimar","mimar","mimar","mimar","mühendis","narin","mühendismimar","narinmimar",0.516898307164673,0.494625902382551,0.871630948022128,0.142909623610916,56.7797017887386
+"minnettarlık","minnettarlık","minnettarlık","minnettarlık","misafirperverlik","çıkarım","misafirperverlikminnettarlık","çıkarımminnettarlık",0.662534510920556,0.365007125925868,0.932332710616222,-0.038354405519209,-20.0442748716855
+"misyon","misyon","misyon","misyon","görev","itiraf etmek","görevmisyon","itiraf etmekmisyon",0.82240161733234,0.374127367864895,0.957398896325379,0.180686797342492,66.8996977451009
+"morfin","morfin","morfin","morfin","aspirin","mekan","aspirinmorfin","mekanmorfin",0.425996113553592,0.422930593170355,0.926263402178528,0.266175658834805,89.0614796154733
+"morluk","morluk","morluk","morluk","çizik","engellemek","çizikmorluk","engellemekmorluk",0.433035271353056,0.404328292073657,0.96355992616031,0.10443282668245,45.7494450612268
+"motel","motel","motel","motel","otel","kalibre","otelmotel","kalibremotel",0.67769158987073,0.32602880918323,0.913016003840966,0.292030458440653,62.3474107411141
+"motor","motor","motor","motor","tank","ızdırap","tankmotor","ızdırapmotor",0.473188376198225,0.384121167882507,0.864026159635265,0.147132675903342,26.2423336391871
+"muharebe","muharebe","muharebe","muharebe","savaş","sherlock","savaşmuharebe","sherlockmuharebe",0.603221945239697,0.322194803224997,0.936317369905827,0.688109467455339,203.035380033648
+"muhbir","muhbir","muhbir","muhbir","kaynak","yakın","kaynakmuhbir","yakınmuhbir",0.443243897844579,0.444337997440754,0.940843944694743,0.114263622152326,51.2808064333772
+"muhtemel","muhtemel","muhtemel","muhtemel","olasılık","bakmak","olasılıkmuhtemel","bakmakmuhtemel",0.868380633660543,0.523786849974536,0.941382368673992,-0.00765607212614577,-17.9739804953592
+"muhtemelen","muhtemelen","muhtemelen","muhtemelen","belki","yönetmek","belkimuhtemelen","yönetmekmuhtemelen",0.861553270924702,0.440711666248671,0.980137879159678,0.101155928192894,56.1226754909752
+"muhteşem","muhteşem","muhteşem","muhteşem","sansasyonel","okuma","sansasyonelmuhteşem","okumamuhteşem",0.658586292379112,0.426387297266685,0.922725019204087,0.109237264868233,14.9757171867108
+"mum","mum","mum","mum","lamba","inşaat","lambamum","inşaatmum",0.525832341173514,0.370929464090118,0.890881885900246,0.191785194310297,53.1697973863766
+"mutasyon","mutasyon","mutasyon","mutasyon","evrim","endişe","evrimmutasyon","endişemutasyon",0.726468003475783,0.378492691409348,0.913928734699994,-0.019431251699653,2.95361372252296
+"mutlu","mutlu","mutlu","mutlu","memnun","alkol","memnunmutlu","alkolmutlu",0.899942786674448,0.378822633842291,0.927242163360117,-0.177462985844082,-67.2428912419172
+"mücevher","mücevher","mücevher","mücevher","elmas","doğrudan","elmasmücevher","doğrudanmücevher",0.491135001693474,0.278673104407557,0.953198874004924,-0.0680443438866444,-3.3355629983372
+"mükafat","mükafat","mükafat","mükafat","bonus","ikincil","bonusmükafat","ikincilmükafat",0.752949160585023,0.474547102270182,0.940954841912443,-0.0590565712069371,-45.3050323976636
+"mükemmel","mükemmel","mükemmel","mükemmel","ideal","bin","idealmükemmel","binmükemmel",0.797895048397601,0.384879091454774,0.951197034063737,0.143279976784339,30.5242418678989
+"müze","müze","müze","müze","kütüphane","düzeltmek","kütüphanemüze","düzeltmekmüze",0.654288737703876,0.398698556212207,0.952528469660538,0.173974172468928,58.0121468605387
+"müzik","müzik","müzik","müzik","caz","mantıksız","cazmüzik","mantıksızmüzik",0.462308578941052,0.431107707984976,0.917264210830157,-0.035475481711964,3.44993029499585
+"müzisyen","müzisyen","müzisyen","müzisyen","şarkıcı","düşmek","şarkıcımüzisyen","düşmekmüzisyen",0.819354018771883,0.344068404559957,0.943944304721487,0.245218797742112,58.4205308442356
+"müşteri","müşteri","müşteri","müşteri","hasta","direnç","hastamüşteri","dirençmüşteri",0.451019162747615,0.474843873873473,0.902817048225201,0.0670479196428376,23.0905430787536
+"nadiren","nadiren","nadiren","nadiren","ara sıra","kampanya","ara sıranadiren","kampanyanadiren",0.674862063228366,0.344321303624756,0.962191739081279,0.0636618814110111,16.4732408454275
+"nakletmek","nakletmek","nakletmek","nakletmek","taşınmak","ilelebet","taşınmaknakletmek","ilelebetnakletmek",0.730055410209281,0.456363109068835,0.962295326485738,-0.015758029592376,26.0218768544545
+"nazik","nazik","nazik","nazik","yumuşak","sağlık","yumuşaknazik","sağlıknazik",0.89065010902862,0.435137091486612,0.902635521340018,0.0449782821404489,46.5603575975433
+"neden","neden","neden","neden","sebep","yetimhane","sebepneden","yetimhaneneden",0.82718461691733,0.366757638934276,0.795984520645568,0.231657926749659,57.2436222165019
+"nene","nene","nene","nene","büyük baba","elmas","büyük babanene","elmasnene",0.476885655439339,0.397471854572409,0.930839282607811,0.369533111675396,88.8591836276871
+"netice","netice","netice","netice","sonuç","yasaklı","sonuçnetice","yasaklınetice",0.451277332202581,0.421701786142176,0.924233540677214,0.0303503555693455,10.983146274182
+"neşe","neşe","neşe","neşe","zevk","satıcı","zevkneşe","satıcıneşe",0.800831844501218,0.402044009406583,0.939989720222345,0.0652354769585641,9.21232248295803
+"nihai","nihai","nihai","nihai","final","üye","finalnihai","üyenihai",0.946098325203542,0.502055237114317,0.967065625274506,-0.108697249102197,-56.1558445384977
+"nitelik","nitelik","nitelik","nitelik","nicelik","aptal","niceliknitelik","aptalnitelik",0.693403734280603,0.436965847189482,0.876937476044177,0.216378503117047,38.6534959213863
+"niyet","niyet","niyet","niyet","amaç","vajina","amaçniyet","vajinaniyet",0.894869374016595,0.463423823260154,0.847755645455034,0.271485312256221,77.8892099943314
+"normal","normal","normal","normal","sağlıklı","ayı","sağlıklınormal","ayınormal",0.638906012404711,0.386821987800462,0.941840111247455,-0.0918472890067552,-32.973137921607
+"nükleer","nükleer","nükleer","nükleer","atomik","sadık","atomiknükleer","sadıknükleer",0.633452596961288,0.366074793984997,0.92147873706984,0.246166776927735,51.7438403303065
+"o","o","o","o","ne","sıklık","neo","sıklıko",0.644929076075778,0.422298809622563,0.885255763449386,0.740126710808962,202.833442213178
+"ofis","ofis","ofis","ofis","çalışma masası","okumak","çalışma masasıofis","okumakofis",0.689526151077998,0.491596207089341,0.959837308679082,0.0483812077103241,-19.4022781028988
+"oksijen","oksijen","oksijen","oksijen","hava","anıt","havaoksijen","anıtoksijen",0.553482688875971,0.237990225278336,0.933013132867956,0.0612691994253194,18.4079492594998
+"okul","okul","okul","okul","sınıf","içgüdü","sınıfokul","içgüdüokul",0.670426316889597,0.390326721856931,0.975999899007995,0.0381829727691708,19.8877456882351
+"okyanus","okyanus","okyanus","okyanus","deniz","profil","denizokyanus","profilokyanus",0.618258081963875,0.312489898130321,0.903260392723251,-0.0454972497535148,-19.750032339016
+"olasılık","olasılık","olasılık","olasılık","şans","tüttürmek","şansolasılık","tüttürmekolasılık",0.784168594414191,0.37365593735823,0.962948355847129,0.0249614257102559,9.2114065744189
+"olay","olay","olay","olay","olgu","yanlış","olguolay","yanlışolay",0.807718691208589,0.469621802897004,0.873253903117602,0.366092936117994,102.095135017983
+"olağan","olağan","olağan","olağan","sıradan","sarmak","sıradanolağan","sarmakolağan",0.837939498368628,0.449489226936695,0.949883140106431,0.0761458471979177,10.3467801393773
+"olağanüstü","olağanüstü","olağanüstü","olağanüstü","fevkalade","dekan","fevkaladeolağanüstü","dekanolağanüstü",0.612359066057147,0.379370152541238,0.913675011898085,0.23283824343307,42.5224090172916
+"olmak","olmak","olmak","olmak","meydana gelmek","cinsel","meydana gelmekolmak","cinselolmak",0.750713674505767,0.446965512596691,0.937798071186455,-0.0356200186216889,1.13017964761661
+"olumsuz","olumsuz","olumsuz","olumsuz","olumlu","anahtar","olumluolumsuz","anahtarolumsuz",0.770004458171445,0.424038423314909,0.915377166525069,0.132444237392236,15.8877906771685
+"on yıl","on yıl","on yıl","on yıl","yüzyıl","illet","yüzyılon yıl","illeton yıl",0.706364892322184,0.457746961215331,0.880595624699227,0.0590678716680566,11.4988596908603
+"onay","onay","onay","onay","izin","otel","izinonay","otelonay",0.725752236390265,0.447576950598461,0.938133572239491,-0.00424640078997229,8.16095158131702
+"onaylamak","onaylamak","onaylamak","onaylamak","onay","emekli maaşı","onayonaylamak","emekli maaşıonaylamak",0.884609039528554,0.325644723209667,0.935454979397669,0.0213041303051936,5.80768018884453
+"onur","onur","onur","onur","ayrıcalık","kilometre","ayrıcalıkonur","kilometreonur",0.748530527467669,0.374867009653892,0.898358562577856,0.0270577894406802,19.5434444079233
+"orada","orada","orada","orada","burada","özgürce","buradaorada","özgürceorada",0.780558290108575,0.400891948123059,0.961292206980877,0.195504881269398,64.6009564973898
+"ordu","ordu","ordu","ordu","lejyon","tost","lejyonordu","tostordu",0.370801053856621,0.427828123045208,0.934252918591889,-0.0869101053403625,-17.452814036126
+"organize etmek","organize etmek","organize etmek","organize etmek","ayarlamak","valf","ayarlamakorganize etmek","valforganize etmek",0.785507343136535,0.292272553187555,0.924623709867515,0.254401662596733,46.0440244962466
+"orman","orman","orman","orman","vahşi orman","beyefendi","vahşi ormanorman","beyefendiorman",0.801682356440205,0.38723874598668,0.928851821039771,0.0810405816068026,24.7470134022274
+"ortaklık","ortaklık","ortaklık","ortaklık","şirket","ısı","şirketortaklık","ısıortaklık",0.723426010422122,0.451192469297911,0.942209848669567,-0.0055271781242307,12.1683325227185
+"otobüs","otobüs","otobüs","otobüs","tren","şikayet","trenotobüs","şikayetotobüs",0.622584649568443,0.448042587819912,0.911576538888308,-0.0726348226846195,-7.96117915803632
+"otorite","otorite","otorite","otorite","yargı","tümör","yargıotorite","tümörotorite",0.653780532344086,0.42789349380714,0.878185734802117,0.000383202431534169,0.353428924806735
+"oturmak","oturmak","oturmak","oturmak","ayakta durmak","alay","ayakta durmakoturmak","alayoturmak",0.779183450767558,0.421768888724433,0.959212099326066,0.00200203369286922,-17.7026214549351
+"oy","oy","oy","oy","çoğunluk","tren","çoğunlukoy","trenoy",0.426596362392433,0.340777455420887,0.91672034434253,-0.145528881095831,-30.5718180486263
+"oyun","oyun","oyun","oyun","oynamak","aşağı","oynamakoyun","aşağıoyun",0.825173599769196,0.434212125332512,0.936355600748153,-0.0573611673804783,-20.2315669656518
+"oyuncak","oyuncak","oyuncak","oyuncak","oyuncak bebek","tutucu","oyuncak bebekoyuncak","tutucuoyuncak",0.831319206155788,0.51542143819932,0.887682545623866,0.0511677710144283,12.1394308268484
+"oyuncu","oyuncu","oyuncu","oyuncu","antrenör","fırın","antrenöroyuncu","fırınoyuncu",0.670838313273785,0.430435948878283,0.903663009210656,0.0880587795537822,21.8565047545904
+"oğlan","oğlan","oğlan","oğlan","kız","rahatsız","kızoğlan","rahatsızoğlan",0.772423876377012,0.433772043778038,0.941380265283699,0.258339435768688,54.3137623939479
+"oğul","oğul","oğul","oğul","kız evlat","benzer","kız evlatoğul","benzeroğul",0.67383676227509,0.462602910633546,0.930504457189672,0.179609361193086,39.2675756970947
+"paket","paket","paket","paket","mektup","dramatik","mektuppaket","dramatikpaket",0.560720905203472,0.305021739633701,0.954312027911087,0.0863908702168514,0.299362810549155
+"pamuk","pamuk","pamuk","pamuk","ipek","intikam","ipekpamuk","intikampamuk",0.58866195522533,0.409489001761321,0.909734044156034,-0.0748141350041099,-26.367489387132
+"para","para","para","para","peşin","kavram","peşinpara","kavrampara",0.636020139730558,0.472244249672305,0.835738567325406,0.103528645422079,22.7346566588643
+"paragraf","paragraf","paragraf","paragraf","bölüm","minnettar","bölümparagraf","minnettarparagraf",0.811581968092345,0.260875517738055,0.93075423789911,0.311251939340927,87.2152683002487
+"paranormal","paranormal","paranormal","paranormal","doğaüstü","anne","doğaüstüparanormal","anneparanormal",0.698139992267464,0.378439517471907,0.921241313618828,0.19205121674069,51.8858602204577
+"parfüm","parfüm","parfüm","parfüm","ruj","vahşi","rujparfüm","vahşiparfüm",0.33973458574194,0.375345898655297,0.924119952566278,0.103580493769209,22.6347329932827
+"parlaklık","parlaklık","parlaklık","parlaklık","ışıltı","küfür","ışıltıparlaklık","küfürparlaklık",0.898271479477549,0.43252095746537,0.94645927497315,0.0329923575073299,6.26761022248832
+"parmak izi","parmak izi","parmak izi","parmak izi","dna","lezzetli","dnaparmak izi","lezzetliparmak izi",0.374044696090641,0.333243484908339,0.881199633701117,-0.159228182102293,-31.741496080521
+"parti","parti","parti","parti","resepsiyon","ketçap","resepsiyonparti","ketçapparti",0.398933643593911,0.518195561620999,0.893033575098976,-0.250953652075059,-69.7485896741215
+"parça","parça","parça","parça","fragman","ara sıra","fragmanparça","ara sıraparça",0.709428848360716,0.488637709065232,0.915341672763995,0.088513234061702,10.0963004097919
+"parçacık","parçacık","parçacık","parçacık","madde","söylemek","maddeparçacık","söylemekparçacık",0.69810272134932,0.415650417135735,0.967253625267215,0.180742265431256,-23.092619764653
+"pasaport","pasaport","pasaport","pasaport","bilet","çamur","biletpasaport","çamurpasaport",0.709493618341743,0.268346081273925,0.908526293350763,0.0362166537994014,0.431152046505986
+"pasta","pasta","pasta","pasta","tatlı","bölgesel","tatlıpasta","bölgeselpasta",0.516102211663361,0.373917156518532,0.942961108734593,0.112418742887317,30.2390284649306
+"pastırma","pastırma","pastırma","pastırma","tost","kader","tostpastırma","kaderpastırma",0.604458112186464,0.450496156693464,0.944331006434462,-0.0108777829931821,-23.4334508445746
+"patika","patika","patika","patika","güzergah","atme","güzergahpatika","atmepatika",0.41250550573599,0.388237543713486,0.954002647664581,0.524970002124731,143.687002596885
+"patlama","patlama","patlama","patlama","deprem","sahte","deprempatlama","sahtepatlama",0.650219700545972,0.435315849678913,0.878244138339037,-0.048389977075279,-29.1802178998813
+"patlatmak","patlatmak","patlatmak","patlatmak","patlamak","fevkalade","patlamakpatlatmak","fevkaladepatlatmak",0.94971976403352,0.433937844294572,0.953687161965524,-0.365154126072267,-115.016637122694
+"patlayıcı","patlayıcı","patlayıcı","patlayıcı","bomba","yıl dönümü","bombapatlayıcı","yıl dönümüpatlayıcı",0.720580964092797,0.39245215664952,0.94346145013116,0.050022098066792,19.7509059373707
+"patron","patron","patron","patron","yönetici","kritik","yöneticipatron","kritikpatron",0.664468471839018,0.346509200635073,0.955992779750644,0.0285182266061927,7.26441224433995
+"pazar","pazar","pazar","pazar","cumartesi","bonus","cumartesipazar","bonuspazar",0.783763201665824,0.399747821097775,0.823457233711957,0.328512575778463,75.8269416220463
+"pazarlama","pazarlama","pazarlama","pazarlama","reklâm","sebep","reklâmpazarlama","sebeppazarlama",0.467277866507212,0.446757046818472,0.96432188358022,0.0742709937249051,10.2200195996642
+"penis","penis","penis","penis","vajina","yer değiştirmek","vajinapenis","yer değiştirmekpenis",0.509958117730796,0.278819280766018,0.892499962012337,0.419186674460459,133.708250837082
+"perspektif","perspektif","perspektif","perspektif","görüş","ses","görüşperspektif","sesperspektif",0.798488932099836,0.348142280820751,0.972853364954035,0.0989001191231739,40.3386702987691
+"peynir","peynir","peynir","peynir","ekmek","hata","ekmekpeynir","hatapeynir",0.673167242310421,0.383605501834686,0.915611510855876,0.116503945708535,23.3394280573173
+"pilot","pilot","pilot","pilot","astronot","sezar","astronotpilot","sezarpilot",0.524201434441404,0.345545775414348,0.943840872963641,-0.0250695032215868,-27.4115851651023
+"pis","pis","pis","pis","edepsiz","durum","edepsizpis","durumpis",0.479299495009521,0.676997615049768,0.881059392173244,0.177161173595206,34.8804502818322
+"planlama","planlama","planlama","planlama","hazırlık","şerif","hazırlıkplanlama","şerifplanlama",0.643373508166971,0.264483003547665,0.965126680623726,0.169280785883354,51.2360528423299
+"plastik","plastik","plastik","plastik","çimento","kabile","çimentoplastik","kabileplastik",0.438905273679113,0.366786412984391,0.94481712229919,-0.0199864870311205,-12.8495475418854
+"poker","poker","poker","poker","kumar","mide","kumarpoker","midepoker",0.514556260728798,0.25807631814705,0.951225967645758,0.265942472926644,49.6716845142282
+"politik","politik","politik","politik","kritik","kelebek","kritikpolitik","kelebekpolitik",0.516814168860158,0.377877632123232,0.936969692743445,0.213482305688284,45.7812734222816
+"politika","politika","politika","politika","gazetecilik","tırnak","gazetecilikpolitika","tırnakpolitika",0.572428980375742,0.372039604307884,0.914572542826551,0.161536662825944,34.8441306535815
+"politikacı","politikacı","politikacı","politikacı","politika","minimum","politikapolitikacı","minimumpolitikacı",0.817004393378112,0.371681532057176,0.952192159927778,0.0708871695845566,10.5922684403284
+"popo","popo","popo","popo","kıç","kiracı","kıçpopo","kiracıpopo",0.5055730123271,0.374709818698992,0.949012382224928,0.223968392427573,68.0156017306982
+"pozisyon","pozisyon","pozisyon","pozisyon","durum","kötülük","durumpozisyon","kötülükpozisyon",0.513086510797556,0.487603464492179,0.90102270716782,0.0885990720101463,32.9699498553946
+"pratikte","pratikte","pratikte","pratikte","resmen","sohbet","resmenpratikte","sohbetpratikte",0.623117631264698,0.392329341861469,0.964423326796292,0.226145085905373,75.2918907105592
+"prens","prens","prens","prens","prenses","takvim","prensesprens","takvimprens",0.892244793380401,0.333019913050252,0.884305376372858,0.0802067454069229,17.8467491671847
+"problem","problem","problem","problem","sorun","ölüm","sorunproblem","ölümproblem",0.976851064625855,0.474876672266685,0.94498879579599,-0.00663103388423003,-7.75780423662206
+"profesyonel","profesyonel","profesyonel","profesyonel","amatör","onay","amatörprofesyonel","onayprofesyonel",0.758562964829744,0.464143323924415,0.919990583007426,0.0255285745996165,1.2339758465979
+"profesör","profesör","profesör","profesör","dekan","saygı","dekanprofesör","saygıprofesör",0.617154854469104,0.45018500142375,0.923539385465516,0.174428228146916,60.8410411850391
+"program","program","program","program","proje","kumaş","projeprogram","kumaşprogram",0.787590873509002,0.411323380794894,0.9733050493502,-0.013080128141239,-19.4172893631571
+"prosedür","prosedür","prosedür","prosedür","işlem","sıcak","işlemprosedür","sıcakprosedür",0.833614279622375,0.436776474782667,0.925934182093984,0.133744952818794,15.916884134069
+"protokol","protokol","protokol","protokol","kural","korsan","kuralprotokol","korsanprotokol",0.593861318690533,0.365327726084894,0.89936680768739,0.0723131994873804,16.7230556408756
+"prototip","prototip","prototip","prototip","model","abur cubur","modelprototip","abur cuburprototip",0.761558562521436,0.324789375986419,0.890759065854384,0.0518575168486456,15.8074261508178
+"psikoloji","psikoloji","psikoloji","psikoloji","anatomi","çatlak","anatomipsikoloji","çatlakpsikoloji",0.552098817696711,0.294682148240252,0.927938119175496,0.16146167645168,36.6682414930935
+"psikolojik","psikolojik","psikolojik","psikolojik","tıbbi","beklemek","tıbbipsikolojik","beklemekpsikolojik",0.598478985218595,0.357700075192837,0.920535615124286,-0.12116278343107,-56.8166959905566
+"puro","puro","puro","puro","tüttürmek","taşınmak","tüttürmekpuro","taşınmakpuro",0.435347150026978,0.371363503936702,0.967500816085987,-0.0137668079252484,-14.4372286469612
+"radyasyon","radyasyon","radyasyon","radyasyon","bulaşma","çift","bulaşmaradyasyon","çiftradyasyon",0.507330557738712,0.335416584126674,0.962226890986157,0.0906182732657747,21.7990126031158
+"rahip","rahip","rahip","rahip","keşiş","ince","keşişrahip","incerahip",0.568598992371304,0.399167740645767,0.900229894243982,-0.111644395336068,-54.8667316172144
+"rakip","rakip","rakip","rakip","düşman","çizik","düşmanrakip","çizikrakip",0.813867144666795,0.438862297122871,0.92642654677903,0.0255428899367101,-7.52848444621986
+"rakun","rakun","rakun","rakun","sincap","güneş ile ilgili","sincaprakun","güneş ile ilgilirakun",0.414876138565548,0.292821057370074,0.944515743951064,0.109201850725161,34.7283908867548
+"reaktör","reaktör","reaktör","reaktör","jeneratör","tepe","jeneratörreaktör","tepereaktör",0.540326717004224,0.337686897900001,0.940512137103725,0.168315988285591,37.411008583915
+"resmi","resmi","resmi","resmi","resmi olarak","kelime","resmi olarakresmi","kelimeresmi",0.86180733673141,0.517524703442821,0.950998655720661,0.00218535520525026,-20.1312685670874
+"ressam","ressam","ressam","ressam","sanatçı","ekstra","sanatçıressam","ekstraressam",0.582665773911,0.462294371942753,0.946965272950211,0.155537935558207,70.6249573433062
+"restoran","restoran","restoran","restoran","pub","aids","pubrestoran","aidsrestoran",0.699068150454519,0.336489909698587,0.926599399729769,0.074198163286269,37.473747303642
+"roma","roma","roma","roma","sezar","inatçı","sezarroma","inatçıroma",0.307005848308805,0.353045006487534,0.920808530156008,0.0344376991061838,12.0280361649759
+"romantik","romantik","romantik","romantik","dramatik","başkent","dramatikromantik","başkentromantik",0.652313570119038,0.389490261346199,0.931724133687631,0.0860680736654675,21.9425730188459
+"rüya","rüya","rüya","rüya","kâbus","normalde","kâbusrüya","normalderüya",0.4023853790136,0.43659077771175,0.920966858471647,-0.0249603643013045,-17.9980195612487
+"sabah","sabah","sabah","sabah","yarın","plaj","yarınsabah","plajsabah",0.788853976743868,0.460909124651969,0.868637940580501,-0.129649663064242,-30.615631778281
+"sabotaj","sabotaj","sabotaj","sabotaj","ispiyonculuk","şekerleme yapmak","ispiyonculuksabotaj","şekerleme yapmaksabotaj",0.565358663610135,0.424808242715016,0.945021151483476,-0.12144228616001,-51.0817387216607
+"sade","sade","sade","sade","basitçe","saymak","basitçesade","saymaksade",0.501712803354698,0.57705849879694,0.961876058342925,0.0214680608578718,26.0776839964276
+"sahtekar","sahtekar","sahtekar","sahtekar","komplo","öpmek","komplosahtekar","öpmeksahtekar",0.390373423414233,0.392175267193607,0.943034409471688,0.0589532900570934,18.2764825057727
+"sakal","sakal","sakal","sakal","saç","sorgulama","saçsakal","sorgulamasakal",0.509426219720793,0.459343853119442,0.871301237438769,0.490717008916964,109.963347477587
+"sakatlık","sakatlık","sakatlık","sakatlık","yaralanma","vahşi orman","yaralanmasakatlık","vahşi ormansakatlık",0.822796402803472,0.26896628128148,0.888371525711373,0.0729241156468984,-16.7879348223453
+"sakinlik","sakinlik","sakinlik","sakinlik","sessizlik","kanıt","sessizliksakinlik","kanıtsakinlik",0.832804040674843,0.425769377710756,0.922553638487107,0.189134646160951,51.3350479464658
+"saklamak","saklamak","saklamak","saklamak","örtmek","bilet","örtmeksaklamak","biletsaklamak",0.652752789269069,0.410390851842539,0.953181109723353,0.0587052460440897,42.0131709971939
+"salak","salak","salak","salak","aptal","pound","aptalsalak","poundsalak",0.542396181560051,0.423253610749535,0.91294038217859,0.689674007535905,177.334182892405
+"salata","salata","salata","salata","çorba","lig","çorbasalata","ligsalata",0.679535815863341,0.379533724097961,0.941150935480194,0.213592298922393,69.7940988526852
+"saldırgan","saldırgan","saldırgan","saldırgan","kurban","ayarlamak","kurbansaldırgan","ayarlamaksaldırgan",0.476422503171004,0.386935683515845,0.903104414533618,0.0351010874018547,25.5428793001654
+"saldırı","saldırı","saldırı","saldırı","istila","salyangoz","istilasaldırı","salyangozsaldırı",0.718052335471981,0.400801962530146,0.950122958702647,0.0799236364212809,27.7183593395981
+"salı","salı","salı","salı","pazartesi günü","ruj","pazartesi günüsalı","rujsalı",0.590287904313879,0.629794169375094,0.803628398487311,0.188174456745962,42.6310344897214
+"samimi","samimi","samimi","samimi","kişisel","kilo","kişiselsamimi","kilosamimi",0.682647395160959,0.281172795521478,0.947051792839529,-0.10308569912246,-13.9857990376855
+"samuray","samuray","samuray","samuray","ninja","kalabalık","ninjasamuray","kalabalıksamuray",0.322279772075333,0.363787700322877,0.924632339581524,0.330002065169062,76.8335802077085
+"sancı","sancı","sancı","sancı","ızdırap","akraba","ızdırapsancı","akrabasancı",0.637316677340406,0.469251690476298,0.949963089947748,0.0994407244868865,0.087969843625956
+"sandalye","sandalye","sandalye","sandalye","masa","eser","masasandalye","esersandalye",0.514235914187447,0.463265128301209,0.942228259014516,0.0331000316756498,16.3005872890558
+"santimetre","santimetre","santimetre","santimetre","mil","canlı","milsantimetre","canlısantimetre",0.494458639535789,0.302460667639067,0.961036394715829,0.101883795106372,30.896394680134
+"sarhoş","sarhoş","sarhoş","sarhoş","ayık","uyarı","ayıksarhoş","uyarısarhoş",0.678384595766448,0.421308706212407,0.95477511426753,0.0036718203436033,-4.0840827227255
+"sarı","sarı","sarı","sarı","kırmızı","beslemek","kırmızısarı","beslemeksarı",0.847849591528477,0.411391116505004,0.84461742530624,0.268834138050004,69.7346115939894
+"sarılmak","sarılmak","sarılmak","sarılmak","öpmek","hadise","öpmeksarılmak","hadisesarılmak",0.880119713717352,0.386594411563606,0.937029594288178,0.158864386386347,56.7021312461526
+"satmak","satmak","satmak","satmak","satın almak","rumuz","satın almaksatmak","rumuzsatmak",0.775201629709209,0.426267491666167,0.927759809572502,0.196183171476253,63.0701483430651
+"satış","satış","satış","satış","müzayede","durum","müzayedesatış","durumsatış",0.598109687495473,0.45915538900906,0.922907722824774,-0.056386709739011,-33.4295759193943
+"savaş alanı","savaş alanı","savaş alanı","savaş alanı","arena","yaşlı","arenasavaş alanı","yaşlısavaş alanı",0.618059844953753,0.414284941674504,0.941947114858988,0.0309615055356244,15.1726518186476
+"savaşçı","savaşçı","savaşçı","savaşçı","asker","ay","askersavaşçı","aysavaşçı",0.766723413214837,0.334258923294293,0.970921151727783,-0.112266936366645,-32.7331690928484
+"savaşçı","savaşçı.1","savaşçı.1","savaşçı.1","şampiyon","bölüm","şampiyonsavaşçı","bölümsavaşçı",0.641755182714277,0.460695865698625,0.958709319949322,-0.000352395574137632,6.10834915092198
+"savcı","savcı","savcı","savcı","avukat","kontrol","avukatsavcı","kontrolsavcı",0.815205071975388,0.432309644917938,0.883940431882514,-0.00657199881997694,-1.93952909582697
+"savunmak","savunmak","savunmak","savunmak","korumak","yaratma","korumaksavunmak","yaratmasavunmak",0.863366700659509,0.495333073692652,0.985368938868523,0.0912205771313719,23.0478992928831
+"saygıdeğer","saygıdeğer","saygıdeğer","saygıdeğer","hak etmek","karnaval","hak etmeksaygıdeğer","karnavalsaygıdeğer",0.600141580734997,0.364922547319795,0.932192959005683,0.0687774117446282,21.2373737454952
+"sağlamak","sağlamak","sağlamak","sağlamak","etkinleştirme","şimşek","etkinleştirmesağlamak","şimşeksağlamak",0.583284632831334,0.361787872112789,0.884061614708624,-0.0221100917042035,-7.32870989448929
+"sağır","sağır","sağır","sağır","kör","özgürlük","körsağır","özgürlüksağır",0.478846534036692,0.404343676955602,0.870089904903492,0.221371890703059,64.0775133933935
+"sefalet","sefalet","sefalet","sefalet","yoksulluk","akşam yemegi","yoksulluksefalet","akşam yemegisefalet",0.411247132883782,0.40121399228454,0.908449266205571,0.635101246652588,163.338400952218
+"selamlamak","selamlamak","selamlamak","selamlamak","tebrik etmek","kül","tebrik etmekselamlamak","külselamlamak",0.862652579071907,0.408344189411975,0.926156222929162,0.139327852595784,25.4519311034297
+"sembol","sembol","sembol","sembol","bayrak","koca","bayraksembol","kocasembol",0.629557087609249,0.368948018821702,0.965490654898968,0.0840091775905542,25.6588075347488
+"semt","semt","semt","semt","ilçe","katil","ilçesemt","katilsemt",0.508500122365414,0.498001544168114,0.914259132458453,0.0803922356395881,15.274333595402
+"senato","senato","senato","senato","parlamento","alan","parlamentosenato","alansenato",0.696190650895487,0.416298733553437,0.893620404182091,0.403401115616074,79.0792320784476
+"senatör","senatör","senatör","senatör","vali","sorun","valisenatör","sorunsenatör",0.335266854540158,0.330588341354684,0.85784938584698,-0.00959156272733024,10.0522860154726
+"sendrom","sendrom","sendrom","sendrom","semptom","içmek","semptomsendrom","içmeksendrom",0.656569504095251,0.349428278286131,0.958427191792228,-0.0416616403443378,-27.5920149055383
+"serebral","serebral","serebral","serebral","beyin","hobi","beyinserebral","hobiserebral",0.802635244645906,0.435304923507044,0.903726589899403,-0.0850459687783962,8.99340239874562
+"sergi","sergi","sergi","sergi","galeri","söylence","galerisergi","söylencesergi",0.682510471779669,0.39706592350921,0.937590639663752,0.387341367616114,96.9590009741107
+"serin","serin","serin","serin","ılık","washington","ılıkserin","washingtonserin",0.744317548529239,0.295870225841307,0.887373092575374,0.52829606031038,139.673874313972
+"ses","ses","ses","ses","gürültü","yolcu","gürültüses","yolcuses",0.470792473151206,0.403722595296917,0.901535286640522,0.0260994019837615,9.23796185612753
+"sessizlik","sessizlik","sessizlik","sessizlik","sessiz","biriktirmek","sessizsessizlik","biriktirmeksessizlik",0.872392996306265,0.439940619284683,0.923766535840697,0.134127312701504,55.3343112564244
+"sevgili","sevgili","sevgili","sevgili","metres","güvenmek","metressevgili","güvenmeksevgili",0.363223816873517,0.386298004008193,0.911765347822141,-0.0239005505873401,-4.94104291183885
+"sevimli","sevimli","sevimli","sevimli","güzel","hazine","güzelsevimli","hazinesevimli",0.780613862595752,0.473145819735419,0.912102497352498,-0.0173125278424483,-6.20578754217911
+"sezgi","sezgi","sezgi","sezgi","içgüdü","afrika","içgüdüsezgi","afrikasezgi",0.666700491399551,0.402818209979271,0.891246019753754,0.149048918023498,14.2234164861586
+"seçenek","seçenek","seçenek","seçenek","seçim","fazlasıyla","seçimseçenek","fazlasıylaseçenek",0.89917497517838,0.477751374144681,0.976915568253142,0.0702420007019471,7.82867466476353
+"seçim","seçim","seçim","seçim","kampanya","nezle","kampanyaseçim","nezleseçim",0.519773327000079,0.417685866814188,0.942685621251428,-0.00549601872436684,-13.285440560373
+"seçmek","seçmek","seçmek","seçmek","tercih etmek","telgraf","tercih etmekseçmek","telgrafseçmek",0.882107748753631,0.420329715651099,0.942229407295829,-0.029536766404507,1.90102565524944
+"seçmen","seçmen","seçmen","seçmen","aday","mühendis","adayseçmen","mühendisseçmen",0.579256506860388,0.509288532375626,0.965338942037249,0.189911581451904,67.2710765300004
+"sigara","sigara","sigara","sigara","tütün","eşek","tütünsigara","eşeksigara",0.869666351562983,0.507724201847905,0.963968633630446,0.202238435967564,45.2610260488792
+"silâh","silâh","silâh","silâh","tabanca","artı","tabancasilâh","artısilâh",0.462328379215938,0.353863110883845,0.953204105241663,0.0593936429348855,24.8202040547944
+"sinyal","sinyal","sinyal","sinyal","sıklık","gece","sıklıksinyal","gecesinyal",0.44110569371252,0.461912150907662,0.913467001426576,0.107194428671986,24.9332292938258
+"sirk","sirk","sirk","sirk","hayvanat bahçesi","takip etmek","hayvanat bahçesisirk","takip etmeksirk",0.357493054544843,0.449073181467813,0.855408921273722,0.222563303780084,94.4096801481385
+"sis","sis","sis","sis","bulut","kişi","bulutsis","kişisis",0.436377059137893,0.435868029286097,0.92699094214954,0.239457419429902,69.5400727598969
+"sistem","sistem","sistem","sistem","ağ","ay","ağsistem","aysistem",0.486263726285035,0.445829309706291,0.946191752189917,0.202742750610228,56.8684699552977
+"siyah","siyah","siyah","siyah","beyaz","ispiyonculuk","beyazsiyah","ispiyonculuksiyah",0.743215862219622,0.347488569155956,0.858070592523409,0.235748380522408,45.8773005281861
+"skandal","skandal","skandal","skandal","dedikodu","dna","dedikoduskandal","dnaskandal",0.354020252472013,0.296962632903229,0.901617635970394,-0.0349568154663909,11.6206166756506
+"soba","soba","soba","soba","fırın","sanat","fırınsoba","sanatsoba",0.55619488868011,0.443801712530376,0.940627139562938,0.214276433332784,54.4517670309275
+"soda","soda","soda","soda","limonata","kraliçe","limonatasoda","kraliçesoda",0.439620652095751,0.240487971817665,0.940811747240385,0.0384111823558413,17.766224382697
+"sokak","sokak","sokak","sokak","bulvar","ameliyat etmek","bulvarsokak","ameliyat etmeksokak",0.560692035462193,0.410613783951719,0.922029863881105,0.138859150997756,26.9354205171692
+"sokak","sokak.1","sokak.1","sokak.1","köşe","arttırmak","köşesokak","arttırmaksokak",0.66240829108706,0.417143398230462,0.969222565484264,0.127522114588279,37.2634756871457
+"sol","sol","sol","sol","sağ","tas","sağsol","tassol",0.621231098390862,0.462066920055258,0.87307566969636,0.216528779123023,43.5878489305436
+"son","son","son","son","ilk","kask","ilkson","kaskson",0.518863627223679,0.397023224739014,0.895665797444434,0.257005086209543,55.488505028183
+"sonbahar","sonbahar","sonbahar","sonbahar","ilkbahar","dikkat","ilkbaharsonbahar","dikkatsonbahar",0.82507562620939,0.391666767013318,0.939597095553361,0.118572444392221,54.6610216640905
+"sonuçta","sonuçta","sonuçta","sonuçta","nihayet","tanımak","nihayetsonuçta","tanımaksonuçta",0.767592056771066,0.453404952712957,0.959366898518297,0.113524586133024,21.9273417081457
+"sormak","sormak","sormak","sormak","soru","sözleşme","sorusormak","sözleşmesormak",0.797951430775175,0.45916950023606,0.970037202752479,0.0292650748502554,22.8936241576509
+"sorumsuz","sorumsuz","sorumsuz","sorumsuz","mantıksız","platform","mantıksızsorumsuz","platformsorumsuz",0.743986832229577,0.328551903471544,0.928807184978107,0.0819590292671957,20.7972147968478
+"sos","sos","sos","sos","krema","bulvar","kremasos","bulvarsos",0.509515539065763,0.408644913802747,0.813487023942109,0.156451209256801,41.7975039711803
+"soyadı","soyadı","soyadı","soyadı","rumuz","öğrenmek","rumuzsoyadı","öğrenmeksoyadı",0.389831468426832,0.475823358696052,0.922397277895443,0.0933862928651882,26.4501400554556
+"soygun","soygun","soygun","soygun","hırsızlık","nüfus","hırsızlıksoygun","nüfussoygun",0.562031269498671,0.382612800423198,0.948190463105884,0.119102041535778,30.5093448514397
+"soygunculuk","soygunculuk","soygunculuk","soygunculuk","aşırmak","kesinlikle","aşırmaksoygunculuk","kesinliklesoygunculuk",0.392842470277813,0.26512722006568,0.974481286445357,-0.165237329265759,-62.6593359037662
+"soğan","soğan","soğan","soğan","sarımsak","yargı","sarımsaksoğan","yargısoğan",0.869303674129198,0.348509879948071,0.893394983024065,0.180957052738081,43.8368512366825
+"soğuk","soğuk","soğuk","soğuk","sıcak","orgazm","sıcaksoğuk","orgazmsoğuk",0.791912084683247,0.342332939087233,0.869645973618078,0.234023721186946,56.2834799874358
+"spagetti","spagetti","spagetti","spagetti","lazanya","mevcudiyet","lazanyaspagetti","mevcudiyetspagetti",0.411383595546333,0.329918592411245,0.878780863953052,0.347682432704288,67.8685506265019
+"spor","spor","spor","spor","hobi","gönüllü","hobispor","gönüllüspor",0.583361402070389,0.349978583420405,0.911772240421759,0.0101464713040912,1.96512018430894
+"star","star","star","star","ünlü","tapınak","ünlüstar","tapınakstar",0.634296743292733,0.407523451800163,0.921696827837127,-0.042621514333503,14.2242963850262
+"stil","stil","stil","stil","ritim","konmak","ritimstil","konmakstil",0.532196664233979,0.393131936573379,0.962767322246178,0.0396850551528087,25.2395783665413
+"strateji","strateji","strateji","strateji","plan","pub","planstrateji","pubstrateji",0.625726470797053,0.357685920759494,0.91390149318035,0.284312987977901,105.366733807584
+"suikastçi","suikastçi","suikastçi","suikastçi","paralı asker","bayrak","paralı askersuikastçi","bayraksuikastçi",0.451289727352044,0.335605309797,0.96313457161703,0.129814845051532,45.8580997134461
+"susuzluk","susuzluk","susuzluk","susuzluk","açlık","kişisel","açlıksusuzluk","kişiselsusuzluk",0.902361594609076,0.330265360832444,0.943730588931475,0.109011701071659,32.7969588251217
+"suç","suç","suç","suç","günah","vahiy","günahsuç","vahiysuç",0.921317567127402,0.623068466073276,0.966082268872855,-0.087490315600533,-26.4068730448314
+"suçlama","suçlama","suçlama","suçlama","şikayet","güvenilir","şikayetsuçlama","güvenilirsuçlama",0.752382578061877,0.481641353177935,0.963654140454364,-0.0650671373322032,-22.4140574410956
+"suçlu","suçlu","suçlu","suçlu","hırsız","başka yerde","hırsızsuçlu","başka yerdesuçlu",0.66644230512208,0.39774460223732,0.927943938140051,0.202280008474116,53.6548999327005
+"suçlu","suçlu.1","suçlu.1","suçlu.1","masum","patates","masumsuçlu","patatessuçlu",0.508840393978219,0.408670972719375,0.967661876570806,-0.0969830787838621,-46.0800602205169
+"sürat","sürat","sürat","sürat","mesafe","ilham vermek","mesafesürat","ilham vermeksürat",0.486197183518744,0.376204429221464,0.940204991068551,0.265133166627215,73.6437764098065
+"sürdürmek","sürdürmek","sürdürmek","sürdürmek","kalmak","altın","kalmaksürdürmek","altınsürdürmek",0.751381912617422,0.41850008533052,0.954596701067174,0.106354174267568,11.5558573322352
+"sürdürmek","sürdürmek.1","sürdürmek.1","sürdürmek.1","korumak","sansasyonel","korumaksürdürmek","sansasyonelsürdürmek",0.699095857944035,0.390439186896302,0.970796504412181,0.109116630587582,19.672657353133
+"sürekli","sürekli","sürekli","sürekli","daima","ironi","daimasürekli","ironisürekli",0.896308482323278,0.357976676604539,0.969241930545433,-0.0162672478993939,-5.29913322423749
+"sürmek","sürmek","sürmek","sürmek","binmek","çip","binmeksürmek","çipsürmek",0.768489297861089,0.538909461656456,0.923552544506518,0.00622566122857593,40.0514937797257
+"sürücü","sürücü","sürücü","sürücü","yolcu","ünlü","yolcusürücü","ünlüsürücü",0.678659534175521,0.421805496665769,0.90729999904871,0.141988423770174,51.5904152158539
+"sıcaklık","sıcaklık","sıcaklık","sıcaklık","ısı","fabrika","ısısıcaklık","fabrikasıcaklık",0.948925058958991,0.497093437193027,0.923855980648042,-0.0297305889040493,9.63471411842954
+"sıklıkla","sıklıkla","sıklıkla","sıklıkla","bazen","tamam","bazensıklıkla","tamamsıklıkla",0.543553852019375,0.482753284530295,0.950334671793181,0.17041207654044,62.3409044105599
+"sırt çantası","sırt çantası","sırt çantası","sırt çantası","kutu","gerekli","kutusırt çantası","gereklisırt çantası",0.509875246715994,0.433766611451824,0.966557115317416,0.0351964476993975,12.3623534472755
+"sıçan","sıçan","sıçan","sıçan","fare","mahrem","faresıçan","mahremsıçan",0.477233824225119,0.411791686800403,0.941673703572824,0.256895654044881,72.8140352836155
+"tabak","tabak","tabak","tabak","tas","modern","tastabak","moderntabak",0.628351946902316,0.423087360364781,0.936495445154607,0.0260779065174597,-6.12145207624474
+"tabur","tabur","tabur","tabur","alay","tarçın","alaytabur","tarçıntabur",0.518289774458858,0.448300020617562,0.855050611053117,0.267232405738176,70.6346983688217
+"taht","taht","taht","taht","taç","gözlem","taçtaht","gözlemtaht",0.686294641654804,0.516730978401332,0.876837900139203,0.0808442420521923,-2.42243622291619
+"takdir etmek","takdir etmek","takdir etmek","takdir etmek","beğenmek","tutmak","beğenmektakdir etmek","tutmaktakdir etmek",0.655029375817176,0.558919977882843,0.981352942159917,-0.0270658303575083,-0.167308538475368
+"takım","takım","takım","takım","lig","açmak","ligtakım","açmaktakım",0.487406000037312,0.422336930164263,0.893074838333262,0.0486744625635462,19.9095795141836
+"talihsizlik","talihsizlik","talihsizlik","talihsizlik","talihsiz","akıllı","talihsiztalihsizlik","akıllıtalihsizlik",0.768482718904339,0.37346842623704,0.961642289778543,0.158272032035519,59.3521912404535
+"tamamen","tamamen","tamamen","tamamen","kesinlikle","finansal","kesinlikletamamen","finansaltamamen",0.73073658502009,0.440267168615862,0.920088846840167,0.0990409781345737,20.1071814612246
+"tamirat","tamirat","tamirat","tamirat","düzeltmek","tilki","düzeltmektamirat","tilkitamirat",0.718561253639446,0.413712484545835,0.882672019556844,-0.0634574772044198,-14.341305534586
+"tanıklık","tanıklık","tanıklık","tanıklık","tanık","süt","tanıktanıklık","süttanıklık",0.910449696509488,0.447705688980262,0.951620590156121,0.196364086069717,66.8092958818892
+"tanım","tanım","tanım","tanım","kavram","final","kavramtanım","finaltanım",0.562513964547807,0.515433482086493,0.965227953030985,0.145414859118896,53.3967091751788
+"tanım","tanım.1","tanım.1","tanım.1","profil","öğrenci","profiltanım","öğrencitanım",0.661689265202912,0.493352052343723,0.977940178962328,-0.022303424802342,19.133339349984
+"tanışmak","tanışmak","tanışmak","tanışmak","görmek","sopa","görmektanışmak","sopatanışmak",0.71414988497061,0.432982951028564,0.947056388046099,0.166843420394292,34.6379493929256
+"tartışma","tartışma","tartışma","tartışma","sohbet","zavallı","sohbettartışma","zavallıtartışma",0.759371425574067,0.371566824246376,0.932852654055442,-0.0491571305457275,-5.4715328923005
+"tatil","tatil","tatil","tatil","noel","arzu","noeltatil","arzutatil",0.507233929782716,0.443903350891498,0.932384742497369,-0.160292963312734,-34.3441294687731
+"tavşan","tavşan","tavşan","tavşan","tilki","radyo","tilkitavşan","radyotavşan",0.459540087720426,0.371101768604452,0.95072253889612,0.0936274702038173,8.80483436421571
+"taş","taş","taş","taş","kaya","kamara","kayataş","kamarataş",0.451214791815372,0.414788821700948,0.922277442966373,0.289492205694915,69.5038467279451
+"tedavi","tedavi","tedavi","tedavi","terapi","patlatıcı","terapitedavi","patlatıcıtedavi",0.924874678820198,0.376137329883609,0.951579044694737,0.0295301967705905,7.06187271437739
+"teftiş","teftiş","teftiş","teftiş","sorgulama","yoksul","sorgulamateftiş","yoksulteftiş",0.601445820458545,0.32634375812341,0.877532105271438,0.176444662766554,30.6592120723856
+"tehlike","tehlike","tehlike","tehlike","risk","kağıt","risktehlike","kağıttehlike",0.89045986832764,0.444754338433853,0.953746394520951,0.0391917985681839,1.8690659138357
+"tehlikeli","tehlikeli","tehlikeli","tehlikeli","riskli","boşanmak","risklitehlikeli","boşanmaktehlikeli",0.837673701085638,0.388092175284359,0.940604765288484,0.14220536386719,38.2453837045023
+"teknik","teknik","teknik","teknik","yöntem","şansölye","yöntemteknik","şansölyeteknik",0.650608712026178,0.409030957943803,0.826976490639544,0.214802482737398,64.8191984238877
+"tel","tel","tel","tel","kablo","damat","kablotel","damattel",0.546097692216932,0.362169890269267,0.815202704927562,-0.0443672359071473,-31.0295049357755
+"telefon","telefon","telefon","telefon","aramak","beğenmek","aramaktelefon","beğenmektelefon",0.610491479770408,0.424409925719072,0.98676789454627,0.105394411937293,5.76475153825356
+"televizyon","televizyon","televizyon","televizyon","radyo","sığınak","radyotelevizyon","sığınaktelevizyon",0.719292942481355,0.344099042706543,0.95870694576063,0.137840653334348,40.237443120257
+"temmuz","temmuz","temmuz","temmuz","haziran","miras","hazirantemmuz","mirastemmuz",0.788898828085105,0.374378761202705,0.902634438445814,0.050772045092231,11.8425724628124
+"tenis","tenis","tenis","tenis","golf","boş","golftenis","boştenis",0.492576160535533,0.328299773771227,0.909584205995688,0.269922240655133,55.3323168467052
+"teori","teori","teori","teori","fikir","müzayede","fikirteori","müzayedeteori",0.622660352165353,0.422894892570852,0.950825834134731,0.112329245901668,27.5686203053124
+"tereyağı","tereyağı","tereyağı","tereyağı","bal","aramak","baltereyağı","aramaktereyağı",0.427984124077788,0.327301566366783,0.94074997317876,0.213278392056137,55.1144246081058
+"terk etmek","terk etmek","terk etmek","terk etmek","ayrılmak","kirli","ayrılmakterk etmek","kirliterk etmek",0.859939451814103,0.433089290595325,0.939224614242841,0.0463450080312254,14.9574664629803
+"test","test","test","test","deney","çalı","deneytest","çalıtest",0.848507009551362,0.402761655015969,0.957622976636595,0.226360187040158,45.4944910379418
+"teğmen","teğmen","teğmen","teğmen","çavuş","görkemli","çavuşteğmen","görkemliteğmen",0.733751611841281,0.504688991110343,0.925343054662515,0.285969202989764,73.5065955699584
+"teşekkür","teşekkür","teşekkür","teşekkür","minnettar","gün batımı","minnettarteşekkür","gün batımıteşekkür",0.84830779988774,0.389019684794155,0.93648567884092,0.187945647928716,65.7750025974708
+"tin","tin","tin","tin","ruh","makale","ruhtin","makaletin",0.510871084187546,0.506469456426641,0.893115129616839,0.343011823455349,70.4959973536805
+"tiyatro","tiyatro","tiyatro","tiyatro","sinema","piskopos","sinematiyatro","piskopostiyatro",0.73393838747355,0.381067018511768,0.893468664229596,0.356718962164698,79.3164434239935
+"toplamak","toplamak","toplamak","toplamak","biriktirmek","prenses","biriktirmektoplamak","prensestoplamak",0.930536863336661,0.468477193321785,0.928078233363829,0.0543264532482385,31.9004232303785
+"toplantı","toplantı","toplantı","toplantı","konferans","satın almak","konferanstoplantı","satın almaktoplantı",0.816684690206446,0.515578992993615,0.959250031764429,0.131556163970086,31.4693569402056
+"topluluk","topluluk","topluluk","topluluk","toplum","yüzük","toplumtopluluk","yüzüktopluluk",0.923071174565164,0.401575957388161,0.922049504803885,0.02679772432802,4.99092499542428
+"topçu","topçu","topçu","topçu","süvari","kilitli","süvaritopçu","kilitlitopçu",0.58693275111962,0.403967667259475,0.892348247893234,0.0715231308438391,8.87579374255927
+"toz","toz","toz","toz","kül","tank","kültoz","tanktoz",0.418127988068843,0.437507579519376,0.932297849422773,0.364417067881796,109.866174193257
+"tozlu","tozlu","tozlu","tozlu","paslı","masa","paslıtozlu","masatozlu",0.642297597117954,0.427989131320023,0.92980764894398,-0.0516309954054777,-6.8233116567767
+"trajik","trajik","trajik","trajik","üzücü","akım","üzücütrajik","akımtrajik",0.785916013488159,0.413118965906679,0.904408956673834,-0.128787118120626,-36.8906283181691
+"turuncu","turuncu","turuncu","turuncu","yeşil","virüs","yeşilturuncu","virüsturuncu",0.581979455447739,0.319660532153942,0.930311942438637,0.154879064717531,28.3942886400592
+"tutku","tutku","tutku","tutku","coşku","erkek garson","coşkututku","erkek garsontutku",0.500330148477078,0.319855529410707,0.914750288426249,0.139684371100956,47.3890471813132
+"tutuklamak","tutuklamak","tutuklamak","tutuklamak","cezalandırmak","asla","cezalandırmaktutuklamak","aslatutuklamak",0.582793276592033,0.376854594373072,0.964804801435445,0.336084077297672,82.9308121904346
+"tutukluluk","tutukluluk","tutukluluk","tutukluluk","ceza","binmek","cezatutukluluk","binmektutukluluk",0.559872303511869,0.385493236240624,0.947630794433,0.0921581649391833,26.5248615860289
+"tutum","tutum","tutum","tutum","görüş","hayvanat bahçesi","görüştutum","hayvanat bahçesitutum",0.62030123275807,0.378263425914814,0.903105319268842,0.293270167276727,78.3654511143396
+"tuzak","tuzak","tuzak","tuzak","kapan","federal","kapantuzak","federaltuzak",0.329672825003078,0.330799455333342,0.911908150348413,-0.0530872096002145,-16.084670797919
+"tören","tören","tören","tören","ritüel","el","ritüeltören","eltören",0.636678821870848,0.477923348896846,0.922492097524955,0.0641656419075375,-8.1982892997562
+"tüccar","tüccar","tüccar","tüccar","ticari","denge","ticaritüccar","dengetüccar",0.528185024177867,0.391933502375072,0.93132235165165,0.191166919527012,60.2181014095565
+"tüfekhane","tüfekhane","tüfekhane","tüfekhane","cephanelik","noel","cephaneliktüfekhane","noeltüfekhane",0.57283845879035,0.274898233604488,0.935702043717764,0.495618709916776,104.54394443095
+"tünel","tünel","tünel","tünel","köprü","yoga","köprütünel","yogatünel",0.679489372880867,0.325702616623135,0.915658545411545,0.0338951971671739,14.6049474578233
+"ucuz","ucuz","ucuz","ucuz","pahalı","kütüphane","pahalıucuz","kütüphaneucuz",0.804752838654365,0.453355309208383,0.914377189269153,0.00701210947601683,-10.5278452541038
+"ummak","ummak","ummak","ummak","beklemek","yarıçap","beklemekummak","yarıçapummak",0.473591669401555,0.451569786805776,0.91308881992715,-0.0526537598693338,5.23944640974503
+"un","un","un","un","tahıl","sessizlik","tahılun","sessizlikun",0.392607364887843,0.375668450032766,0.805463138201676,0.191672991097701,73.1899153126385
+"unsur","unsur","unsur","unsur","faktör","milyoner","faktörunsur","milyonerunsur",0.801811641425422,0.385982908371846,0.902915358234594,0.11447908943102,26.6145552448888
+"uydu","uydu","uydu","uydu","radar","emmek","radaruydu","emmekuydu",0.575108235695713,0.354697152709154,0.916293067863385,0.159320129435034,46.5611897054114
+"uyum","uyum","uyum","uyum","denge","elçilik","dengeuyum","elçilikuyum",0.632206270909034,0.375859001695582,0.925469944595006,0.0287673125339811,-3.96291022015726
+"uyumak","uyumak","uyumak","uyumak","dinlenmek","veba","dinlenmekuyumak","vebauyumak",0.750019831301227,0.406640402942235,0.893206467558628,0.103017368351573,38.5985897771833
+"uyuşturucu","uyuşturucu","uyuşturucu","uyuşturucu","alkol","galeri","alkoluyuşturucu","galeriuyuşturucu",0.708989654056872,0.287084088916963,0.928993555310328,0.080421069012632,18.2440392681539
+"uzak","uzak","uzak","uzak","yakın","rom","yakınuzak","romuzak",0.756451880609369,0.438085266926702,0.856664740870093,0.429372598857415,110.580025419288
+"uzaklaştırmak","uzaklaştırmak","uzaklaştırmak","uzaklaştırmak","elemek","arı","elemekuzaklaştırmak","arıuzaklaştırmak",0.470554322294133,0.438489461052757,0.935335376126139,0.202514263238615,44.9427601313899
+"uzaylı","uzaylı","uzaylı","uzaylı","ufo","kuvvetli","ufouzaylı","kuvvetliuzaylı",0.455815868573185,0.417978066682653,0.884675636457846,-0.00749272449475091,-8.29472039562393
+"uzman","uzman","uzman","uzman","bilirkişi","hak etmek","bilirkişiuzman","hak etmekuzman",0.372620975725306,0.436732779289306,0.958530059399923,0.175901563184036,48.39150517786
+"uzun","uzun","uzun","uzun","kısa","tüymek","kısauzun","tüymekuzun",0.714273509553442,0.453698907153438,0.906572088274286,0.177868697586027,45.5934572755241
+"uzunluk","uzunluk","uzunluk","uzunluk","boyut","tavsiye","boyutuzunluk","tavsiyeuzunluk",0.652050954864946,0.425952657880654,0.953183227382382,0.132269634387679,16.4169081433267
+"uçmak","uçmak","uçmak","uçmak","konmak","nabız","konmakuçmak","nabızuçmak",0.495098767031723,0.36858223635073,0.895884465636726,0.159664604612925,50.856899236504
+"uçuş","uçuş","uçuş","uçuş","iniş","edinmek","inişuçuş","edinmekuçuş",0.715352881066987,0.422663111075541,0.912428305461506,0.171905493127737,45.6674106749317
+"vaat","vaat","vaat","vaat","güvence","orijinal","güvencevaat","orijinalvaat",0.52937925568417,0.399264332635137,0.956262192532234,0.0869336457845901,39.2702700584441
+"vaaz","vaaz","vaaz","vaaz","konuşma","kıskanç","konuşmavaaz","kıskançvaaz",0.434767393786458,0.478766371321804,0.939610030924382,-0.0128216237706484,-4.17692226447912
+"vadi","vadi","vadi","vadi","çöl","atomik","çölvadi","atomikvadi",0.631559365096,0.340872636539397,0.910837301910443,0.113088537499622,20.6086576734978
+"vampir","vampir","vampir","vampir","zombi","sohbet","zombivampir","sohbetvampir",0.573772172280319,0.293342621171979,0.919946202871473,0.218749202168832,57.5329434038439
+"vanilya","vanilya","vanilya","vanilya","tarçın","büyük baba","tarçınvanilya","büyük babavanilya",0.471274945294774,0.29031982794535,0.943321340771998,0.0959101437743585,10.3218664232202
+"varlık","varlık","varlık","varlık","hazine","kanepe","hazinevarlık","kanepevarlık",0.40761680893746,0.299633754556226,0.909454085564571,-0.0225908613726369,-6.33124655357597
+"varsayım","varsayım","varsayım","varsayım","çıkarım","çarpmak","çıkarımvarsayım","çarpmakvarsayım",0.582391882117983,0.374705170962808,0.971172281036876,0.295725703737352,78.2936715503622
+"vefalı","vefalı","vefalı","vefalı","sadık","kurban","sadıkvefalı","kurbanvefalı",0.759006784910147,0.718449306195368,0.960751185941321,0.1978854728872,41.9641310826972
+"venüs","venüs","venüs","venüs","mars","teknik","marsvenüs","teknikvenüs",0.426528444977557,0.419276219521072,0.94736395992595,0.36216077350494,93.8844526632256
+"verici","verici","verici","verici","sensör","endişeli","sensörverici","endişeliverici",0.634356504031878,0.536955297786204,0.912170667654749,0.0927064809890363,37.4847676019219
+"vermek","vermek","vermek","vermek","teklif","terminal","teklifvermek","terminalvermek",0.648865982676434,0.414104871842153,0.968312579551106,-0.0535419467944462,-27.0401108014632
+"video","video","video","video","dvd","saray","dvdvideo","sarayvideo",0.685733873630398,0.329389125048064,0.919132726448986,-0.182968202350986,-29.5573962467079
+"vitamin","vitamin","vitamin","vitamin","protein","kâbus","proteinvitamin","kâbusvitamin",0.629460777216769,0.302763970709404,0.896098142501379,0.0637429528244283,41.1813996543907
+"votka","votka","votka","votka","viski","bilirkişi","viskivotka","bilirkişivotka",0.700296906865231,0.397831318102558,0.926933261609428,0.490257018982519,125.974885001288
+"vurmak","vurmak","vurmak","vurmak","çarpmak","sanatçı","çarpmakvurmak","sanatçıvurmak",0.822840037801756,0.427977048021402,0.970294165088937,0.146296588603858,47.2546840982646
+"watson","watson","watson","watson","sherlock","saç","sherlockwatson","saçwatson",0.29731564586766,0.498390135736139,0.929972342923987,0.427725985655996,118.411087007004
+"yabancı","yabancı","yabancı","yabancı","alışılmadık","atıcı","alışılmadıkyabancı","atıcıyabancı",0.601664001615814,0.461375752210148,0.952172479107942,0.172594802652779,50.3241948612114
+"yakalamak","yakalamak","yakalamak","yakalamak","kapmak","basitçe","kapmakyakalamak","basitçeyakalamak",0.907667754134669,0.466324535123686,0.973951287542844,0.0808389537345114,36.1655236605985
+"yakıt","yakıt","yakıt","yakıt","gaz","tablet","gazyakıt","tabletyakıt",0.763653873007313,0.370634492357769,0.948775590013615,0.0372645640609936,13.8220124638134
+"yalamak","yalamak","yalamak","yalamak","emmek","cerrah","emmekyalamak","cerrahyalamak",0.709539317341173,0.383134581191839,0.927964727700892,0.229360246615516,46.7734946556775
+"yalancı","yalancı","yalancı","yalancı","yalan","çıkış","yalanyalancı","çıkışyalancı",0.874691503690724,0.408474448437803,0.915848722974656,0.178051477791416,38.3987787895081
+"yalnız","yalnız","yalnız","yalnız","tek başına","uluslararası","tek başınayalnız","uluslararasıyalnız",0.882933106472785,0.503320492668815,0.927055261370115,0.186773796731493,48.26567774394
+"yanak","yanak","yanak","yanak","dudak","çalıştay","dudakyanak","çalıştayyanak",0.620213055841568,0.329033879279959,0.850856798477766,0.364810572803552,98.7940584912266
+"yanliş","yanliş","yanliş","yanliş","sahte","pazartesi günü","sahteyanliş","pazartesi günüyanliş",0.466583711325729,0.327508696938161,0.9363926962217,-0.0390141373099695,-22.479047674385
+"yanılgı","yanılgı","yanılgı","yanılgı","hata","kaçırmak","hatayanılgı","kaçırmakyanılgı",0.53319355146668,0.562401670301213,0.952605086236308,0.455928203080472,103.018304095839
+"yanıt","yanıt","yanıt","yanıt","cevap","göz","cevapyanıt","gözyanıt",0.983009103805541,0.535139639836051,0.93129166526812,0.19725340965117,56.1044197724501
+"yapamayan","yapamayan","yapamayan","yapamayan","yetersizlik","kuru","yetersizlikyapamayan","kuruyapamayan",0.589674352415451,0.354757193706523,0.953285654758611,0.247249770986994,58.9548510353584
+"yapay","yapay","yapay","yapay","doğal","tuvalet","doğalyapay","tuvaletyapay",0.686969617996625,0.406645983661513,0.92406908509073,0.0677019489725995,-12.182055543012
+"yapı","yapı","yapı","yapı","piramit","korumak","piramityapı","korumakyapı",0.353388944606451,0.492995694858384,0.961958364388137,0.0236075665337281,19.8914981209883
+"yara","yara","yara","yara","dövme","sürpriz","dövmeyara","sürprizyara",0.545589359635469,0.370752896569445,0.931415564707495,0.116296991874732,23.9159119170039
+"yaratıcılık","yaratıcılık","yaratıcılık","yaratıcılık","hayal gücü","iğne","hayal gücüyaratıcılık","iğneyaratıcılık",0.699815332082361,0.361686069231453,0.950716512714141,0.0729591851287257,-0.25007371618733
+"yaratık","yaratık","yaratık","yaratık","canavar","tur","canavaryaratık","turyaratık",0.495068372893253,0.42809293431673,0.931598797941843,0.0136610661597447,-2.10698320158451
+"yardım","yardım","yardım","yardım","destek","demin","destekyardım","deminyardım",0.822239264967388,0.419389479302658,0.93149340302662,0.0898610884861628,30.9172380715268
+"yargılama","yargılama","yargılama","yargılama","duruşma","israf","duruşmayargılama","israfyargılama",0.682376930671131,0.419677364726875,0.935433173395131,-0.0682059203364124,2.92664531261471
+"yarış","yarış","yarış","yarış","maraton","cezalandırmak","maratonyarış","cezalandırmakyarış",0.604280238577679,0.456006904159106,0.958448230374562,-0.0198625926465165,0.0764900614698263
+"yasaklamak","yasaklamak","yasaklamak","yasaklamak","yasaklı","odaklanma","yasaklıyasaklamak","odaklanmayasaklamak",0.855417959923458,0.487041755648497,0.924148652564855,-0.0633376952110555,-19.568426556536
+"yasal","yasal","yasal","yasal","yasadışı","yuva","yasadışıyasal","yuvayasal",0.777484938209785,0.408330557965742,0.925007079595306,0.123864715738782,45.7693330179479
+"yatak","yatak","yatak","yatak","kanepe","gazetecilik","kanepeyatak","gazetecilikyatak",0.528063211895947,0.414675267743227,0.87629597775132,0.09620741966445,14.291004026649
+"yatak odası","yatak odası","yatak odası","yatak odası","oda","kurbağa","odayatak odası","kurbağayatak odası",0.539449822328718,0.415589061590957,0.950647977807225,-0.0112594627559446,11.1404562786472
+"yatırım","yatırım","yatırım","yatırım","finansman","ayakta durmak","finansmanyatırım","ayakta durmakyatırım",0.626645577462875,0.49070630434183,0.8879943055735,0.0380997350720603,3.82942818242759
+"yatırımcı","yatırımcı","yatırımcı","yatırımcı","bankacı","bulaşma","bankacıyatırımcı","bulaşmayatırımcı",0.639115630683907,0.392472091692429,0.943103866485079,0.0423591313068257,1.47866854378026
+"yazar","yazar","yazar","yazar","şair","dudak","şairyazar","dudakyazar",0.813426222748833,0.416748133552843,0.900518398865406,-0.011963072942436,-7.14474779305942
+"yazgı","yazgı","yazgı","yazgı","kader","peşin","kaderyazgı","peşinyazgı",0.496029307923743,0.479302930435927,0.935830596050397,0.086635609595337,14.3681650757206
+"yazma","yazma","yazma","yazma","okuma","kâr","okumayazma","kâryazma",0.662492302474617,0.443294278781173,0.900631144342473,0.276843190089016,67.6829800054377
+"yazmak","yazmak","yazmak","yazmak","okumak","seçim","okumakyazmak","seçimyazmak",0.71878175950963,0.481730563267879,0.968817117439518,0.119389224857217,20.2565581019802
+"yazın","yazın","yazın","yazın","sanat","cep","sanatyazın","cepyazın",0.540173498168137,0.388548526517213,0.906677352083242,-0.0307297135181789,-17.9813697615921
+"yağ","yağ","yağ","yağ","kömür","ilişki","kömüryağ","ilişkiyağ",0.531628707403854,0.403726284291607,0.847609228510487,0.0335286380058337,16.2850485331246
+"yelken","yelken","yelken","yelken","çapa","destek","çapayelken","destekyelken",0.391975535837457,0.39261507121766,0.929079936250082,0.0522146767231627,16.371303071855
+"yemek","yemek","yemek","yemek","yiyecek","batı","yiyecekyemek","batıyemek",0.943983679107774,0.51518952956103,0.908285085206458,0.107481541102298,33.3964071445968
+"yemek yemek","yemek yemek","yemek yemek","yemek yemek","beslemek","karanlık","beslemekyemek yemek","karanlıkyemek yemek",0.696170866480187,0.365887193818397,0.929003170142559,-0.0141058530086691,2.91755923056348
+"yemin","yemin","yemin","yemin","küfür","açıkça","küfüryemin","açıkçayemin",0.542184935604166,0.407830333421768,0.969427701491384,0.204800202153014,91.365211257175
+"yenilemek","yenilemek","yenilemek","yenilemek","taze","istifa","tazeyenilemek","istifayenilemek",0.634121445426442,0.516146917691784,0.944680592912758,0.246183161714347,67.2544925929319
+"yerine geçirmek","yerine geçirmek","yerine geçirmek","yerine geçirmek","yer değiştirmek","mahkeme","yer değiştirmekyerine geçirmek","mahkemeyerine geçirmek",0.838228073782172,0.471746411325764,0.961225545218419,0.177463237157922,24.2545948541716
+"yetenek","yetenek","yetenek","yetenek","potansiyel","kayıt","potansiyelyetenek","kayıtyetenek",0.678250747555563,0.419729689043858,0.957654386299775,0.147310552458977,36.5313783588656
+"yeğen","yeğen","yeğen","yeğen","torun","sivil","torunyeğen","sivilyeğen",0.527504539954383,0.327920198217845,0.948608708423301,0.0601062157242718,8.56999595202865
+"yokluk","yokluk","yokluk","yokluk","mevcudiyet","ejderha","mevcudiyetyokluk","ejderhayokluk",0.614202485480911,0.456173983896334,0.898052526032224,-0.0689291375743072,-16.2589409248118
+"yudumlamak","yudumlamak","yudumlamak","yudumlamak","damlatmak","toy","damlatmakyudumlamak","toyyudumlamak",0.835102821307758,0.416742647105122,0.928788195047281,0.339338498996805,73.3213235880387
+"yukarı","yukarı","yukarı","yukarı","aşağı","mülteci","aşağıyukarı","mülteciyukarı",0.670770476100499,0.360819325863384,0.888097660115789,-0.0681023784246085,-24.1234054875293
+"yukarıdaki","yukarıdaki","yukarıdaki","yukarıdaki","aşağıdaki","şarkıcı","aşağıdakiyukarıdaki","şarkıcıyukarıdaki",0.68531613382599,0.437835727589136,0.963884016934515,0.306392576924521,55.3729245498413
+"yumurta","yumurta","yumurta","yumurta","yuva","güç","yuvayumurta","güçyumurta",0.539417881567653,0.502075249604912,0.955983227998721,-0.0629152656013146,-36.631266282033
+"yunan","yunan","yunan","yunan","roma","zemin","romayunan","zeminyunan",0.56224242101932,0.483482977279915,0.92496416447676,0.355036924058806,84.6236576068095
+"yönetici","yönetici","yönetici","yönetici","üretici","kırmızı","üreticiyönetici","kırmızıyönetici",0.615502291024956,0.467390035465213,0.93894769043404,0.245836962665561,67.4396405731419
+"yönetimsel","yönetimsel","yönetimsel","yönetimsel","yönetmek","ne","yönetmekyönetimsel","neyönetimsel",0.776365712390493,0.350948866880235,0.949912013570695,0.00304879190980529,2.72998996366846
+"yörünge","yörünge","yörünge","yörünge","gezegen","aspirin","gezegenyörünge","aspirinyörünge",0.420705997601322,0.258208806735325,0.959982270767685,0.0389593448107929,14.683749679617
+"yücelik","yücelik","yücelik","yücelik","haşmet","tetiklemek","haşmetyücelik","tetiklemekyücelik",0.506435158417127,0.515693825481986,0.872003317932201,0.0913133073192865,14.6321680104938
+"yüksek","yüksek","yüksek","yüksek","düşük","mürettebat","düşükyüksek","mürettebatyüksek",0.620617280914676,0.42207274016396,0.839495713417118,0.224594810890189,73.7589976376098
+"yükseklik","yükseklik","yükseklik","yükseklik","ağırlık","kimya","ağırlıkyükseklik","kimyayükseklik",0.635588837121833,0.441650529920956,0.872460447783866,0.117659518368896,5.66955181836227
+"yürümek","yürümek","yürümek","yürümek","koşmak","zıt","koşmakyürümek","zıtyürümek",0.866970024982595,0.386131331978856,0.946810711738902,0.0774465658548765,14.6375652854348
+"yüz","yüz","yüz","yüz","bin","aşırmak","binyüz","aşırmakyüz",0.519602605018793,0.500107334985924,0.825988062262359,0.252799187631648,81.1102974965467
+"yüzey","yüzey","yüzey","yüzey","katman","hayırseverlik","katmanyüzey","hayırseverlikyüzey",0.382006988566087,0.387904826386787,0.884631819859814,-0.104715119731374,-2.96541207892415
+"yüzmek","yüzmek","yüzmek","yüzmek","suda boğulmak","muhabir","suda boğulmakyüzmek","muhabiryüzmek",0.787013955190001,0.398846469920861,0.887082735289774,0.203861620931269,50.8907597785548
+"yıkamak","yıkamak","yıkamak","yıkamak","temizlemek","tetikte","temizlemekyıkamak","tetikteyıkamak",0.868938355509229,0.440631695210267,0.950751180774752,0.0160279928117019,9.88913859483807
+"yıkım","yıkım","yıkım","yıkım","yaratma","baron","yaratmayıkım","baronyıkım",0.538783911672804,0.360471019605925,0.882670682183146,-0.0398156125518107,-1.21611351658078
+"yılan","yılan","yılan","yılan","solucan","maraton","solucanyılan","maratonyılan",0.376689684955795,0.235658653959736,0.895011783993835,0.144144646508113,43.1456355824773
+"zamanlayıcı","zamanlayıcı","zamanlayıcı","zamanlayıcı","patlatıcı","memnun","patlatıcızamanlayıcı","memnunzamanlayıcı",0.540751704172778,0.363567174302693,0.970364654336711,0.156319487500871,51.0971938044523
+"zayıf","zayıf","zayıf","zayıf","kuvvetli","ürkütmek","kuvvetlizayıf","ürkütmekzayıf",0.73009053815513,0.408829888287227,0.930303725074005,0.0584839602538696,10.2056200367206
+"zeki","zeki","zeki","zeki","akıllı","oyuncak bebek","akıllızeki","oyuncak bebekzeki",0.520333716386524,0.405713057856954,0.895679125188254,0.138738240686968,44.0412354372205
+"zengin","zengin","zengin","zengin","yoksul","duruşma","yoksulzengin","duruşmazengin",0.686882201432324,0.332277990629568,0.844220243003146,0.0521895809358753,-8.90004399856457
+"zulüm","zulüm","zulüm","zulüm","kötülük","haziran","kötülükzulüm","haziranzulüm",0.732106458491359,0.389448933145444,0.918133737715589,0.0322009673453724,-8.99179383792307
+"zıplamak","zıplamak","zıplamak","zıplamak","tırmanmak","viski","tırmanmakzıplamak","viskizıplamak",0.873427461014694,0.403024159312031,0.929150463169333,0.149006157664731,29.4075590515313
+"zırh","zırh","zırh","zırh","kalkan","reklâm","kalkanzırh","reklâmzırh",0.429162448320223,0.561296220675002,0.940198791310957,0.248271220609569,39.1514985480484
+"çatal","çatal","çatal","çatal","kaşık","ilkbahar","kaşıkçatal","ilkbaharçatal",0.600516206944609,0.415726821711449,0.862944690941335,0.0992297119001122,21.4966248775789
+"çekiç","çekiç","çekiç","çekiç","sopa","mektup","sopaçekiç","mektupçekiç",0.55498996783707,0.479754696430733,0.935935631636293,-0.025593697706683,-7.93821882860561
+"çekişme","çekişme","çekişme","çekişme","anlaşmazlık","örümcek","anlaşmazlıkçekişme","örümcekçekişme",0.799428934197823,0.469062357697627,0.934129697584161,0.0438100442322238,41.7208860433085
+"çekmek","çekmek","çekmek","çekmek","itmek","turnuva","itmekçekmek","turnuvaçekmek",0.713755831494969,0.392315462503824,0.924039768883253,-0.0435984918294725,-16.6604712987406
+"çelik","çelik","çelik","çelik","beton","çalışma masası","betonçelik","çalışma masasıçelik",0.602309265949016,0.401780011584374,0.83852161273627,0.0643826570176157,17.0381496980879
+"çetin","çetin","çetin","çetin","zorlu","tabut","zorluçetin","tabutçetin",0.839358730482594,0.435434612800332,0.887350811530801,0.0633929327443058,1.20680063012594
+"çevre","çevre","çevre","çevre","yarıçap","tüfek","yarıçapçevre","tüfekçevre",0.461146080239033,0.389124355596691,0.915874645865937,0.135322047375505,48.0163583281243
+"çeyrek","çeyrek","çeyrek","çeyrek","yarım","kuşkulanmak","yarımçeyrek","kuşkulanmakçeyrek",0.799750288530608,0.367773971815093,0.904820712672681,0.249692617946019,37.6842769531431
+"çikolata","çikolata","çikolata","çikolata","şeker","anlam","şekerçikolata","anlamçikolata",0.73909979551301,0.303819214306226,0.895180138779606,0.093909718580397,13.4701684947244
+"çilek","çilek","çilek","çilek","muz","kariyer","muzçilek","kariyerçilek",0.521784612909801,0.379454734900551,0.927724325531242,0.0663792124884611,19.8219405166668
+"çirkin","çirkin","çirkin","çirkin","iğrenç","av","iğrenççirkin","avçirkin",0.753629969992078,0.408749628613739,0.944719767384675,0.0961577373518569,28.3629853395531
+"çit","çit","çit","çit","duvar","erimek","duvarçit","erimekçit",0.756921736013925,0.418636054178452,0.872384668597752,-0.0324827451667543,13.2746024488308
+"çizelge","çizelge","çizelge","çizelge","takvim","güney","takvimçizelge","güneyçizelge",0.4821848151608,0.401265945290449,0.948780802830689,-0.0200186083443232,-8.23784168268435
+"çizmek","çizmek","çizmek","çizmek","boyamak","şefkâtli","boyamakçizmek","şefkâtliçizmek",0.786794875619244,0.34121799046638,0.889224016621871,0.181742438059546,64.3164109099336
+"çiçek","çiçek","çiçek","çiçek","bitki","güdü","bitkiçiçek","güdüçiçek",0.704400548625617,0.449979747923387,0.899897658541864,0.224227937944824,54.5311379324176
+"çiğnemek","çiğnemek","çiğnemek","çiğnemek","yutmak","gelecek","yutmakçiğnemek","gelecekçiğnemek",0.850975570422971,0.408441067251634,0.945329813246686,0.115779750225251,48.6009694549491
+"çocuk","çocuk","çocuk","çocuk","bebek","son","bebekçocuk","sonçocuk",0.807285699351926,0.823736217788434,0.9405141586472,0.023825182354365,-9.70648738246996
+"çocukluk","çocukluk","çocukluk","çocukluk","gençlik","kanun","gençlikçocukluk","kanunçocukluk",0.828479172924265,0.397596864642496,0.908609176453042,0.0633158170134893,32.706109959514
+"çok","çok","çok","çok","fazlasıyla","itmek","fazlasıylaçok","itmekçok",0.866807604457946,0.475293119068527,0.920442245844172,0.0410642739272964,11.9050642857829
+"çökmek","çökmek","çökmek","çökmek","düşmek","avcılık","düşmekçökmek","avcılıkçökmek",0.888582694810186,0.355381013291424,0.932489311605869,0.0511875682793491,6.07439924042603
+"çöp","çöp","çöp","çöp","atık","genç","atıkçöp","genççöp",0.871978481711507,0.399317697769159,0.934142842987658,-0.0220141472423853,-13.0506983403
+"çın","çın","çın","çın","vız","burada","vızçın","buradaçın",0.571527824777266,0.613020662483487,0.899464394471584,0.0514789239556044,59.5225000190776
+"çıplak","çıplak","çıplak","çıplak","soyunmuş","doğru","soyunmuşçıplak","doğruçıplak",0.563723065530562,0.461475826112743,0.954569568903809,0.295942089824713,76.8199619294965
+"ödül","ödül","ödül","ödül","nobel","kilise","nobelödül","kiliseödül",0.591234897466723,0.333123116774063,0.941799385565668,-0.0154730382776069,-2.33406972876924
+"öfkelenmek","öfkelenmek","öfkelenmek","öfkelenmek","kızgınlık","muz","kızgınlıköfkelenmek","muzöfkelenmek",0.773066621819172,0.333596917663614,0.952979914762674,0.150019505227832,15.5136930830092
+"öldürmek","öldürmek","öldürmek","öldürmek","zehir","alışılmadık","zehiröldürmek","alışılmadıköldürmek",0.461698015553065,0.355658965223095,0.942480007604664,0.16658788736438,37.1168561963236
+"ölmek","ölmek","ölmek","ölmek","acı çekmek","olgu","acı çekmekölmek","olguölmek",0.616626682163121,0.534196900843128,0.93263607978583,0.043697665622526,8.71282545910685
+"ölü","ölü","ölü","ölü","canlı","sokmak","canlıölü","sokmakölü",0.636085043238925,0.41882935253545,0.95104827385598,0.0348548371388456,8.13160600464221
+"ölümcül","ölümcül","ölümcül","ölümcül","ölümüne","şimdi","ölümüneölümcül","şimdiölümcül",0.676845348234065,0.423370727025802,0.967547686042759,0.00149006095035747,-28.9414411257097
+"önem","önem","önem","önem","anlam","dadı","anlamönem","dadıönem",0.735788568998926,0.549159944394131,0.940259427037387,-0.112675047385824,-38.3842128048435
+"önemli","önemli","önemli","önemli","değerli","işkence","değerliönemli","işkenceönemli",0.768614467839794,0.368666799533701,0.926234459984442,0.0483675868750515,28.6852006736032
+"önermek","önermek","önermek","önermek","teklif etmek, önermek","katolik","teklif etmek, önermekönermek","katolikönermek",0.892304112635842,0.360656335467547,0.913592759123978,0.205642779474687,39.9511870673491
+"ördek","ördek","ördek","ördek","kaz","milyon","kazördek","milyonördek",0.586934656514916,0.356674326046355,0.96171913463517,0.304851395160681,100.851644261846
+"özgür","özgür","özgür","özgür","özgürce","yönetici","özgürceözgür","yöneticiözgür",0.90186772379402,0.396648956194262,0.913434437579443,0.0100972116973486,2.14123167823072
+"özveri","özveri","özveri","özveri","sadakât","hırsız","sadakâtözveri","hırsızözveri",0.408585123529606,0.480012860559806,0.894450061287523,0.0266639557417574,25.4522915176243
+"özür","özür","özür","özür","affetmek","sağlıklı","affetmeközür","sağlıklıözür",0.533787198597934,0.382912049726289,0.921950606556839,-0.0839855415948028,-21.4217175621113
+"öğle yemeği","öğle yemeği","öğle yemeği","öğle yemeği","abur cubur","radar","abur cuburöğle yemeği","radaröğle yemeği",0.38557375586942,0.298993527215433,0.945557360123662,0.0648765169549406,26.777607893603
+"öğlen","öğlen","öğlen","öğlen","gece yarısı","casus","gece yarısıöğlen","casusöğlen",0.83762670045365,0.337038713819824,0.894856950500982,0.00447848642494031,-17.0980103435919
+"öğretmek","öğretmek","öğretmek","öğretmek","öğrenmek","arena","öğrenmeköğretmek","arenaöğretmek",0.88710449033152,0.366108287845656,0.961235932899506,0.229373854201933,52.941178119181
+"öğretmen","öğretmen","öğretmen","öğretmen","öğrenci","damlatmak","öğrenciöğretmen","damlatmaköğretmen",0.726084551864542,0.40827242882635,0.951992614368901,0.233823934985716,66.9797753707904
+"öğüt vermek","öğüt vermek","öğüt vermek","öğüt vermek","tavsiye","tavuk","tavsiyeöğüt vermek","tavuköğüt vermek",0.580772235156261,0.415058627920869,0.941897993482691,0.0453085691933243,-5.6543105371087
+"üniforma","üniforma","üniforma","üniforma","rozet","engel","rozetüniforma","engelüniforma",0.434866843574473,0.399722663358386,0.958917985817119,0.0456834665266106,13.8952537864427
+"üniversite","üniversite","üniversite","üniversite","kolej","imkansız","kolejüniversite","imkansızüniversite",0.794472356566626,0.448361330618402,0.921578501522543,0.0097518186987452,-21.5103145551475
+"ünlü","ünlü","ünlü","ünlü","popüler","bomba","popülerünlü","bombaünlü",0.805108389014571,0.386363414859894,0.966648727083476,0.0908661216065394,16.1076079397582
+"ünvan","ünvan","ünvan","ünvan","isim","yardım etmek","isimünvan","yardım etmekünvan",0.684370640903907,0.462511396356482,0.960626699015208,0.202452221150695,52.4255641878681
+"üretim","üretim","üretim","üretim","fabrika","gülümsemek","fabrikaüretim","gülümsemeküretim",0.72353260135004,0.445702560487991,0.908755164670674,0.205055265814851,36.4007865676418
+"üretmek","üretmek","üretmek","üretmek","oluşturmak","rehin","oluşturmaküretmek","rehinüretmek",0.84309913920098,0.527681203852362,0.946220197236619,-0.0282285017164669,-9.16423185040867
+"ürpertici","ürpertici","ürpertici","ürpertici","korkutucu","hormon","korkutucuürpertici","hormonürpertici",0.527899033026136,0.411940604195046,0.942927355221631,0.286486530653725,72.2717495463014
+"ürün","ürün","ürün","ürün","marka","cumartesi","markaürün","cumartesiürün",0.556636661397043,0.423978376326469,0.88928235478255,0.0583255670836181,23.5410203576142
+"üç","üç","üç","üç","bir","süpermen","birüç","süpermenüç",0.59609628583579,0.394491074195705,0.793139744603738,0.620579328534797,157.36521841347
+"üçgen","üçgen","üçgen","üçgen","daire","hazır","daireüçgen","hazırüçgen",0.534041103850666,0.405174715311717,0.951383783627199,0.0491148792359578,-5.84628307054538
+"üçlü","üçlü","üçlü","üçlü","çift","tesir","çiftüçlü","tesirüçlü",0.704695865561093,0.486777448979887,0.904189659116167,0.00788338600797683,-18.8889248735916
+"ıslak","ıslak","ıslak","ıslak","kuru","risk","kuruıslak","riskıslak",0.680039138866333,0.331065375073938,0.934432077381367,-0.0105086461607827,2.22402595823337
+"ıslık","ıslık","ıslık","ıslık","boynuz","evren","boynuzıslık","evrenıslık",0.427115274951668,0.412576750522004,0.928238040001285,-0.263608164730021,-57.852934280408
+"ıstakoz","ıstakoz","ıstakoz","ıstakoz","tonbalığı","kutsal kitap","tonbalığııstakoz","kutsal kitapıstakoz",0.515285362389207,0.288075136127899,0.92400255892535,0.0688474832710553,7.71900538121884
+"şafak","şafak","şafak","şafak","gün batımı","konferans","gün batımışafak","konferansşafak",0.389577641940859,0.42465698695467,0.918930707999506,0.0986296522350546,20.6083276016211
+"şaka","şaka","şaka","şaka","hile","sınıf","hileşaka","sınıfşaka",0.611568812273165,0.418129339983744,0.954728307679746,0.0691555894408525,8.2106176752925
+"şampanya","şampanya","şampanya","şampanya","şarap","getirmek","şarapşampanya","getirmekşampanya",0.451019490117495,0.282516145130558,0.890336381282599,0.0523713072203449,22.039502592988
+"şampiyona","şampiyona","şampiyona","şampiyona","yarışma","abla","yarışmaşampiyona","ablaşampiyona",0.716568841880943,0.359901798855089,0.877747249558446,0.204108838916802,33.7922751253431
+"şantaj","şantaj","şantaj","şantaj","rüşvet","çiftçi","rüşvetşantaj","çiftçişantaj",0.564123681491792,0.355566239091627,0.920191190099563,0.21010298942423,60.397946908231
+"şapel","şapel","şapel","şapel","kilise","canavar","kiliseşapel","canavarşapel",0.520962018088231,0.518458892800138,0.94518706557362,0.568925884438237,130.292534292818
+"şapka","şapka","şapka","şapka","kask","tıbbi","kaskşapka","tıbbişapka",0.707300022416815,0.450527921857212,0.932473941257122,-0.0362730516770934,-7.66665660281944
+"şarkı","şarkı","şarkı","şarkı","albüm","ideal","albümşarkı","idealşarkı",0.625741897664698,0.432848572222848,0.916232092745503,-0.0338958924140387,-9.95128955801636
+"şef","şef","şef","şef","pişirmek","gürültü","pişirmekşef","gürültüşef",0.484068052090555,0.360348534757366,0.9378677015076,0.100917796319661,30.9928669850658
+"şehir","şehir","şehir","şehir","başkent","kodu","başkentşehir","koduşehir",0.826434220515943,0.555653665411893,0.850813549096164,0.265094260155658,78.1758222765368
+"şeytan","şeytan","şeytan","şeytan","melek","soru","melekşeytan","soruşeytan",0.720726988794531,0.415106399398284,0.912060340055553,0.0311589538640678,-5.71002740473568
+"şiddetle","şiddetle","şiddetle","şiddetle","sıkıca","otopsi","sıkıcaşiddetle","otopsişiddetle",0.85963066039234,0.317046607584438,0.926909965009364,-0.115027237622806,-75.3251337871546
+"şiir","şiir","şiir","şiir","metin","reddetmek","metinşiir","reddetmekşiir",0.570598169851635,0.326269727381293,0.965603361423445,0.0275517696270553,14.7797638323589
+"şirin","şirin","şirin","şirin","tatlı","ölümüne","tatlışirin","ölümüneşirin",0.969433522593711,0.380827063861359,0.901749546213252,0.0377921852567771,23.6259998768953
+"şişe","şişe","şişe","şişe","bardak","vız","bardakşişe","vızşişe",0.875964449213258,0.504034779840277,0.913423153755327,0.361542715856793,91.7711814354109
+"şöhret","şöhret","şöhret","şöhret","kariyer","bravo","kariyerşöhret","bravoşöhret",0.477142126921423,0.488357581152705,0.948982308995131,-0.0436921499674568,-32.5319784861032
+"şüphelenmek","şüphelenmek","şüphelenmek","şüphelenmek","kuşkulanmak","finansman","kuşkulanmakşüphelenmek","finansmanşüphelenmek",0.856938277781356,0.411375457477204,0.925502531874208,0.196907544602555,54.7534355800907
+"şık","şık","şık","şık","moda","keşiş","modaşık","keşişşık",0.598495014216705,0.51735431698094,0.902103672801765,0.310045623905464,76.0769193314628
+"şırınga","şırınga","şırınga","şırınga","iğne","unutmak","iğneşırınga","unutmakşırınga",0.783472558038511,0.40134283641468,0.938987066688701,0.189191884466723,16.2729669446923

@@ -1,0 +1,45 @@
+category,file,variable,excluded,covered
+aoa,Luniewska2016.csv,aoa_mean_catalan,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_danish,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_dutch,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_english,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_finnish,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_german,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_hebrew,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_hungarian,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_icelandic,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_irish,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_isixhosa,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_lithuanian,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_luxembourgish,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_maltese,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_russian,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_serbian,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_slovak,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_south_african_english,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_spanish,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_swedish,ratings of another language,100
+aoa,Luniewska2016.csv,aoa_mean_italian,ratings of another language,99
+aoa,Luniewska2016.csv,aoa_mean_afrikaans,ratings of another language,87
+aoa,Luniewska2016.csv,aoa_mean_greek,ratings of another language,87
+aoa,Luniewska2016.csv,aoa_mean_polish,ratings of another language,87
+aoa,Goz2017.csv,aoa_mean_children,,222
+aoa,Goz2017.csv,aoa_mean_middle_aged,,222
+aoa,Goz2017.csv,aoa_mean_older,,222
+aoa,Goz2017.csv,aoa_mean_older_adults,,222
+aoa,Goz2017.csv,aoa_overall_mean,,222
+aoa,SelviBalo2020.csv,aoa_mean,,210
+aoa,Raman2014.csv,aoa_mean,,105
+aoa,Raman2014.csv,aoa_mean,,102
+aoa,Luniewska2016.csv,aoa_mean_turkish,,100
+aoa,Conca2024.csv,aoa_mean,,62
+arousal,Conca2024.csv,arousal_mean,,62
+concrete,Goz2017.csv,concrete_mean,,222
+familiar,SelviBalo2020.csv,familiar_mean,,210
+familiar,Raman2014.csv,familiar_mean_conceptual,,105
+familiar,Raman2014.csv,familiar_mean_conceptual,,102
+familiar,Conca2024.csv,familiar_mean,,62
+image,Goz2017.csv,imagine_mean,,222
+image,SelviBalo2020.csv,imagine_mean,,210
+image,Conca2024.csv,imagine_mean,,62
+valence,Conca2024.csv,valence_mean,,62
