@@ -682,7 +682,7 @@ anatomi,psykologi,related,word,word,0.443974928668719
 medisinsk,psykologisk,related,word,word,0.511073151921583
 publikum,folkemengde,related,word,word,0.306476079524835
 råd,rådgi,related,word,word,0.387248921461837
-rakett,misil,related,word,word,
+rakett,missil,related,word,word,
 tyveri,ran,related,word,word,0.43760234203834
 stjele,rane,related,word,word,0.394461243896501
 uvanlig,rar,related,word,word,0.309622997788894
@@ -1590,7 +1590,7 @@ tynn,prest,unrelated,word,word,0.0979542643436974
 detonator,nifs,unrelated,word,word,0.114970492850709
 hud,kjøper,unrelated,word,word,0.11180648451134
 bro,med vilje,unrelated,word,word,
-evneløs,misil,unrelated,word,word,
+evneløs,missil,unrelated,word,word,
 spesiell,tillit,unrelated,word,word,0.147740072794858
 ned,spill,unrelated,word,word,0.0780479523998943
 normalt,drøm,unrelated,word,word,0.12279664354005
@@ -2097,7 +2097,7 @@ plepe,slange,nonword,nonword,word,
 gerr,hunn,nonword,nonword,word,
 skuekelig,konsert,nonword,nonword,word,
 batsjovsere,maksimum,nonword,nonword,word,
-avkjørs,misil,nonword,nonword,word,
+avkjørs,missil,nonword,nonword,word,
 fielm,blå,nonword,nonword,word,
 kov,kartell,nonword,nonword,word,
 bubo,fire,nonword,nonword,word,

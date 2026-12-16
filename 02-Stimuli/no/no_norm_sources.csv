@@ -1,0 +1,5 @@
+category,file,variable,excluded,covered
+aoa,Lind2015.csv,aoa_mean_subjective,,486
+familiar,Torrance2018_no.csv,familiar_mean,,111
+image,Lind2015.csv,imagine_mean,,486
+valence,Lind2015.csv,valence_mean,,110
