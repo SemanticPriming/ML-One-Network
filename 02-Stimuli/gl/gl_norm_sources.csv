@@ -1,0 +1,8 @@
+category,file,variable,excluded,covered
+aoa,AlvarezMosquera2026.csv,aoa_mean,,726
+arousal,AlvarezMosquera2026.csv,arousal_mean,,726
+concrete,AlvarezMosquera2026.csv,concrete_mean,,726
+familiar,Granja2025.csv,familiar_mean,,209
+familiar,Granja2025.csv,familiar_mean,,200
+image,AlvarezMosquera2026.csv,imagine_mean,,726
+valence,AlvarezMosquera2026.csv,valence_mean,,726
