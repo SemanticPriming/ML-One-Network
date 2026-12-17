@@ -406,7 +406,7 @@ stary,młody,related,word,word,0.451515550481599
 kij,młot,related,word,word,0.488160846452469
 krew,mocz,related,word,word,0.5755172149861
 suchy,mokry,related,word,word,0.572795536417235
-krzew,wrzos,related,word,word,0.371142683629845
+spać,poduszka,related,word,word,0.21
 ekran,monitor,related,word,word,0.549243341860161
 zabójca,morderca,related,word,word,0.851417382278905
 najemnik,skrytobójca,related,word,word,0.49815444236039
@@ -4976,7 +4976,7 @@ tabletka,ciemny,unrelated,word,word,0.118642626323243
 golf,gospodarz,unrelated,word,word,0.0985867978064678
 bankier,butelka,unrelated,word,word,0.143854578915487
 hotel,sługa,unrelated,word,word,0.107151361149265
-materia,wrzos,unrelated,word,word,0.086703671226826
+artysta,poduszka,unrelated,word,word,0.03
 majestat,gej,unrelated,word,word,0.113966536988813
 mnich,ćwiartka,unrelated,word,word,0.117202926230855
 międzynarodowy,owad,unrelated,word,word,0.142104728943368

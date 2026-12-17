@@ -556,7 +556,7 @@ lezzetli,enfes,related,word,word,0.589714667052791
 tutucu,liberal,related,word,word,0.446429970929623
 koy,liman,related,word,word,0.140506065242044
 taksi,limuzin,related,word,word,0.660011950306553
-ming,ling,related,word,word,0.548724497786278
+uyumak,yastık,related,word,word,0.36
 ganimet,madalya,related,word,word,0.298602081211764
 eser,madalyon,related,word,word,0.175176761295189
 dükkan,mağaza,related,word,word,0.732219409534928
@@ -4843,7 +4843,7 @@ görkemli,teğmen,unrelated,word,word,0.0965591701328047
 ambulans,din,unrelated,word,word,0.106914617430935
 kokain,hain,unrelated,word,word,0.128389392471231
 analist,hiv,unrelated,word,word,0.127599082882204
-ming,inanç,unrelated,word,word,0.102531212068768
+uyumak,inanç,unrelated,word,word,0.09
 ticari,dinamit,unrelated,word,word,0.141785619848897
 şarkıcı,yukarıdaki,unrelated,word,word,0.132699525575149
 yüzük,topluluk,unrelated,word,word,0.126189900133737
@@ -4854,7 +4854,7 @@ ruj,salı,unrelated,word,word,0.11637422272307
 değer,idam,unrelated,word,word,0.0505973104209312
 dekan,olağanüstü,unrelated,word,word,0.0500622348281952
 jeneratör,eşsiz,unrelated,word,word,0.0723165815423355
-felsefe,ling,unrelated,word,word,0.136311720232653
+felsefe,yastık,unrelated,word,word,0.11
 söylemek,parçacık,unrelated,word,word,0.112593847286222
 patlatıcı,tedavi,unrelated,word,word,0.0640476994429918
 deri,harika,unrelated,word,word,0.130512345819897

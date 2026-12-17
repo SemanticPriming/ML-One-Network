@@ -319,7 +319,7 @@ drak,lev,related,word,word,0.410644698892872
 konzervatívny,liberálny,related,word,word,0.486524759164652
 terapia,liečba,related,word,word,0.574372198318189
 taxík,limuzína,related,word,word,0.423845357833518
-móda,ling,related,word,word,0.126225884320563
+spánok,vankúš,related,word,word,0.25
 umenie,literatúra,related,word,word,0.402426939112517
 sať,lízať,related,word,word,0.434017321563482
 posádka,loď,related,word,word,0.481811053951913
@@ -1025,7 +1025,7 @@ krabica,kardinál,unrelated,word,word,0.136255996278689
 klub,klasický,unrelated,word,word,0.121373048279896
 pluk,sedieť,unrelated,word,word,0.0850012063733493
 miestnosť,priateľstvo,unrelated,word,word,0.0678244037135869
-piť,ling,unrelated,word,word,0.0731983353109281
+boha,vankúš,unrelated,word,word,0.03
 milión,kačica,unrelated,word,word,0.0557916392128431
 úplatok,dievčatá,unrelated,word,word,0.0584936018876968
 ponorka,lekára,unrelated,word,word,0.0222532658919465
@@ -1472,7 +1472,7 @@ senior,skutočnosť,unrelated,word,word,0.0444699117992336
 telegram,zvoliť,unrelated,word,word,0.07636508777268
 konzervatívny,hračka,unrelated,word,word,0.135712518103994
 temnota,jesť,unrelated,word,word,0.0567289539510908
-móda,koleno,unrelated,word,word,0.116805619010982
+spánok,koleno,unrelated,word,word,0.04
 zachovať,starosta,unrelated,word,word,0.114595863541878
 kontrolovať,prokurátor,unrelated,word,word,0.110791972249118
 reklama,zradca,unrelated,word,word,0.0314797044902684

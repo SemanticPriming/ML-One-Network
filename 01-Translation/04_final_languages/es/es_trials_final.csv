@@ -1,5 +1,5 @@
 es_cue,es_target,type,cue_type,target_type,es_cosine_original
-lenguado,abadejo,related,word,word,0.571221047475255
+dormir,almohada,related,word,word,0.43
 dejar,abandonar,related,word,word,0.541813387890484
 espalda,abdomen,related,word,word,0.425147217784776
 beso,abrazo,related,word,word,0.753043969772915
@@ -1526,7 +1526,7 @@ ilegal,joven,unrelated,word,word,0.0878891339087352
 telegrama,seleccionar,unrelated,word,word,0.116669457787381
 conservador,juguete,unrelated,word,word,0.139018492288611
 oscuridad,comer,unrelated,word,word,0.147432168433294
-lenguado,rodilla,unrelated,word,word,0.136994198094391
+dormir,rodilla,unrelated,word,word,0.13
 preservar,alcalde,unrelated,word,word,0.105771652003061
 controlar,fiscal,unrelated,word,word,0.0928648866827792
 publicidad,traidor,unrelated,word,word,0.0196401434906102
@@ -4938,7 +4938,7 @@ contratiempo,mantener,unrelated,word,word,0.109075783919801
 garantía,niebla,unrelated,word,word,0.134900443247769
 comprar,monitor,unrelated,word,word,0.0806308621504288
 lunar,mochila,unrelated,word,word,0.0950369984922596
-distancia,abadejo,unrelated,word,word,0.110092634003131
+distancia,almohada,unrelated,word,word,0.03
 comercio,confianza,unrelated,word,word,0.12502022799955
 operación,hermano,unrelated,word,word,0.14626690913368
 soldado,cámping,unrelated,word,word,0.0446428680868241

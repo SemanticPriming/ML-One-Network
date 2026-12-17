@@ -344,7 +344,7 @@ desna,leva,related,word,word,0.580018843158553
 konzervativen,liberalen,related,word,word,0.532066639852975
 tema,svetloba,related,word,word,0.461955732589878
 taksi,limuzina,related,word,word,0.430811596943358
-ming,linj,related,word,word,
+spanje,blazina,related,word,word,
 zmaj,lev,related,word,word,0.431931952965897
 umetnost,literatura,related,word,word,0.424969935021259
 sesanje,lizanje,related,word,word,0.565638482084749
@@ -1033,7 +1033,7 @@ regiment,sedeti,unrelated,word,word,0.0783373095722443
 arena,poučevati,unrelated,word,word,0.124314082420021
 čar,sonce,unrelated,word,word,0.13575097201351
 soba,prijateljstvo,unrelated,word,word,0.0743657529280503
-pijača,linj,unrelated,word,word,
+avtor,blazina,unrelated,word,word,
 zaupati,ljubimec,unrelated,word,word,0.138311928657637
 milijon,raca,unrelated,word,word,0.125617679714913
 podkupiti,dekleta,unrelated,word,word,0.0939076573864696
@@ -4829,7 +4829,7 @@ raj,odbor,unrelated,word,word,0.143068202567551
 kokain,obseg,unrelated,word,word,0.120060952277166
 srajca,zavetišče,unrelated,word,word,0.135171689081903
 starejši,vojska,unrelated,word,word,0.104584491679317
-ming,odkupnina,unrelated,word,word,0.067146455557301
+spanje,odkupnina,unrelated,word,word,0.07
 pornografija,primaren,unrelated,word,word,0.0931088047040451
 kanal,zadnji,unrelated,word,word,0.0989773175210278
 znamka,šef,unrelated,word,word,0.108292099886823

@@ -576,7 +576,7 @@ conservador,liberal,related,word,word,0.590860521398536
 membro,líder,related,word,word,0.554681252321
 táxi,limusine,related,word,word,0.527076956355837
 bonito,lindo,related,word,word,0.829492466496244
-ming,ling,related,word,word,0.549753828448503
+dormir,travesseiro,related,word,word,0.41
 arte,literatura,related,word,word,0.534114415026109
 bíblia,livro,related,word,word,0.513886460043611
 lixeira,lixo,related,word,word,0.60913400813482
@@ -1033,7 +1033,7 @@ regimento,sentar,unrelated,word,word,0.0970912042205589
 arena,ensinar,unrelated,word,word,0.108023864759187
 cabelo,watson,unrelated,word,word,0.0481581428400202
 sala,amizade,unrelated,word,word,-0.0205621535480019
-beber,ling,unrelated,word,word,-0.0293545367220583
+administração,travesseiro,unrelated,word,word,0.03
 milhão,pato,unrelated,word,word,0.0963942738878075
 suborno,garotas,unrelated,word,word,0.139625155762342
 menina,análise,unrelated,word,word,0.137965408959114
@@ -4855,7 +4855,7 @@ gangue,árvore,unrelated,word,word,0.12892208530701
 paraíso,renda,unrelated,word,word,0.144630172091962
 pessoa,finalizar,unrelated,word,word,0.09697215922189
 senior,aço,unrelated,word,word,0.0350341993635382
-ming,conexão,unrelated,word,word,0.0315897648309205
+dormir,conexão,unrelated,word,word,0.06
 preservar,fruta,unrelated,word,word,0.133419296136252
 pornô,curar,unrelated,word,word,0.033990948886045
 habilitar,chama,unrelated,word,word,0.110494018969839

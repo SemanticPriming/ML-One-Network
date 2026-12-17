@@ -474,7 +474,7 @@ haat,liefde,related,word,word,0.379892653083657
 lichaam,lijk,related,word,word,0.622401863627656
 zuigen,likken,related,word,word,0.527906786644001
 taxi,limousine,related,word,word,0.608532607919951
-ming,ling,related,word,word,0.597555605873416
+slaap,kussen,related,word,word,0.34
 rechts,links,related,word,word,0.944203888740334
 kunst,literatuur,related,word,word,0.542092143747389
 tatoeëren,litteken,related,word,word,0.431848697755497
@@ -1530,7 +1530,7 @@ senior,echt,unrelated,word,word,0.0736321066639258
 telegram,selecteren,unrelated,word,word,0.0651410311699911
 conservatief,speelgoed,unrelated,word,word,0.0776599006076096
 duisternis,eten,unrelated,word,word,0.124757894090078
-ming,knie,unrelated,word,word,0.0800087941894212
+baron,knie,unrelated,word,word,0.03
 controleren,aanklager,unrelated,word,word,0.018050848038671
 reclame,verrader,unrelated,word,word,0.0489436568810779
 minimum,politicus,unrelated,word,word,0.0731773236645228
@@ -4867,7 +4867,7 @@ therapie,arm,unrelated,word,word,0.0726011471885072
 onvermogen,ster,unrelated,word,word,0.0310117272142749
 omlaag,assistent,unrelated,word,word,0.0849824277230326
 bezorgdheid,vrachtauto,unrelated,word,word,0.101419804658693
-gebied,ling,unrelated,word,word,0.116463011125299
+gebied,kussen,unrelated,word,word,0.01
 bruin,architect,unrelated,word,word,0.117346137799209
 verrassing,correct,unrelated,word,word,0.081574042120401
 nooit,cerebraal,unrelated,word,word,0.0736863795314438

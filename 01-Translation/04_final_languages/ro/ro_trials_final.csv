@@ -538,7 +538,7 @@ milă,centimetru,related,word,word,0.286360096171184
 lapte,suc,related,word,word,0.615444421500567
 milion,miliard,related,word,word,0.79724675471481
 milionar,antreprenor,related,word,word,0.528613659635345
-amestecându-se,ling,related,word,word,
+dormi,pernă,related,word,word,
 minim,maxim,related,word,word,0.558410322212669
 mizerabil,jalnic,related,word,word,0.642991928482472
 amantă,iubit,related,word,word,0.33868054671488
@@ -1516,7 +1516,7 @@ senior,real,unrelated,word,word,0.093849502630405
 ilegal,tânăr,unrelated,word,word,0.0982423906565158
 telegramă,selectați,unrelated,word,word,0.121174505331983
 conservator,jucărie,unrelated,word,word,0.0425658095355422
-amestecându-se,genunchi,unrelated,word,word,
+dormi,genunchi,unrelated,word,word,
 control,procuror,unrelated,word,word,0.130024018530226
 publicitate,trădător,unrelated,word,word,0.0890175425460956
 minim,politician,unrelated,word,word,0.0716045864760218
@@ -4888,7 +4888,7 @@ senzaţional,cere,unrelated,word,word,0.0854738378200505
 trăi,julieta,unrelated,word,word,0.122919202316504
 naștere,dolar,unrelated,word,word,0.147602665374749
 companie,arhitect,unrelated,word,word,0.0867711923819671
-strălucire,ling,unrelated,word,word,0.14974428024273
+amator,pernă,unrelated,word,word,0.03
 confortabil,abilitate,unrelated,word,word,0.0909428295766031
 război,cravată,unrelated,word,word,0.116754857469008
 sicriu,dispariție,unrelated,word,word,0.0922866129995969

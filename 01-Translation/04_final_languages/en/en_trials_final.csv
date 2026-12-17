@@ -527,7 +527,7 @@ sergeant,lieutenant,related,word,word,0.698880291720758
 darkness,light,related,word,word,0.523320357283627
 probability,likely,related,word,word,0.353821792535495
 taxi,limousine,related,word,word,0.531889468773424
-ming,ling,related,word,word,0.607037044165018
+sleep,pillow,related,word,word,0.31
 dragon,lion,related,word,word,0.48894142475899
 art,literature,related,word,word,0.574772453593406
 kidney,liver,related,word,word,0.733367277639787
@@ -1039,7 +1039,7 @@ arena,teach,unrelated,word,word,0.143531269231573
 hair,watson,unrelated,word,word,0.11868812497934
 charm,sun,unrelated,word,word,0.133869911181345
 room,friendship,unrelated,word,word,0.0457195720801439
-drink,ling,unrelated,word,word,0.124453942878252
+amateur,pillow,unrelated,word,word,0.03
 trust,lover,unrelated,word,word,0.133480817405156
 million,duck,unrelated,word,word,0.124082390303923
 white,driver,unrelated,word,word,0.133614482543329
@@ -4663,7 +4663,7 @@ illegal,young,unrelated,word,word,0.122840636761096
 telegram,select,unrelated,word,word,0.131046790605936
 conservative,toy,unrelated,word,word,0.131837118282062
 darkness,eat,unrelated,word,word,0.138074368701264
-ming,knee,unrelated,word,word,0.0991595068735234
+admire,knee,unrelated,word,word,0.03
 preserve,mayor,unrelated,word,word,0.10798121825924
 control,prosecutor,unrelated,word,word,0.107854189978143
 advertising,traitor,unrelated,word,word,0.0472300207854931

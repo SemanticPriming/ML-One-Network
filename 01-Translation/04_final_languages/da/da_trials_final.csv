@@ -555,7 +555,7 @@ mil,centimeter,related,word,word,0.396727374615844
 miljø,atmosfære,related,word,word,0.337918568282872
 million,milliard,related,word,word,0.694507886963104
 millionær,iværksætter,related,word,word,0.156817319346815
-ming,ling,related,word,word,0.523546953409275
+søvn,pude,related,word,word,0.3
 minimum,maksimum,related,word,word,0.580157718529155
 elskerinde,elsker,related,word,word,0.372395596528829
 tapperhed,beslutsomhed,related,word,word,0.476451552659471
@@ -1033,7 +1033,7 @@ brusebad,fiasko,unrelated,word,word,0.0937247392242713
 regiment,sidde,unrelated,word,word,0.0618771753773577
 hår,watson,unrelated,word,word,0.0573510438783243
 værelse,venskab,unrelated,word,word,0.0985664303916301
-drik,ling,unrelated,word,word,0.0566628718906805
+ankomst,pude,unrelated,word,word,0.03
 million,and,unrelated,word,word,0.116394474547749
 hvid,chauffør,unrelated,word,word,0.145751753704375
 bestikke,piger,unrelated,word,word,0.121559248478107
@@ -4995,7 +4995,7 @@ fantasi,knæ,unrelated,word,word,0.00125080324865947
 hemmelighed,negativ,unrelated,word,word,-0.0132001746197794
 bekymret,sidst,unrelated,word,word,-0.0038454389800464
 her,kind,unrelated,word,word,0.0926709305369918
-ming,vedblive,unrelated,word,word,0.0792924009088634
+søvn,vedblive,unrelated,word,word,0.1
 ridse,forælder,unrelated,word,word,0.112288194900573
 rede,overdrive,unrelated,word,word,0.14216875782898
 værksted,der,unrelated,word,word,0.131904215827389

@@ -500,7 +500,7 @@ konservativ,liberal,related,word,word,0.486743981628201
 entusiasme,lidenskap,related,word,word,0.367432750283707
 kropp,lik,related,word,word,0.294685456329799
 drosje,limousine,related,word,word,0.460889224889211
-ming,ling,related,word,word,0.490971697716716
+sove,pute,related,word,word,0.37
 litt,liten,related,word,word,0.274994112090296
 kunst,litteratur,related,word,word,0.399947347277971
 å lyve,løgner,related,word,word,
@@ -1030,7 +1030,7 @@ regiment,sitte,unrelated,word,word,0.0346168956436799
 arena,undervise,unrelated,word,word,0.135031648452916
 hår,watson,unrelated,word,word,0.0523541636421397
 rom,vennskap,unrelated,word,word,0.0834849544573631
-drink,ling,unrelated,word,word,0.104646112836923
+aktiv,pute,unrelated,word,word,0.03
 million,and,unrelated,word,word,0.105746459336192
 hvit,sjåfør,unrelated,word,word,0.149276385421277
 bestikkelse,jenter,unrelated,word,word,0.0535309533515237
@@ -4842,7 +4842,7 @@ kokain,reparere,unrelated,word,word,6.86945373134246e-05
 kyss,kvalme,unrelated,word,word,0.13824987109589
 verdifullt,skyte,unrelated,word,word,0.1290201003092
 skjorte,syn,unrelated,word,word,0.0830791784241132
-ming,takknemlighet,unrelated,word,word,0.145786278762408
+anarki,takknemlighet,unrelated,word,word,0.03
 ketchup,vampyr,unrelated,word,word,0.129860029291165
 munn,amerika,unrelated,word,word,0.136721473916743
 kode,perspektiv,unrelated,word,word,0.132536863824641

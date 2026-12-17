@@ -390,7 +390,7 @@ ru_cue,ru_target,type,cue_type,target_type,ru_cosine
 участник,лидер,related,word,word,0.445450015071822
 сосать,лизать,related,word,word,0.577405959563604
 такси,лимузин,related,word,word,0.526463020328362
-год,кот,related,word,word,0.077176677047815
+спать,подушка,related,word,word,0.26
 искусство,литература,related,word,word,0.396525737823478
 характер,натура,related,word,word,0.314526292090725
 штраф,заточение,related,word,word,0.158155135465634
@@ -1031,7 +1031,7 @@ ru_cue,ru_target,type,cue_type,target_type,ru_cosine
 полк,сидеть,unrelated,word,word,0.0945926169765938
 арена,учить,unrelated,word,word,0.0522859918225045
 волосы,ватсон,unrelated,word,word,0.138115619496815
-напиток,кот,unrelated,word,word,0.112155708107755
+напиток,подушка,unrelated,word,word,0.14
 доверять,любовница,unrelated,word,word,0.148379052804298
 миллион,утка,unrelated,word,word,0.116516969529056
 взятка,девочки,unrelated,word,word,0.109071104181322
@@ -1472,7 +1472,7 @@ ru_cue,ru_target,type,cue_type,target_type,ru_cosine
 случайно,вернуть,unrelated,word,word,0.110018480232504
 рубашка,волнение,unrelated,word,word,0.115062854085336
 телеграмма,выбирать,unrelated,word,word,0.117798248782561
-год,колено,unrelated,word,word,0.0899112650758845
+подростковый,колено,unrelated,word,word,0.01
 контролировать,прокурор,unrelated,word,word,0.0989581611917419
 реклама,предатель,unrelated,word,word,0.0700875349847629
 минимум,политик,unrelated,word,word,0.131646668781386

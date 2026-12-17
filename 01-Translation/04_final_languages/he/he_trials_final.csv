@@ -95,7 +95,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine_original
 להבין,מבין,related,word,word,0.557555656615585
 יסורים,עינוי,related,word,word,0.345675131063472
 להודות,להתוודות,related,word,word,0.426462086858972
-מינג,לינג,related,word,word,0.506483722461548
+שינה,כרית,related,word,word,0.17
 לדחוף,למשוך,related,word,word,0.453998516499351
 להעליב,לפגוע,related,word,word,0.326360210185872
 לטפס,לקפוץ,related,word,word,0.487850300218157
@@ -1030,7 +1030,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine_original
 שיער,ווטסון,unrelated,word,word,0.115532754305788
 חן,שמש,unrelated,word,word,0.085764600784238
 חדר,חברות,unrelated,word,word,0.101893099282939
-שתיה,לינג,unrelated,word,word,0.106361202234895
+אדם,כרית,unrelated,word,word,0.03
 אמון,מאהבת,unrelated,word,word,0.144207623827354
 מיליון,ברווז,unrelated,word,word,0.0890831469208011
 לבן,נהג,unrelated,word,word,0.137228197271853
@@ -1524,7 +1524,7 @@ he_cue,he_target,type,cue_type,target_type,he_cosine_original
 מברק,בחר,unrelated,word,word,0.0425907087775408
 שמרני,צעצוע,unrelated,word,word,0.103354428435742
 חושך,לאכול,unrelated,word,word,0.0813989826872573
-מינג,ברך,unrelated,word,word,0.102080813323357
+שינה,ברך,unrelated,word,word,0.1
 לשמור,ראש העיר,unrelated,word,word,
 לשלוט,תובע,unrelated,word,word,0.0511649313379279
 מסחרי,אינטואיציה,unrelated,word,word,0.0335205772099529

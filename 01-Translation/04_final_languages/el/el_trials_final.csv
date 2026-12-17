@@ -561,7 +561,7 @@ ufo,εξωγήινο,related,word,word,0.432122856644264
 μήνας,εβδομάδα,related,word,word,0.350856879075948
 μητέρα,πατέρας,related,word,word,0.660828458722625
 μηχανικός,αρχιτέκτονας,related,word,word,0.567243373942493
-μινγκ,εδώδιμος ιχθύς του βορρά,related,word,word,
+ύπνος,μαξιλάρι,related,word,word,
 μικρός,μακρύς,related,word,word,0.320176990308451
 κουβέντα,μιλώ,related,word,word,0.183816949088896
 μίλι,εκατοστόμετρο,related,word,word,0.188712094090408
@@ -1029,7 +1029,7 @@ ufo,εξωγήινο,related,word,word,0.432122856644264
 αρένα,διδάσκω,unrelated,word,word,0.0957546642275009
 μαλλιά,γουάτσον,unrelated,word,word,0.087181271207031
 δωμάτιο,φιλία,unrelated,word,word,0.0360490020278558
-ποτό,εδώδιμος ιχθύς του βορρά,unrelated,word,word,
+αδύνατο,μαξιλάρι,unrelated,word,word,
 εμπιστοσύνη,εραστής,unrelated,word,word,0.140219602801315
 εκατομμύριο,πάπια,unrelated,word,word,0.128423903235503
 λευκό,οδηγός,unrelated,word,word,0.117488299066316
@@ -1476,7 +1476,7 @@ ufo,νεροχύτης,unrelated,word,word,-0.000485815461544304
 αναλυτής,θέτω εις ενέργειαν,unrelated,word,word,
 πουκάμισο,ανησυχία,unrelated,word,word,0.050862119438215
 τηλεγράφημα,επιλέγω,unrelated,word,word,0.0574488973321629
-μινγκ,γόνατο,unrelated,word,word,0.114110502196196
+ύπνος,γόνατο,unrelated,word,word,0.12
 διατηρώ,δήμαρχος,unrelated,word,word,0.14487018902715
 διαφήμιση,προδότης,unrelated,word,word,0.0645281973656
 ελάχιστο,πολιτικός,unrelated,word,word,0.112337540124846

@@ -499,7 +499,7 @@ alkohol,drog,related,word,word,0.215770889849525,FALSE
 tillbaka,återvända,related,word,word,0.561398598585569,FALSE
 kredit,lån,related,word,word,0.476424863646298,FALSE
 kort,lång,related,word,word,0.478018111263269,FALSE
-ris,säd,related,word,word,0.473424122073493,FALSE
+sömn,kudde,related,word,word,0.25,FALSE
 storlek,längd,related,word,word,0.59819440664184,FALSE
 nära,långt,related,word,word,0.388319955789093,FALSE
 lära,undervisa,related,word,word,0.535436259398427,FALSE
@@ -4853,7 +4853,7 @@ innebörd,flotta,unrelated,word,word,0.0334129205721211,FALSE
 straff,effektiv,unrelated,word,word,0.117965660769259,FALSE
 telegram,otur,unrelated,word,word,0.100711498837235,FALSE
 mörker,värdig,unrelated,word,word,0.101319948138287,FALSE
-ris,informant,unrelated,word,word,0.0676110324012675,FALSE
+sömn,informant,unrelated,word,word,0.09,FALSE
 kommersiell,alibi,unrelated,word,word,0.0647556091826581,FALSE
 sångare,ständigt,unrelated,word,word,0.105531826631021,FALSE
 fiende,spel,unrelated,word,word,0.114919707712331,FALSE
@@ -4941,7 +4941,7 @@ torr,brott,unrelated,word,word,0.0347318644430338,FALSE
 gammal,medkänsla,unrelated,word,word,0.0626949978909652,FALSE
 erkänna,intressant,unrelated,word,word,0.138167466512788,FALSE
 synd,generellt,unrelated,word,word,0.132544348871387,FALSE
-show,säd,unrelated,word,word,0.122117252865383,FALSE
+show,kudde,unrelated,word,word,0.13,FALSE
 synvinkel,intelligent,unrelated,word,word,0.1284172835155,FALSE
 tillbaka,temperatur,unrelated,word,word,0.0566323618724222,FALSE
 lera,snabbt,unrelated,word,word,0.144675039296342,FALSE

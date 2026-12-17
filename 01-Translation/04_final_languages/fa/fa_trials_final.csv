@@ -898,7 +898,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine_original
 میلیون,میلیارد,related,word,word,0.718710658613833
 میلیونر,کارآفرین,related,word,word,0.442317593715296
 میمون,گوریل,related,word,word,0.423918979399868
-لورل,هاردی,related,word,word,0.292280105060273
+خواب,بالش,related,word,word,0.25
 ناخن,دندان,related,word,word,0.395904751137841
 ناراحت,ناخوشایند,related,word,word,0.23640127003995
 ناشناس,ناشناخته,related,word,word,0.511146730540675
@@ -1526,7 +1526,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine_original
 غیر مجاز,جوان,unrelated,word,word,
 تلگراف,برگزیدن,unrelated,word,word,
 محافظه کار,اسباب بازی,unrelated,word,word,
-لورل,زانو,unrelated,word,word,0.0564084956282473
+عملیاتی,زانو,unrelated,word,word,0.03
 حفظ کردن,شهردار,unrelated,word,word,
 کنترل,دادستان,unrelated,word,word,0.128574488571417
 تبلیغات,خائن,unrelated,word,word,0.0786871826619881
@@ -4832,7 +4832,7 @@ fa_cue,fa_target,type,cue_type,target_type,fa_cosine_original
 ساختن,نمایشگاه,unrelated,word,word,0.133314068418135
 جریان,ملاقات,unrelated,word,word,0.0872448937498463
 خالی,نامه,unrelated,word,word,0.124138690572974
-ارزشمند,هاردی,unrelated,word,word,0.125181539768984
+ارزشمند,بالش,unrelated,word,word,0.13
 تاریکی,پدر,unrelated,word,word,0.0876738854292192
 تجاری,پسر,unrelated,word,word,0.115210776535395
 معبد,ربع,unrelated,word,word,0.127656273626397

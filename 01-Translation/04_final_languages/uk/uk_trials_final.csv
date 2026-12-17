@@ -441,7 +441,7 @@ uk_cue,uk_target,type,cue_type,target_type,uk_cosine_original,still_over_thresho
 алкоголь,ліки,related,word,word,0.390510553881287,FALSE
 терапія,лікування,related,word,word,0.434196026460268,FALSE
 таксі,лімузин,related,word,word,0.390913882897986,FALSE
-рік,кіт,related,word,word,0.24992368765133,FALSE
+спати,подушка,related,word,word,0.22,FALSE
 джунглі,ліс,related,word,word,0.423375668705959,FALSE
 земля,літати,related,word,word,0.14018514972316,FALSE
 мистецтво,література,related,word,word,0.457080477941481,FALSE
@@ -4784,7 +4784,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 драматичний,підтверджувати,unrelated,word,word,0.0527803513300809,FALSE
 довіра,політ,unrelated,word,word,0.106115229993195,FALSE
 анонімний,якість,unrelated,word,word,0.10516073981369,FALSE
-порятунок,кіт,unrelated,word,word,0.126425259955522,FALSE
+порятунок,подушка,unrelated,word,word,0.1,FALSE
 подивитися,обвинувачення,unrelated,word,word,0.121958179154414,FALSE
 сучасний,сигара,unrelated,word,word,0.140132496688672,FALSE
 небо,саботаж,unrelated,word,word,0.1403887180678,FALSE
@@ -4895,7 +4895,7 @@ maга,сагут,nonword,nonword,nonword,,FALSE
 штовхати,дослідник,unrelated,word,word,0.0965565874219462,FALSE
 весна,негативний,unrelated,word,word,0.0778237977934456,FALSE
 оптимістичний,нос,unrelated,word,word,0.130564391485478,FALSE
-рік,абсурдний,unrelated,word,word,0.124119341907537,FALSE
+спати,абсурдний,unrelated,word,word,0,FALSE
 бідний,єнот,unrelated,word,word,0,FALSE
 місячний,всередині,unrelated,word,word,0.0937979795770976,FALSE
 герой,скорочувати,unrelated,word,word,0.122111634313864,FALSE

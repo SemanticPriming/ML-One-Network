@@ -324,7 +324,7 @@ ur_cue,ur_target,type,cue_type,target_type,ur_cosine_original
 لفظ,فقرہ,related,word,word,0.27902751353326
 آزادی,جمہوریت,related,word,word,0.370372603026418
 تابوت,جنازہ,related,word,word,0.29993330909552
-ایک قسم کا درخت,ایک قسم کی جھاڑی,related,word,word,
+نیند,تکیہ,related,word,word,
 جنگ,لڑائی,related,word,word,0.540303828839325
 فوجی,جنگجو,related,word,word,0.303116942442324
 فارسٹ,جنگل,related,word,word,0.26052657123227
@@ -1029,7 +1029,7 @@ ur_cue,ur_target,type,cue_type,target_type,ur_cosine_original
 اکھاڑہ,سیکھانا,unrelated,word,word,
 بال,واٹسن,unrelated,word,word,0.0911831422087111
 کمرہ,دوستی,unrelated,word,word,0.114443284509833
-شراب نوشی,ایک قسم کی جھاڑی,unrelated,word,word,
+شراب نوشی,تکیہ,unrelated,word,word,
 دس لاکھ,بطخ,unrelated,word,word,
 سفید,ڈرائیور,unrelated,word,word,0.0964147101267091
 پاش پاش کرنا,عورت,unrelated,word,word,
@@ -1495,7 +1495,7 @@ ur_cue,ur_target,type,cue_type,target_type,ur_cosine_original
 غیر قانونی,جوان,unrelated,word,word,
 ٹیلیگرام,منتحب کرنا,unrelated,word,word,
 قدامت پسند,کھلونا,unrelated,word,word,
-ایک قسم کا درخت,گھٹنے,unrelated,word,word,
+پرخطر,گھٹنے,unrelated,word,word,
 حفاظت,میئر,unrelated,word,word,0.0556159172888556
 قابو کرنا,مد‏عی,unrelated,word,word,
 اشتہارات,غدار,unrelated,word,word,0.140238172102068

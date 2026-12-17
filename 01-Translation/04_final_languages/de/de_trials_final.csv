@@ -559,7 +559,7 @@ milch,saft,related,word,word,0.492797107021142
 million,milliarde,related,word,word,0.665517944518248
 millionär,unternehmer,related,word,word,0.329261673819849
 minimum,maximum,related,word,word,0.587099584206985
-mischung,ling,related,word,word,0.105871800919252
+schlafen,kissen,related,word,word,0.44
 miserabel,erbärmlich,related,word,word,0.400459868253452
 mitfühlend,großzügig,related,word,word,0.473758484135827
 mitglied,anführer,related,word,word,0.376382117043317
@@ -1031,7 +1031,7 @@ dusche,versagen,unrelated,word,word,0.0775309227270174
 regiment,sitzen,unrelated,word,word,0.0524308225657374
 arena,lehren,unrelated,word,word,0.0539073769699069
 zimmer,freundschaft,unrelated,word,word,0.0125710980540422
-getränk,ling,unrelated,word,word,0.104378405187362
+bestätigung,kissen,unrelated,word,word,0.03
 vertrauen,liebhaber,unrelated,word,word,0.0928500715346198
 weiß,fahrer,unrelated,word,word,0.127658628923914
 bestechung,mädchen,unrelated,word,word,0.143338028358418
@@ -1534,7 +1534,7 @@ senior,real,unrelated,word,word,0.0911651186898068
 illegal,jung,unrelated,word,word,0.139578641154484
 telegramm,auswählen,unrelated,word,word,0.0814733716544828
 dunkelheit,essen,unrelated,word,word,0.147228701188819
-mischung,knie,unrelated,word,word,-0.0151864510756534
+anforderung,knie,unrelated,word,word,0.03
 bewahren,bürgermeister,unrelated,word,word,0.0866190185497578
 kontrolle,staatsanwalt,unrelated,word,word,0.0484841163860877
 werbung,verräter,unrelated,word,word,-0.0113591307961236

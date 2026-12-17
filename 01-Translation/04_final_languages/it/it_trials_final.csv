@@ -518,7 +518,7 @@ conservatore,liberale,related,word,word,0.574312463344022
 liberamente,libero,related,word,word,0.439495798903549
 dimissioni,licenziamento,related,word,word,0.54810570606608
 taxi,limousine,related,word,word,0.587583607617424
-ming,molva,related,word,word,
+dormire,cuscino,related,word,word,
 regionale,locale,related,word,word,0.360117318426832
 vicino,lontano,related,word,word,0.49958130000632
 rana,lucertola,related,word,word,0.53194812779928
@@ -1032,7 +1032,7 @@ reggimento,sedersi,unrelated,word,word,0.0851324593438538
 arena,insegnare,unrelated,word,word,0.108390196046481
 capelli,watson,unrelated,word,word,0.0409009429352869
 stanza,amicizia,unrelated,word,word,0.108463407386207
-drink,molva,unrelated,word,word,
+a caccia,cuscino,unrelated,word,word,
 fidarsi,compagno,unrelated,word,word,0.143112343624102
 milione,anatra,unrelated,word,word,0.145515613325169
 tangente,ragazze,unrelated,word,word,0.0864610350247666
@@ -1517,7 +1517,7 @@ illegale,giovane,unrelated,word,word,0.0601888115987596
 telegramma,selezionare,unrelated,word,word,0.110734939831724
 conservatore,giocattolo,unrelated,word,word,0.104965113878497
 oscurità,mangiare,unrelated,word,word,0.108034427187072
-ming,ginocchio,unrelated,word,word,0.0908350542070397
+abilitare,ginocchio,unrelated,word,word,0.03
 preservare,sindaco,unrelated,word,word,0.146670107783481
 controllare,procuratore,unrelated,word,word,0.116133603227088
 pubblicità,traditore,unrelated,word,word,0.0482719344506914

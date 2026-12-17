@@ -485,7 +485,7 @@ eimiski,midagi,related,word,word,0.187636615568173,FALSE
 miil,sentimeeter,related,word,word,0.345770433760601,FALSE
 miljonär,ettevõtja,related,word,word,0.305010843672469,FALSE
 miljon,miljard,related,word,word,0.576477066713551,FALSE
-ming,ling,related,word,word,0.364589927878861,FALSE
+magama,padi,related,word,word,0.21,FALSE
 miinimum,maksimum,related,word,word,0.531220966472915,FALSE
 mitte kunagi,kunagi,related,word,word,0,FALSE
 mõjutama,mõju,related,word,word,0.274026435676454,FALSE
@@ -4029,7 +4029,7 @@ dušš,ebaõnnestumine,unrelated,word,word,0.0829385540295337,FALSE
 rügement,istuma,unrelated,word,word,0.104104985469875,FALSE
 areen,õpetama,unrelated,word,word,0.0387901742124243,FALSE
 võlu,päike,unrelated,word,word,0.10433941684699,FALSE
-jooma,ling,unrelated,word,word,0.0834598050672807,FALSE
+avama,padi,unrelated,word,word,0.03,FALSE
 usaldama,armastaja,unrelated,word,word,0.134268548170636,FALSE
 allveelaev,arst,unrelated,word,word,0.130784457008766,FALSE
 tütarlaps,analüüs,unrelated,word,word,0.114076841036814,FALSE
@@ -4506,7 +4506,7 @@ illegaalne,noor,unrelated,word,word,0.0895563098527648,FALSE
 telegramm,välja valima,unrelated,word,word,0,FALSE
 konservatiivne,mänguasi,unrelated,word,word,0.126666664043213,FALSE
 pimedus,sööma,unrelated,word,word,0.102948928348937,FALSE
-ming,põlv,unrelated,word,word,0.100186699233174,FALSE
+aktiivne,põlv,unrelated,word,word,0.03,FALSE
 säilitama,linnapea,unrelated,word,word,-0.0162372648078748,FALSE
 kontroll,prokurör,unrelated,word,word,0.100931054120058,FALSE
 reklaam,reetur,unrelated,word,word,0.0696425895275925,FALSE

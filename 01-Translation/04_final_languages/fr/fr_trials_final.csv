@@ -606,7 +606,7 @@ mille,cent,related,word,word,0.670745378508706
 million,milliard,related,word,word,0.821234752750742
 millionnaire,entrepreneur,related,word,word,0.439055242919236
 mince,épais,related,word,word,0.484453055385319
-mêler,mélanger,related,word,word,0.472350112790273
+sommeil,oreiller,related,word,word,0.29
 minuit,midi,related,word,word,0.630977786098241
 misérable,pathétique,related,word,word,0.638076974126967
 moderne,traditionnel,related,word,word,0.438820624260374
@@ -1511,7 +1511,7 @@ chemise,inquiétude,unrelated,word,word,0.0379391345227614
 sénior,réel,unrelated,word,word,0.0966866249992536
 illégal,jeune,unrelated,word,word,0.0747757554423811
 télégramme,sélectionner,unrelated,word,word,0.0399063498883175
-mêler,genou,unrelated,word,word,0.125781489615122
+acheter,genou,unrelated,word,word,0.03
 préserver,maire,unrelated,word,word,0.105518982201597
 contrôler,procureur,unrelated,word,word,0.0506703675986598
 publicité,traître,unrelated,word,word,0.0891183729611239
@@ -4805,7 +4805,7 @@ prêt,appartement,unrelated,word,word,0.115128547272749
 secondaire,autour,unrelated,word,word,0.10068964772169
 écureuil,décembre,unrelated,word,word,0.114779014593702
 demande,poisson,unrelated,word,word,0.118192295558785
-espionnage,mélanger,unrelated,word,word,0.0709147320542101
+amateur,oreiller,unrelated,word,word,0.03
 classe,négatif,unrelated,word,word,0.141248803038589
 sûr,tragique,unrelated,word,word,0.143295396346875
 acheter,comité,unrelated,word,word,0.08416037489482

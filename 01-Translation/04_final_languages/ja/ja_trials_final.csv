@@ -285,7 +285,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 貧しい,リッチ,related,word,word,0
 保守的,リベラル,related,word,word,0
 タクシー,リムジン,related,word,word,0.899438440774135
-ミン,リン,related,word,word,0.94041346585106
+睡眠,枕,related,word,word,0.3
 パブ,レストラン,related,word,word,0.866995105694427
 主人,婦人,related,word,word,0.912006790527251
 地域の,ローカル,related,word,word,0
@@ -4503,7 +4503,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 ナビゲーション,女の子,unrelated,word,word,0.591708147608248
 ソフトウェア,トリプル,unrelated,word,word,0.805308044706
 尊敬,ナイフ,unrelated,word,word,0.904884356043207
-いつも,リン,unrelated,word,word,0.867282966264224
+キロメートル,枕,unrelated,word,word,0.03
 含む,知識,unrelated,word,word,0.902513015707332
 孤児院,湖,unrelated,word,word,0.884077328991817
 オリジナル,リムジン,unrelated,word,word,0.739630308027496
@@ -4811,7 +4811,7 @@ ja_cue,ja_target,type,cue_type,target_type,ja_cosine_original
 シャツ,小さい,unrelated,word,word,0.702616290219937
 シニア,炎,unrelated,word,word,0.866632163198601
 暗闇,身分,unrelated,word,word,0.913573220648339
-ミン,愛情,unrelated,word,word,0.868303341932013
+ワシントン,愛情,unrelated,word,word,0.03
 広告,審判,unrelated,word,word,0.838703896673907
 最小,癌,unrelated,word,word,0.917302804588968
 ケチャップ,財布,unrelated,word,word,0.838446616295668

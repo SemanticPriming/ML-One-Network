@@ -172,7 +172,7 @@ zh_hk_cue,zh_hk_target,type,cue_type,target_type,zh_hk_cosine_original
 英里,厘米,related,word,word,
 牛奶,果汁,related,word,word,0.958408726645161
 百萬,十億,related,word,word,0.956821183433661
-明,凌,related,word,word,0.868186170360264
+睡覺,枕頭,related,word,word,0.45
 現代,傳統,related,word,word,0.977377115577475
 移動,轉移,related,word,word,0.969837673446165
 幼稚,愚蠢,related,word,word,0.978866114294637
@@ -1344,7 +1344,7 @@ zh_hk_cue,zh_hk_target,type,cue_type,target_type,zh_hk_cosine_original
 電報,挑選,unrelated,word,word,
 保守派,玩具,unrelated,word,word,
 黑暗,進食,unrelated,word,word,
-明,膝頭,unrelated,word,word,
+睡覺,膝頭,unrelated,word,word,0
 控制,檢控官,unrelated,word,word,
 最低,政治家,unrelated,word,word,
 茄汁,派對,unrelated,word,word,
@@ -4862,7 +4862,7 @@ zh_hk_cue,zh_hk_target,type,cue_type,target_type,zh_hk_cosine_original
 骨頭,肝臟,unrelated,word,word,0.982785824593341
 休息,鍛煉,unrelated,word,word,0.904153783872978
 異常,領袖,unrelated,word,word,0.949589552302487
-打中,凌,unrelated,word,word,0.923967117108727
+打中,枕頭,unrelated,word,word,0.14
 幼稚,尿液,unrelated,word,word,0.827468012918092
 公事包,早晨,unrelated,word,word,0.930640498814829
 月亮,協議,unrelated,word,word,0.869214143336498

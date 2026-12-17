@@ -595,7 +595,7 @@ meztelen,pucér,related,word,word,0.723719845549337
 millió,milliárd,related,word,word,0.77147305113852
 milliomos,vállalkozó,related,word,word,0.333194432342063
 mindig,állandóan,related,word,word,0.577039566023718
-ming,ling,related,word,word,0.601277241397464
+alvás,párna,related,word,word,0.37
 minimális,maximális,related,word,word,0.651595552465988
 mit,hogy,related,word,word,0.281834435157943
 mítosz,legenda,related,word,word,0.575038102559923
@@ -1022,7 +1022,7 @@ klub,klasszikus,unrelated,word,word,0.120666545731733
 aréna,tanít,unrelated,word,word,0.0531008705251582
 báj,nap,unrelated,word,word,0.0695707227519488
 szoba,barátság,unrelated,word,word,0.0835425611753688
-ital,ling,unrelated,word,word,0.10366047373061
+banda,párna,unrelated,word,word,0.03
 millió,kacsa,unrelated,word,word,0.039493030055937
 megveszteget,lányok,unrelated,word,word,0.103189001002951
 lány,elemzés,unrelated,word,word,0.127898195794145
@@ -1458,7 +1458,7 @@ illegális,fiatal,unrelated,word,word,0.0738905291149804
 távirat,kiválaszt,unrelated,word,word,0.123704615523123
 konzervatív,játék,unrelated,word,word,0.0177238085433126
 sötétség,eszik,unrelated,word,word,0.120263585092366
-ming,térd,unrelated,word,word,0.0962426943303655
+csodálatos,térd,unrelated,word,word,0.03
 megőrzik,polgármester,unrelated,word,word,0.0943690105676491
 ellenőrzés,ügyész,unrelated,word,word,0.106267113717164
 minimális,politikus,unrelated,word,word,0.117091650175993

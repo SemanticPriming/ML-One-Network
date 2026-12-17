@@ -368,7 +368,7 @@ míle,centimetr,related,word,word,0.388007653090435
 milión,miliarda,related,word,word,0.610976681313495
 milionář,podnikatel,related,word,word,0.558074838322991
 vně,uvnitř,related,word,word,0.543098299986704
-ming,štika,related,word,word,0.102135709545343
+spát,polštář,related,word,word,0.34
 minimální,maximum,related,word,word,0.358690598187828
 miska,talíř,related,word,word,0.392807398955257
 místo,umístění,related,word,word,0.399520341798648
@@ -1023,7 +1023,7 @@ pluk,sedět,unrelated,word,word,0.0855319345987924
 aréna,učit,unrelated,word,word,0.100828644101439
 vlasy,watson,unrelated,word,word,0.0763263947258794
 pokoj,přátelství,unrelated,word,word,0.00380611914082322
-pít,štika,unrelated,word,word,0.104066659278745
+pít,polštář,unrelated,word,word,0.12
 milión,kachna,unrelated,word,word,0.106294353078123
 bílý,řidič,unrelated,word,word,0.121240400702382
 ušlechtilý,vlevo,unrelated,word,word,0.077406769772548
@@ -1499,7 +1499,7 @@ držet,vážit si,unrelated,word,word,0
 telegram,vybrat,unrelated,word,word,0.0511984311416761
 konzervativní,hračka,unrelated,word,word,0.0857683052222773
 tma,jíst,unrelated,word,word,0.144070887898047
-ming,koleno,unrelated,word,word,0.119111987978191
+spát,koleno,unrelated,word,word,0.11
 ovládat,žalobce,unrelated,word,word,0.0600755139131466
 inzerce,zrádce,unrelated,word,word,0.0879987203132771
 minimální,politik,unrelated,word,word,0.116027679676551

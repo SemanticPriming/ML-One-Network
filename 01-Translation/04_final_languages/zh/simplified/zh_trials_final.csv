@@ -172,7 +172,7 @@ zh_cue,zh_target,type,cue_type,target_type,zh_cosine_original
 英里,厘米,related,word,word,0.931913648185203
 牛奶,果汁,related,word,word,0.917415089133948
 百万,十亿,related,word,word,0.86633476905284
-明,凌,related,word,word,0.764958207888799
+睡觉,枕头,related,word,word,0.47
 现代,传统,related,word,word,0.947236250744059
 移动,转移,related,word,word,0.801070564532792
 天真,愚蠢,related,word,word,0.880141872990403
@@ -4666,7 +4666,7 @@ zh_cue,zh_target,type,cue_type,target_type,zh_cosine_original
 提供,营销,unrelated,word,word,0.78144149706417
 辉煌,迫切,unrelated,word,word,0.688497629208367
 爷爷,死的,unrelated,word,word,0.766615634614032
-祝贺,凌,unrelated,word,word,0.842015215632076
+低估,枕头,unrelated,word,word,0.03
 帮派,活力,unrelated,word,word,0.878364050168664
 钢琴,温和,unrelated,word,word,0.846787974522139
 出现,姓名,unrelated,word,word,0.584664484615424
@@ -4702,7 +4702,7 @@ zh_cue,zh_target,type,cue_type,target_type,zh_cosine_original
 电报,大概,unrelated,word,word,0.855677184302369
 保守,不值,unrelated,word,word,0.9274734854529
 黑暗,兄弟,unrelated,word,word,0.660055193584822
-明,熏肉,unrelated,word,word,0.691794970975204
+不幸,熏肉,unrelated,word,word,0.03
 保存,薪水,unrelated,word,word,0.487814807860021
 控制,孩子,unrelated,word,word,0.719982645815817
 广告,询问,unrelated,word,word,0.871856378721477

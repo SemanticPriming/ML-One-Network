@@ -662,7 +662,7 @@ hy_cue,hy_target,type,cue_type,target_type,hy_cosine_original,still_over_thresho
 միջազգային,աշխարհ,related,word,word,0.178100058068462,FALSE
 միջավայր,մթնոլորտ,related,word,word,0.450325658373996,FALSE
 միջնակարգ,առաջնային,related,word,word,0.0907703473176312,FALSE
-գառ,քար,related,word,word,0.246679099754457,FALSE
+քնել,բարձ,related,word,word,0.17,FALSE
 մղձավանջ,երազ,related,word,word,0.295784688493952,FALSE
 մղոն,սանտիմետր,related,word,word,0.312204936728803,FALSE
 մնալ,կենալ,related,word,word,0.279707514297637,FALSE
@@ -4786,7 +4786,7 @@ hy_cue,hy_target,type,cue_type,target_type,hy_cosine_original,still_over_thresho
 աղմուկ,նվիրված,unrelated,word,word,0.0566604832910784,FALSE
 ժայռ,հիանալի,unrelated,word,word,0.144524796792945,FALSE
 ամուր,կրպակ,unrelated,word,word,0.102209546285403,FALSE
-լրտես,քար,unrelated,word,word,0.127213146545612,FALSE
+լրտես,բարձ,unrelated,word,word,0.04,FALSE
 կրկնակի,ջուլիետ,unrelated,word,word,0.116109722763862,FALSE
 երկուշաբթի,շատ,unrelated,word,word,0.120845565391551,FALSE
 զզվելի,թաց,unrelated,word,word,0.0896330311314187,FALSE
@@ -4913,7 +4913,7 @@ hy_cue,hy_target,type,cue_type,target_type,hy_cosine_original,still_over_thresho
 ծանր,ճակատամարտ,unrelated,word,word,0.145361763317069,FALSE
 ավագ,զրահ,unrelated,word,word,-0.00348673057539596,FALSE
 անօրինական,սառեցնել,unrelated,word,word,0.133741303092611,FALSE
-գառ,հայտարարություն,unrelated,word,word,0.110451410187041,FALSE
+ապահով,հայտարարություն,unrelated,word,word,0.03,FALSE
 պահպանել,սանտիմետր,unrelated,word,word,0.0847771321278963,FALSE
 կետչուպ,հուզված,unrelated,word,word,0.0631596387045221,FALSE
 առեւտրական,հաստատել,unrelated,word,word,0.123997362374505,FALSE

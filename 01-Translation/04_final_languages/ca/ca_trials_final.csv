@@ -594,7 +594,7 @@ mil,cent,related,word,word,0.724697637563069,FALSE
 milla,centímetre,related,word,word,0.358577457805316,FALSE
 milió,bilió,related,word,word,0.5835958222390667,FALSE
 milionari,empresari,related,word,word,0.5941481874879382,FALSE
-mel,gel,related,word,word,0.19730091000504,FALSE
+dormir,coixí,related,word,word,0.38,FALSE
 mínim,màxim,related,word,word,0.5445723441177,FALSE
 mirar,observar,related,word,word,0.406000293577818,FALSE
 miserable,patètic,related,word,word,0.294797183717637,FALSE
@@ -4490,7 +4490,7 @@ fora,equipar,unrelated,word,word,0.114818089407949,FALSE
 propòsit,hivern,unrelated,word,word,0.095563857157726,FALSE
 camisa,inquietud,unrelated,word,word,0.146137148546988,FALSE
 conservador,joguina,unrelated,word,word,0.0900305385461686,FALSE
-mel,genoll,unrelated,word,word,0.104825166444356,FALSE
+ambaixada,genoll,unrelated,word,word,0.03,FALSE
 preservar,alcalde,unrelated,word,word,0.111033887005076,FALSE
 publicitat,traïdor,unrelated,word,word,0.114539078034764,FALSE
 mínim,polític,unrelated,word,word,0.060405578993014,FALSE
@@ -4931,7 +4931,7 @@ guerra,llepar,unrelated,word,word,0.063245023784368,FALSE
 projecte,caminar,unrelated,word,word,0.104876473773703,FALSE
 cim,idiota,unrelated,word,word,0.049153761012389,FALSE
 nuvi,pràcticament,unrelated,word,word,0.137127206884538,FALSE
-esperança,gel,unrelated,word,word,0.143981702289131,FALSE
+esperança,coixí,unrelated,word,word,0.14,FALSE
 sandvitx,personalitat,unrelated,word,word,0.0704026041887875,FALSE
 personal,groc,unrelated,word,word,0.0762881193651181,FALSE
 instint,famós,unrelated,word,word,0.124315871225871,FALSE

@@ -488,7 +488,7 @@ mielikuvitus,luovuus,related,word,word,0.350873517540522
 mies,ihminen,related,word,word,0.556349575744535
 miljonääri,yrittäjä,related,word,word,0.361482830436503
 miljoona,miljardi,related,word,word,0.675094980752784
-ming,ling,related,word,word,0.613235164307483
+nukkua,tyyny,related,word,word,0.35
 minimi,enimmäismäärä,related,word,word,0.305938627837962
 mikä,tuo,related,word,word,0.310906662270217
 moderni,perinteinen,related,word,word,0.365689752046417
@@ -1028,7 +1028,7 @@ rykmentti,istua,unrelated,word,word,0.0736347999949877
 areena,opettaa,unrelated,word,word,0.124654348184303
 hiukset,watson,unrelated,word,word,0.0213566287159221
 huone,ystävyys,unrelated,word,word,0.147592582895043
-juoda,ling,unrelated,word,word,-0.0207831215214604
+juoda,tyyny,unrelated,word,word,0.1
 miljoona,ankka,unrelated,word,word,0.120200549956364
 lahjoa,tytöt,unrelated,word,word,0.106420730595124
 tyttö,analyysi,unrelated,word,word,0.0848868328232033
@@ -1440,7 +1440,7 @@ analyytikko,aktivoida,unrelated,word,word,0.12604260925455
 sähke,valikoida,unrelated,word,word,0.0498122320879616
 konservatiivinen,lelu,unrelated,word,word,0.107362640993409
 pimeys,syödä,unrelated,word,word,0.108565977392502
-ming,polvi,unrelated,word,word,0.0901887126241256
+aliarvioida,polvi,unrelated,word,word,0.03
 mainonta,petturi,unrelated,word,word,0.104615256481863
 minimi,poliitikko,unrelated,word,word,0.0824006819258156
 teleskooppi,leikata,unrelated,word,word,0.0776046577041081

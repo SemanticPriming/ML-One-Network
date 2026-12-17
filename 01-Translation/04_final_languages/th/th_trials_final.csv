@@ -527,7 +527,7 @@ th_cue,th_target,type,cue_type,target_type,th_cosine_original
 ความมืด,แสงสว่าง,related,word,word,
 ความน่าจะเป็น,ที่เป็นไปได้,related,word,word,
 รถแท็กซี่,รถลีมูซีน,related,word,word,
-หมิง,หลิง,related,word,word,
+นอน,หมอน,related,word,word,
 มังกร,สิงโต,related,word,word,0.316629673392065
 ศิลปะ,วรรณกรรม,related,word,word,0.419612095299898
 ไต,ตับ,related,word,word,0.453130096975146
@@ -1035,7 +1035,7 @@ th_cue,th_target,type,cue_type,target_type,th_cosine_original
 ผม,วัตสัน,unrelated,word,word,
 เสน่ห์,ดวงอาทิตย์,unrelated,word,word,
 ห้อง,มิตรภาพ,unrelated,word,word,0.0315653169192122
-เครื่องดื่ม,หลิง,unrelated,word,word,
+กฎ,หมอน,unrelated,word,word,
 เชื่อใจ,คนรัก,unrelated,word,word,
 ล้าน,เป็ด,unrelated,word,word,0.0686332460319803
 สีขาว,คนขับรถ,unrelated,word,word,
@@ -1627,7 +1627,7 @@ th_cue,th_target,type,cue_type,target_type,th_cosine_original
 โทรเลข,เลือก,unrelated,word,word,0.0451492949282704
 นักอนุรักษ์นิยม,ของเล่น,unrelated,word,word,
 ความมืด,กิน,unrelated,word,word,
-หมิง,เข่า,unrelated,word,word,0.146240420942392
+กลางคืน,เข่า,unrelated,word,word,0.03
 อนุรักษ์,นายกเทศมนตรี,unrelated,word,word,
 ควบคุม,พนักงานอัยการ,unrelated,word,word,
 การโฆษณา,คนทรยศ,unrelated,word,word,

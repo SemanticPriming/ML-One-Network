@@ -551,7 +551,7 @@ medianoite,mediodía,related,word,word,0.394345107405563,FALSE
 milla,centímetro,related,word,word,0.260318734958586,FALSE
 millón,billón,related,word,word,0.356746292625905,FALSE
 millonario,empresario,related,word,word,0.441066847901201,FALSE
-ming,ling,related,word,word,0.322791355903793,FALSE
+sono,almofada,related,word,word,0.11,FALSE
 mínimo,máximo,related,word,word,0.503712484897148,FALSE
 mirar,observar,related,word,word,0.344095387043656,FALSE
 miserable,patético,related,word,word,0.293179541908982,FALSE
@@ -4032,7 +4032,7 @@ coliseo,ensinar,unrelated,word,word,0.149950071934028,FALSE
 pelo,watson,unrelated,word,word,0.106512360368027,FALSE
 encanto,sol,unrelated,word,word,0.121473364166741,FALSE
 sala,amizade,unrelated,word,word,0.104406869103358,FALSE
-beber,ling,unrelated,word,word,0.138191648176669,FALSE
+aplicar,almofada,unrelated,word,word,0.03,FALSE
 confiar,amante,unrelated,word,word,0.124742727433824,FALSE
 millón,pato,unrelated,word,word,0.129003563675534,FALSE
 rapaza,análise,unrelated,word,word,0.0208251939991128,FALSE
@@ -4873,7 +4873,7 @@ sénior,náusea,unrelated,word,word,0.00343784477073346,FALSE
 suxeitar,elección,unrelated,word,word,0.0976051146940311,FALSE
 telegrama,cen,unrelated,word,word,0.0749418333278594,FALSE
 escuridade,enderezo,unrelated,word,word,0.015920193835691,FALSE
-ming,sobriño,unrelated,word,word,0.0722857250983512,FALSE
+sono,sobriño,unrelated,word,word,0.14,FALSE
 control,real,unrelated,word,word,0.123711798493693,FALSE
 cantante,esaxerar,unrelated,word,word,0.0908368060712793,FALSE
 sur,incapaz,unrelated,word,word,0.0757737785987165,FALSE

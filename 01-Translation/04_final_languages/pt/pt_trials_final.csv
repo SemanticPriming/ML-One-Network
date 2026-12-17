@@ -576,7 +576,7 @@ conservador,liberal,related,word,word,0.590860521398536
 membro,líder,related,word,word,0.554681252321
 táxi,limusine,related,word,word,0.527076956355837
 bonito,lindo,related,word,word,0.829492466496244
-ming,ling,related,word,word,0.549753828448503
+dormir,almofada,related,word,word,0.42
 arte,literatura,related,word,word,0.534114415026109
 bíblia,livro,related,word,word,0.513886460043611
 lixeira,lixo,related,word,word,0.60913400813482
@@ -1034,7 +1034,7 @@ regimento,sentar,unrelated,word,word,0.0970912042205589
 arena,ensinar,unrelated,word,word,0.108023864759187
 cabelo,watson,unrelated,word,word,0.0481581428400202
 sala,amizade,unrelated,word,word,-0.0205621535480019
-beber,ling,unrelated,word,word,-0.0293545367220583
+arriscado,almofada,unrelated,word,word,0.03
 confiar,namorado,unrelated,word,word,0.103360674063212
 milhão,pato,unrelated,word,word,0.0963942738878075
 suborno,raparigas,unrelated,word,word,0.123395463320683
@@ -4861,7 +4861,7 @@ gangue,chapéu,unrelated,word,word,0.0780046465238016
 ambulância,estúpido,unrelated,word,word,0.118768077350907
 paraíso,sniper,unrelated,word,word,0.136523922374703
 esperar,correto,unrelated,word,word,0.122970809034459
-ming,confiança,unrelated,word,word,0.133877898246239
+dormir,confiança,unrelated,word,word,0.08
 preservar,excitado,unrelated,word,word,0.0135721285789455
 inimigo,emocional,unrelated,word,word,0.0967017566961979
 crítico,gratidão,unrelated,word,word,0.0603084912194668

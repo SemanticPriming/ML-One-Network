@@ -708,7 +708,7 @@ marrazo,arrain,related,word,word,0.520937848357816,FALSE
 marroi,urdin,related,word,word,0.486699748669992,FALSE
 mediko,psikologiko,related,word,word,0.252837353107625,FALSE
 mehe,lodi,related,word,word,0.399813713008969,FALSE
-ming,ling,related,word,word,0.326337016187919,FALSE
+lo,burko,related,word,word,0.28,FALSE
 mende,hamarkada,related,word,word,0.461198381520265,FALSE
 mendebalde,ekialde,related,word,word,0.631789530749621,FALSE
 mendeku,justizia,related,word,word,0.221537052192396,FALSE
@@ -4478,7 +4478,7 @@ helburu,negu,unrelated,word,word,0.0772974832520591,FALSE
 analista,aktibatu,unrelated,word,word,0.114722709271844,FALSE
 legezkontrako,gazte,unrelated,word,word,0,FALSE
 telegrama,hautatu,unrelated,word,word,0.104308055259843,FALSE
-ming,belaun,unrelated,word,word,0.0399533126630064,FALSE
+bidaiari,belaun,unrelated,word,word,0.03,FALSE
 kontserbatu,alkate,unrelated,word,word,0.10670354917536,FALSE
 kontrolatu,akusatzaile,unrelated,word,word,0.140567333537632,FALSE
 gutxienezko,politikari,unrelated,word,word,0.12960207627504,FALSE
@@ -4853,7 +4853,7 @@ dinastia,lurrin,unrelated,word,word,0.12820919312512,FALSE
 hirugarren,erreaktore,unrelated,word,word,0.0922020352647901,FALSE
 zalduneria,sinadura,unrelated,word,word,0.0254587927796601,FALSE
 neska,goiko,unrelated,word,word,0.128389363019326,FALSE
-mafia,ling,unrelated,word,word,0.117056454922585,FALSE
+mafia,burko,unrelated,word,word,0.07,FALSE
 errito,zakar,unrelated,word,word,0.0928434883841878,FALSE
 baroi,erabateko,unrelated,word,word,0.0907262466892357,FALSE
 ping,mundu,unrelated,word,word,0.0718263251709398,FALSE

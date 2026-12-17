@@ -416,7 +416,7 @@ ugnis,liepsna,related,word,word,0.438969483342062,FALSE
 gripas,liga,related,word,word,0.47017438177245,FALSE
 tamsa,šviesa,related,word,word,0.368167908337894,FALSE
 taksi,limuzinas,related,word,word,0.362360068870044,FALSE
-ryžiai,grūdai,related,word,word,0.425870750452263,FALSE
+miegoti,pagalvė,related,word,word,0.13,FALSE
 menas,literatūra,related,word,word,0.57227591097659,FALSE
 liudytojas,liudijimas,related,word,word,0.351611751133492,FALSE
 drakonas,liūtas,related,word,word,0.393620109705229,FALSE
@@ -4029,7 +4029,7 @@ arena,mokyti,unrelated,word,word,0.022377362038002,FALSE
 plaukai,vatsonas,unrelated,word,word,0.141552368285898,FALSE
 žavesys,saulė,unrelated,word,word,0.143332865102024,FALSE
 kambarys,draugystė,unrelated,word,word,0.0156826825899414,FALSE
-gerti,grūdai,unrelated,word,word,0.123702717596398,FALSE
+atvykti,pagalvė,unrelated,word,word,0.03,FALSE
 pasitikėjimas,meilužis,unrelated,word,word,0.146523880985525,FALSE
 milijonas,antis,unrelated,word,word,0.0880117105670255,FALSE
 povandeninis,daktaras,unrelated,word,word,0.124593445033138,FALSE
@@ -4441,7 +4441,7 @@ analitikas,aktyvuoti,unrelated,word,word,0.10431434598712,FALSE
 marškiniai,nerimauti,unrelated,word,word,0.100360197534042,FALSE
 vyresnysis,tikras,unrelated,word,word,0.0641548422037999,FALSE
 neteisėtas,jaunas,unrelated,word,word,0.126241857280284,FALSE
-ryžiai,kelis,unrelated,word,word,0.0638763626003683,FALSE
+miegoti,kelis,unrelated,word,word,0.09,FALSE
 išsaugoti,meras,unrelated,word,word,0.0449570107064593,FALSE
 reklama,išdavikas,unrelated,word,word,0.0632056695864407,FALSE
 ambasada,harmonija,unrelated,word,word,0.0367917814719655,FALSE

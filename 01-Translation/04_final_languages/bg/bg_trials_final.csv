@@ -393,7 +393,7 @@ bg_cue,bg_target,type,cue_type,target_type,bg_cosine_original,still_over_thresho
 консервативен,либерал,related,word,word,0.457308524711615,FALSE
 член,лидер,related,word,word,0.499226833734922,FALSE
 такси,лимузина,related,word,word,0.475117414288583,FALSE
-мед,лед,related,word,word,0.324247699582998,FALSE
+спя,възглавница,related,word,word,0.31,FALSE
 изкуство,литература,related,word,word,0.52752496165722,FALSE
 речник,фраза,related,word,word,0.305936747738844,FALSE
 характер,личност,related,word,word,0.325975814128628,FALSE
@@ -4566,7 +4566,7 @@ bg_cue,bg_target,type,cue_type,target_type,bg_cosine_original,still_over_thresho
 телеграма,подбирам,unrelated,word,word,-0.00576300308498266,FALSE
 консервативен,играчка,unrelated,word,word,0.0452817288074377,FALSE
 тъмнина,ям,unrelated,word,word,0.132013165861898,FALSE
-мед,коляно,unrelated,word,word,0.00697646511041134,FALSE
+спя,коляно,unrelated,word,word,0.12,FALSE
 запазвам,кмет,unrelated,word,word,0.0630626399952928,FALSE
 контрол,прокурор,unrelated,word,word,0.106535302881738,FALSE
 реклама,предател,unrelated,word,word,0.0542831519044614,FALSE
@@ -4892,7 +4892,7 @@ bg_cue,bg_target,type,cue_type,target_type,bg_cosine_original,still_over_thresho
 съкровище,изход,unrelated,word,word,0.120331694899978,FALSE
 рог,човек,unrelated,word,word,0.138886560294856,FALSE
 проклятие,около,unrelated,word,word,0.049315646854417,FALSE
-добре,лед,unrelated,word,word,0.138029680367747,FALSE
+добре,възглавница,unrelated,word,word,0.12,FALSE
 инженер,често,unrelated,word,word,0.123823108322069,FALSE
 диван,знаех,unrelated,word,word,0.126941815160191,FALSE
 църква,нос,unrelated,word,word,0.13719730017241,FALSE

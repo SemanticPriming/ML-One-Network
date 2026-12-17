@@ -604,7 +604,7 @@ asap,cerutu,related,word,word,0.352199237129666,FALSE
 metode,teknik,related,word,word,0.527860357764103,FALSE
 mil,sentimeter,related,word,word,0.449168272091333,FALSE
 mimpi,khayalan,related,word,word,0.500757555696051,FALSE
-padi,nasi,related,word,word,0.38986864336482,FALSE
+tidur,bantal,related,word,word,0.41,FALSE
 minimum,maksimum,related,word,word,0.627796820793033,FALSE
 minum,bir,related,word,word,0.588723108979028,FALSE
 miskin,kaya,related,word,word,0.566987340435039,FALSE
@@ -4527,7 +4527,7 @@ senior,nyata,unrelated,word,word,0.137112711675947,FALSE
 ilegal,muda,unrelated,word,word,0.0542033342868407,FALSE
 telegram,menyeleksi,unrelated,word,word,0.140173603011518,FALSE
 konservatif,mainan,unrelated,word,word,0.0572803695062685,FALSE
-padi,lutut,unrelated,word,word,0.139171606526172,FALSE
+alkitab,lutut,unrelated,word,word,0.03,FALSE
 kontrol,jaksa,unrelated,word,word,0.0852580394073788,FALSE
 periklanan,pengkhianat,unrelated,word,word,0.118965139044943,FALSE
 minimum,politikus,unrelated,word,word,0.0502603393728417,FALSE
@@ -4849,7 +4849,7 @@ flu,bantuan,unrelated,word,word,0.123634801420524,FALSE
 terlambat,mutasi,unrelated,word,word,0.123756485963177,FALSE
 arus,kopi,unrelated,word,word,0.0651232352254669,FALSE
 klan,pagi,unrelated,word,word,-0.0681606597136084,FALSE
-dua,nasi,unrelated,word,word,0.088030463224404,FALSE
+agen,bantal,unrelated,word,word,0.03,FALSE
 mulia,senat,unrelated,word,word,0.105980933602427,FALSE
 geng,meyakini,unrelated,word,word,0.0532623399247886,FALSE
 surga,koneksi,unrelated,word,word,0.0989057734928943,FALSE

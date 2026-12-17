@@ -382,7 +382,7 @@ milijunaš,poduzetnik,related,word,word,0.449487308973223,FALSE
 milijun,milijarda,related,word,word,0.549679870308626,FALSE
 milja,centimetar,related,word,word,0.342338778586869,FALSE
 milosrđe,donacija,related,word,word,0.221375958587389,FALSE
-med,led,related,word,word,0.261433872757758,FALSE
+san,jastuk,related,word,word,0.15,FALSE
 minimum,maksimum,related,word,word,0.453557734730939,FALSE
 tih,miran,related,word,word,0.21739041454045,FALSE
 mirovina,plaća,related,word,word,0.429164743025285,FALSE
@@ -4560,7 +4560,7 @@ stariji,stvaran,unrelated,word,word,0.147579862201644,FALSE
 telegram,odabrati,unrelated,word,word,0.118341353259378,FALSE
 konzervativan,igračka,unrelated,word,word,0.126796578988898,FALSE
 tama,jesti,unrelated,word,word,0.0955062680398224,FALSE
-med,koljeno,unrelated,word,word,0.117737498435306,FALSE
+san,koljeno,unrelated,word,word,0.06,FALSE
 sačuvati,gradonačelnik,unrelated,word,word,0.140332888155487,FALSE
 kontrolirati,tužitelj,unrelated,word,word,0.056972635576917,FALSE
 oglašavanje,izdajnik,unrelated,word,word,0.0415637380026064,FALSE
@@ -4871,7 +4871,7 @@ stol,simpatičan,unrelated,word,word,0.0494895347074819,FALSE
 umjetnik,tjedno,unrelated,word,word,0.0682833278615108,FALSE
 entuzijazam,ograda,unrelated,word,word,0.0983065779859926,FALSE
 jamstvo,motel,unrelated,word,word,0.120102516432892,FALSE
-vjeverica,led,unrelated,word,word,0.145459422792535,FALSE
+vjeverica,jastuk,unrelated,word,word,0.14,FALSE
 špijunaža,centimetar,unrelated,word,word,0.0666573082844718,FALSE
 pirat,brzo,unrelated,word,word,0.0286549272781255,FALSE
 aukcija,otac,unrelated,word,word,0.0750956243333895,FALSE

@@ -215,7 +215,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 패널티,투옥,related,word,word,
 파운드,달러,related,word,word,0.561022244282686
 불편한,불쾌한,related,word,word,0.379120969995426
-밍,링,related,word,word,0.378240461381575
+자다,베개,related,word,word,0.22
 살아있는,죽은,related,word,word,0.25126960021303
 책임,의무,related,word,word,0.386847207045323
 맛이 나다,냄새가 나다,related,word,word,
@@ -1323,7 +1323,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 잡고있다,고마워하다,unrelated,word,word,0
 불법적 인,어린,unrelated,word,word,0
 전보,고르다,unrelated,word,word,0
-밍,무릎,unrelated,word,word,0.140504572964115
+원천,무릎,unrelated,word,word,0.03
 보존하다,시장,unrelated,word,word,0
 광고업,배신자,unrelated,word,word,0
 최저한의,정치가,unrelated,word,word,0
@@ -4897,7 +4897,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 훔치다,완벽한,unrelated,word,word,0.0771355397959056
 석탄,진짜,unrelated,word,word,0.1216768980968
 알았어,다이너마이트,unrelated,word,word,0.161207151299368
-알았어,링,unrelated,word,word,0.174682141049351
+후보자,베개,unrelated,word,word,0.03
 리듬,체포,unrelated,word,word,0.115933979895413
 잠수함,상해,unrelated,word,word,0.195149723303462
 킬로,옳은,unrelated,word,word,0.0365967784950736

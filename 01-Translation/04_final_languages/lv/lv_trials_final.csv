@@ -464,7 +464,7 @@ uzkāpt,lēkt,related,word,word,0.376808840512756,FALSE
 nāvējošs,letāls,related,word,word,0.416257295839849,FALSE
 dārgs,lēts,related,word,word,0.447673006297539,FALSE
 konservatīvs,liberāls,related,word,word,0.591825755306473,FALSE
-rīsi,grauds,related,word,word,0.220425543385635,FALSE
+gulēt,spilvens,related,word,word,0.22,FALSE
 biedrs,līderis,related,word,word,0.454306721439147,FALSE
 nolaišanās,lidojums,related,word,word,0.366370482677984,FALSE
 termināls,lidosta,related,word,word,0.339210479817184,FALSE
@@ -4017,7 +4017,7 @@ kaste,kardināls,unrelated,word,word,0.0598828715746904,FALSE
 klubs,klasisks,unrelated,word,word,0.0843462920182063,FALSE
 arēna,mācīt,unrelated,word,word,-0.03075981149276,FALSE
 šarms,saule,unrelated,word,word,0.103758720858274,FALSE
-dzert,grauds,unrelated,word,word,0.107314642174462,FALSE
+barons,spilvens,unrelated,word,word,0.04,FALSE
 miljons,pīle,unrelated,word,word,0.100441659632619,FALSE
 kukulis,meitene,unrelated,word,word,0.129756421940916,FALSE
 meitene,analīze,unrelated,word,word,0.0734603368639408,FALSE
@@ -4938,7 +4938,7 @@ piens,prāva,unrelated,word,word,0.021985434618535,FALSE
 artefakts,nolemtība,unrelated,word,word,0,FALSE
 monēta,jā,unrelated,word,word,0.0775341481052962,FALSE
 pazemīgs,ceļgals,unrelated,word,word,0,FALSE
-rīsi,emocionāls,unrelated,word,word,0.0295383923444527,FALSE
+atvērt,emocionāls,unrelated,word,word,0.03,FALSE
 veselīgs,apgabals,unrelated,word,word,0.0560076653070505,FALSE
 nogalinātājs,pusdienlaiks,unrelated,word,word,0,FALSE
 seksuāls,oktobris,unrelated,word,word,0.0639336878960176,FALSE

@@ -385,7 +385,7 @@ sr_cue,sr_target,type,cue_type,target_type,sr_cosine_original
 конзервативан,либералан,related,word,word,
 сисати,лизати,related,word,word,0.736234653267404
 такси,лимузина,related,word,word,0.5694198477359
-минг,линг,related,word,word,0.856797427198023
+спавати,јастук,related,word,word,0.37
 уметност,књижевност,related,word,word,0.785623339689611
 карактер,личност,related,word,word,0.580323000686172
 кост,лобања,related,word,word,0.521790513458737
@@ -4689,7 +4689,7 @@ aeра,ефикарлос,nonword,nonword,nonword,0.584710982607377
 телеграм,брат,unrelated,word,word,0.397808191668871
 конзервативан,школа,unrelated,word,word,0.435653589308898
 тама,мутација,unrelated,word,word,0.342555577350725
-минг,положај,unrelated,word,word,0.311290531309594
+астронаут,положај,unrelated,word,word,0.09
 сачувати,висок,unrelated,word,word,0.325569455409573
 контролисати,октобар,unrelated,word,word,0.368757913530582
 оглашавање,бес,unrelated,word,word,0.366006439091795
@@ -4765,7 +4765,7 @@ aeра,ефикарлос,nonword,nonword,nonword,0.584710982607377
 слој,финансирати,unrelated,word,word,0.372008576127436
 сумња,лавабо,unrelated,word,word,0.385450431649929
 застава,детињство,unrelated,word,word,0.375456775526369
-игла,линг,unrelated,word,word,0.336182237981957
+популација,јастук,unrelated,word,word,0.09
 учити,хармонија,unrelated,word,word,0.441262134626139
 ученик,додатни,unrelated,word,word,0.393614155717454
 лига,срећан,unrelated,word,word,0.393416063428805

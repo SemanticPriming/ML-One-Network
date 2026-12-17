@@ -450,7 +450,7 @@ minnares,minnaar,related,word,word,0.395096064494091,FALSE
 lekker,lieflik,related,word,word,0.254120869287667,FALSE
 donkerte,lig,related,word,word,0.38638561647287,FALSE
 taxi,limousine,related,word,word,0.366910163636,FALSE
-reën,seën,related,word,word,0.23242683375301865,FALSE
+slaap,kussing,related,word,word,0.22,FALSE
 regs,links,related,word,word,0.879695594160381,FALSE
 kuns,literatuur,related,word,word,0.480988810752731,FALSE
 tatoeëermerk,litteken,related,word,word,0.456532191617348,FALSE
@@ -4515,7 +4515,7 @@ senior,werklik,unrelated,word,word,0.00940298797866494,FALSE
 onwettig,jonk,unrelated,word,word,0.111344037958087,FALSE
 telegram,uitkies,unrelated,word,word,0.14821262638549,FALSE
 konserwatief,speelding,unrelated,word,word,0.10283881504879,FALSE
-reën,mamma,unrelated,word,word,0.10075253178592039,FALSE
+aankoms,mamma,unrelated,word,word,0.03,FALSE
 bewaar,burgemeester,unrelated,word,word,0.0604754375730067,FALSE
 beheer,aanklaer,unrelated,word,word,0.0969634141579482,FALSE
 reklame,verraaier,unrelated,word,word,0.0869511507905959,FALSE
@@ -4894,7 +4894,7 @@ by,onwaar,unrelated,word,word,0.0771653280275353,FALSE
 aar,seremonie,unrelated,word,word,0.0950764902434633,FALSE
 biskop,abdominale,unrelated,word,word,0.025852064226184,FALSE
 warm,vertel,unrelated,word,word,0.0973294971624476,FALSE
-blind,seën,unrelated,word,word,0.10122559925878825,FALSE
+blind,kussing,unrelated,word,word,0.12,FALSE
 moed,slaapkamer,unrelated,word,word,0.130770180483686,FALSE
 skyfie,minnaar,unrelated,word,word,0.0164032497754826,FALSE
 tenk,belangrikheid,unrelated,word,word,0.0604092305370717,FALSE

@@ -749,7 +749,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 صحن,طاسة,related,word,word,0.428509680435491
 محافظ,ليبرالية,related,word,word,0.306914260407667
 سيارة اجره,ليموزين,related,word,word,
-مينغ,لينغ,related,word,word,0.581659028034643
+نوم,وسادة,related,word,word,0.26
 نعش,مأتم,related,word,word,0.354176619732235
 حزين,مأساوي,related,word,word,0.47622588242383
 ملجا,مأوى,related,word,word,0.536975885081192
@@ -4861,7 +4861,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 الكوكايين,منطقة,unrelated,word,word,0.0974909011072666
 مغفل,طويل,unrelated,word,word,0.148384662216347
 قميص,حمة,unrelated,word,word,0.145871874737973
-مينغ,راقي,unrelated,word,word,0.0818481193763188
+أدخل,راقي,unrelated,word,word,0.03
 كاتشب,هجوم,unrelated,word,word,0.101325151974493
 ناقد,رشفة,unrelated,word,word,0.0990502652723458
 القيمة,محبوب,unrelated,word,word,0.119265887021401
@@ -4894,7 +4894,7 @@ ar_cue,ar_target,type,cue_type,target_type,ar_cosine_original
 تعليق,مختلف,unrelated,word,word,0.088797678067322
 غزو,مخبر,unrelated,word,word,0.129725747296218
 صنع,رومانسي,unrelated,word,word,0.0953107206504097
-عش,لينغ,unrelated,word,word,0.132534610559491
+أمر,وسادة,unrelated,word,word,0.03
 قوة,التعليم,unrelated,word,word,0.067327738883466
 أم,غضب,unrelated,word,word,0.116612146090274
 البحرية,يلعق,unrelated,word,word,0.0778331717929281
