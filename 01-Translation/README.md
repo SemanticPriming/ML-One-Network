@@ -92,7 +92,7 @@ In a trial list, `LANG_cosine_original` is the similarity of the two words when 
 
 ### Language variants and exceptions
 
--   **Chinese:** Simplified files are in `zh/simplified/`, and Traditional (`zh_hk`) files are in `zh/traditional/`.
+-   **Chinese:** Simplified files are in `zh/`, and Traditional (`zh_hk`) files are in `zh_hk/`.
 -   **Greek:** `nonwords_fix.Rmd` records the accent corrections made to the nonwords after the main script. It is a record, not something to run again.
 -   **Korean:** there are two final trial files; see [ko_notes.md](04_final_languages/ko/ko_notes.md).
 -   **Portuguese:** European files are in `pt/`, and Brazilian files (code `br_pt`) are in `pt/br_pt/`.

@@ -3293,7 +3293,7 @@ export(dplyr::rename_with(hu_final, ~ sub("_cosine$", "_cosine_original", .x)), 
 
 ```{r eval = F}
 # fix real words ----
-zh_update <- import(paste0(out_path, "/zh/simplified/zh_translated_final.xlsx")) %>% 
+zh_update <- import(paste0(out_path, "/zh/zh_translated_final.xlsx")) %>% 
   mutate(across(everything(), tolower))
 
 zh <- zh_update %>% 
@@ -3496,7 +3496,7 @@ export(dplyr::rename_with(zh_final, ~ sub("_cosine$", "_cosine_original", .x)), 
 
 ```{r eval = F}
 # fix real words ----
-zh_hk_update <- import(paste0(out_path, "/zh/traditional/zh_hk_translated_final.xlsx")) %>% 
+zh_hk_update <- import(paste0(out_path, "/zh_hk/zh_hk_translated_final.xlsx")) %>% 
   mutate(across(everything(), tolower))
 
 zh_hk <- zh_hk_update %>% 
@@ -3634,7 +3634,7 @@ table(zh_hk_final$type, zh_hk_final$cue_type, zh_hk_final$target_type)
 
 zh_hk_final$ok <- NULL
 
-export(dplyr::rename_with(zh_hk_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/zh/traditional/zh_hk_trials_final.csv"))
+export(dplyr::rename_with(zh_hk_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/zh_hk/zh_hk_trials_final.csv"))
 ```
 
 ## pt Portuguese 

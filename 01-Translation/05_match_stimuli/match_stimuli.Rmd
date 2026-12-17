@@ -66,7 +66,7 @@ norm <- function(x) {
   stri_trim_both(x)
 }
 trials_path <- function(l) {
-  sub <- c(br_pt = "pt/br_pt", zh = "zh/simplified", zh_hk = "zh/traditional")
+  sub <- c(br_pt = "pt/br_pt")
   dir <- if (l %in% names(sub)) sub[[l]] else l
   file.path(root, "04_final_languages", dir, paste0(l, "_trials_final.csv"))
 }

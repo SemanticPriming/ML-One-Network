@@ -119,7 +119,7 @@ lower_text <- function(x, lang) {
 # The trial list of a language. Some sit in a subfolder of another's, and the
 # Brazilian list names its columns pt_cue, pt_target.
 trials_path <- function(lang, final = "../01-Translation/04_final_languages") {
-  folder <- c(br_pt = "pt/br_pt", zh = "zh/simplified", zh_hk = "zh/traditional")
+  folder <- c(br_pt = "pt/br_pt")
   folder <- if (lang %in% names(folder)) folder[[lang]] else lang
   file.path(final, folder, paste0(lang, "_trials_final.csv"))
 }
