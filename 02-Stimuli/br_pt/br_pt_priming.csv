@@ -2,7 +2,7 @@
 "abandono","abandono","abandono","abandono","sair","ilusão","sairabandono","ilusãoabandono",0.699226449555592,0.4861732179788,0.974595527455669,-0.0792810792292702,-4.15276342816026
 "abdominal","abdominal","abdominal","abdominal","espinal","lixeira","espinalabdominal","lixeiraabdominal",0.56002850924742,0.479468399568507,0.920405921443294,-0.370599138546038,-136.942794644036
 "abraço","abraço","abraço","abraço","beijo","incidente","beijoabraço","incidenteabraço",0.849947862213774,0.352220644704892,0.937024676255874,0.116627235677428,40.1927222087687
-"abrigo","abrigo","abrigo","abrigo","refúgio","carbono","refúgioabrigo","carbonoabrigo",0.595198571519675,0.342123803955094,0.920190058071654,0.324015773367348,164.131274424943
+"abrigo","abrigo","abrigo","abrigo","refúgio","carbono","refúgioabrigo","carbonoabrigo",0.595198571519675,0.342123871502491,0.920190058071654,0.324015773367348,164.131274424943
 "absurdo","absurdo","absurdo","absurdo","ridículo","dados","ridículoabsurdo","dadosabsurdo",0.800363081196403,0.373087017634523,0.966676136810648,0.144578904440786,2.59489247757858
 "acampamento","acampamento","acampamento","acampamento","piquenique","maioria","piqueniqueacampamento","maioriaacampamento",0.491864244627512,0.398599364257668,0.955189716383579,0.233501876439465,53.2408014314698
 "aceitar","aceitar","aceitar","aceitar","recusar","torre","recusaraceitar","torreaceitar",0.697127879635545,0.331379458036037,0.954265561225962,0.106516665583353,29.2005161868694
@@ -23,7 +23,7 @@
 "agradecer","agradecer","agradecer","agradecer","grato","pôr do sol","gratoagradecer","pôr do solagradecer",0.765288588569194,0.418112986959708,0.9754187789149,0.106664387342082,34.6683544521399
 "agressor","agressor","agressor","agressor","vítima","conferência","vítimaagressor","conferênciaagressor",0.6385014192854,0.315622453089513,0.956638755318114,0.075445303872412,4.86706244602101
 "agência","agência","agência","agência","empresa","barão","empresaagência","barãoagência",0.712097006991722,0.417218520535763,0.947845924005194,0.0507229676816907,2.38643690683216
-"ainda","ainda","ainda","ainda","já","nascimento","jáainda","nascimentoainda",0.647835039594782,0.423233377607521,0.945901315823082,0.144630738123523,51.8328310410998
+"ainda","ainda","ainda","ainda","já","nascimento","jáainda","nascimentoainda",0.647835039594782,0.423233474497991,0.945901315823082,0.144630738123523,51.8328310410998
 "ajudar","ajudar","ajudar","ajudar","ajuda","bombear","ajudaajudar","bombearajudar",0.942164333797704,0.470400183155456,0.965052230066149,-0.0718163434882007,-50.4646547957499
 "alarme","alarme","alarme","alarme","alerta","ignorância","alertaalarme","ignorânciaalarme",0.881287806406085,0.421252305384516,0.956413752634816,0.268805111644201,63.0287753612399
 "alegria","alegria","alegria","alegria","prazer","vendedor","prazeralegria","vendedoralegria",0.904419859098625,0.406544840205751,0.969152519066596,0.162635606019216,33.7704539242204
@@ -56,13 +56,13 @@
 "apresentação","apresentação","apresentação","apresentação","exposição","racista","exposiçãoapresentação","racistaapresentação",0.828064797386831,0.265984178794682,0.942453130007669,0.0601781122562707,39.9176465252417
 "aprovação","aprovação","aprovação","aprovação","permissão","veja","permissãoaprovação","vejaaprovação",0.767179793827657,0.409049262322134,0.953875624275969,-0.189472741813096,23.3174869895538
 "aquele","aquele","aquele","aquele","que","dvd","queaquele","dvdaquele",0.815103014888416,0.397151912634332,0.939276477054295,0.627208866226087,162.658887384246
-"arame","arame","arame","arame","cabo","cocaína","caboarame","cocaínaarame",0.524678418187757,0.21532888523057,0.910469089896681,-0.0123989245283863,2.80909515647443
+"arame","arame","arame","arame","cabo","cocaína","caboarame","cocaínaarame",0.524678418187757,0.215328954043354,0.910469089896681,-0.0123989245283863,2.80909515647443
 "areia","areia","areia","areia","lama","mercenário","lamaareia","mercenárioareia",0.425521291102667,0.338249531431106,0.962797054570034,0.183773591248983,57.650048477974
 "arma","arma","arma","arma","pistola","oposto","pistolaarma","opostoarma",0.760470367292286,0.37917253441739,0.929442780905498,0.210037796401318,98.663919549749
 "arma de fogo","arma de fogo","arma de fogo","arma de fogo","rifle","inspetor","riflearma de fogo","inspetorarma de fogo",0.772545992726928,0.373894766594788,0.960065663888825,0.0130220328822394,-113.323100201481
 "armaduras","armaduras","armaduras","armaduras","escudo","brutal","escudoarmaduras","brutalarmaduras",0.612893431201065,0.419915615105027,0.958834413586966,0.230414614681718,33.7787456757272
 "armaria","armaria","armaria","armaria","arsenal","natal","arsenalarmaria","natalarmaria",0.524411161809075,0.273960177510269,0.945774514060558,0.265914105301005,133.566173661492
-"armazenar","armazenar","armazenar","armazenar","fazer compras","tolo","fazer comprasarmazenar","toloarmazenar",0.592382846314805,0.346426803351954,0.934980929843064,-0.0475137113334366,-40.4866775927695
+"armazenar","armazenar","armazenar","armazenar","fazer compras","tolo","fazer comprasarmazenar","toloarmazenar",0.592382846314805,0.346426784569873,0.934980929843064,-0.0475137113334366,-40.4866775927695
 "armário de roupa","armário de roupa","armário de roupa","armário de roupa","gabinete","anarquia","gabinetearmário de roupa","anarquiaarmário de roupa",0.623729121629158,0.33357318924864,0.955141430423077,0.287076835740193,140.697456839367
 "arquiteto","arquiteto","arquiteto","arquiteto","engenheiro","delicado","engenheiroarquiteto","delicadoarquiteto",0.750209425400651,0.360253206670692,0.969188311592188,0.445343029545844,147.797255612266
 "arrogância","arrogância","arrogância","arrogância","ignorância","anel","ignorânciaarrogância","anelarrogância",0.734338592317703,0.357672355345225,0.944578359009604,0.365184709273963,88.8521192067135
@@ -72,12 +72,12 @@
 "assaltar","assaltar","assaltar","assaltar","roubar","absolutamente","roubarassaltar","absolutamenteassaltar",0.588297694578149,0.337482821230739,0.911821425622528,0.288251711423912,81.742839448423
 "assalto","assalto","assalto","assalto","roubo","população","rouboassalto","populaçãoassalto",0.804222200291944,0.431426531138011,0.933562180198913,0.215949520388084,88.8056024148448
 "assassinato","assassinato","assassinato","assassinato","suicídio","chipe","suicídioassassinato","chipeassassinato",0.779182134091005,0.4146990533367,0.975024126199155,0.78943861261948,279.08776046438
-"assassino","assassino","assassino","assassino","mercenário","bandeira","mercenárioassassino","bandeiraassassino",0.599031231866091,0.29694655137401,0.978261174089928,-0.192815934511926,-50.960119383653
+"assassino","assassino","assassino","assassino","mercenário","bandeira","mercenárioassassino","bandeiraassassino",0.599031184168319,0.296946536312237,0.978261174089928,-0.192815934511926,-50.960119383653
 "assinar","assinar","assinar","assinar","formulário","encéfalo","formulárioassinar","encéfaloassinar",0.514836607697467,0.38026852765625,0.933764863353078,0.0261348684092851,-2.33406597101418
 "assinatura","assinatura","assinatura","assinatura","carimbo","comum","carimboassinatura","comumassinatura",0.504704096240574,0.453485966042388,0.96712791702866,0.0152154524836243,-16.7184851718215
 "assistente","assistente","assistente","assistente","secretário","maldição","secretárioassistente","maldiçãoassistente",0.704168869038381,0.35869120621121,0.890613694179024,0.154957614306891,39.3925376275151
 "assistir","assistir","assistir","assistir","veja","tio","vejaassistir","tioassistir",0.66452387791992,0.465830208804749,0.9750533792951,-0.0700369799091339,3.63641105903753
-"assistência","assistência","assistência","assistência","apoio, suporte","charme","apoio, suporteassistência","charmeassistência",0.691320756971958,0.425413516767742,0.943213959500723,-0.093368760623588,13.4344387869373
+"assistência","assistência","assistência","assistência","apoio","charme","apoioassistência","charmeassistência",0.831611532310228,0.425413516767742,0.945512331058484,-0.093368760623588,13.4344387869373
 "assobiar","assobiar","assobiar","assobiar","buzina","universo","buzinaassobiar","universoassobiar",0.411339389327726,0.398609493636647,0.969982409581584,0.0402554036027959,33.4400995635231
 "assustador","assustador","assustador","assustador","apavorante","marido","apavoranteassustador","maridoassustador",0.827077174523211,0.365766435785734,0.966758615307139,0.00534174494231535,14.0938450332925
 "ataque","ataque","ataque","ataque","invasão","caracol","invasãoataque","caracolataque",0.860081103021311,0.43010817733032,0.945069128199013,-0.203697164344039,-72.6542992469602
@@ -85,9 +85,9 @@
 "atirar","atirar","atirar","atirar","tiro","código","tiroatirar","códigoatirar",0.664459002269333,0.319731879383055,0.952009262459091,0.126956749319413,31.9122573070773
 "atitude","atitude","atitude","atitude","opinião","jardim zoológico","opiniãoatitude","jardim zoológicoatitude",0.668894664430223,0.257533880472581,0.926480635036701,0.270575326320302,93.5938232330706
 "ativar","ativar","ativar","ativar","acionar","analista","acionarativar","analistaativar",0.825220270869044,0.320155161827054,0.959640644236876,0.0210267427821573,-8.43682662276626
-"atividade","atividade","atividade","atividade","ativo","soldado","ativoatividade","soldadoatividade",0.76119935475617,0.319681743035393,0.923850076643728,0.0105314779963114,-20.1274800264019
+"atividade","atividade","atividade","atividade","ativo","soldado","ativoatividade","soldadoatividade",0.76119935475617,0.319681763838477,0.923850076643728,0.0105314779963114,-20.1274800264019
 "atlântico","atlântico","atlântico","atlântico","pacífico","celebridade","pacíficoatlântico","celebridadeatlântico",0.55851345403004,0.366445834645601,0.973085444363174,0.0326383756795689,-9.14830095336026
-"atmosfera","atmosfera","atmosfera","atmosfera","meio ambiente","valioso","meio ambienteatmosfera","valiosoatmosfera",0.745978786111384,0.366537404104354,0.954190831243419,0.0976584934210199,-11.9827907588086
+"atmosfera","atmosfera","atmosfera","atmosfera","meio ambiente","valioso","meio ambienteatmosfera","valiosoatmosfera",0.745978786111384,0.366537296844658,0.954190831243419,0.0976584934210199,-11.9827907588086
 "ato","ato","ato","ato","gesto","estrada","gestoato","estradaato",0.572056523773192,0.485817523639842,0.946071880620432,0.127238960122007,45.850899975087
 "ator","ator","ator","ator","autor","claramente","autorator","claramenteator",0.636916264692516,0.416069499521785,0.899890879671746,0.0223783807014084,-12.2111642371096
 "atrai","atrai","atrai","atrai","atenção","médico","atençãoatrai","médicoatrai",0.513412574428279,0.353094995834607,0.947219299544004,0.107586231468729,95.0440556559532
@@ -118,8 +118,8 @@
 "biológico","biológico","biológico","biológico","químico","washington","químicobiológico","washingtonbiológico",0.632581304665612,0.301734869368234,0.933060632079459,0.178364187934043,87.8716776541823
 "bochecha","bochecha","bochecha","bochecha","lábio","magia","lábiobochecha","magiabochecha",0.427346848321471,0.342934187283651,0.949156042808428,0.306410122511959,156.982428070236
 "bolo","bolo","bolo","bolo","sobremesa","regional","sobremesabolo","regionalbolo",0.468494529846204,0.425205455372299,0.935564170237499,-0.149871189308378,-43.958863621789
-"boné","boné","boné","boné","óculos","relatar","óculosboné","relatarboné",0.370657436856085,0.412735789385884,0.962756158538072,0.250788732555397,120.139473436048
-"boston","boston","boston","boston","washington","de repente","washingtonboston","de repenteboston",0.647353682103034,0.337005738186311,0.944191352378342,1.27570510082368,458.156582091869
+"boné","boné","boné","boné","óculos","relatar","óculosboné","relatarboné",0.370657436856085,0.412735659224686,0.962756158538072,0.250788732555397,120.139473436048
+"boston","boston","boston","boston","washington","de repente","washingtonboston","de repenteboston",0.647353682103034,0.337005718087139,0.944191352378342,1.27570510082368,458.156582091869
 "braço","braço","braço","braço","mão","potencial","mãobraço","potencialbraço",0.846599995141706,0.392551425323841,0.951621824616631,-0.062956214281113,-11.1668446990511
 "brilhante","brilhante","brilhante","brilhante","brilhar","carimbo","brilharbrilhante","carimbobrilhante",0.822014378094366,0.3779252796523,0.94585142140372,-0.274160158679036,-61.2044351652289
 "brinquedo","brinquedo","brinquedo","brinquedo","boneca","conservador","bonecabrinquedo","conservadorbrinquedo",0.642229254240187,0.340999997528747,0.948840368902172,0.0826019585974466,9.24582220633192
@@ -147,7 +147,7 @@
 "carro","carro","carro","carro","veículo","olá","veículocarro","olácarro",0.889589988818411,0.470767590239966,0.945330148868423,-0.0216046942232919,-14.4389311590927
 "carta","carta","carta","carta","telegrama","rifle","telegramacarta","riflecarta",0.611909634168933,0.471379003521418,0.908943213257396,0.0263076510128841,-9.92579119023776
 "carteira","carteira","carteira","carteira","bolso","espera","bolsocarteira","esperacarteira",0.805689476468431,0.463955766123647,0.962577260150259,0.0370550911860845,37.8963963163554
-"cartel","cartel","cartel","cartel","máfia","piano","máfiacartel","pianocartel",0.344486576761265,0.308082342934729,0.942108102667269,-0.0256794761079685,-23.5924259778511
+"cartel","cartel","cartel","cartel","máfia","piano","máfiacartel","pianocartel",0.344486576761265,0.308082258603637,0.942108102667269,-0.0256794761079685,-23.5924259778511
 "casado","casado","casado","casado","solteiro","amanhã","solteirocasado","amanhãcasado",0.69323652546729,0.508718749116859,0.9584550543445,0.119008505160702,59.5860045433866
 "casamento","casamento","casamento","casamento","divórcio","unidade","divórciocasamento","unidadecasamento",0.709829587839406,0.384473462232308,0.970056845155612,0.0557296023989393,8.44349761479828
 "casamento","casamento.1","casamento.1","casamento.1","noivado","verme","noivadocasamento","vermecasamento",0.915980199211342,0.48336494200708,0.982625566875468,0.289179785405475,63.1844440147562
@@ -170,29 +170,29 @@
 "chantagem","chantagem","chantagem","chantagem","suborno","agricultor","subornochantagem","agricultorchantagem",0.558427297068076,0.291405269066262,0.951652604754505,0.204383182647004,48.3709287373706
 "chapéu","chapéu","chapéu","chapéu","capacete","conter","capacetechapéu","conterchapéu",0.818871809505252,0.421109681744133,0.959387176468926,-0.0317702075050492,-13.8502559741873
 "charuto","charuto","charuto","charuto","fumaça","mover","fumaçacharuto","movercharuto",0.434228895059714,0.427297197333103,0.935964660542297,0.122328728045857,-2.89359420600761
-"chefe","chefe","chefe","chefe","gerente","esquilo","gerentechefe","esquilochefe",0.78699702940301,0.464128802323213,0.949207487901932,-0.066496200745263,13.6091728735196
+"chefe","chefe","chefe","chefe","gerente","esquilo","gerentechefe","esquilochefe",0.78699702940301,0.464128859526015,0.949207487901932,-0.066496200745263,13.6091728735196
 "chefe de cozinha","chefe de cozinha","chefe de cozinha","chefe de cozinha","cozinheiro","ruído","cozinheirochefe de cozinha","ruídochefe de cozinha",0.893179499883557,0.332875821158454,0.95174651981183,-0.0311758333019163,-13.284888090127
 "cheio","cheio","cheio","cheio","vazio","fala","vaziocheio","falacheio",0.772441198503146,0.485248221213041,0.976305848991052,-0.0561775376864162,-26.2534147355835
 "cheiro","cheiro","cheiro","cheiro","gosto","injustiça","gostocheiro","injustiçacheiro",0.72476591072177,0.399171004343653,0.940722852691249,0.312134277946013,94.3195863353948
-"chocolate","chocolate","chocolate","chocolate","açúcar","significado","açúcarchocolate","significadochocolate",0.680843241396174,0.280836578837593,0.983686441723166,0.0148606290601259,9.9930607620596
+"chocolate","chocolate","chocolate","chocolate","açúcar","significado","açúcarchocolate","significadochocolate",0.680843241396174,0.280836603021241,0.983686441723166,0.0148606290601259,9.9930607620596
 "cicatriz","cicatriz","cicatriz","cicatriz","tatuagem","masculino","tatuagemcicatriz","masculinocicatriz",0.596992111391452,0.303734858192524,0.94262749838739,0.142508644675949,72.7025044175558
 "cidade","cidade","cidade","cidade","capital","reclamação","capitalcidade","reclamaçãocidade",0.65901212641403,0.421683704738898,0.940484510061477,-0.0331181128557808,-11.2548547560212
 "cientista","cientista","cientista","cientista","gênio","fome","gêniocientista","fomecientista",0.665071498454042,0.296768632527859,0.952891797117829,-0.0531413440195507,-4.45763849676723
 "cigarro","cigarro","cigarro","cigarro","tabaco","burro","tabacocigarro","burrocigarro",0.867594444673934,0.47677758824635,0.971412302280043,0.242543574500915,53.0692242486507
 "circo","circo","circo","circo","jardim zoológico","seguir","jardim zoológicocirco","seguircirco",0.38778715755811,0.386070005862045,0.938630311179719,-0.150383714744338,-67.6965984736261
-"cirurgia","cirurgia","cirurgia","cirurgia","operar","glorioso","operarcirurgia","gloriosocirurgia",0.637584452401709,0.38320994699474,0.96317661812598,0.0964944594480894,43.9991263962776
+"cirurgia","cirurgia","cirurgia","cirurgia","operar","glorioso","operarcirurgia","gloriosocirurgia",0.637584452401709,0.383210048726441,0.96317661812598,0.0964944594480894,43.9991263962776
 "civilização","civilização","civilização","civilização","cultura","segredo","culturacivilização","segredocivilização",0.821204377541623,0.380044753908489,0.965375152988856,-0.108001249845432,-72.6219999789759
 "ciência","ciência","ciência","ciência","tecnologia","agarrar","tecnologiaciência","agarrarciência",0.692608584644375,0.333266383669219,0.92796317020895,0.031370828933164,20.8970766913392
-"cliente","cliente","cliente","cliente","paciente","vírus","pacientecliente","víruscliente",0.699686545358861,0.328790356320455,0.93234113299177,0.108387198392316,8.58613706129393
+"cliente","cliente","cliente","cliente","paciente","vírus","pacientecliente","víruscliente",0.699686545358861,0.328790393775006,0.93234113299177,0.108387198392316,8.58613706129393
 "clássico","clássico","clássico","clássico","típica","clube","típicaclássico","clubeclássico",0.720712156206055,0.521758182175557,0.921886264828742,-0.126858285905846,-80.5324175792149
-"clínica","clínica","clínica","clínica","hospital","grande","hospitalclínica","grandeclínica",0.815190508424039,0.411848319511715,0.955299617899616,0.0433361325837799,-19.6186649966847
+"clínica","clínica","clínica","clínica","hospital","grande","hospitalclínica","grandeclínica",0.815190508424039,0.411848358043045,0.955299617899616,0.0433361325837799,-19.6186649966847
 "cobra","cobra","cobra","cobra","verme","maratona","vermecobra","maratonacobra",0.336877182867532,0.275738381534706,0.96392555447496,-0.0206962323040137,34.3146685924843
 "coelho","coelho","coelho","coelho","raposa","rádio","raposacoelho","rádiocoelho",0.374643840824317,0.399299148202539,0.969739112720111,0.19376786264031,34.9631191258873
 "colapso","colapso","colapso","colapso","cair","caçando","caircolapso","caçandocolapso",0.577237973691223,0.386451685004619,0.970255311330951,0.0857168360893349,53.0779927679819
 "colar","colar","colar","colar","anel","artista","anelcolar","artistacolar",0.755482147510328,0.425670496060715,0.933881703710744,-0.100483057745761,-4.19178999539554
 "combustível","combustível","combustível","combustível","gás","proteger","gáscombustível","protegercombustível",0.784103227666719,0.422016508887567,0.953997636986647,0.0436687065188904,35.01698921035
 "comer","comer","comer","comer","alimentação","trevas","alimentaçãocomer","trevascomer",0.667653465691818,0.44305088671728,0.885768025548109,-0.0844187720489983,-18.9664250212611
-"comerciante","comerciante","comerciante","comerciante","comercial","equilíbrio","comercialcomerciante","equilíbriocomerciante",0.804028017476761,0.395419469898217,0.961311363392073,0.190109908893169,90.7169076789
+"comerciante","comerciante","comerciante","comerciante","comercial","equilíbrio","comercialcomerciante","equilíbriocomerciante",0.804028017476761,0.395419558719539,0.961311363392073,0.190109908893169,90.7169076789
 "comissário","comissário","comissário","comissário","inspetor","comida","inspetorcomissário","comidacomissário",0.679409464477624,0.382866828531011,0.937264979865419,0.220575747056442,46.6311431607384
 "comitê","comitê","comitê","comitê","comissão","golfe","comissãocomitê","golfecomitê",0.812443085989089,0.333255144928143,0.941178157876155,0.374355995865448,27.3379411966408
 "compaixão","compaixão","compaixão","compaixão","paciência","pirâmide","paciênciacompaixão","pirâmidecompaixão",0.763654720638358,0.362857282975697,0.963443734863886,0.220578261182694,34.9933731952652
@@ -224,10 +224,10 @@
 "constituição","constituição","constituição","constituição","lei","dois","leiconstituição","doisconstituição",0.364297461314908,0.376903003770217,0.94645318541186,0.114632592573681,12.0548523267869
 "construir","construir","construir","construir","construção","câmera","construçãoconstruir","câmeraconstruir",0.891852769777775,0.443050242845549,0.938574339754465,0.322897177475177,93.6324103930749
 "construção","construção","construção","construção","torre","caloroso","torreconstrução","calorosoconstrução",0.547856354292482,0.333961725255217,0.951111471468886,0.28102122888485,115.84881162992
-"contar","contar","contar","contar","dizer","dinastia","dizercontar","dinastiacontar",0.774907427473043,0.453181011090646,0.943942481427425,0.339264492942283,68.350014003337
+"contar","contar","contar","contar","dizer","dinastia","dizercontar","dinastiacontar",0.774907427473043,0.453181034189964,0.943942481427425,0.339264492942283,68.350014003337
 "conteúdo","conteúdo","conteúdo","conteúdo","conter","romeu","conterconteúdo","romeuconteúdo",0.572055269575032,0.315472508388072,0.972053318953739,0.0214921387692503,21.3674957249865
 "contrário","contrário","contrário","contrário","oposto","grão","opostocontrário","grãocontrário",0.965267241273214,0.331362429180766,0.968340432810739,0.0405690523716528,41.8255510209162
-"convento","convento","convento","convento","orfanato","superior","orfanatoconvento","superiorconvento",0.620479553653523,0.348540937908758,0.949671804077885,0.155463557219964,95.5639890121763
+"convento","convento","convento","convento","orfanato","superior","orfanatoconvento","superiorconvento",0.620479553653523,0.348540885682303,0.949671804077885,0.155463557219964,95.5639890121763
 "convés","convés","convés","convés","cabine","ativo","cabineconvés","ativoconvés",0.532343318348548,0.468958873092222,0.951004505036049,-0.0603764260120912,-31.3526462457459
 "corajoso","corajoso","corajoso","corajoso","nobre","formulário","nobrecorajoso","formuláriocorajoso",0.644480008882679,0.349792071036685,0.970205916123176,0.0492919322035883,62.9912485444014
 "corda","corda","corda","corda","corrente","contratar","correntecorda","contratarcorda",0.544666096445716,0.506983218088544,0.960274079885104,-0.0193597259304985,-10.2435360105203
@@ -252,7 +252,7 @@
 "curar","curar","curar","curar","recuperar","pornô","recuperarcurar","pornôcurar",0.695453327144111,0.3777007712979,0.94382861474473,0.264103178979503,93.1048769432531
 "câncer","câncer","câncer","câncer","tumor","alho","tumorcâncer","alhocâncer",0.810937381352036,0.420111781131953,0.945313758260757,-0.124598586685944,-37.7089268658675
 "cínico","cínico","cínico","cínico","ingênuo","permissão","ingênuocínico","permissãocínico",0.570029868813935,0.327281684185803,0.945517250274641,0.418094403098021,125.184468912014
-"cópia","cópia","cópia","cópia","original","nacional","originalcópia","nacionalcópia",0.578685129044768,0.408261675015605,0.96173839724807,-0.0990062366238268,-43.4862799866637
+"cópia","cópia","cópia","cópia","original","nacional","originalcópia","nacionalcópia",0.578685129044768,0.408261620230889,0.96173839724807,-0.0990062366238268,-43.4862799866637
 "dança","dança","dança","dança","dançarino","advogado","dançarinodança","advogadodança",0.854123679645927,0.441893485806745,0.944246026331003,0.113999098106363,16.5878729799289
 "dar","dar","dar","dar","oferta","terminal","ofertadar","terminaldar",0.519355642702024,0.450198543939314,0.887047670554803,-0.240793483654562,-54.1893790418408
 "declaração","declaração","declaração","declaração","comentário","envenenar","comentáriodeclaração","envenenardeclaração",0.605277301807049,0.320915995980914,0.959474856269511,-0.0951935999988566,-10.4428541822826
@@ -275,7 +275,7 @@
 "descrição","descrição","descrição","descrição","perfil","país","perfildescrição","paísdescrição",0.611350472786153,0.486979739989295,0.95302790919928,0.0330564694416568,-8.6028563379557
 "desculpar","desculpar","desculpar","desculpar","perdoar","saudável","perdoardesculpar","saudáveldesculpar",0.562773875629608,0.374850519036864,0.938654366767052,0.173713504377794,57.9522432015116
 "desejar","desejar","desejar","desejar","desejo","prática","desejodesejar","práticadesejar",0.930063498431078,0.464787064250563,0.967133096668134,0.0956238970512239,17.1358715617342
-"desenhar","desenhar","desenhar","desenhar","pintar","compassivo","pintardesenhar","compassivodesenhar",0.52883661978749,0.344770554635186,0.924241094353568,0.115102440083669,82.9592169094898
+"desenhar","desenhar","desenhar","desenhar","pintar","compassivo","pintardesenhar","compassivodesenhar",0.52883661978749,0.344770529344939,0.924241094353568,0.115102440083669,82.9592169094898
 "desenvolvimento","desenvolvimento","desenvolvimento","desenvolvimento","progresso","hospital","progressodesenvolvimento","hospitaldesenvolvimento",0.8274559337336,0.426841189271776,0.971085255768793,-0.0412033039505166,-25.8341168740071
 "desfecho","desfecho","desfecho","desfecho","resultado","proibido","resultadodesfecho","proibidodesfecho",0.76641104012661,0.428317945803611,0.954353995524737,0.0895450549892985,18.8299263221899
 "despido","despido","despido","despido","nu","maçã","nudespido","maçãdespido",0.447642290001378,0.401655895998471,0.968317090300263,0.354439008471347,124.639426832596
@@ -295,10 +295,10 @@
 "diretamente","diretamente","diretamente","diretamente","direto","excitante","diretodiretamente","excitantediretamente",0.945094852719096,0.370135607652455,0.898260075264418,0.0776021745752487,36.5377291246987
 "diretor","diretor","diretor","diretor","produtor","vermelho","produtordiretor","vermelhodiretor",0.642458695737172,0.476558512387196,0.957633272647427,0.00209426498771548,10.6909196600261
 "discussão","discussão","discussão","discussão","conversação","miserável","conversaçãodiscussão","miseráveldiscussão",0.852040681380938,0.333720283592148,0.954021931380556,-0.153329275978169,-66.9387196900368
-"dispositivo","dispositivo","dispositivo","dispositivo","chipe","decente","chipedispositivo","decentedispositivo",0.458238455934481,0.45872902264523,0.944803973594845,-0.513410258400075,-148.930850622892
+"dispositivo","dispositivo","dispositivo","dispositivo","chipe","decente","chipedispositivo","decentedispositivo",0.458238455934481,0.45872905331614,0.944803973594845,-0.513410258400075,-148.930850622892
 "disputa","disputa","disputa","disputa","conflito","aranha","conflitodisputa","aranhadisputa",0.899854291535052,0.451228409998911,0.962437025509848,-0.0201080594709436,19.7557371422242
 "distante","distante","distante","distante","próximo","rum","próximodistante","rumdistante",0.672986580838642,0.411144346273279,0.953894377804305,0.5182696049939,165.378482142715
-"distrito","distrito","distrito","distrito","município","assassino","municípiodistrito","assassinodistrito",0.733912450322537,0.393559162585611,0.895607241125548,0.244846604925338,67.1556259498652
+"distrito","distrito","distrito","distrito","município","assassino","municípiodistrito","assassinodistrito",0.733912450322537,0.393559196581239,0.895607241125548,0.244846604925338,67.1556259498652
 "divino","divino","divino","divino","deus","verão","deusdivino","verãodivino",0.868027937318569,0.398014514050532,0.938993480983667,0.202599697399956,87.7045178714855
 "divisão","divisão","divisão","divisão","unidade","vagina","unidadedivisão","vaginadivisão",0.633712368333977,0.378908965837783,0.889268014306293,0.0969573522049376,44.6905646526887
 "doação","doação","doação","doação","caridade","diário","caridadedoação","diáriodoação",0.710653919477536,0.502125829056583,0.948000227490586,0.198680439802428,53.4291702509457
@@ -310,7 +310,7 @@
 "dormir","dormir","dormir","dormir","descanso","praga","descansodormir","pragadormir",0.610356028871102,0.347127611502276,0.968820777636899,0.099099191546458,22.3518793450367
 "doutor","doutor","doutor","doutor","cirurgião","combate","cirurgiãodoutor","combatedoutor",0.703461314429918,0.463861616926861,0.94736205771807,0.0167268380650244,50.8853832225302
 "droga","droga","droga","droga","álcool","galeria","álcooldroga","galeriadroga",0.619797058961817,0.321931902138844,0.969423816948051,0.234300903438542,40.9671590896062
-"duro","duro","duro","duro","difícil","faixa","difícilduro","faixaduro",0.760240297885707,0.456136647349417,0.939702155604885,-0.285296515296985,-74.8871523776703
+"duro","duro","duro","duro","difícil","faixa","difícilduro","faixaduro",0.760240297885707,0.45613661256935,0.939702155604885,-0.285296515296985,-74.8871523776703
 "década","década","década","década","século","enfermo","séculodécada","enfermodécada",0.810147484429325,0.429864251119305,0.971853824434896,0.170011220516825,64.8075784428726
 "dólar","dólar","dólar","dólar","libra","autor","libradólar","autordólar",0.523398464864727,0.361031351687507,0.951768493906472,0.118626906125053,56.3139888902978
 "educação","educação","educação","educação","saúde","número","saúdeeducação","númeroeducação",0.597816876363109,0.397234298150581,0.954511518896765,-0.174953457399583,-40.6577378001409
@@ -349,7 +349,7 @@
 "escrita","escrita","escrita","escrita","leitura","confortável","leituraescrita","confortávelescrita",0.618386168524823,0.440769581282476,0.95396367192341,0.153699242473065,67.4449231534308
 "escritor","escritor","escritor","escritor","poeta","lábio","poetaescritor","lábioescritor",0.836664107746509,0.460763431511158,0.944505964172545,0.0707989875203154,22.9562710698831
 "escritório","escritório","escritório","escritório","escrivaninha","leitura","escrivaninhaescritório","leituraescritório",0.555906548195536,0.485048972294013,0.963043684693053,-0.0673047660022644,26.3979921429078
-"escândalo","escândalo","escândalo","escândalo","fofoca","dna","fofocaescândalo","dnaescândalo",0.731107030201341,0.261650583108157,0.942922157249156,0.349900529633534,63.3048330067255
+"escândalo","escândalo","escândalo","escândalo","fofoca","dna","fofocaescândalo","dnaescândalo",0.731107030201341,0.261650550153904,0.942922157249156,0.349900529633534,63.3048330067255
 "espaguete","espaguete","espaguete","espaguete","lasanha","presença","lasanhaespaguete","presençaespaguete",0.469663916212179,0.380010930674579,0.945890413809894,0.239082420514659,88.181018085956
 "especialista","especialista","especialista","especialista","perito","merecer","peritoespecialista","merecerespecialista",0.719645525666363,0.440337858633543,0.971146138053753,0.117524155699076,9.3013029315199
 "espelho","espelho","espelho","espelho","reflexão","ideia","reflexãoespelho","ideiaespelho",0.592251126792008,0.464506538634576,0.978027514063773,-0.0826182601887812,-17.7446682857621
@@ -370,13 +370,13 @@
 "estudo","estudo","estudo","estudo","pesquisa","sombra","pesquisaestudo","sombraestudo",0.759974660284203,0.436238373309571,0.964333518541043,0.119212081218034,51.5814273853175
 "estupidez","estupidez","estupidez","estupidez","loucura","texto","loucuraestupidez","textoestupidez",0.737385482457469,0.386220214100647,0.937170507997286,0.0746044029662695,-35.42460106968
 "estátua","estátua","estátua","estátua","monumento","inimigo","monumentoestátua","inimigoestátua",0.768955657083608,0.37884992710852,0.934119873304878,-0.0619015562042346,-14.3382188891987
-"estúpido","estúpido","estúpido","estúpido","ingênuo","vidro","ingênuoestúpido","vidroestúpido",0.604620603735642,0.403244603912682,0.9466762525542,0.262898890475953,81.9667001114909
+"estúpido","estúpido","estúpido","estúpido","ingênuo","vidro","ingênuoestúpido","vidroestúpido",0.604620603735642,0.403244598483006,0.9466762525542,0.262898890475953,81.9667001114909
 "evento","evento","evento","evento","fenômeno","errado","fenômenoevento","erradoevento",0.822128711398844,0.476475758967756,0.920886218398428,0.138567656868523,-7.43762761860887
-"eventualmente","eventualmente","eventualmente","eventualmente","finalmente","romano","finalmenteeventualmente","romanoeventualmente",0.800785814681144,0.308872107417566,0.972353138541493,0.574954378350903,261.80524211463
+"eventualmente","eventualmente","eventualmente","eventualmente","finalmente","romano","finalmenteeventualmente","romanoeventualmente",0.800785814681144,0.308872067569972,0.972353138541493,0.574954378350903,261.80524211463
 "exagerar","exagerar","exagerar","exagerar","subestimar","pão","subestimarexagerar","pãoexagerar",0.774802702155355,0.361767322781284,0.94984047714577,-0.106772847168784,-17.7494700304237
 "exclusivo","exclusivo","exclusivo","exclusivo","especial","vaca","especialexclusivo","vacaexclusivo",0.88477792794745,0.425280413097306,0.980595479773357,0.0421235043775882,25.5572365729189
 "execução","execução","execução","execução","enforcamento","gerador","enforcamentoexecução","geradorexecução",0.51805505575687,0.416368512068431,0.877717060573689,-0.321310113336429,-86.0376965276222
-"exercício","exercício","exercício","exercício","prática","registro","práticaexercício","registroexercício",0.847107727807676,0.449648238929918,0.975908920198043,0.219752109980491,68.8007279132637
+"exercício","exercício","exercício","exercício","prática","registro","práticaexercício","registroexercício",0.847107727807676,0.449648319345424,0.975908920198043,0.219752109980491,68.8007279132637
 "exibição","exibição","exibição","exibição","galeria","mito","galeriaexibição","mitoexibição",0.517279780732482,0.418315995632638,0.971605848181108,0.129554007247709,45.6554819003201
 "explodir","explodir","explodir","explodir","explodido","excepcional","explodidoexplodir","excepcionalexplodir",0.88472118866252,0.464187763828881,0.955515167977788,-0.14778227868436,-50.6646849702611
 "explosivo","explosivo","explosivo","explosivo","bombear","aniversário","bombearexplosivo","aniversárioexplosivo",0.686817043943267,0.398623007843813,0.95899222454114,0.0336606231719767,35.1511163620811
@@ -400,9 +400,9 @@
 "febre","febre","febre","febre","tosse","dizer","tossefebre","dizerfebre",0.499988782935383,0.43141576784861,0.958026850704006,-0.0864624044271215,-10.8108618721932
 "fechado","fechado","fechado","fechado","trancado","soma","trancadofechado","somafechado",0.774471533649668,0.355721352175517,0.950771845879402,0.0252975897886118,28.0635761888342
 "fechar","fechar","fechar","fechar","abrir","herói","abrirfechar","heróifechar",0.72787193358867,0.365020448990638,0.927399053292011,0.257910473523414,83.6884256233327
-"fecho","fecho","fecho","fecho","abertura","cão","aberturafecho","cãofecho",0.625498195531561,0.475409170824154,0.956501903047872,0.334159853362496,87.5739640826812
+"fecho","fecho","fecho","fecho","abertura","cão","aberturafecho","cãofecho",0.625498195531561,0.475409244336072,0.956501903047872,0.334159853362496,87.5739640826812
 "federação","federação","federação","federação","colônia","chuva","colôniafederação","chuvafederação",0.573538670937439,0.383329981676115,0.973242178788634,0.103135327275834,40.1534946258029
-"feio","feio","feio","feio","digusting","verifica","digustingfeio","verificafeio",0.480243820511924,0.389404747954461,0.931441775425224,0.113466876196191,36.4478947584373
+"feio","feio","feio","feio","nojento","verifica","nojentofeio","verificafeio",0.84007962910494,0.389404747954461,0.973287509934163,NA,NA
 "feliz","feliz","feliz","feliz","satisfeito","álcool","satisfeitofeliz","álcoolfeliz",0.889136279676312,0.387891567566512,0.930602969934861,-0.104374558033844,-8.67594898652396
 "feminino","feminino","feminino","feminino","masculino","quebra","masculinofeminino","quebrafeminino",0.82652350686492,0.363090855329713,0.962882009999514,0.136806457267632,9.27683155290879
 "feriado","feriado","feriado","feriado","natal","filosofia","natalferiado","filosofiaferiado",0.503999670900661,0.413389057179022,0.96227042192552,0.0871648514515615,48.1512607824101
@@ -413,7 +413,7 @@
 "filho","filho","filho","filho","filha","semelhante","filhafilho","semelhantefilho",0.862984612754387,0.483285777665175,0.955855485285977,0.347192700423448,108.703994511455
 "filme","filme","filme","filme","pornô","fidelidade","pornôfilme","fidelidadefilme",0.588338895449753,0.373316672656558,0.921378871011434,-0.108574738679973,-68.2115746067294
 "final","final","final","final","último","membro","últimofinal","membrofinal",0.807233112321999,0.526567085683393,0.96758620860776,0.073945889919186,-3.04496225148489
-"finalizar","finalizar","finalizar","finalizar","fim","pessoa","fimfinalizar","pessoafinalizar",0.735278444498586,0.510371265161846,0.982233092857012,0.177238305445875,61.4691077074987
+"finalizar","finalizar","finalizar","finalizar","fim","pessoa","fimfinalizar","pessoafinalizar",0.735278444498586,0.510371325007902,0.982233092857012,0.177238305445875,61.4691077074987
 "financeira","financeira","financeira","financeira","financeiramente","deserto","financeiramentefinanceira","desertofinanceira",0.908455413374955,0.353412358738705,0.959179818444493,-0.219973367507375,-4.05147838210246
 "financeiro","financeiro","financeiro","financeiro","bancário","corpo","bancáriofinanceiro","corpofinanceiro",0.641758553117949,0.500741260557695,0.977534579185184,0.0236363168576921,39.3157506955287
 "financiamento","financiamento","financiamento","financiamento","orçamento","monge","orçamentofinanciamento","mongefinanciamento",0.636648605773503,0.294162540595578,0.954746011586762,0.209346658810677,37.7788570188522
@@ -449,70 +449,70 @@
 "ganhar","ganhar","ganhar","ganhar","ganho","escrivaninha","ganhoganhar","escrivaninhaganhar",0.894223068554007,0.421161490920981,0.944919042518439,0.414685730054924,137.273379274126
 "garagem","garagem","garagem","garagem","oficina","dedo","oficinagaragem","dedogaragem",0.521060729189825,0.338090108006666,0.955601758782072,0.211210170199932,60.0626558540295
 "garfo","garfo","garfo","garfo","colher","primavera","colhergarfo","primaveragarfo",0.447704529592976,0.413127833856582,0.959974638745004,0.084812638297747,66.3452953453306
-"garotas","garotas","garotas","garotas","rapazes","suborno","rapazesgarotas","subornogarotas",0.80896332780287,0.340618402564729,0.912430242448817,-0.228546479180753,-23.6541056497911
-"garrafa","garrafa","garrafa","garrafa","vidro","sibilar","vidrogarrafa","sibilargarrafa",0.616486166650549,0.357571353652166,0.949571714055822,0.233660186031577,53.1949961454246
-"garçonete","garçonete","garçonete","garçonete","garçom","total","garçomgarçonete","totalgarçonete",0.699640718563823,0.342015872970646,0.967224826878474,0.0949744694163759,12.445311664458
-"gastar","gastar","gastar","gastar","desperdício","entusiasmo","desperdíciogastar","entusiasmogastar",0.819121517131624,0.359714340633489,0.957502115286596,0.316676815768706,79.1085489365366
-"gato","gato","gato","gato","cão","estresse","cãogato","estressegato",0.796380904474837,0.321803205443687,0.926186798319983,0.21953101733209,44.5830396715679
-"gay","gay","gay","gay","lésbica","colônia","lésbicagay","colôniagay",0.559324231758541,0.355172812004327,0.961959598140676,0.644882853074655,138.302783657572
-"generoso","generoso","generoso","generoso","compassivo","marca","compassivogeneroso","marcageneroso",0.587426000948483,0.301346325924933,0.967236190557181,0.0411879122392458,-45.2036197347936
-"gentil","gentil","gentil","gentil","suave","distintivo","suavegentil","distintivogentil",0.796166993865381,0.467893726167761,0.954396641430448,-0.0078552660467468,-8.16938853243641
-"geralmente","geralmente","geralmente","geralmente","naturalmente","vento","naturalmentegeralmente","ventogeralmente",0.67742851579049,0.450311256957514,0.957400058167721,0.0833464152216167,-34.1219363598053
-"girar","girar","girar","girar","virar","legião","virargirar","legiãogirar",0.921666355361224,0.327032422925599,0.94977838682554,0.202205216155032,55.0170747817796
-"global","global","global","global","nacional","pistola","nacionalglobal","pistolaglobal",0.685615081533866,0.360506489727334,0.943051420746788,-0.0238324459002772,-28.4115637558766
-"glória","glória","glória","glória","glorioso","explicação","gloriosoglória","explicaçãoglória",0.798292666070302,0.46758467665203,0.945972894520584,0.0376911784590863,18.8199643927335
-"golpe","golpe","golpe","golpe","bater","popular","batergolpe","populargolpe",0.864233166486379,0.455246795881946,0.959140966019195,0.279699922687464,131.125904773201
-"gorila","gorila","gorila","gorila","macaco","chegada","macacogorila","chegadagorila",0.440499859847955,0.345451896263458,0.97121216453972,0.321104245787052,102.304966666648
-"governo","governo","governo","governo","administração","devagar","administraçãogoverno","devagargoverno",0.763273548111798,0.389879056650343,0.954863444859271,-0.000644743083049848,33.0626301231076
-"graduado","graduado","graduado","graduado","diploma","operar","diplomagraduado","operargraduado",0.737785087350524,0.385671780930525,0.91336709594305,0.292336013640243,100.684404935228
-"grama","grama","grama","grama","quilo","propor","quilograma","proporgrama",0.45807681100313,0.355770737497377,0.958111893474397,0.401524981007397,92.0898659503978
-"grandes","grandes","grandes","grandes","curto","voluntário","curtograndes","voluntáriograndes",0.515413287888598,0.347032279601737,0.949724952975064,0.0437874291392256,48.5218925822529
-"gratidão","gratidão","gratidão","gratidão","hospitalidade","matéria","hospitalidadegratidão","matériagratidão",0.570994180618215,0.355602600333937,0.958371182921766,-0.391355435225695,-68.3029618438253
-"gratuitamente","gratuitamente","gratuitamente","gratuitamente","grátis","gerente","grátisgratuitamente","gerentegratuitamente",0.948349882755765,0.348065244801768,0.959614291371687,0.323281867015102,87.5774312346101
-"gravata","gravata","gravata","gravata","faixa","experiência","faixagravata","experiênciagravata",0.488770533122719,0.42337602258851,0.967125558101443,0.181195859492352,75.086040320379
-"gravação","gravação","gravação","gravação","registro","moda","registrogravação","modagravação",0.791312101657077,0.386215489506219,0.933426413462411,-0.131769812149776,-32.0548460390472
-"gravidez","gravidez","gravidez","gravidez","nascimento","bússola","nascimentogravidez","bússolagravidez",0.705227847354267,0.425651555618173,0.963065661436523,-0.184953863207413,-21.8408551755823
-"grego","grego","grego","grego","romano","chão","romanogrego","chãogrego",0.49517781572243,0.499459897977027,0.954253806216125,0.289427973872958,69.1060314897329
-"grosso","grosso","grosso","grosso","fino","drama","finogrosso","dramagrosso",0.614474751546501,0.412087661594212,0.920338266853289,0.204279289120584,80.9681335423847
-"grupo","grupo","grupo","grupo","gangue","natural","ganguegrupo","naturalgrupo",0.617846331512191,0.422416826123942,0.861227319204795,-0.0608656474105802,21.3366394726082
-"guaxinim","guaxinim","guaxinim","guaxinim","esquilo","lunar","esquiloguaxinim","lunarguaxinim",0.38967464973739,0.347029285279009,0.968373885960063,0.108020503111304,70.409663373567
-"guerreiro","guerreiro","guerreiro","guerreiro","soldado","seção","soldadoguerreiro","seçãoguerreiro",0.816336494596118,0.410783043231575,0.95855472369572,0.389627545109947,157.089922600027
-"guitarra","guitarra","guitarra","guitarra","piano","pacífico","pianoguitarra","pacíficoguitarra",0.65736293246593,0.293806583452043,0.950373699645763,0.139661716110617,53.6792965874793
-"habilidade","habilidade","habilidade","habilidade","capacidade","pasta","capacidadehabilidade","pastahabilidade",0.832493739689733,0.429237613089243,0.947430546595081,0.22117536902706,61.0219186507112
-"hamburger","hamburger","hamburger","hamburger","sanduíche","política","sanduíchehamburger","políticahamburger",0.499806821902878,0.268954430217703,0.949985055469116,0.796844940368942,316.454009758194
-"harmonia","harmonia","harmonia","harmonia","equilíbrio","embaixada","equilíbrioharmonia","embaixadaharmonia",0.693176265547871,0.331644414227094,0.968855569574978,-0.141954241761545,-39.7227090706382
-"helicóptero","helicóptero","helicóptero","helicóptero","ambulância","peso","ambulânciahelicóptero","pesohelicóptero",0.622711110472368,0.331735441780339,0.953686016781491,0.0740606278282331,-31.487708289979
-"hematoma","hematoma","hematoma","hematoma","coçar, arranhão","interromper","coçar, arranhãohematoma","interromperhematoma",0.210607896537912,0.332934210120933,0.962360917311275,0.0669002760083559,40.8467634612934
-"herdar","herdar","herdar","herdar","herança","diploma","herançaherdar","diplomaherdar",0.508767913807309,0.306687428948809,0.970682334536205,0.309205938270541,85.4137814941236
-"heroína","heroína","heroína","heroína","cocaína","orgulhoso","cocaínaheroína","orgulhosoheroína",0.469491269435522,0.479437569345004,0.930955669244063,0.261676117865236,75.9854976375512
-"hidrogênio","hidrogênio","hidrogênio","hidrogênio","carbono","imagem","carbonohidrogênio","imagemhidrogênio",0.578674244573778,0.427593522533816,0.948315991723056,0.497658852916523,132.288432045088
-"hiv","hiv","hiv","hiv","aids","paciência","aidshiv","paciênciahiv",0.407335422361279,0.338398195107418,0.960168796434571,0.607191932042143,218.599856037686
-"homicida","homicida","homicida","homicida","assassino","pesquisa","assassinohomicida","pesquisahomicida",0.837164872471777,0.411539466740145,0.955645591646801,-0.110835681453915,12.4742188008859
-"honestidade","honestidade","honestidade","honestidade","lealdade","banqueiro","lealdadehonestidade","banqueirohonestidade",0.747459369706718,0.35876809426475,0.948824714614426,0.0416680693336456,-13.9831975052012
-"honesto","honesto","honesto","honesto","decente","equipamento","decentehonesto","equipamentohonesto",0.717008534924341,0.322419547589309,0.946624823837453,0.166749270335188,89.5002392680549
-"honra","honra","honra","honra","privilégio","quilômetro","privilégiohonra","quilômetrohonra",0.710989528542048,0.327595247043095,0.960051611083883,0.057104450087044,75.3171364163268
-"horrível","horrível","horrível","horrível","terrível","guarda","terrívelhorrível","guardahorrível",0.986262211272923,0.448183127062491,0.976271439950487,0.0463523210608849,18.7616981445871
-"humano","humano","humano","humano","homem","combinação","homemhumano","combinaçãohumano",0.89040289555022,0.413249075663771,0.963202619767639,0.0629006194543499,19.5420563581725
-"idiota","idiota","idiota","idiota","tolo","libra","toloidiota","libraidiota",0.876040235578348,0.348756794585408,0.940452867182993,0.144178443676037,11.8372811664747
-"imenso","imenso","imenso","imenso","grande","filha","grandeimenso","filhaimenso",0.910869355072533,0.427439093515135,0.951388694531519,0.195632245511474,58.2883789423117
-"imperador","imperador","imperador","imperador","imperial","adulto","imperialimperador","adultoimperador",0.832852793489015,0.46092731711619,0.98029678886286,0.133371204920857,-2.18371523301482
-"importante","importante","importante","importante","valioso","tormento","valiosoimportante","tormentoimportante",0.77063634438599,0.413286433674289,0.95030083345447,0.126705155456134,68.4780181849577
-"importância","importância","importância","importância","significado","babá","significadoimportância","babáimportância",0.733729633864185,0.422010060897799,0.960651892619635,0.23635229470064,66.5727340444865
-"impossível","impossível","impossível","impossível","incapacidade","saúde","incapacidadeimpossível","saúdeimpossível",0.735179916526736,0.418801685729573,0.912365570042112,-0.0297330061072157,30.4322566251029
-"impotente","impotente","impotente","impotente","desamparado","talvez","desamparadoimpotente","talvezimpotente",0.674225163501946,0.397239465173968,0.966059871973529,0.0619325038533029,8.49678868840988
-"impressionar","impressionar","impressionar","impressionar","bajular","espinal","bajularimpressionar","espinalimpressionar",0.362222923128689,0.377396663410251,0.986002450810817,0.106397509602284,29.3985821641924
-"impressão digital","impressão digital","impressão digital","impressão digital","dna","saboroso","dnaimpressão digital","saborosoimpressão digital",0.431537406565227,0.271675765720113,0.923829157023248,-0.0412872011499411,-15.1305476302289
-"império","império","império","império","dinastia","comissão","dinastiaimpério","comissãoimpério",0.677900770896497,0.393739655314041,0.973205487182117,-0.190603726421609,-37.616078781549
-"imundo","imundo","imundo","imundo","nojento","status","nojentoimundo","statusimundo",0.539105450114548,0.422658395135051,0.955352172279267,0.271556433366585,35.0261372761222
-"incrível","incrível","incrível","incrível","impressionante","bota","impressionanteincrível","botaincrível",0.900457578787043,0.383440942935766,0.957573634179912,-0.0688143663226937,-12.4111690785987
-"indicar","indicar","indicar","indicar","apontar","truque","apontarindicar","truqueindicar",0.899935555177942,0.457962303674745,0.973549403071288,-0.0806740818044458,-5.68980303275214
-"individual","individual","individual","individual","pessoa","espada","pessoaindividual","espadaindividual",0.826661327224192,0.369021305649801,0.976026804903364,0.144462256722794,32.2163625004773
-"inesperadamente","inesperadamente","inesperadamente","inesperadamente","de repente","arquivo","de repenteinesperadamente","arquivoinesperadamente",0.792090036444619,0.255205523178348,0.942768377206805,0.0605924672897536,-32.3230281031929
-"infecção","infecção","infecção","infecção","vírus","comandante","vírusinfecção","comandanteinfecção",0.654580729084321,0.309899320037043,0.947211675056564,0.144465632894105,68.8526600665353
-"inferior","inferior","inferior","inferior","superior","vô","superiorinferior","vôinferior",0.639072185320446,0.589681866564336,0.946343826173816,0.761591287638384,148.784524711993
-"inferno","inferno","inferno","inferno","paraíso","permitir","paraísoinferno","permitirinferno",0.671712608595611,0.365709665738447,0.961437340808379,-0.142263904287757,-53.3953198257915
-"informante","informante","informante","informante","fonte","arte","fonteinformante","arteinformante",0.475765851353963,0.361179755438679,0.94879662263141,-0.401558769388833,-104.41744135243
-"informar","informar","informar","informar","relatar","apavorante","relatarinformar","apavoranteinformar",0.849970039747458,0.419994041553329,0.954441240625984,0.23457699252314,57.8019248261747
+"garotas","garotas","garotas","garotas","rapazes","suborno","rapazesgarotas","subornogarotas",0.80896320829818,0.340618402564729,0.912430242448817,-0.228546479180753,-23.6541056497911
+"garrafa","garrafa","garrafa","garrafa","vidro","sibilar","vidrogarrafa","sibilargarrafa",0.616486237814482,0.357571353652166,0.949571714055822,0.233660186031577,53.1949961454246
+"garçonete","garçonete","garçonete","garçonete","garçom","total","garçomgarçonete","totalgarçonete",0.699640694791743,0.342015872970646,0.967224826878474,0.0949744694163759,12.445311664458
+"gastar","gastar","gastar","gastar","desperdício","entusiasmo","desperdíciogastar","entusiasmogastar",0.819121576595239,0.359714340633489,0.957502115286596,0.316676815768706,79.1085489365366
+"gato","gato","gato","gato","cão","estresse","cãogato","estressegato",0.796380973610282,0.321803205443687,0.926186798319983,0.21953101733209,44.5830396715679
+"gay","gay","gay","gay","lésbica","colônia","lésbicagay","colôniagay",0.559324396341536,0.355172812004327,0.961959598140676,0.644882853074655,138.302783657572
+"generoso","generoso","generoso","generoso","compassivo","marca","compassivogeneroso","marcageneroso",0.587426134759069,0.301346325924933,0.967236190557181,0.0411879122392458,-45.2036197347936
+"gentil","gentil","gentil","gentil","suave","distintivo","suavegentil","distintivogentil",0.796167113175523,0.467893726167761,0.954396641430448,-0.0078552660467468,-8.16938853243641
+"geralmente","geralmente","geralmente","geralmente","naturalmente","vento","naturalmentegeralmente","ventogeralmente",0.677428516878751,0.450311256957514,0.957400058167721,0.0833464152216167,-34.1219363598053
+"girar","girar","girar","girar","virar","legião","virargirar","legiãogirar",0.92166635330044,0.327032422925599,0.94977838682554,0.202205216155032,55.0170747817796
+"global","global","global","global","nacional","pistola","nacionalglobal","pistolaglobal",0.685615061808913,0.360506489727334,0.943051420746788,-0.0238324459002772,-28.4115637558766
+"glória","glória","glória","glória","glorioso","explicação","gloriosoglória","explicaçãoglória",0.798292621231302,0.46758467665203,0.945972894520584,0.0376911784590863,18.8199643927335
+"golpe","golpe","golpe","golpe","bater","popular","batergolpe","populargolpe",0.864233132049529,0.455246795881946,0.959140966019195,0.279699922687464,131.125904773201
+"gorila","gorila","gorila","gorila","macaco","chegada","macacogorila","chegadagorila",0.440499858930366,0.345451896263458,0.97121216453972,0.321104245787052,102.304966666648
+"governo","governo","governo","governo","administração","devagar","administraçãogoverno","devagargoverno",0.763273546293207,0.389879056650343,0.954863444859271,-0.000644743083049848,33.0626301231076
+"graduado","graduado","graduado","graduado","diploma","operar","diplomagraduado","operargraduado",0.737785082356679,0.385671780930525,0.91336709594305,0.292336013640243,100.684404935228
+"grama","grama","grama","grama","quilo","propor","quilograma","proporgrama",0.458076871667702,0.355770737497377,0.958111893474397,0.401524981007397,92.0898659503978
+"grandes","grandes","grandes","grandes","curto","voluntário","curtograndes","voluntáriograndes",0.515413244554745,0.347032279601737,0.949724952975064,0.0437874291392256,48.5218925822529
+"gratidão","gratidão","gratidão","gratidão","hospitalidade","matéria","hospitalidadegratidão","matériagratidão",0.570994071567724,0.355602600333937,0.958371182921766,-0.391355435225695,-68.3029618438253
+"gratuitamente","gratuitamente","gratuitamente","gratuitamente","grátis","gerente","grátisgratuitamente","gerentegratuitamente",0.948349910510389,0.348065244801768,0.959614291371687,0.323281867015102,87.5774312346101
+"gravata","gravata","gravata","gravata","faixa","experiência","faixagravata","experiênciagravata",0.488770554550671,0.42337602258851,0.967125558101443,0.181195859492352,75.086040320379
+"gravação","gravação","gravação","gravação","registro","moda","registrogravação","modagravação",0.791312071833095,0.386215489506219,0.933426413462411,-0.131769812149776,-32.0548460390472
+"gravidez","gravidez","gravidez","gravidez","nascimento","bússola","nascimentogravidez","bússolagravidez",0.705227862532469,0.425651555618173,0.963065661436523,-0.184953863207413,-21.8408551755823
+"grego","grego","grego","grego","romano","chão","romanogrego","chãogrego",0.495177752160459,0.499459897977027,0.954253806216125,0.289427973872958,69.1060314897329
+"grosso","grosso","grosso","grosso","fino","drama","finogrosso","dramagrosso",0.614474709205963,0.412087661594212,0.920338266853289,0.204279289120584,80.9681335423847
+"grupo","grupo","grupo","grupo","gangue","natural","ganguegrupo","naturalgrupo",0.617846306889965,0.422416826123942,0.861227319204795,-0.0608656474105802,21.3366394726082
+"guaxinim","guaxinim","guaxinim","guaxinim","esquilo","lunar","esquiloguaxinim","lunarguaxinim",0.389674618622088,0.347029285279009,0.968373885960063,0.108020503111304,70.409663373567
+"guerreiro","guerreiro","guerreiro","guerreiro","soldado","seção","soldadoguerreiro","seçãoguerreiro",0.816336549254597,0.410783043231575,0.95855472369572,0.389627545109947,157.089922600027
+"guitarra","guitarra","guitarra","guitarra","piano","pacífico","pianoguitarra","pacíficoguitarra",0.657362841837932,0.293806583452043,0.950373699645763,0.139661716110617,53.6792965874793
+"habilidade","habilidade","habilidade","habilidade","capacidade","pasta","capacidadehabilidade","pastahabilidade",0.832493711812495,0.429237613089243,0.947430546595081,0.22117536902706,61.0219186507112
+"hamburger","hamburger","hamburger","hamburger","sanduíche","política","sanduíchehamburger","políticahamburger",0.499807025972193,0.268954430217703,0.949985055469116,0.796844940368942,316.454009758194
+"harmonia","harmonia","harmonia","harmonia","equilíbrio","embaixada","equilíbrioharmonia","embaixadaharmonia",0.693176162894626,0.331644414227094,0.968855569574978,-0.141954241761545,-39.7227090706382
+"helicóptero","helicóptero","helicóptero","helicóptero","ambulância","peso","ambulânciahelicóptero","pesohelicóptero",0.622711053553775,0.331735441780339,0.953686016781491,0.0740606278282331,-31.487708289979
+"hematoma","hematoma","hematoma","hematoma","arranhão","interromper","arranhãohematoma","interromperhematoma",0.341994719008622,0.332934210120933,0.964582990638896,0.0669002760083559,40.8467634612934
+"herdar","herdar","herdar","herdar","herança","diploma","herançaherdar","diplomaherdar",0.50876791491763,0.306687492117144,0.970682334536205,0.309205938270541,85.4137814941236
+"heroína","heroína","heroína","heroína","cocaína","orgulhoso","cocaínaheroína","orgulhosoheroína",0.469491341190077,0.479437569345004,0.930955669244063,0.261676117865236,75.9854976375512
+"hidrogênio","hidrogênio","hidrogênio","hidrogênio","carbono","imagem","carbonohidrogênio","imagemhidrogênio",0.578674174464895,0.427593522533816,0.948315991723056,0.497658852916523,132.288432045088
+"hiv","hiv","hiv","hiv","aids","paciência","aidshiv","paciênciahiv",0.407335498712756,0.338398195107418,0.960168796434571,0.607191932042143,218.599856037686
+"homicida","homicida","homicida","homicida","assassino","pesquisa","assassinohomicida","pesquisahomicida",0.837164907344613,0.411539466740145,0.955645591646801,-0.110835681453915,12.4742188008859
+"honestidade","honestidade","honestidade","honestidade","lealdade","banqueiro","lealdadehonestidade","banqueirohonestidade",0.747459345158124,0.35876809426475,0.948824714614426,0.0416680693336456,-13.9831975052012
+"honesto","honesto","honesto","honesto","decente","equipamento","decentehonesto","equipamentohonesto",0.717008543522693,0.322419547589309,0.946624823837453,0.166749270335188,89.5002392680549
+"honra","honra","honra","honra","privilégio","quilômetro","privilégiohonra","quilômetrohonra",0.710989331828467,0.327595247043095,0.960051611083883,0.057104450087044,75.3171364163268
+"horrível","horrível","horrível","horrível","terrível","guarda","terrívelhorrível","guardahorrível",0.98626221364735,0.448183127062491,0.976271439950487,0.0463523210608849,18.7616981445871
+"humano","humano","humano","humano","homem","combinação","homemhumano","combinaçãohumano",0.890402875976098,0.413249075663771,0.963202619767639,0.0629006194543499,19.5420563581725
+"idiota","idiota","idiota","idiota","tolo","libra","toloidiota","libraidiota",0.876040291300248,0.348756794585408,0.940452867182993,0.144178443676037,11.8372811664747
+"imenso","imenso","imenso","imenso","grande","filha","grandeimenso","filhaimenso",0.91086931839406,0.427439093515135,0.951388694531519,0.195632245511474,58.2883789423117
+"imperador","imperador","imperador","imperador","imperial","adulto","imperialimperador","adultoimperador",0.832852859749416,0.46092731711619,0.98029678886286,0.133371204920857,-2.18371523301482
+"importante","importante","importante","importante","valioso","tormento","valiosoimportante","tormentoimportante",0.770636377164221,0.413286433674289,0.95030083345447,0.126705155456134,68.4780181849577
+"importância","importância","importância","importância","significado","babá","significadoimportância","babáimportância",0.733729627601331,0.422010060897799,0.960651892619635,0.23635229470064,66.5727340444865
+"impossível","impossível","impossível","impossível","incapacidade","saúde","incapacidadeimpossível","saúdeimpossível",0.735179810110799,0.418801685729573,0.912365570042112,-0.0297330061072157,30.4322566251029
+"impotente","impotente","impotente","impotente","desamparado","talvez","desamparadoimpotente","talvezimpotente",0.674225246481458,0.397239465173968,0.966059871973529,0.0619325038533029,8.49678868840988
+"impressionar","impressionar","impressionar","impressionar","bajular","espinal","bajularimpressionar","espinalimpressionar",0.362222887889894,0.377396663410251,0.986002450810817,0.106397509602284,29.3985821641924
+"impressão digital","impressão digital","impressão digital","impressão digital","dna","saboroso","dnaimpressão digital","saborosoimpressão digital",0.431537398640144,0.271675765720113,0.923829157023248,-0.0412872011499411,-15.1305476302289
+"império","império","império","império","dinastia","comissão","dinastiaimpério","comissãoimpério",0.677900736682568,0.393739655314041,0.973205487182117,-0.190603726421609,-37.616078781549
+"imundo","imundo","imundo","imundo","nojento","status","nojentoimundo","statusimundo",0.539105457333674,0.422658395135051,0.955352172279267,0.271556433366585,35.0261372761222
+"incrível","incrível","incrível","incrível","impressionante","bota","impressionanteincrível","botaincrível",0.90045759093353,0.383440942935766,0.957573634179912,-0.0688143663226937,-12.4111690785987
+"indicar","indicar","indicar","indicar","apontar","truque","apontarindicar","truqueindicar",0.899935626170237,0.457962303674745,0.973549403071288,-0.0806740818044458,-5.68980303275214
+"individual","individual","individual","individual","pessoa","espada","pessoaindividual","espadaindividual",0.826661356928807,0.369021305649801,0.976026804903364,0.144462256722794,32.2163625004773
+"inesperadamente","inesperadamente","inesperadamente","inesperadamente","de repente","arquivo","de repenteinesperadamente","arquivoinesperadamente",0.792090028125344,0.255205523178348,0.942768377206805,0.0605924672897536,-32.3230281031929
+"infecção","infecção","infecção","infecção","vírus","comandante","vírusinfecção","comandanteinfecção",0.654580723081063,0.309899320037043,0.947211675056564,0.144465632894105,68.8526600665353
+"inferior","inferior","inferior","inferior","superior","vô","superiorinferior","vôinferior",0.639072178479079,0.589681866564336,0.946343826173816,0.761591287638384,148.784524711993
+"inferno","inferno","inferno","inferno","paraíso","permitir","paraísoinferno","permitirinferno",0.67171248754718,0.365709665738447,0.961437340808379,-0.142263904287757,-53.3953198257915
+"informante","informante","informante","informante","fonte","arte","fonteinformante","arteinformante",0.475765812853146,0.361179755438679,0.94879662263141,-0.401558769388833,-104.41744135243
+"informar","informar","informar","informar","relatar","apavorante","relatarinformar","apavoranteinformar",0.849970000185879,0.419994041553329,0.954441240625984,0.23457699252314,57.8019248261747
 "informação","informação","informação","informação","dados","tosse","dadosinformação","tosseinformação",0.709987528209132,0.371645246467133,0.934773233679472,-0.106963362993688,-30.5293827784805
 "infortúnio","infortúnio","infortúnio","infortúnio","infeliz","palavra","infelizinfortúnio","palavrainfortúnio",0.509344814153888,0.498465846336358,0.977169131837575,0.139179135729217,59.1012697932163
 "infância","infância","infância","infância","juventude","lei","juventudeinfância","leiinfância",0.80177705004033,0.319585281422399,0.951941104147408,-0.00409906908096713,3.24863553484136
@@ -542,10 +542,10 @@
 "joelho","joelho","joelho","joelho","ombro","município","ombrojoelho","municípiojoelho",0.687463157533579,0.441939189284855,0.940429600764172,0.193675838914456,98.3504871635585
 "jogador","jogador","jogador","jogador","técnico","forno","técnicojogador","fornojogador",0.498267317728909,0.412890833935869,0.976716392895708,0.100381111910217,-12.3328094142552
 "jogo","jogo","jogo","jogo","jogar","abaixo","jogarjogo","abaixojogo",0.871334785770267,0.400078064521458,0.962919984987056,0.0588154650095105,4.14170271853715
-"jornal","jornal","jornal","jornal","artigo","lealdade","artigojornal","lealdadejornal",0.549476318864054,0.446205448013941,0.932364182681608,0.124725215915789,28.5256297347196
+"jornal","jornal","jornal","jornal","artigo","lealdade","artigojornal","lealdadejornal",0.549476318864054,0.446205407378277,0.932364182681608,0.124725215915789,28.5256297347196
 "jornalista","jornalista","jornalista","jornalista","repórter","caro","repórterjornalista","carojornalista",0.895456047606866,0.363310685481009,0.98488594189387,0.241810440475876,73.8907285369885
 "juiz","juiz","juiz","juiz","tribunal","sucesso","tribunaljuiz","sucessojuiz",0.836635320490592,0.416705812985185,0.93857095235299,0.106605349225323,42.1299049274538
-"julho","julho","julho","julho","junho","herança","junhojulho","herançajulho",0.883531989742199,0.307299421388539,0.944948665615473,0.414873490583043,125.400723557836
+"julho","julho","julho","julho","junho","herança","junhojulho","herançajulho",0.883531989742199,0.307299424083381,0.944948665615473,0.414873490583043,125.400723557836
 "julieta","julieta","julieta","julieta","romeu","engenheiro","romeujulieta","engenheirojulieta",0.396507191366165,0.310628588952886,0.959728324079769,0.548669908390697,146.804956143867
 "juramento","juramento","juramento","juramento","xingar","competição","xingarjuramento","competiçãojuramento",0.427924284505716,0.470096829265773,0.940508121335232,-0.0420141271272559,-1.14815851648143
 "justiça","justiça","justiça","justiça","vingança","cobertor","vingançajustiça","cobertorjustiça",0.525697346228794,0.283700585802647,0.966387030307669,-0.0150890846884428,-16.326955050851
@@ -572,13 +572,13 @@
 "lixo","lixo","lixo","lixo","lixeira","pousar","lixeiralixo","pousarlixo",0.504996073663356,0.410028595780287,0.933038579491565,0.199313612229032,110.279177192789
 "lobo","lobo","lobo","lobo","urso","atrasado","ursolobo","atrasadolobo",0.625136855913444,0.329574302498127,0.965397249776155,0.112870919457722,67.831285041085
 "local","local","local","local","regional","prazer","regionallocal","prazerlocal",0.869318937372775,0.39947653800305,0.925020521026415,-0.180090766004227,-6.92463044112969
-"localização","localização","localização","localização","lugar, colocar","lésbica","lugar, colocarlocalização","lésbicalocalização",0.815307452069211,0.401964930522266,0.951062490809617,-0.221449293685226,-49.8621950354294
+"localização","localização","localização","localização","lugar","lésbica","lugarlocalização","lésbicalocalização",0.856772830274986,0.401964990729493,0.953988065604532,-0.221449293685226,-49.8621950354294
 "louco","louco","louco","louco","paranoico","cobrir","paranoicolouco","cobrirlouco",0.631527573246928,0.407001257536871,0.963836961115095,0.0174091186687971,-7.51399754668989
 "lutador","lutador","lutador","lutador","campeão","acionar","campeãolutador","acionarlutador",0.681632342483054,0.393328354157972,0.961176808107507,-0.166885053825056,-4.57256257326969
 "lutar","lutar","lutar","lutar","combate","rede","combatelutar","redelutar",0.923700693374881,0.525201018524189,0.967688538756349,-0.227664506929985,-70.0467373921035
 "luz","luz","luz","luz","trevas","considerar","trevasluz","considerarluz",0.381690275612085,0.43338894242034,0.960855492077868,0.0980602629102283,-15.1923280543043
-"lá","lá","lá","lá","aqui","grátis","aquilá","grátislá",0.540829448391042,0.47022372091291,0.952856455886399,0.239959869567443,53.4037096488207
-"líder","líder","líder","líder","membro","terrível","membrolíder","terrívellíder",0.554635173528531,0.397853943499501,0.936996347806306,-0.0392537650234568,13.3789670325009
+"lá","lá","lá","lá","aqui","grátis","aquilá","grátislá",0.540829448391042,0.47022370264631,0.952856455886399,0.239959869567443,53.4037096488207
+"líder","líder","líder","líder","membro","terrível","membrolíder","terrívellíder",0.554635173528531,0.397853946685227,0.936996347806306,-0.0392537650234568,13.3789670325009
 "maionese","maionese","maionese","maionese","ketchup","continuar","ketchupmaionese","continuarmaionese",0.578619975314886,0.312091097518727,0.966386255885326,0.208752417832107,62.4404514901195
 "mala de viagem","mala de viagem","mala de viagem","mala de viagem","pasta","faculdade","pastamala de viagem","faculdademala de viagem",0.439828373284205,0.381031247216812,0.971884551748977,-0.0117770814575175,-53.6426403067028
 "mamãe","mamãe","mamãe","mamãe","papai","ritual","papaimamãe","ritualmamãe",0.79089814716668,0.374053487033465,0.953096167201583,0.406028546424613,99.6350747076895
@@ -597,7 +597,7 @@
 "marinheiro","marinheiro","marinheiro","marinheiro","pirata","exposição","piratamarinheiro","exposiçãomarinheiro",0.640546983657371,0.288571119055838,0.975586286531828,0.0667982700431491,9.97952002576028
 "marketing","marketing","marketing","marketing","anúncio","contato","anúnciomarketing","contatomarketing",0.65528180055554,0.458670438836919,0.984505788044437,-0.0387718474102535,-6.50062999363854
 "martelo","martelo","martelo","martelo","bastão","criar","bastãomartelo","criarmartelo",0.654512161635919,0.365960594042824,0.969288297303499,0.355618628101746,109.291000539675
-"massagem","massagem","massagem","massagem","ioga","curto","iogamassagem","curtomassagem",0.535031201617448,0.301039713462794,0.947932472522887,-0.046307733138367,-13.6695965285953
+"massagem","massagem","massagem","massagem","ioga","curto","iogamassagem","curtomassagem",0.535031201617448,0.301039720615533,0.947932472522887,-0.046307733138367,-13.6695965285953
 "mastigar","mastigar","mastigar","mastigar","engolir","futuro","engolirmastigar","futuromastigar",0.644004372763356,0.317893791057006,0.944737755928808,0.197343857501478,63.948357242146
 "matar","matar","matar","matar","envenenar","incomum","envenenarmatar","incomummatar",0.621427683365599,0.432768846158547,0.971614201106746,0.00305566543323477,-35.5030464157838
 "matemática","matemática","matemática","matemática","física","fazer compras","físicamatemática","fazer comprasmatemática",0.692897469213303,0.447008117759391,0.95968819492669,-0.0802130931441781,-30.6018402333433
@@ -629,12 +629,12 @@
 "modesto","modesto","modesto","modesto","humilde","táxi","humildemodesto","táximodesto",0.925522691182639,0.402378650759578,0.932821232379058,0.254790388028511,61.2116218026637
 "molhado","molhado","molhado","molhado","seco","último","secomolhado","últimomolhado",0.746176411918265,0.429988456494071,0.972455432694461,-0.0536860079651243,27.9156439498973
 "molho","molho","molho","molho","creme","conclusão","crememolho","conclusãomolho",0.613782374797555,0.443843198544031,0.939235592544332,0.235158916342405,81.5955611946237
-"monitor","monitor","monitor","monitor","tela","rapazes","telamonitor","rapazesmonitor",0.44876341601607,0.364056789093099,0.941591239907927,0.0419251355736499,-36.4470773973799
+"monitor","monitor","monitor","monitor","tela","rapazes","telamonitor","rapazesmonitor",0.44876341601607,0.364056758157492,0.941591239907927,0.0419251355736499,-36.4470773973799
 "montanha","montanha","montanha","montanha","colina","escutar","colinamontanha","escutarmontanha",0.736701818426405,0.439354298993026,0.933908875000063,0.116998502602664,77.0641120514416
-"montante","montante","montante","montante","soma","bajular","somamontante","bajularmontante",0.589099426437477,0.436996065675396,0.954568462589026,-0.380128057117414,-82.0216769280322
+"montante","montante","montante","montante","soma","bajular","somamontante","bajularmontante",0.589099426437477,0.436996123807722,0.954568462589026,-0.380128057117414,-82.0216769280322
 "morada","morada","morada","morada","número","frente","númeromorada","frentemorada",0.52731022749542,0.52145779823828,0.969186285612686,-0.0361788859781444,4.91337424649521
-"morango","morango","morango","morango","banana","administração","bananamorango","administraçãomorango",0.703440732037374,0.356921704387272,0.95597115878277,0.17243286409317,93.494430569399
-"morfina","morfina","morfina","morfina","aspirina","lugar, colocar","aspirinamorfina","lugar, colocarmorfina",0.466661271583436,0.232885785314392,0.959647151358799,0.489282444332984,160.391838449637
+"morango","morango","morango","morango","banana","administração","bananamorango","administraçãomorango",0.703440732037374,0.356921539945579,0.95597115878277,0.17243286409317,93.494430569399
+"morfina","morfina","morfina","morfina","aspirina","lugar","aspirinamorfina","lugarmorfina",0.466661271583436,0.296215618890045,0.964611039920653,0.489282444332984,160.391838449637
 "morrer","morrer","morrer","morrer","sofra","fenômeno","soframorrer","fenômenomorrer",0.588517190065959,0.381988444609143,0.93713129048442,0.133062330408091,41.7121688207998
 "morta","morta","morta","morta","vivo","inserir","vivomorta","inserirmorta",0.558237251239402,0.388206263432653,0.954514428961442,-0.104227938284108,-39.1507909386351
 "mosca","mosca","mosca","mosca","terra","pulso","terramosca","pulsomosca",0.34739954574217,0.387196174643941,0.963000369834284,0.174330618970364,56.5097762186924
@@ -645,11 +645,11 @@
 "muito","muito","muito","muito","extremamente","empurrar","extremamentemuito","empurrarmuito",0.775784409842793,0.406065355754313,0.920342326929745,0.118755872197154,43.7857119713333
 "mulher","mulher","mulher","mulher","viúva","projeto","viúvamulher","projetomulher",0.518148913329556,0.4587852835774,0.946583438575999,0.00338203610363541,21.7162481859797
 "mundo","mundo","mundo","mundo","internacional","cimento","internacionalmundo","cimentomundo",0.682825447024924,0.348375572840936,0.934335515273668,-0.0788565908053112,-10.3981762700555
-"museu","museu","museu","museu","biblioteca","apontar","bibliotecamuseu","apontarmuseu",0.660690860366546,0.422541100609789,0.979153290470835,-0.124696646880268,1.4146398494039
+"museu","museu","museu","museu","biblioteca","apontar","bibliotecamuseu","apontarmuseu",0.660690860366546,0.42254115119181,0.979153290470835,-0.124696646880268,1.4146398494039
 "mutação","mutação","mutação","mutação","evolução","fim","evoluçãomutação","fimmutação",0.686892242859989,0.407101324692358,0.961715653636348,0.171875644029216,32.0852465976075
 "máquina","máquina","máquina","máquina","robô","brilhar","robômáquina","brilharmáquina",0.633351809561982,0.408196456558782,0.958395271257807,0.14835446786725,41.3722923502762
 "máximo","máximo","máximo","máximo","mínimo","general","mínimomáximo","generalmáximo",0.760261513662658,0.498911996676436,0.912181515349575,0.309594967930987,89.3869564944926
-"míssil","míssil","míssil","míssil","foguete","incapacidade","foguetemíssil","incapacidademíssil",0.397898271154624,0.386681128323446,0.94361227613873,0.343398458734876,129.405562438168
+"míssil","míssil","míssil","míssil","foguete","incapacidade","foguetemíssil","incapacidademíssil",0.397898271154624,0.38668109508894,0.94361227613873,0.343398458734876,129.405562438168
 "músculo","músculo","músculo","músculo","nervo","refugiado","nervomúsculo","refugiadomúsculo",0.649393300912014,0.303355703715645,0.91083106776835,-0.12971600840874,-25.9327732218977
 "música","música","música.1","música","jazz","envelope","jazzmúsica","envelopemúsica",0.584804290120082,0.382569176763611,0.894267620945389,0.105044884306528,64.7811071823072
 "música","música.1","música","música.1","álbum","ideal","álbummúsica","idealmúsica",0.579671651527728,0.454390745061558,0.894592824721307,-0.182077790696169,-77.244375358137
@@ -680,7 +680,7 @@
 "oferta","oferta","oferta","oferta","leilão","classe","leilãooferta","classeoferta",0.708014586812831,0.43571972139161,0.938393636850828,-0.288331664292134,-68.5698052257734
 "oficial","oficial","oficial","oficial","oficialmente","rabo","oficialmenteoficial","rabooficial",0.844637270287092,0.390678021813152,0.975569561452084,-0.0794757509662779,-23.6364781242885
 "ontem","ontem","ontem","ontem","hoje","engolir","hojeontem","engolirontem",0.795885953302,0.334402393728571,0.951566398184756,0.259215066016809,103.901943473123
-"oponente","oponente","oponente","oponente","inimigo","coçar, arranhão","inimigooponente","coçar, arranhãooponente",0.888878910917222,0.286810719135256,0.960180145591087,0.615544312643332,213.17467943479
+"oponente","oponente","oponente","oponente","inimigo","arranhão","inimigooponente","arranhãooponente",0.888878910917222,0.457381988722595,0.954602037300766,0.615544312643332,213.17467943479
 "opção","opção","opção","opção","escolha","serviço","escolhaopção","serviçoopção",0.886402806019221,0.573863271047731,0.949322326812928,-0.152428496715306,6.251374337073
 "orelha","orelha","orelha","orelha","olho","caixão","olhoorelha","caixãoorelha",0.630146273940117,0.444809444361531,0.953014246691938,0.256836168457927,38.1697497134212
 "organizar","organizar","organizar","organizar","arranjo","válvula","arranjoorganizar","válvulaorganizar",0.893521460027,0.352651402105999,0.954796602673546,-0.0730569466959019,-26.6922785720391
@@ -691,32 +691,32 @@
 "ovo","ovo","ovo","ovo","ninho","máfia","ninhoovo","máfiaovo",0.48669372620207,0.404378369608616,0.938801277143959,0.227278897129674,38.5493407862879
 "oxigênio","oxigênio","oxigênio","oxigênio","ar","áfrica","aroxigênio","áfricaoxigênio",0.441932408171012,0.449959527936124,0.957302510808997,0.0964659284669633,3.19630125774256
 "pacote","pacote","pacote","pacote","envelope","dramático","envelopepacote","dramáticopacote",0.663060022960515,0.299272888063685,0.952267891903042,0.116292767058142,25.4314383652028
-"padre","padre","padre","padre","monge","fino","mongepadre","finopadre",0.498353936418319,0.445751993392231,0.967338190929257,0.078292786144961,31.8086705886751
-"pai","pai","pai","pai","adulto","ambulância","adultopai","ambulânciapai",0.49930618991769,0.320191625398723,0.967774033023577,0.209302293654671,47.5456729877072
+"padre","padre","padre","padre","monge","fino","mongepadre","finopadre",0.498353936418319,0.445752023808163,0.967338190929257,0.078292786144961,31.8086705886751
+"pai","pai","pai","pai","adulto","ambulância","adultopai","ambulânciapai",0.49930618991769,0.320191716527901,0.967774033023577,0.209302293654671,47.5456729877072
 "pai","pai.1","pai.1","pai.1","mãe","calibre","mãepai","calibrepai",0.586043242883109,0.330457221332634,0.972168558487007,0.183162443294546,81.4280870012607
-"paixão","paixão","paixão","paixão","entusiasmo","garçom","entusiasmopaixão","garçompaixão",0.728229956244577,0.381083400778426,0.965564766854188,0.143821814175732,37.9380667066664
+"paixão","paixão","paixão","paixão","entusiasmo","garçom","entusiasmopaixão","garçompaixão",0.728229956244577,0.381083386518324,0.965564766854188,0.143821814175732,37.9380667066664
 "palestra","palestra","palestra","palestra","seminário","confiança","semináriopalestra","confiançapalestra",0.713216957208792,0.346743453118406,0.951088996125274,0.1589730591843,92.8147683528346
 "papai","papai","papai","papai","tio","ocorrer","tiopapai","ocorrerpapai",0.455100819079032,0.417709533638096,0.955383571040444,0.00101343086318206,17.4578642835914
 "para sempre","para sempre","para sempre","para sempre","eterno","estreito","eternopara sempre","estreitopara sempre",0.850115638207148,0.408770668646202,0.938933883196961,-0.00573398891594451,-9.78648397960649
 "paranormal","paranormal","paranormal","paranormal","sobrenatural","mãe","sobrenaturalparanormal","mãeparanormal",0.806953188631337,0.409407184936528,0.95502110446345,0.464769712568627,130.457221025952
 "pare","pare","pare","pare","evitar","cela","evitarpare","celapare",0.579420072445024,0.535050899793328,0.951590341487539,0.368903955542262,77.4546483150805
 "partida","partida","partida","partida","chegada","carne de porco","chegadapartida","carne de porcopartida",0.608288761061782,0.378349489743071,0.919603735824433,0.0362448698900589,35.3656083162389
-"partida","partida.1","partida.1","partida.1","torneio","desamparado","torneiopartida","desamparadopartida",0.60829522966834,0.568793866629788,0.942629631118218,0.208560372628672,44.8711315512846
+"partida","partida.1","partida.1","partida.1","torneio","desamparado","torneiopartida","desamparadopartida",0.60829522966834,0.568793774384847,0.942629631118218,0.208560372628672,44.8711315512846
 "partícula","partícula","partícula","partícula","matéria","amante","matériapartícula","amantepartícula",0.600887086833597,0.372567568020726,0.941584675350852,-0.262325611230836,-41.0412241913834
 "parágrafo","parágrafo","parágrafo","parágrafo","seção","grato","seçãoparágrafo","gratoparágrafo",0.72905765983965,0.404299724732945,0.961666601141701,-0.0491580878065878,-59.2312281158117
 "passado","passado","passado","passado","futuro","gênio","futuropassado","gêniopassado",0.647245899648351,0.462779831504029,0.931901937021345,-0.111848014244354,-22.5810005433942
 "passaporte","passaporte","passaporte","passaporte","bilhete","conceito","bilhetepassaporte","conceitopassaporte",0.634146828254494,0.435634289703584,0.971797217867127,0.0168406261232006,-29.9061381278162
 "passeio","passeio","passeio","passeio","cochilo","impressão","cochilopasseio","impressãopasseio",0.35571214288276,0.446847185719147,0.959622530337348,0.324880603567055,65.7843132287824
-"passeio","passeio.1","passeio.1","passeio.1","dirigir","naturalmente","dirigirpasseio","naturalmentepasseio",0.519022615102875,0.436667941373193,0.982802586061978,0.207724504279615,81.268418529253
+"passeio","passeio.1","passeio.1","passeio.1","dirigir","naturalmente","dirigirpasseio","naturalmentepasseio",0.519022615102875,0.436667915214715,0.982802586061978,0.207724504279615,81.268418529253
 "pato","pato","pato","pato","ganso","milhão","gansopato","milhãopato",0.497039592495708,0.390876919718212,0.953394090574179,0.2361180721998,110.920765336812
-"patrulha","patrulha","patrulha","patrulha","guarda","virar","guardapatrulha","virarpatrulha",0.667344399476443,0.424749311722929,0.981012696791897,0.388064141778853,128.687271143345
+"patrulha","patrulha","patrulha","patrulha","guarda","virar","guardapatrulha","virarpatrulha",0.667344399476443,0.424749306399336,0.981012696791897,0.388064141778853,128.687271143345
 "patético","patético","patético","patético","miserável","experimento","miserávelpatético","experimentopatético",0.666265320140868,0.342893614254125,0.953337010736603,-0.002009337157691,4.67276153215641
 "pausa","pausa","pausa","pausa","quebra","estádio","quebrapausa","estádiopausa",0.602899688933565,0.495704628688254,0.95351981714886,0.228768379492992,83.3467033752842
 "pedido","pedido","pedido","pedido","comando","magnético","comandopedido","magnéticopedido",0.661168812689252,0.28779544424486,0.956941938543961,-0.306331215078127,-99.5620612295966
 "pedra","pedra","pedra","pedra","rocha","cabine","rochapedra","cabinepedra",0.730006547629629,0.332692439421263,0.956708324215,0.0124032375949129,-2.81338232285532
 "peito","peito","peito","peito","estômago","gerir","estômagopeito","gerirpeito",0.701448921216323,0.423043572328304,0.875786875674854,0.104132164332931,58.8524481315379
 "peixe","peixe","peixe","peixe","tubarão","paciente","tubarãopeixe","pacientepeixe",0.562859374558555,0.398703476040024,0.94563288301283,0.107285357232474,42.0341563823882
-"pensar","pensar","pensar","pensar","considerar","fonte","considerarpensar","fontepensar",0.844810512668831,0.408624604357389,0.960767582530912,-0.181245530086764,-72.5120777355676
+"pensar","pensar","pensar","pensar","considerar","fonte","considerarpensar","fontepensar",0.844810512668831,0.408624725020173,0.960767582530912,-0.181245530086764,-72.5120777355676
 "pequeno","pequeno","pequeno","pequeno","pouco","estágio","poucopequeno","estágiopequeno",0.860049780993327,0.437030261060159,0.87933782087517,-0.041825298099385,-7.41062982969265
 "perfeito","perfeito","perfeito","perfeito","ideal","mil","idealperfeito","milperfeito",0.783567600357778,0.465782083715071,0.980070637300065,-0.0239644030853329,1.25922423101133
 "perfume","perfume","perfume","perfume","batom","pesadelo","batomperfume","pesadeloperfume",0.614519572980735,0.47075165656074,0.94534148644523,0.0880380265352181,36.4739601726839
@@ -730,7 +730,7 @@
 "perturbar","perturbar","perturbar","perturbar","interromper","tesouro","interromperperturbar","tesouroperturbar",0.768396517561202,0.35213577885268,0.967698268249267,-0.0785783600745556,23.6780575028722
 "peru","peru","peru","peru","frango","orgulho","frangoperu","orgulhoperu",0.49838676785015,0.450443732104501,0.929293214279575,0.000424424166141635,33.9618964572732
 "perímetro","perímetro","perímetro","perímetro","raio","otimista","raioperímetro","otimistaperímetro",0.482098294315683,0.352114569212124,0.941613697478371,0.0600920674903188,25.7636120590244
-"período","período","período","período","estágio","macaco","estágioperíodo","macacoperíodo",0.693260433463764,0.324384070983477,0.937757506658071,0.253742390252144,83.3991149828389
+"período","período","período","período","estágio","macaco","estágioperíodo","macacoperíodo",0.693260433463764,0.324384152247688,0.937757506658071,0.253742390252144,83.3991149828389
 "pescaria","pescaria","pescaria","pescaria","caçando","silencioso","caçandopescaria","silenciosopescaria",0.671589866129522,0.278352018672999,0.959390098420335,0.184676292852102,100.338729606271
 "pescoço","pescoço","pescoço","pescoço","garganta","entrar","gargantapescoço","entrarpescoço",0.71514579670454,0.423162682698468,0.945127593953432,0.0144535828610028,-20.1229229470463
 "pessoas","pessoas","pessoas","pessoas","população","armadilha","populaçãopessoas","armadilhapessoas",0.763876863143323,0.286618268372416,0.906543749617421,-0.0360987116047464,2.34754721701506
@@ -750,7 +750,7 @@
 "político","político","político","político","crítico","borboleta","críticopolítico","borboletapolítico",0.533723953351573,0.316126354791909,0.97700131965444,0.0556402161693303,48.5500231418176
 "político","político.1","político.1","político.1","política","mínimo","políticapolítico","mínimopolítico",0.903916549678485,0.373281961604227,0.981817666989062,0.156142906975357,50.8105496345654
 "por","por","por","por","inserir","setembro","inserirpor","setembropor",0.505473132441132,0.414365952357016,0.88100187637975,0.149171163546219,39.3266979027823
-"porco","porco","porco","porco","vaca","capacidade","vacaporco","capacidadeporco",0.698304413045274,0.331849245668155,0.959070290419832,0.15190005608165,43.7088611693474
+"porco","porco","porco","porco","vaca","capacidade","vacaporco","capacidadeporco",0.698304413045274,0.331849293964889,0.959070290419832,0.15190005608165,43.7088611693474
 "porta","porta","porta","porta","janela","evidência","janelaporta","evidênciaporta",0.679173814560347,0.482775301111064,0.8900296395331,0.339764356562401,89.2540420536939
 "porto","porto","porto","porto","baía","loucura","baíaporto","loucuraporto",0.539242128415392,0.285091992634541,0.874306786001155,-0.137625062967416,-72.2396878113707
 "portão","portão","portão","portão","portal","elogio","portalportão","elogioportão",0.788290999555698,0.399820761312052,0.943643731201613,-0.0709790139189698,-13.3662455749345
@@ -759,19 +759,19 @@
 "prateado","prateado","prateado","prateado","dourado","nervo","douradoprateado","nervoprateado",0.706225269752552,0.340881261691334,0.927853691638685,0.301435062784626,136.738079200684
 "praticamente","praticamente","praticamente","praticamente","literalmente","hoje","literalmentepraticamente","hojepraticamente",0.695291256732918,0.394397629190048,0.966823211764876,0.124852731993285,35.4216254602603
 "prazeroso","prazeroso","prazeroso","prazeroso","confortável","noivado","confortávelprazeroso","noivadoprazeroso",0.763655438079617,0.398959067371313,0.959859750748274,-0.267288467282478,-30.7169149063891
-"precisar","precisar","precisar","precisar","necessário","hospitalidade","necessárioprecisar","hospitalidadeprecisar",0.880328490081027,0.331739709338059,0.919055845365788,0.159998181549258,65.4251185963021
+"precisar","precisar","precisar","precisar","necessário","hospitalidade","necessárioprecisar","hospitalidadeprecisar",0.880328490081027,0.331739655495679,0.919055845365788,0.159998181549258,65.4251185963021
 "predador","predador","predador","predador","presa","ritmo","presapredador","ritmopredador",0.483950543879559,0.318855797875951,0.961766951788099,-0.139644167894768,-66.4820741184583
 "prefeito","prefeito","prefeito","prefeito","xerife","infeliz","xerifeprefeito","infelizprefeito",0.610040822651241,0.371925738568257,0.964597480387293,-0.421682009283851,-86.052373430536
 "prender","prender","prender","prender","punir","nunca","punirprender","nuncaprender",0.599407318353654,0.395254223923331,0.92695514970472,0.14714532645975,6.91054401968995
 "preparar","preparar","preparar","preparar","pronto","probabilidade","prontopreparar","probabilidadepreparar",0.671367264535952,0.443047150578233,0.964088654414035,0.0504362544312375,28.7607152814521
-"presente","presente","presente","presente","elogio","impressionante","elogiopresente","impressionantepresente",0.496508456764634,0.468292390479321,0.958438237825626,0.135136124756734,44.3878805693266
+"presente","presente","presente","presente","elogio","impressionante","elogiopresente","impressionantepresente",0.496508456764634,0.468292397309666,0.958438237825626,0.135136124756734,44.3878805693266
 "presidente","presidente","presidente","presidente","chanceler","ridículo","chancelerpresidente","ridículopresidente",0.622955466849531,0.358832969763406,0.940698487754147,-0.184335072745854,-39.3847009074221
 "pressione","pressione","pressione","pressione","botão","distância","botãopressione","distânciapressione",0.629538383272805,0.433874601087708,0.980721639573359,0.221014261258909,58.2961851680988
-"pressão","pressão","pressão","pressão","pulso","digusting","pulsopressão","digustingpressão",0.527999120033447,0.442109451490693,0.950842616003392,0.435475390270356,141.451535275777
+"pressão","pressão","pressão","pressão","pulso","nojento","pulsopressão","nojentopressão",0.527999120033447,0.333812703215129,0.956102433596193,NA,NA
 "preto","preto","preto","preto","branco","espionagem","brancopreto","espionagempreto",0.557141704121586,0.230620538299331,0.818483909079929,0.0401201029281331,4.92523456578817
 "preço","preço","preço","preço","valor","real","valorpreço","realpreço",0.708263410713299,0.507506764562272,0.943022594331685,-0.0764341934101275,0.400953647133861
 "primo","primo","primo","primo","relativo","evolução","relativoprimo","evoluçãoprimo",0.451390940878565,0.403597570663929,0.921045611528519,-0.0878167279794163,-31.9481427715216
-"primário","primário","primário","primário","secundário","homem","secundárioprimário","homemprimário",0.723476537420113,0.45063930457437,0.920524563442068,0.149897056213214,45.1739817235538
+"primário","primário","primário","primário","secundário","homem","secundárioprimário","homemprimário",0.723476537420113,0.450639337920972,0.920524563442068,0.149897056213214,45.1739817235538
 "principe","principe","principe","principe","princesa","calendário","princesaprincipe","calendárioprincipe",0.712495411562255,0.351222406388786,0.926326717340938,0.00537271090590535,14.8582342935824
 "prisioneiro","prisioneiro","prisioneiro","prisioneiro","refém","fofoca","refémprisioneiro","fofocaprisioneiro",0.514852260399972,0.347493487100106,0.965499479144851,-0.0190369526735767,-64.8191829591617
 "prisão","prisão","prisão","prisão","cela","preparação","celaprisão","preparaçãoprisão",0.441586269782674,0.418285133524593,0.981199103084637,-0.0586017048497031,-42.9181715288938
@@ -837,19 +837,19 @@
 "religião","religião","religião","religião","filosofia","mortal","filosofiareligião","mortalreligião",0.617576889847972,0.433690997960687,0.979423308296208,0.0424330788625799,38.6878333447194
 "remover","remover","remover","remover","eliminar","abelha","eliminarremover","abelharemover",0.827211000095297,0.422986105678086,0.94298846289047,0.0891367568922804,9.3148207445422
 "renda","renda","renda","renda","contratar","doce","contratarrenda","docerenda",0.527459131938104,0.483322920626977,0.903234000904398,0.0779967247014216,69.6414026157703
-"renda","renda.1","renda.1","renda.1","lucro","paraíso","lucrorenda","paraísorenda",0.564043929736368,0.429661567140543,0.970635889101019,0.0942400183904336,45.4660880272912
+"renda","renda.1","renda.1","renda.1","lucro","paraíso","lucrorenda","paraísorenda",0.564043929736368,0.42966153808304,0.970635889101019,0.0942400183904336,45.4660880272912
 "reparar","reparar","reparar","reparar","consertar","raposa","consertarreparar","raposareparar",0.928255002202626,0.422628381093088,0.969918556864804,0.00908152420590436,-41.4500384753926
 "repugnante","repugnante","repugnante","repugnante","sujo","terremoto","sujorepugnante","terremotorepugnante",0.418660388663236,0.327624884625333,0.956163730808345,0.177880521481069,34.8586470371717
 "reputação","reputação","reputação","reputação","carreira","diarréia","carreirareputação","diarréiareputação",0.572956332995613,0.310943777761292,0.918620315459003,0.101528024619827,42.3115105108493
 "resgate","resgate","resgate","resgate","sequestrador","milha","sequestradorresgate","milharesgate",0.533293238540274,0.314810455926433,0.945733719217908,-0.285219043651827,-116.596898037434
 "resistir","resistir","resistir","resistir","resistência","metade","resistênciaresistir","metaderesistir",0.834040303216009,0.394759426659992,0.96722233877463,0.0910267898026175,19.536599174505
 "responder","responder","responder","responder","responda","olho","respondaresponder","olhoresponder",0.93257920003182,0.47256301218091,0.941315673890052,0.000844216521119878,-35.8977131436187
-"restaurante","restaurante","restaurante","restaurante","bar","aids","barrestaurante","aidsrestaurante",0.53922111083445,0.335290297485175,0.957302643441294,0.345662970028145,58.2757597685238
+"restaurante","restaurante","restaurante","restaurante","bar","aids","barrestaurante","aidsrestaurante",0.53922111083445,0.3352902942939,0.957302643441294,0.345662970028145,58.2757597685238
 "retorna","retorna","retorna","retorna","de volta","acidentalmente","de voltaretorna","acidentalmenteretorna",0.873089901450716,0.386162304619801,0.975797866137,0.372341285535101,102.492440013545
 "reunir","reunir","reunir","reunir","coletar","princesa","coletarreunir","princesareunir",0.898790590738905,0.37539738528337,0.948141424553369,0.0993725578214099,23.4776344393424
 "revista","revista","revista","revista","playboy","método","playboyrevista","métodorevista",0.389827616554053,0.429725186445473,0.852356250181919,-0.135173776004449,-34.7849756636172
 "rico","rico","rico","rico","pobre","voz","pobrerico","vozrico",0.653216961495227,0.445747678725834,0.843806143320044,0.102890210388322,49.3544789928064
-"risada","risada","risada","risada","sorrir","imperial","sorrirrisada","imperialrisada",0.737788720417802,0.330144219293107,0.944909908819457,0.347681776897876,76.7089148878115
+"risada","risada","risada","risada","sorrir","imperial","sorrirrisada","imperialrisada",0.737788720417802,0.330144280921627,0.944909908819457,0.347681776897876,76.7089148878115
 "rodovia","rodovia","rodovia","rodovia","estrada","admitir","estradarodovia","admitirrodovia",0.83214386364098,0.406299107446091,0.948906058093426,0.328159233492935,111.63838084153
 "roma","roma","roma","roma","césar","teimoso","césarroma","teimosoroma",0.285940376425122,0.421041734726683,0.956865080040312,-0.0512310863182528,-6.8845694117075
 "romântico","romântico","romântico","romântico","dramático","capital","dramáticoromântico","capitalromântico",0.644779806487579,0.334245965219317,0.967748018053259,-0.154672537457306,-31.0092246706146
@@ -907,8 +907,8 @@
 "sugerir","sugerir","sugerir","sugerir","propor","católico","proporsugerir","católicosugerir",0.542383450605435,0.244794146988708,0.943176204119311,-0.0344654171073152,-33.6050171066394
 "sujeito","sujeito","sujeito","sujeito","objeto","autógrafo","objetosujeito","autógrafosujeito",0.735516661719721,0.396288785657166,0.951417134118726,0.00849961913706831,10.9910889126379
 "superfície","superfície","superfície","superfície","camada","forte","camadasuperfície","fortesuperfície",0.681444523767275,0.458158250596472,0.961632289426555,0.025008744911671,4.87571945521336
-"superior","superior","superior","superior","inferior","oxidado","inferiorsuperior","oxidadosuperior",0.639072185320446,0.394666332824369,0.90184640586972,0.194037869752754,90.0014780626697
-"suposição","suposição","suposição","suposição","conclusão","bater","conclusãosuposição","batersuposição",0.601300597178552,0.371850682501809,0.967806132770749,-0.0597839234363032,-21.0179533416666
+"superior","superior","superior","superior","inferior","oxidado","inferiorsuperior","oxidadosuperior",0.639072178479079,0.394666313521747,0.90184640586972,0.194037869752754,90.0014780626697
+"suposição","suposição","suposição","suposição","conclusão","bater","conclusãosuposição","batersuposição",0.601300597178552,0.371850696527053,0.967806132770749,-0.0597839234363032,-21.0179533416666
 "surdo","surdo","surdo","surdo","cego","liberdade","cegosurdo","liberdadesurdo",0.583274797434007,0.381190979775934,0.935368780041617,0.0917922647260716,28.6960116272273
 "suspeito","suspeito","suspeito","suspeito","dúvida","finança","dúvidasuspeito","finançasuspeito",0.701618715225678,0.462461921379034,0.961503138218417,-0.115866585368295,17.9118063709378
 "símbolo","símbolo","símbolo","símbolo","bandeira","noite","bandeirasímbolo","noitesímbolo",0.647163084539413,0.410164174245953,0.947923705068919,-0.0413210369741888,-18.8285836894432
@@ -923,10 +923,10 @@
 "telefone","telefone","telefone","telefone","chamar","admirar","chamartelefone","admirartelefone",0.673850306856497,0.33171626559554,0.970286105248527,-0.0314918200340428,-32.263259199255
 "televisão","televisão","televisão","televisão","rádio","refúgio","rádiotelevisão","refúgiotelevisão",0.719173790396935,0.424226935978647,0.975339526869613,0.142892194882593,48.5806616725341
 "temperatura","temperatura","temperatura","temperatura","calor","duplo","calortemperatura","duplotemperatura",0.841582459153605,0.396338597881611,0.959490669656242,0.219533033843801,128.855668211153
-"tempestade","tempestade","tempestade","tempestade","vento","privilégio","ventotempestade","privilégiotempestade",0.727751929305451,0.367983171930239,0.96723727716696,0.104950010662791,23.6926045006984
+"tempestade","tempestade","tempestade","tempestade","vento","privilégio","ventotempestade","privilégiotempestade",0.727751929305451,0.367983122120273,0.96723727716696,0.104950010662791,23.6926045006984
 "tenente","tenente","tenente","tenente","sargento","cantor","sargentotenente","cantortenente",0.751324965123085,0.566933742202075,0.979408279930335,0.522026747702266,106.574370690782
 "tentar","tentar","tentar","tentar","experimentar","trailer","experimentartentar","trailertentar",0.848522111718365,0.371812503587978,0.939327649560966,-0.18574385681839,-2.51484065375018
-"tentativas","tentativas","tentativas","tentativas","audição","desperdício","audiçãotentativas","desperdíciotentativas",0.45923821339639,0.460486668168081,0.943415847748637,0.0630349365302369,44.3285983130662
+"tentativas","tentativas","tentativas","tentativas","audição","desperdício","audiçãotentativas","desperdíciotentativas",0.45923821339639,0.460486772615063,0.943415847748637,0.0630349365302369,44.3285983130662
 "teoria","teoria","teoria","teoria","ideia","leilão","ideiateoria","leilãoteoria",0.70698699526689,0.383117737625632,0.952691229723919,0.00184414233410646,-11.8749944310345
 "ter sucesso","ter sucesso","ter sucesso","ter sucesso","gerir","odiar","gerirter sucesso","odiarter sucesso",0.556114417570299,0.426279708950312,0.904000041811819,-0.133261484996442,-31.1867697262597
 "terça","terça","terça","terça","segunda-feira","pano","segunda-feiraterça","panoterça",0.823610954127933,0.35943846803136,0.931901744657618,0.360463135072813,136.018828092158
@@ -951,7 +951,7 @@
 "triplo","triplo","triplo","triplo","duplo","influência","duplotriplo","influênciatriplo",0.785050720064463,0.378661248597926,0.899925636216344,0.466044417979327,119.483096656515
 "triângulo","triângulo","triângulo","triângulo","círculo","vinho","círculotriângulo","vinhotriângulo",0.747826577658893,0.379989973451187,0.960806537247087,0.261646941149724,60.7611433616435
 "trono","trono","trono","trono","coroa","observação","coroatrono","observaçãotrono",0.813507909706205,0.329693921643936,0.969904898325131,0.316240818653603,97.4327463589028
-"trovão","trovão","trovão","trovão","relâmpago","nojento","relâmpagotrovão","nojentotrovão",0.696669604305231,0.418384016288346,0.98710752706324,0.183178063764329,48.6101113360639
+"trovão","trovão","trovão","trovão","relâmpago","nojento","relâmpagotrovão","nojentotrovão",0.696669604305231,0.418383943880693,0.98710752706324,0.183178063764329,48.6101113360639
 "trágico","trágico","trágico","trágico","triste","lesão","tristetrágico","lesãotrágico",0.786822527963491,0.510879208190971,0.917337506501946,0.0865639587244701,14.9284169385465
 "três","três","três","três","um","típica","umtrês","típicatrês",0.482005947468184,0.452786822874985,0.912996020259182,0.315505052111154,108.324009731005
 "técnica","técnica","técnica","técnica","método","chanceler","métodotécnica","chancelertécnica",0.635699722942962,0.34386214288428,0.937540518390449,0.279106715122845,112.313046462407
@@ -961,19 +961,19 @@
 "uniforme","uniforme","uniforme","uniforme","distintivo","obstáculo","distintivouniforme","obstáculouniforme",0.510927620898465,0.360196028781887,0.96517938045758,0.0818434272840111,10.9003847031066
 "universidade","universidade","universidade","universidade","faculdade","impossível","faculdadeuniversidade","impossíveluniversidade",0.892625514443046,0.4467192423224,0.940729885594469,0.360626720885678,93.9591228489528
 "urina","urina","urina","urina","sangue","arriscado","sangueurina","arriscadourina",0.628522317035714,0.259306155821068,0.941695461923491,-0.127594825517352,-47.1292040058729
-"usar","usar","usar","usar","aplique","sanduíche","apliqueusar","sanduícheusar",0.756593696964642,0.324350688611582,0.925487679463176,0.162162685415694,74.7701784715395
+"usar","usar","usar","usar","aplique","sanduíche","apliqueusar","sanduícheusar",0.756593696964642,0.324350791788354,0.925487679463176,0.162162685415694,74.7701784715395
 "usual","usual","usual","usual","comum","fugir","comumusual","fugirusual",0.846865968267391,0.332762635926785,0.961163214771444,0.272213657991981,41.9320517545439
 "usualmente","usualmente","usualmente","usualmente","normalmente","robô","normalmenteusualmente","robôusualmente",0.97014956578534,0.352763624725735,0.935677527015909,0.346726187678706,110.934513181035
 "vacina","vacina","vacina","vacina","antídoto","pesado","antídotovacina","pesadovacina",0.595612652303272,0.326013053972091,0.971487141091162,-0.055460794140816,-47.8931632857567
 "vale","vale","vale","vale","deserto","atômico","desertovale","atômicovale",0.515512888644581,0.310362674263618,0.911448505478181,0.0201596805729088,45.4897639373725
-"valioso","valioso","valioso","valioso","merecer","carnaval","merecervalioso","carnavalvalioso",0.72773752407924,0.375962685286575,0.96570500913779,0.0837308426922557,-6.24486233974972
+"valioso","valioso","valioso","valioso","merecer","carnaval","merecervalioso","carnavalvalioso",0.72773757684359,0.375962609507346,0.96570500913779,0.0837308426922557,-6.24486233974972
 "vampiro","vampiro","vampiro","vampiro","zumbi","palestra","zumbivampiro","palestravampiro",0.463770911588036,0.285559739613746,0.981960865666114,0.314715698653952,45.7002368776833
 "vaqueiro","vaqueiro","vaqueiro","vaqueiro","rodeio","químico","rodeiovaqueiro","químicovaqueiro",0.404295330645524,0.431149662541059,0.949217785385785,0.013623651709098,19.9546132102647
 "vela","vela","vela","vela","luminária","construção","lumináriavela","construçãovela",0.51385081116924,0.347939308996061,0.973562534979631,-0.00436086158743731,5.64764061820449
-"velejar","velejar","velejar","velejar","âncora","apoio, suporte","âncoravelejar","apoio, suportevelejar",0.381769515593458,0.345346485378273,0.971803242672877,0.225510674842694,56.4897030386765
+"velejar","velejar","velejar","velejar","âncora","apoio","âncoravelejar","apoiovelejar",0.381769515593458,0.40058512845716,0.968729977970804,0.225510674842694,56.4897030386765
 "velozes","velozes","velozes","velozes","devagar","realidade","devagarvelozes","realidadevelozes",0.659485295039548,0.363072661338644,0.951058968856288,0.12393923995469,31.150030672619
 "velório","velório","velório","velório","caixão","crédito","caixãovelório","créditovelório",0.714872466462018,0.374881836972815,0.948393830988964,-0.121800410679747,-38.1059657122365
-"vencedora","vencedora","vencedora","vencedora","fracassado","suave","fracassadovencedora","suavevencedora",0.565172536909842,0.400278420740903,0.977302542531306,0.0939204942637055,30.6334735951541
+"vencedora","vencedora","vencedora","vencedora","fracassado","suave","fracassadovencedora","suavevencedora",0.565172536909842,0.400278452115998,0.977302542531306,0.0939204942637055,30.6334735951541
 "vender","vender","vender","vender","comprar","apelido","comprarvender","apelidovender",0.771357216996181,0.468087826969693,0.950960488462605,-0.0247987649720218,-3.45483556164118
 "venha","venha","venha","venha","chegar","astronauta","chegarvenha","astronautavenha",0.813851469125402,0.2744474060207,0.958989217454684,0.21295271310758,66.6515876729629
 "ventilação","ventilação","ventilação","ventilação","válvula","oficialmente","válvulaventilação","oficialmenteventilação",0.543086899629563,0.385267172938497,0.962168822539887,0.132226769309536,54.197252308427
@@ -992,8 +992,8 @@
 "watson","watson","watson","watson","sherlock","cabelo","sherlockwatson","cabelowatson",0.29731564586766,0.502992911689534,0.920075772309486,0.158945522421678,74.6551444795675
 "zona","zona","zona","zona","área","playboy","áreazona","playboyzona",0.853977007925689,0.379072307193283,0.875289190621749,0.193937884336554,54.3190109539464
 "álibi","álibi","álibi","álibi","motivo","irracional","motivoálibi","irracionalálibi",0.443580657718127,0.383817726621659,0.96960802047025,0.115042431217993,31.3355495900389
-"árvore","árvore","árvore","árvore","arbusto","gangue","arbustoárvore","gangueárvore",0.746308398880401,0.408048489594043,0.967649498925998,-0.0794425196064484,-18.5964598518731
-"íntimo","íntimo","íntimo","íntimo","pessoal","quilo","pessoalíntimo","quiloíntimo",0.6775481127889,0.383013187289653,0.955915003119889,0.16982390694436,27.8084860592874
+"árvore","árvore","árvore","árvore","arbusto","gangue","arbustoárvore","gangueárvore",0.746308398880401,0.408048538877167,0.967649498925998,-0.0794425196064484,-18.5964598518731
+"íntimo","íntimo","íntimo","íntimo","pessoal","quilo","pessoalíntimo","quiloíntimo",0.6775481127889,0.383013184453837,0.955915003119889,0.16982390694436,27.8084860592874
 "óleo","óleo","óleo","óleo","carvão","relação","carvãoóleo","relaçãoóleo",0.540328376913271,0.412347363536779,0.92422463581742,0.0195932488658507,0.153429954659032
 "órbita","órbita","órbita","órbita","planeta","aspirina","planetaórbita","aspirinaórbita",0.567591797528138,0.262953267397327,0.946247651312868,-0.453266121692282,-103.622112311517
 "ótimo","ótimo","ótimo","ótimo","excelente","marte","excelenteótimo","marteótimo",0.946804072036619,0.362854394981908,0.936041825712633,0.0160228014854734,-14.6618564510209
