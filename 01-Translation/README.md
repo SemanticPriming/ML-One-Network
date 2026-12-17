@@ -129,9 +129,18 @@ These languages have only their translator starting file. The word list is first
 - uses only consonant clusters that real words in the dictionary have at the start, middle and end of a word;
 - is not used for any other word, so each word has its own nonword.
 
-For a phrase, only the last word is changed. `language_config.csv` gives each language's hyphenation file, dictionary and vowels. Two languages do not fit the method:
-- **Tamil** is written in an abugida (vowels are marks on the consonants), so the consonant-cluster check is skipped.
-- **Vietnamese** has no hyphenation rules, and its words are one syllable long, so it needs a different way to make nonwords.
+For a phrase, only the last word is changed. `language_config.csv` gives each language's hyphenation file, dictionary and vowels. Two languages do not fit this method and have their own script, also in `02_stimuli_translation/new_language/`. Both check candidates against VOCAB, the word list of that language's words2many vector model (the first column of `LANG_50_5_sg_wxd.csv`), and both use `LANG_fake_blocklist.txt` the same way.
+
+- **Tamil** (`make_fakes_ta.py`) is written in an abugida: each letter is a consonant plus a vowel mark. `make_fakes.R` splits a letter into its parts and makes impossible strings, so this script changes whole letters. It changes the consonant or the vowel mark of one letter, or of two letters in words of four or more letters. Short words fall back to two changes, then to one extra letter, because almost every short letter string is a real Tamil word. A candidate is kept only if:
+  - it does not start or end in a way Tamil words do not;
+  - every pair of neighbouring letters occurs in VOCAB;
+  - it is not in VOCAB or the LibreOffice Tamil dictionary;
+  - it does not start five or more VOCAB words (a verb or noun root).
+- **Vietnamese** (`make_fakes_vi.py`) is written one syllable at a time (âm nhạc is one word of two syllables), and it has no hyphenation rules. The script splits each syllable into its first consonant, vowel, final consonant and tone. It changes one of the first three in one syllable and keeps the tone. The new syllable must:
+  - follow Vietnamese spelling (c/k/q, g/gh, ng/ngh) and the tones Vietnamese allows before p, t, c and ch;
+  - not be a real syllable in VOCAB, in either way of placing the tone mark (hoà, hòa).
+
+  If every such syllable is real or already used, it changes two of the three parts. Loanword syllables (jazz, video) get one letter swapped instead.
 
 **Experiment text.** `LANG_experiment.csv` has one row for each string in `task_translation_template.xlsx`, with the translation and a back-translation into English. `check_experiment.py` checks it before the build:
 - every English string matches the template exactly, because the build replaces only text that matches the pages;

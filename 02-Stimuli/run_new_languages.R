@@ -27,9 +27,9 @@ ready_to_combine <- c("af", "bg", "br_pt", "ca", "en", "et", "eu", "gl", "it", "
                       "hr", "hy", "id", "lt", "lv", "sv", "ur")
 
 # where the folder code differs from the OPUS or espeak-ng code
-opus_codes <- c(br_pt = "pt_BR", zh = "zh_CN")
+opus_codes <- c(br_pt = "pt_BR", zh = "zh_CN", zh_hk = "zh_TW")  # zh_hk: traditional script
 espeak_codes <- c(en = "en-us", fr = "fr-fr", no = "nb", br_pt = "pt-br",
-                  zh = "cmn", zh_hk = "yue",
+                  zh = "cmn", zh_hk = "cmn",
                   gl = "es")  # no Galician voice in espeak-ng; see gl/gl.Rmd
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -74,9 +74,6 @@ outputs <- list(
 
 # why a step cannot run, or NULL
 blocker <- function(step, l) {
-  if (step == "download" && l == "zh_hk") {
-    return("OPUS has no zh_hk corpus; decide which text to use")
-  }
   if (step == "phonemes") {
     voices <- sub("^\\s*\\S+\\s+(\\S+).*$", "\\1",
                   system2("espeak-ng", "--voices", stdout = TRUE)[-1])
