@@ -179,7 +179,7 @@ EDITS = {
     600: (None, "atbalstīt", SAME),
     603: ("uzturēties", None, F),
     604: (None, "aprīkot", W),
-    606: (None, "iekšā", P),
+    606: (None, "aptuveni", P),
     613: ("eksperiments", None, F),
     617: ("nepareizs", None, F),
     618: ("kods", None, W),

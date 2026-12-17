@@ -8778,3 +8778,1821 @@ nrow(merge(gl_practice, gl_final, by = c("gl_cue", "gl_target")))
 
 export(gl_practice, paste0(out_path, "/gl/gl_practice_trials.csv"))
 ```
+
+## hr Croatian
+
+Croatian was not in SPAML. Its words and nonwords were corrected with the scripts in `new_language/` (see the README), as for Basque, so a word may appear in more than one pair and the duplicate and "everyone has a mate" checks below can show a few repeats on purpose. Similarity uses the words2many Croatian model trained on subtitles and Wikipedia together (`subs_vec/hr_300_5_sg_wxd.csv`). Words not in the model get a cosine of 0.
+
+```{r eval = F}
+set.seed(42)
+
+# original words
+hr <- import(paste0(out_path, "/hr/hr_translated_final.xlsx"))
+hr$en_cue <- gsub("digusting", "disgusting", hr$en_cue)
+
+hr$hr_cue <- hr$hr_cue_trans
+hr$hr_target <- hr$hr_target_trans
+hr$hr_fake_cue <- hr$hr_fake_cue_trans
+hr$hr_fake_target <- hr$hr_fake_target_trans
+
+hr <- hr %>% 
+  select(en_cue, en_target, hr_cue, hr_target, 
+         hr_fake_cue, hr_fake_target) 
+
+sum(duplicated(hr$hr_cue))
+sum(duplicated(hr$hr_target))
+sum(duplicated(hr$hr_fake_cue))
+sum(duplicated(hr$hr_fake_target))
+
+nrow(hr %>% filter(hr_cue == hr_target))
+
+export(order_matched(hr), paste0(match_path, "/hr_matched.csv"), row.names = F)
+
+# create possible trials ----
+hr_trials <- hr[ , c("hr_cue", "hr_target")]
+hr_trials$type <- "related"
+hr_trials$cue_type <- "word"
+hr_trials$target_type <- "word"
+
+en <- import(paste0(out_path, "/en/en_trials_final.csv"))
+hr$en_cue <- tolower(hr$en_cue)
+hr$en_target <- tolower(hr$en_target)
+# match unrelated pairs as a start 
+hr_unrelated <- en %>% filter(type == "unrelated")
+for (i in 1:nrow(hr_unrelated)){
+  hr_unrelated$en_cue[i] <- hr$hr_cue[hr$en_cue == hr_unrelated$en_cue[i]]
+  hr_unrelated$en_target[i] <- hr$hr_target[hr$en_target == hr_unrelated$en_target[i]]
+}
+
+hr_trials <- rbind(hr_trials,
+                   hr_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
+                     rename("hr_cue" = "en_cue", 
+                            "hr_target" = "en_target"), 
+                   data.frame(hr_cue = hr$hr_fake_cue,
+                              hr_target = hr$hr_target[sample(1:1000,
+                                                              1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "word"),
+                   data.frame(hr_cue = hr$hr_cue[sample(1:1000,
+                                                        1000)],
+                              hr_target = hr$hr_fake_target,
+                              type = "nonword",
+                              cue_type = "word",
+                              target_type = "nonword"),
+                   data.frame(hr_cue = hr$hr_fake_cue[sample(1:1000,
+                                                        1000)],
+                              hr_target = hr$hr_fake_target[sample(1:1000,
+                                                        1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "nonword"))
+
+# check dups run until 0
+sum(duplicated(hr_trials[ , c("hr_cue", "hr_target")]))
+
+# update with low cosines from random shuffle ----
+# set up model
+hr_model <- import(paste0(spaml_path, "/subs_vec/hr_300_5_sg_wxd.csv"))
+# the file's header row (word, 0, 1, ...) is read in as a row; drop it
+hr_model <- hr_model[hr_model$V1 != "word", ]
+hr_model <- na.omit(hr_model)
+hr_model$V1 <- tolower(hr_model$V1)
+hr_model <- hr_model[!duplicated(hr_model$V1), ]
+rownames(hr_model) <- hr_model$V1
+hr_model <- hr_model[ , -1]
+
+# vectorized cosine lookups over just the words we actually need, so the
+# reshuffle/swap loops below don't re-subset the large model per pair.
+# words missing from the model get cosine 0 (same fallback used in the
+# ja/ko/cs sections above).
+hr_key <- function(x) tolower(x)
+
+hr_vocab <- unique(hr_key(c(hr_trials$hr_cue, hr_trials$hr_target,
+                     hr_trials$hr_fake_cue, hr_trials$hr_fake_target)))
+hr_vocab <- hr_vocab[hr_vocab %in% rownames(hr_model)]
+hr_vec_mat <- as.matrix(hr_model[hr_vocab, ])
+hr_vec_norms <- sqrt(rowSums(hr_vec_mat^2))
+names(hr_vec_norms) <- hr_vocab
+
+# the model is lowercase, so look words up in lowercase (acronyms keep
+# their capitals in the trials)
+get_cosine_safe <- function(cue, target) {
+  cue <- hr_key(cue); target <- hr_key(target)
+  if (!(cue %in% hr_vocab) || !(target %in% hr_vocab)) return(0)
+  as.numeric((hr_vec_mat[cue, ] %*% hr_vec_mat[target, ]) /
+    (hr_vec_norms[cue] * hr_vec_norms[target]))
+}
+
+# cosine between one word and many candidate words at once
+cosine_many <- function(word, words) {
+  word <- hr_key(word); words <- hr_key(words)
+  out <- rep(0, length(words))
+  if (!(word %in% hr_vocab)) return(out)
+  idx <- match(words, hr_vocab)
+  valid <- !is.na(idx)
+  if (any(valid)) {
+    dots <- as.vector(hr_vec_mat[idx[valid], , drop = FALSE] %*% hr_vec_mat[word, ])
+    out[valid] <- dots / (hr_vec_norms[idx[valid]] * hr_vec_norms[word])
+  }
+  out
+}
+
+hr_trials$hr_cosine <- NA
+
+# get cosine
+for (row in 1:nrow(hr_trials)){
+
+  if(hr_trials$type[row] != "nonword") {
+
+    hr_trials$hr_cosine[row] <- get_cosine_safe(hr_trials$hr_cue[row], hr_trials$hr_target[row])
+
+  }
+
+}
+
+# update trials that have cosines too big
+hr_trials$ok <- TRUE
+hr_trials$ok[hr_trials$type == "unrelated" & abs(hr_trials$hr_cosine) > .15] <- FALSE
+
+good_trials <- hr_trials %>% filter(ok == TRUE)
+bad_trials <- hr_trials %>% filter(ok == FALSE)
+
+# iterate on those bad trials until all gone
+# run reshuffle passes until the bad_trials count is stable for 5
+# iterations in a row (or hits 0), instead of a single manual pass
+prev_counts <- integer(0)
+iter <- 0
+repeat {
+  iter <- iter + 1
+
+  bad_trials$hr_target <- sample(bad_trials$hr_target,
+                                 size = length(bad_trials$hr_target),
+                                 replace = FALSE)
+  for (row in 1:nrow(bad_trials)){
+      bad_trials$hr_cosine[row] <- get_cosine_safe(bad_trials$hr_cue[row], bad_trials$hr_target[row])
+  }
+
+  good_trials <- bind_rows(good_trials,
+                           (bad_trials %>% filter(hr_cosine < .15)))
+  bad_trials <- bad_trials %>% filter(hr_cosine >= .15)
+
+  n_bad <- nrow(bad_trials)
+  message("reshuffle iter ", iter, " bad_trials: ", n_bad)
+  prev_counts <- c(prev_counts, n_bad)
+
+  if (n_bad == 0) break
+  if (length(prev_counts) >= 5 && length(unique(tail(prev_counts, 5))) == 1) break
+  if (iter >= 300) break
+}
+nrow(bad_trials)
+
+# resolve remaining bad pairs by swapping targets 1:1 against the good
+# unrelated pool, removing each used good pair from that pool as soon as
+# it's consumed. That's the fix for the old bug: the previous version let
+# multiple bad pairs pick the *same* good pair as a swap partner, which
+# added more new rows than it removed and inflated the trial count past
+# 1000. Doing it one-at-a-time with removal guarantees the total unrelated
+# count is conserved exactly, no matter how many pairs get swapped.
+remaining_good <- good_trials %>% filter(type == "unrelated")
+other_trials <- good_trials %>% filter(type != "unrelated")
+
+new_pairs <- data.frame(hr_cue = character(), hr_target = character(),
+                        type = character(), cue_type = character(),
+                        target_type = character(), hr_cosine = numeric())
+still_bad <- bad_trials[0, ]
+
+for (i in seq_len(nrow(bad_trials))) {
+  cue_b <- bad_trials$hr_cue[i]
+  target_b <- bad_trials$hr_target[i]
+
+  if (nrow(remaining_good) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  cos_to_target_b <- cosine_many(target_b, remaining_good$hr_cue)
+  cos_from_cue_b  <- cosine_many(cue_b, remaining_good$hr_target)
+
+  candidates <- which(abs(cos_to_target_b) < .15 & abs(cos_from_cue_b) < .15)
+
+  if (length(candidates) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  best <- candidates[which.min(abs(cos_to_target_b[candidates]) + abs(cos_from_cue_b[candidates]))]
+
+  cue_g <- remaining_good$hr_cue[best]
+  target_g <- remaining_good$hr_target[best]
+
+  new_pairs <- bind_rows(new_pairs,
+    data.frame(hr_cue = cue_b, hr_target = target_g, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               hr_cosine = cos_from_cue_b[best]),
+    data.frame(hr_cue = cue_g, hr_target = target_b, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               hr_cosine = cos_to_target_b[best]))
+
+  remaining_good <- remaining_good[-best, ]
+}
+
+message("swapped ", nrow(bad_trials) - nrow(still_bad), " of ", nrow(bad_trials),
+       " -- still unresolved (kept, flagged for manual review): ", nrow(still_bad))
+
+# unresolved pairs keep their original (over-threshold) pairing rather
+# than being dropped, so the total row count still lands on exactly 1000
+hr_final <- bind_rows(other_trials, remaining_good, new_pairs, still_bad)
+hr_final$still_over_threshold <- hr_final$hr_cue %in% still_bad$hr_cue &
+  hr_final$hr_target %in% still_bad$hr_target
+
+# only a few found
+sum(duplicated(hr_final[ , c("hr_cue", "hr_target")]))
+
+# check cosines
+tapply(hr_final$hr_cosine, hr_final$type, mean, na.rm = T)
+tapply(hr_final$hr_cosine, hr_final$type, min, na.rm = T)
+tapply(hr_final$hr_cosine, hr_final$type, max, na.rm = T)
+
+# check that everyone has a mate
+target_table <- hr_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  count(hr_target) %>% 
+  filter(n != 2)
+
+weird_trials <- hr_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  filter(hr_target %in% target_table$hr_target)
+
+# check for NA
+sum(is.na(hr_final$hr_cue))
+sum(is.na(hr_final$hr_target))
+sum(grepl("^NA", hr_final$hr_cue))
+sum(grepl("^NA", hr_final$hr_target))
+
+# check rows
+nrow(hr_final)
+table(hr_final$type, hr_final$cue_type, hr_final$target_type)
+
+hr_final$ok <- NULL
+
+export(dplyr::rename_with(hr_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/hr/hr_trials_final.csv"))
+```
+
+Practice trials are made as for Basque.
+
+```{r eval = F}
+set.seed(42)
+
+hr_words <- unique(c(hr_final$hr_cue[hr_final$cue_type == "word"],
+                     hr_final$hr_target[hr_final$target_type == "word"]))
+hr_fakes <- unique(c(hr_final$hr_cue[hr_final$cue_type == "nonword"],
+                     hr_final$hr_target[hr_final$target_type == "nonword"]))
+# practice comes first, so keep its words neutral: leave out any word whose
+# English source is about sex, death, violence, drugs, illness, religion,
+# insults and the like (this also drops a few harmless words, which is fine)
+sensitive_en <- paste0("sex|penis|vagina|breast|nude|naked|rape|kill|murder|dead|death|die|",
+  "suicide|blood|gun|bomb|drug|hate|terror|war|corpse|abuse|violen|nazi|slave|",
+  "prostitut|porn|torture|cancer|disease|vomit|piss|shit|fuck|bitch|whore|condom|",
+  "orgasm|erotic|sperm|virgin|genital|kidnap|weapon|shoot|stab|poison|grave|funeral|",
+  "tumor|aids|hiv|drunk|alcohol|cocaine|heroin|pregnan|abort|gay|lesbian|racis|",
+  "jew|muslim|christian|religio|god|devil|hell|satan|curse|stupid|idiot|ugly|fat")
+sensitive_hr <- unique(c(hr$hr_cue[grepl(sensitive_en, hr$en_cue)],
+                         hr$hr_target[grepl(sensitive_en, hr$en_target)]))
+hr_words <- setdiff(hr_words, sensitive_hr)
+
+# single words of 4 to 8 letters
+hr_words <- hr_words[!grepl(" ", hr_words) & nchar(hr_words) %in% 4:8]
+hr_fakes <- hr_fakes[!grepl(" ", hr_fakes) & nchar(hr_fakes) %in% 4:8]
+
+pick_w <- sample(hr_words, 5)
+pick_f <- sample(hr_fakes, 5)
+
+hr_practice <- data.frame(
+  hr_cue = c(pick_f[1], pick_w[5], pick_f[2:4]),
+  hr_target = c(pick_w[1], pick_f[5], pick_w[2:4]),
+  cue_type = c("nonword", "word", "nonword", "nonword", "nonword"),
+  target_type = c("word", "nonword", "word", "word", "word"))
+
+# no practice pair is a trial
+nrow(merge(hr_practice, hr_final, by = c("hr_cue", "hr_target")))
+
+export(hr_practice, paste0(out_path, "/hr/hr_practice_trials.csv"))
+```
+
+## hy Armenian
+
+Armenian was not in SPAML. Its words and nonwords were corrected with the scripts in `new_language/` (see the README), as for Basque, so a word may appear in more than one pair and the duplicate and "everyone has a mate" checks below can show a few repeats on purpose. Similarity uses the words2many Armenian model trained on subtitles and Wikipedia together (`subs_vec/hy_300_5_sg_wxd.csv`). Words not in the model get a cosine of 0.
+
+```{r eval = F}
+set.seed(42)
+
+# original words
+hy <- import(paste0(out_path, "/hy/hy_translated_final.xlsx"))
+hy$en_cue <- gsub("digusting", "disgusting", hy$en_cue)
+
+hy$hy_cue <- hy$hy_cue_trans
+hy$hy_target <- hy$hy_target_trans
+hy$hy_fake_cue <- hy$hy_fake_cue_trans
+hy$hy_fake_target <- hy$hy_fake_target_trans
+
+hy <- hy %>% 
+  select(en_cue, en_target, hy_cue, hy_target, 
+         hy_fake_cue, hy_fake_target) 
+
+sum(duplicated(hy$hy_cue))
+sum(duplicated(hy$hy_target))
+sum(duplicated(hy$hy_fake_cue))
+sum(duplicated(hy$hy_fake_target))
+
+nrow(hy %>% filter(hy_cue == hy_target))
+
+export(order_matched(hy), paste0(match_path, "/hy_matched.csv"), row.names = F)
+
+# create possible trials ----
+hy_trials <- hy[ , c("hy_cue", "hy_target")]
+hy_trials$type <- "related"
+hy_trials$cue_type <- "word"
+hy_trials$target_type <- "word"
+
+en <- import(paste0(out_path, "/en/en_trials_final.csv"))
+hy$en_cue <- tolower(hy$en_cue)
+hy$en_target <- tolower(hy$en_target)
+# match unrelated pairs as a start 
+hy_unrelated <- en %>% filter(type == "unrelated")
+for (i in 1:nrow(hy_unrelated)){
+  hy_unrelated$en_cue[i] <- hy$hy_cue[hy$en_cue == hy_unrelated$en_cue[i]]
+  hy_unrelated$en_target[i] <- hy$hy_target[hy$en_target == hy_unrelated$en_target[i]]
+}
+
+hy_trials <- rbind(hy_trials,
+                   hy_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
+                     rename("hy_cue" = "en_cue", 
+                            "hy_target" = "en_target"), 
+                   data.frame(hy_cue = hy$hy_fake_cue,
+                              hy_target = hy$hy_target[sample(1:1000,
+                                                              1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "word"),
+                   data.frame(hy_cue = hy$hy_cue[sample(1:1000,
+                                                        1000)],
+                              hy_target = hy$hy_fake_target,
+                              type = "nonword",
+                              cue_type = "word",
+                              target_type = "nonword"),
+                   data.frame(hy_cue = hy$hy_fake_cue[sample(1:1000,
+                                                        1000)],
+                              hy_target = hy$hy_fake_target[sample(1:1000,
+                                                        1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "nonword"))
+
+# check dups run until 0
+sum(duplicated(hy_trials[ , c("hy_cue", "hy_target")]))
+
+# update with low cosines from random shuffle ----
+# set up model
+hy_model <- import(paste0(spaml_path, "/subs_vec/hy_300_5_sg_wxd.csv"))
+# the file's header row (word, 0, 1, ...) is read in as a row; drop it
+hy_model <- hy_model[hy_model$V1 != "word", ]
+hy_model <- na.omit(hy_model)
+hy_model$V1 <- tolower(hy_model$V1)
+hy_model <- hy_model[!duplicated(hy_model$V1), ]
+rownames(hy_model) <- hy_model$V1
+hy_model <- hy_model[ , -1]
+
+# vectorized cosine lookups over just the words we actually need, so the
+# reshuffle/swap loops below don't re-subset the large model per pair.
+# words missing from the model get cosine 0 (same fallback used in the
+# ja/ko/cs sections above).
+hy_key <- function(x) tolower(x)
+
+hy_vocab <- unique(hy_key(c(hy_trials$hy_cue, hy_trials$hy_target,
+                     hy_trials$hy_fake_cue, hy_trials$hy_fake_target)))
+hy_vocab <- hy_vocab[hy_vocab %in% rownames(hy_model)]
+hy_vec_mat <- as.matrix(hy_model[hy_vocab, ])
+hy_vec_norms <- sqrt(rowSums(hy_vec_mat^2))
+names(hy_vec_norms) <- hy_vocab
+
+# the model is lowercase, so look words up in lowercase (acronyms keep
+# their capitals in the trials)
+get_cosine_safe <- function(cue, target) {
+  cue <- hy_key(cue); target <- hy_key(target)
+  if (!(cue %in% hy_vocab) || !(target %in% hy_vocab)) return(0)
+  as.numeric((hy_vec_mat[cue, ] %*% hy_vec_mat[target, ]) /
+    (hy_vec_norms[cue] * hy_vec_norms[target]))
+}
+
+# cosine between one word and many candidate words at once
+cosine_many <- function(word, words) {
+  word <- hy_key(word); words <- hy_key(words)
+  out <- rep(0, length(words))
+  if (!(word %in% hy_vocab)) return(out)
+  idx <- match(words, hy_vocab)
+  valid <- !is.na(idx)
+  if (any(valid)) {
+    dots <- as.vector(hy_vec_mat[idx[valid], , drop = FALSE] %*% hy_vec_mat[word, ])
+    out[valid] <- dots / (hy_vec_norms[idx[valid]] * hy_vec_norms[word])
+  }
+  out
+}
+
+hy_trials$hy_cosine <- NA
+
+# get cosine
+for (row in 1:nrow(hy_trials)){
+
+  if(hy_trials$type[row] != "nonword") {
+
+    hy_trials$hy_cosine[row] <- get_cosine_safe(hy_trials$hy_cue[row], hy_trials$hy_target[row])
+
+  }
+
+}
+
+# update trials that have cosines too big
+hy_trials$ok <- TRUE
+hy_trials$ok[hy_trials$type == "unrelated" & abs(hy_trials$hy_cosine) > .15] <- FALSE
+
+good_trials <- hy_trials %>% filter(ok == TRUE)
+bad_trials <- hy_trials %>% filter(ok == FALSE)
+
+# iterate on those bad trials until all gone
+# run reshuffle passes until the bad_trials count is stable for 5
+# iterations in a row (or hits 0), instead of a single manual pass
+prev_counts <- integer(0)
+iter <- 0
+repeat {
+  iter <- iter + 1
+
+  bad_trials$hy_target <- sample(bad_trials$hy_target,
+                                 size = length(bad_trials$hy_target),
+                                 replace = FALSE)
+  for (row in 1:nrow(bad_trials)){
+      bad_trials$hy_cosine[row] <- get_cosine_safe(bad_trials$hy_cue[row], bad_trials$hy_target[row])
+  }
+
+  good_trials <- bind_rows(good_trials,
+                           (bad_trials %>% filter(hy_cosine < .15)))
+  bad_trials <- bad_trials %>% filter(hy_cosine >= .15)
+
+  n_bad <- nrow(bad_trials)
+  message("reshuffle iter ", iter, " bad_trials: ", n_bad)
+  prev_counts <- c(prev_counts, n_bad)
+
+  if (n_bad == 0) break
+  if (length(prev_counts) >= 5 && length(unique(tail(prev_counts, 5))) == 1) break
+  if (iter >= 300) break
+}
+nrow(bad_trials)
+
+# resolve remaining bad pairs by swapping targets 1:1 against the good
+# unrelated pool, removing each used good pair from that pool as soon as
+# it's consumed. That's the fix for the old bug: the previous version let
+# multiple bad pairs pick the *same* good pair as a swap partner, which
+# added more new rows than it removed and inflated the trial count past
+# 1000. Doing it one-at-a-time with removal guarantees the total unrelated
+# count is conserved exactly, no matter how many pairs get swapped.
+remaining_good <- good_trials %>% filter(type == "unrelated")
+other_trials <- good_trials %>% filter(type != "unrelated")
+
+new_pairs <- data.frame(hy_cue = character(), hy_target = character(),
+                        type = character(), cue_type = character(),
+                        target_type = character(), hy_cosine = numeric())
+still_bad <- bad_trials[0, ]
+
+for (i in seq_len(nrow(bad_trials))) {
+  cue_b <- bad_trials$hy_cue[i]
+  target_b <- bad_trials$hy_target[i]
+
+  if (nrow(remaining_good) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  cos_to_target_b <- cosine_many(target_b, remaining_good$hy_cue)
+  cos_from_cue_b  <- cosine_many(cue_b, remaining_good$hy_target)
+
+  candidates <- which(abs(cos_to_target_b) < .15 & abs(cos_from_cue_b) < .15)
+
+  if (length(candidates) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  best <- candidates[which.min(abs(cos_to_target_b[candidates]) + abs(cos_from_cue_b[candidates]))]
+
+  cue_g <- remaining_good$hy_cue[best]
+  target_g <- remaining_good$hy_target[best]
+
+  new_pairs <- bind_rows(new_pairs,
+    data.frame(hy_cue = cue_b, hy_target = target_g, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               hy_cosine = cos_from_cue_b[best]),
+    data.frame(hy_cue = cue_g, hy_target = target_b, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               hy_cosine = cos_to_target_b[best]))
+
+  remaining_good <- remaining_good[-best, ]
+}
+
+message("swapped ", nrow(bad_trials) - nrow(still_bad), " of ", nrow(bad_trials),
+       " -- still unresolved (kept, flagged for manual review): ", nrow(still_bad))
+
+# unresolved pairs keep their original (over-threshold) pairing rather
+# than being dropped, so the total row count still lands on exactly 1000
+hy_final <- bind_rows(other_trials, remaining_good, new_pairs, still_bad)
+hy_final$still_over_threshold <- hy_final$hy_cue %in% still_bad$hy_cue &
+  hy_final$hy_target %in% still_bad$hy_target
+
+# only a few found
+sum(duplicated(hy_final[ , c("hy_cue", "hy_target")]))
+
+# check cosines
+tapply(hy_final$hy_cosine, hy_final$type, mean, na.rm = T)
+tapply(hy_final$hy_cosine, hy_final$type, min, na.rm = T)
+tapply(hy_final$hy_cosine, hy_final$type, max, na.rm = T)
+
+# check that everyone has a mate
+target_table <- hy_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  count(hy_target) %>% 
+  filter(n != 2)
+
+weird_trials <- hy_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  filter(hy_target %in% target_table$hy_target)
+
+# check for NA
+sum(is.na(hy_final$hy_cue))
+sum(is.na(hy_final$hy_target))
+sum(grepl("^NA", hy_final$hy_cue))
+sum(grepl("^NA", hy_final$hy_target))
+
+# check rows
+nrow(hy_final)
+table(hy_final$type, hy_final$cue_type, hy_final$target_type)
+
+hy_final$ok <- NULL
+
+export(dplyr::rename_with(hy_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/hy/hy_trials_final.csv"))
+```
+
+Practice trials are made as for Basque.
+
+```{r eval = F}
+set.seed(42)
+
+hy_words <- unique(c(hy_final$hy_cue[hy_final$cue_type == "word"],
+                     hy_final$hy_target[hy_final$target_type == "word"]))
+hy_fakes <- unique(c(hy_final$hy_cue[hy_final$cue_type == "nonword"],
+                     hy_final$hy_target[hy_final$target_type == "nonword"]))
+# practice comes first, so keep its words neutral: leave out any word whose
+# English source is about sex, death, violence, drugs, illness, religion,
+# insults and the like (this also drops a few harmless words, which is fine)
+sensitive_en <- paste0("sex|penis|vagina|breast|nude|naked|rape|kill|murder|dead|death|die|",
+  "suicide|blood|gun|bomb|drug|hate|terror|war|corpse|abuse|violen|nazi|slave|",
+  "prostitut|porn|torture|cancer|disease|vomit|piss|shit|fuck|bitch|whore|condom|",
+  "orgasm|erotic|sperm|virgin|genital|kidnap|weapon|shoot|stab|poison|grave|funeral|",
+  "tumor|aids|hiv|drunk|alcohol|cocaine|heroin|pregnan|abort|gay|lesbian|racis|",
+  "jew|muslim|christian|religio|god|devil|hell|satan|curse|stupid|idiot|ugly|fat")
+sensitive_hy <- unique(c(hy$hy_cue[grepl(sensitive_en, hy$en_cue)],
+                         hy$hy_target[grepl(sensitive_en, hy$en_target)]))
+hy_words <- setdiff(hy_words, sensitive_hy)
+
+# single words of 4 to 8 letters
+hy_words <- hy_words[!grepl(" ", hy_words) & nchar(hy_words) %in% 4:8]
+hy_fakes <- hy_fakes[!grepl(" ", hy_fakes) & nchar(hy_fakes) %in% 4:8]
+
+pick_w <- sample(hy_words, 5)
+pick_f <- sample(hy_fakes, 5)
+
+hy_practice <- data.frame(
+  hy_cue = c(pick_f[1], pick_w[5], pick_f[2:4]),
+  hy_target = c(pick_w[1], pick_f[5], pick_w[2:4]),
+  cue_type = c("nonword", "word", "nonword", "nonword", "nonword"),
+  target_type = c("word", "nonword", "word", "word", "word"))
+
+# no practice pair is a trial
+nrow(merge(hy_practice, hy_final, by = c("hy_cue", "hy_target")))
+
+export(hy_practice, paste0(out_path, "/hy/hy_practice_trials.csv"))
+```
+
+## id Indonesian
+
+Indonesian was not in SPAML. Its words and nonwords were corrected with the scripts in `new_language/` (see the README), as for Basque, so a word may appear in more than one pair and the duplicate and "everyone has a mate" checks below can show a few repeats on purpose. Similarity uses the words2many Indonesian model trained on subtitles and Wikipedia together (`subs_vec/id_300_5_sg_wxd.csv`). Words not in the model get a cosine of 0.
+
+```{r eval = F}
+set.seed(42)
+
+# original words
+id <- import(paste0(out_path, "/id/id_translated_final.xlsx"))
+id$en_cue <- gsub("digusting", "disgusting", id$en_cue)
+
+id$id_cue <- id$id_cue_trans
+id$id_target <- id$id_target_trans
+id$id_fake_cue <- id$id_fake_cue_trans
+id$id_fake_target <- id$id_fake_target_trans
+
+id <- id %>% 
+  select(en_cue, en_target, id_cue, id_target, 
+         id_fake_cue, id_fake_target) 
+
+sum(duplicated(id$id_cue))
+sum(duplicated(id$id_target))
+sum(duplicated(id$id_fake_cue))
+sum(duplicated(id$id_fake_target))
+
+nrow(id %>% filter(id_cue == id_target))
+
+export(order_matched(id), paste0(match_path, "/id_matched.csv"), row.names = F)
+
+# create possible trials ----
+id_trials <- id[ , c("id_cue", "id_target")]
+id_trials$type <- "related"
+id_trials$cue_type <- "word"
+id_trials$target_type <- "word"
+
+en <- import(paste0(out_path, "/en/en_trials_final.csv"))
+id$en_cue <- tolower(id$en_cue)
+id$en_target <- tolower(id$en_target)
+# match unrelated pairs as a start 
+id_unrelated <- en %>% filter(type == "unrelated")
+for (i in 1:nrow(id_unrelated)){
+  id_unrelated$en_cue[i] <- id$id_cue[id$en_cue == id_unrelated$en_cue[i]]
+  id_unrelated$en_target[i] <- id$id_target[id$en_target == id_unrelated$en_target[i]]
+}
+
+id_trials <- rbind(id_trials,
+                   id_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
+                     rename("id_cue" = "en_cue", 
+                            "id_target" = "en_target"), 
+                   data.frame(id_cue = id$id_fake_cue,
+                              id_target = id$id_target[sample(1:1000,
+                                                              1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "word"),
+                   data.frame(id_cue = id$id_cue[sample(1:1000,
+                                                        1000)],
+                              id_target = id$id_fake_target,
+                              type = "nonword",
+                              cue_type = "word",
+                              target_type = "nonword"),
+                   data.frame(id_cue = id$id_fake_cue[sample(1:1000,
+                                                        1000)],
+                              id_target = id$id_fake_target[sample(1:1000,
+                                                        1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "nonword"))
+
+# check dups run until 0
+sum(duplicated(id_trials[ , c("id_cue", "id_target")]))
+
+# update with low cosines from random shuffle ----
+# set up model
+id_model <- import(paste0(spaml_path, "/subs_vec/id_300_5_sg_wxd.csv"))
+# the file's header row (word, 0, 1, ...) is read in as a row; drop it
+id_model <- id_model[id_model$V1 != "word", ]
+id_model <- na.omit(id_model)
+id_model$V1 <- tolower(id_model$V1)
+id_model <- id_model[!duplicated(id_model$V1), ]
+rownames(id_model) <- id_model$V1
+id_model <- id_model[ , -1]
+
+# vectorized cosine lookups over just the words we actually need, so the
+# reshuffle/swap loops below don't re-subset the large model per pair.
+# words missing from the model get cosine 0 (same fallback used in the
+# ja/ko/cs sections above).
+id_key <- function(x) tolower(x)
+
+id_vocab <- unique(id_key(c(id_trials$id_cue, id_trials$id_target,
+                     id_trials$id_fake_cue, id_trials$id_fake_target)))
+id_vocab <- id_vocab[id_vocab %in% rownames(id_model)]
+id_vec_mat <- as.matrix(id_model[id_vocab, ])
+id_vec_norms <- sqrt(rowSums(id_vec_mat^2))
+names(id_vec_norms) <- id_vocab
+
+# the model is lowercase, so look words up in lowercase (acronyms keep
+# their capitals in the trials)
+get_cosine_safe <- function(cue, target) {
+  cue <- id_key(cue); target <- id_key(target)
+  if (!(cue %in% id_vocab) || !(target %in% id_vocab)) return(0)
+  as.numeric((id_vec_mat[cue, ] %*% id_vec_mat[target, ]) /
+    (id_vec_norms[cue] * id_vec_norms[target]))
+}
+
+# cosine between one word and many candidate words at once
+cosine_many <- function(word, words) {
+  word <- id_key(word); words <- id_key(words)
+  out <- rep(0, length(words))
+  if (!(word %in% id_vocab)) return(out)
+  idx <- match(words, id_vocab)
+  valid <- !is.na(idx)
+  if (any(valid)) {
+    dots <- as.vector(id_vec_mat[idx[valid], , drop = FALSE] %*% id_vec_mat[word, ])
+    out[valid] <- dots / (id_vec_norms[idx[valid]] * id_vec_norms[word])
+  }
+  out
+}
+
+id_trials$id_cosine <- NA
+
+# get cosine
+for (row in 1:nrow(id_trials)){
+
+  if(id_trials$type[row] != "nonword") {
+
+    id_trials$id_cosine[row] <- get_cosine_safe(id_trials$id_cue[row], id_trials$id_target[row])
+
+  }
+
+}
+
+# update trials that have cosines too big
+id_trials$ok <- TRUE
+id_trials$ok[id_trials$type == "unrelated" & abs(id_trials$id_cosine) > .15] <- FALSE
+
+good_trials <- id_trials %>% filter(ok == TRUE)
+bad_trials <- id_trials %>% filter(ok == FALSE)
+
+# iterate on those bad trials until all gone
+# run reshuffle passes until the bad_trials count is stable for 5
+# iterations in a row (or hits 0), instead of a single manual pass
+prev_counts <- integer(0)
+iter <- 0
+repeat {
+  iter <- iter + 1
+
+  bad_trials$id_target <- sample(bad_trials$id_target,
+                                 size = length(bad_trials$id_target),
+                                 replace = FALSE)
+  for (row in 1:nrow(bad_trials)){
+      bad_trials$id_cosine[row] <- get_cosine_safe(bad_trials$id_cue[row], bad_trials$id_target[row])
+  }
+
+  good_trials <- bind_rows(good_trials,
+                           (bad_trials %>% filter(id_cosine < .15)))
+  bad_trials <- bad_trials %>% filter(id_cosine >= .15)
+
+  n_bad <- nrow(bad_trials)
+  message("reshuffle iter ", iter, " bad_trials: ", n_bad)
+  prev_counts <- c(prev_counts, n_bad)
+
+  if (n_bad == 0) break
+  if (length(prev_counts) >= 5 && length(unique(tail(prev_counts, 5))) == 1) break
+  if (iter >= 300) break
+}
+nrow(bad_trials)
+
+# resolve remaining bad pairs by swapping targets 1:1 against the good
+# unrelated pool, removing each used good pair from that pool as soon as
+# it's consumed. That's the fix for the old bug: the previous version let
+# multiple bad pairs pick the *same* good pair as a swap partner, which
+# added more new rows than it removed and inflated the trial count past
+# 1000. Doing it one-at-a-time with removal guarantees the total unrelated
+# count is conserved exactly, no matter how many pairs get swapped.
+remaining_good <- good_trials %>% filter(type == "unrelated")
+other_trials <- good_trials %>% filter(type != "unrelated")
+
+new_pairs <- data.frame(id_cue = character(), id_target = character(),
+                        type = character(), cue_type = character(),
+                        target_type = character(), id_cosine = numeric())
+still_bad <- bad_trials[0, ]
+
+for (i in seq_len(nrow(bad_trials))) {
+  cue_b <- bad_trials$id_cue[i]
+  target_b <- bad_trials$id_target[i]
+
+  if (nrow(remaining_good) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  cos_to_target_b <- cosine_many(target_b, remaining_good$id_cue)
+  cos_from_cue_b  <- cosine_many(cue_b, remaining_good$id_target)
+
+  candidates <- which(abs(cos_to_target_b) < .15 & abs(cos_from_cue_b) < .15)
+
+  if (length(candidates) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  best <- candidates[which.min(abs(cos_to_target_b[candidates]) + abs(cos_from_cue_b[candidates]))]
+
+  cue_g <- remaining_good$id_cue[best]
+  target_g <- remaining_good$id_target[best]
+
+  new_pairs <- bind_rows(new_pairs,
+    data.frame(id_cue = cue_b, id_target = target_g, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               id_cosine = cos_from_cue_b[best]),
+    data.frame(id_cue = cue_g, id_target = target_b, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               id_cosine = cos_to_target_b[best]))
+
+  remaining_good <- remaining_good[-best, ]
+}
+
+message("swapped ", nrow(bad_trials) - nrow(still_bad), " of ", nrow(bad_trials),
+       " -- still unresolved (kept, flagged for manual review): ", nrow(still_bad))
+
+# unresolved pairs keep their original (over-threshold) pairing rather
+# than being dropped, so the total row count still lands on exactly 1000
+id_final <- bind_rows(other_trials, remaining_good, new_pairs, still_bad)
+id_final$still_over_threshold <- id_final$id_cue %in% still_bad$id_cue &
+  id_final$id_target %in% still_bad$id_target
+
+# only a few found
+sum(duplicated(id_final[ , c("id_cue", "id_target")]))
+
+# check cosines
+tapply(id_final$id_cosine, id_final$type, mean, na.rm = T)
+tapply(id_final$id_cosine, id_final$type, min, na.rm = T)
+tapply(id_final$id_cosine, id_final$type, max, na.rm = T)
+
+# check that everyone has a mate
+target_table <- id_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  count(id_target) %>% 
+  filter(n != 2)
+
+weird_trials <- id_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  filter(id_target %in% target_table$id_target)
+
+# check for NA
+sum(is.na(id_final$id_cue))
+sum(is.na(id_final$id_target))
+sum(grepl("^NA", id_final$id_cue))
+sum(grepl("^NA", id_final$id_target))
+
+# check rows
+nrow(id_final)
+table(id_final$type, id_final$cue_type, id_final$target_type)
+
+id_final$ok <- NULL
+
+export(dplyr::rename_with(id_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/id/id_trials_final.csv"))
+```
+
+Practice trials are made as for Basque.
+
+```{r eval = F}
+set.seed(42)
+
+id_words <- unique(c(id_final$id_cue[id_final$cue_type == "word"],
+                     id_final$id_target[id_final$target_type == "word"]))
+id_fakes <- unique(c(id_final$id_cue[id_final$cue_type == "nonword"],
+                     id_final$id_target[id_final$target_type == "nonword"]))
+# practice comes first, so keep its words neutral: leave out any word whose
+# English source is about sex, death, violence, drugs, illness, religion,
+# insults and the like (this also drops a few harmless words, which is fine)
+sensitive_en <- paste0("sex|penis|vagina|breast|nude|naked|rape|kill|murder|dead|death|die|",
+  "suicide|blood|gun|bomb|drug|hate|terror|war|corpse|abuse|violen|nazi|slave|",
+  "prostitut|porn|torture|cancer|disease|vomit|piss|shit|fuck|bitch|whore|condom|",
+  "orgasm|erotic|sperm|virgin|genital|kidnap|weapon|shoot|stab|poison|grave|funeral|",
+  "tumor|aids|hiv|drunk|alcohol|cocaine|heroin|pregnan|abort|gay|lesbian|racis|",
+  "jew|muslim|christian|religio|god|devil|hell|satan|curse|stupid|idiot|ugly|fat")
+sensitive_id <- unique(c(id$id_cue[grepl(sensitive_en, id$en_cue)],
+                         id$id_target[grepl(sensitive_en, id$en_target)]))
+id_words <- setdiff(id_words, sensitive_id)
+
+# single words of 4 to 8 letters
+id_words <- id_words[!grepl(" ", id_words) & nchar(id_words) %in% 4:8]
+id_fakes <- id_fakes[!grepl(" ", id_fakes) & nchar(id_fakes) %in% 4:8]
+
+pick_w <- sample(id_words, 5)
+pick_f <- sample(id_fakes, 5)
+
+id_practice <- data.frame(
+  id_cue = c(pick_f[1], pick_w[5], pick_f[2:4]),
+  id_target = c(pick_w[1], pick_f[5], pick_w[2:4]),
+  cue_type = c("nonword", "word", "nonword", "nonword", "nonword"),
+  target_type = c("word", "nonword", "word", "word", "word"))
+
+# no practice pair is a trial
+nrow(merge(id_practice, id_final, by = c("id_cue", "id_target")))
+
+export(id_practice, paste0(out_path, "/id/id_practice_trials.csv"))
+```
+
+## lt Lithuanian
+
+Lithuanian was not in SPAML. Its words and nonwords were corrected with the scripts in `new_language/` (see the README), as for Basque, so a word may appear in more than one pair and the duplicate and "everyone has a mate" checks below can show a few repeats on purpose. Similarity uses the words2many Lithuanian model trained on subtitles and Wikipedia together (`subs_vec/lt_300_5_sg_wxd.csv`). Words not in the model get a cosine of 0.
+
+```{r eval = F}
+set.seed(42)
+
+# original words
+lt <- import(paste0(out_path, "/lt/lt_translated_final.xlsx"))
+lt$en_cue <- gsub("digusting", "disgusting", lt$en_cue)
+
+lt$lt_cue <- lt$lt_cue_trans
+lt$lt_target <- lt$lt_target_trans
+lt$lt_fake_cue <- lt$lt_fake_cue_trans
+lt$lt_fake_target <- lt$lt_fake_target_trans
+
+lt <- lt %>% 
+  select(en_cue, en_target, lt_cue, lt_target, 
+         lt_fake_cue, lt_fake_target) 
+
+sum(duplicated(lt$lt_cue))
+sum(duplicated(lt$lt_target))
+sum(duplicated(lt$lt_fake_cue))
+sum(duplicated(lt$lt_fake_target))
+
+nrow(lt %>% filter(lt_cue == lt_target))
+
+export(order_matched(lt), paste0(match_path, "/lt_matched.csv"), row.names = F)
+
+# create possible trials ----
+lt_trials <- lt[ , c("lt_cue", "lt_target")]
+lt_trials$type <- "related"
+lt_trials$cue_type <- "word"
+lt_trials$target_type <- "word"
+
+en <- import(paste0(out_path, "/en/en_trials_final.csv"))
+lt$en_cue <- tolower(lt$en_cue)
+lt$en_target <- tolower(lt$en_target)
+# match unrelated pairs as a start 
+lt_unrelated <- en %>% filter(type == "unrelated")
+for (i in 1:nrow(lt_unrelated)){
+  lt_unrelated$en_cue[i] <- lt$lt_cue[lt$en_cue == lt_unrelated$en_cue[i]]
+  lt_unrelated$en_target[i] <- lt$lt_target[lt$en_target == lt_unrelated$en_target[i]]
+}
+
+lt_trials <- rbind(lt_trials,
+                   lt_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
+                     rename("lt_cue" = "en_cue", 
+                            "lt_target" = "en_target"), 
+                   data.frame(lt_cue = lt$lt_fake_cue,
+                              lt_target = lt$lt_target[sample(1:1000,
+                                                              1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "word"),
+                   data.frame(lt_cue = lt$lt_cue[sample(1:1000,
+                                                        1000)],
+                              lt_target = lt$lt_fake_target,
+                              type = "nonword",
+                              cue_type = "word",
+                              target_type = "nonword"),
+                   data.frame(lt_cue = lt$lt_fake_cue[sample(1:1000,
+                                                        1000)],
+                              lt_target = lt$lt_fake_target[sample(1:1000,
+                                                        1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "nonword"))
+
+# check dups run until 0
+sum(duplicated(lt_trials[ , c("lt_cue", "lt_target")]))
+
+# update with low cosines from random shuffle ----
+# set up model
+lt_model <- import(paste0(spaml_path, "/subs_vec/lt_300_5_sg_wxd.csv"))
+# the file's header row (word, 0, 1, ...) is read in as a row; drop it
+lt_model <- lt_model[lt_model$V1 != "word", ]
+lt_model <- na.omit(lt_model)
+lt_model$V1 <- tolower(lt_model$V1)
+lt_model <- lt_model[!duplicated(lt_model$V1), ]
+rownames(lt_model) <- lt_model$V1
+lt_model <- lt_model[ , -1]
+
+# vectorized cosine lookups over just the words we actually need, so the
+# reshuffle/swap loops below don't re-subset the large model per pair.
+# words missing from the model get cosine 0 (same fallback used in the
+# ja/ko/cs sections above).
+lt_key <- function(x) tolower(x)
+
+lt_vocab <- unique(lt_key(c(lt_trials$lt_cue, lt_trials$lt_target,
+                     lt_trials$lt_fake_cue, lt_trials$lt_fake_target)))
+lt_vocab <- lt_vocab[lt_vocab %in% rownames(lt_model)]
+lt_vec_mat <- as.matrix(lt_model[lt_vocab, ])
+lt_vec_norms <- sqrt(rowSums(lt_vec_mat^2))
+names(lt_vec_norms) <- lt_vocab
+
+# the model is lowercase, so look words up in lowercase (acronyms keep
+# their capitals in the trials)
+get_cosine_safe <- function(cue, target) {
+  cue <- lt_key(cue); target <- lt_key(target)
+  if (!(cue %in% lt_vocab) || !(target %in% lt_vocab)) return(0)
+  as.numeric((lt_vec_mat[cue, ] %*% lt_vec_mat[target, ]) /
+    (lt_vec_norms[cue] * lt_vec_norms[target]))
+}
+
+# cosine between one word and many candidate words at once
+cosine_many <- function(word, words) {
+  word <- lt_key(word); words <- lt_key(words)
+  out <- rep(0, length(words))
+  if (!(word %in% lt_vocab)) return(out)
+  idx <- match(words, lt_vocab)
+  valid <- !is.na(idx)
+  if (any(valid)) {
+    dots <- as.vector(lt_vec_mat[idx[valid], , drop = FALSE] %*% lt_vec_mat[word, ])
+    out[valid] <- dots / (lt_vec_norms[idx[valid]] * lt_vec_norms[word])
+  }
+  out
+}
+
+lt_trials$lt_cosine <- NA
+
+# get cosine
+for (row in 1:nrow(lt_trials)){
+
+  if(lt_trials$type[row] != "nonword") {
+
+    lt_trials$lt_cosine[row] <- get_cosine_safe(lt_trials$lt_cue[row], lt_trials$lt_target[row])
+
+  }
+
+}
+
+# update trials that have cosines too big
+lt_trials$ok <- TRUE
+lt_trials$ok[lt_trials$type == "unrelated" & abs(lt_trials$lt_cosine) > .15] <- FALSE
+
+good_trials <- lt_trials %>% filter(ok == TRUE)
+bad_trials <- lt_trials %>% filter(ok == FALSE)
+
+# iterate on those bad trials until all gone
+# run reshuffle passes until the bad_trials count is stable for 5
+# iterations in a row (or hits 0), instead of a single manual pass
+prev_counts <- integer(0)
+iter <- 0
+repeat {
+  iter <- iter + 1
+
+  bad_trials$lt_target <- sample(bad_trials$lt_target,
+                                 size = length(bad_trials$lt_target),
+                                 replace = FALSE)
+  for (row in 1:nrow(bad_trials)){
+      bad_trials$lt_cosine[row] <- get_cosine_safe(bad_trials$lt_cue[row], bad_trials$lt_target[row])
+  }
+
+  good_trials <- bind_rows(good_trials,
+                           (bad_trials %>% filter(lt_cosine < .15)))
+  bad_trials <- bad_trials %>% filter(lt_cosine >= .15)
+
+  n_bad <- nrow(bad_trials)
+  message("reshuffle iter ", iter, " bad_trials: ", n_bad)
+  prev_counts <- c(prev_counts, n_bad)
+
+  if (n_bad == 0) break
+  if (length(prev_counts) >= 5 && length(unique(tail(prev_counts, 5))) == 1) break
+  if (iter >= 300) break
+}
+nrow(bad_trials)
+
+# resolve remaining bad pairs by swapping targets 1:1 against the good
+# unrelated pool, removing each used good pair from that pool as soon as
+# it's consumed. That's the fix for the old bug: the previous version let
+# multiple bad pairs pick the *same* good pair as a swap partner, which
+# added more new rows than it removed and inflated the trial count past
+# 1000. Doing it one-at-a-time with removal guarantees the total unrelated
+# count is conserved exactly, no matter how many pairs get swapped.
+remaining_good <- good_trials %>% filter(type == "unrelated")
+other_trials <- good_trials %>% filter(type != "unrelated")
+
+new_pairs <- data.frame(lt_cue = character(), lt_target = character(),
+                        type = character(), cue_type = character(),
+                        target_type = character(), lt_cosine = numeric())
+still_bad <- bad_trials[0, ]
+
+for (i in seq_len(nrow(bad_trials))) {
+  cue_b <- bad_trials$lt_cue[i]
+  target_b <- bad_trials$lt_target[i]
+
+  if (nrow(remaining_good) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  cos_to_target_b <- cosine_many(target_b, remaining_good$lt_cue)
+  cos_from_cue_b  <- cosine_many(cue_b, remaining_good$lt_target)
+
+  candidates <- which(abs(cos_to_target_b) < .15 & abs(cos_from_cue_b) < .15)
+
+  if (length(candidates) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  best <- candidates[which.min(abs(cos_to_target_b[candidates]) + abs(cos_from_cue_b[candidates]))]
+
+  cue_g <- remaining_good$lt_cue[best]
+  target_g <- remaining_good$lt_target[best]
+
+  new_pairs <- bind_rows(new_pairs,
+    data.frame(lt_cue = cue_b, lt_target = target_g, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               lt_cosine = cos_from_cue_b[best]),
+    data.frame(lt_cue = cue_g, lt_target = target_b, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               lt_cosine = cos_to_target_b[best]))
+
+  remaining_good <- remaining_good[-best, ]
+}
+
+message("swapped ", nrow(bad_trials) - nrow(still_bad), " of ", nrow(bad_trials),
+       " -- still unresolved (kept, flagged for manual review): ", nrow(still_bad))
+
+# unresolved pairs keep their original (over-threshold) pairing rather
+# than being dropped, so the total row count still lands on exactly 1000
+lt_final <- bind_rows(other_trials, remaining_good, new_pairs, still_bad)
+lt_final$still_over_threshold <- lt_final$lt_cue %in% still_bad$lt_cue &
+  lt_final$lt_target %in% still_bad$lt_target
+
+# only a few found
+sum(duplicated(lt_final[ , c("lt_cue", "lt_target")]))
+
+# check cosines
+tapply(lt_final$lt_cosine, lt_final$type, mean, na.rm = T)
+tapply(lt_final$lt_cosine, lt_final$type, min, na.rm = T)
+tapply(lt_final$lt_cosine, lt_final$type, max, na.rm = T)
+
+# check that everyone has a mate
+target_table <- lt_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  count(lt_target) %>% 
+  filter(n != 2)
+
+weird_trials <- lt_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  filter(lt_target %in% target_table$lt_target)
+
+# check for NA
+sum(is.na(lt_final$lt_cue))
+sum(is.na(lt_final$lt_target))
+sum(grepl("^NA", lt_final$lt_cue))
+sum(grepl("^NA", lt_final$lt_target))
+
+# check rows
+nrow(lt_final)
+table(lt_final$type, lt_final$cue_type, lt_final$target_type)
+
+lt_final$ok <- NULL
+
+export(dplyr::rename_with(lt_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/lt/lt_trials_final.csv"))
+```
+
+Practice trials are made as for Basque.
+
+```{r eval = F}
+set.seed(42)
+
+lt_words <- unique(c(lt_final$lt_cue[lt_final$cue_type == "word"],
+                     lt_final$lt_target[lt_final$target_type == "word"]))
+lt_fakes <- unique(c(lt_final$lt_cue[lt_final$cue_type == "nonword"],
+                     lt_final$lt_target[lt_final$target_type == "nonword"]))
+# practice comes first, so keep its words neutral: leave out any word whose
+# English source is about sex, death, violence, drugs, illness, religion,
+# insults and the like (this also drops a few harmless words, which is fine)
+sensitive_en <- paste0("sex|penis|vagina|breast|nude|naked|rape|kill|murder|dead|death|die|",
+  "suicide|blood|gun|bomb|drug|hate|terror|war|corpse|abuse|violen|nazi|slave|",
+  "prostitut|porn|torture|cancer|disease|vomit|piss|shit|fuck|bitch|whore|condom|",
+  "orgasm|erotic|sperm|virgin|genital|kidnap|weapon|shoot|stab|poison|grave|funeral|",
+  "tumor|aids|hiv|drunk|alcohol|cocaine|heroin|pregnan|abort|gay|lesbian|racis|",
+  "jew|muslim|christian|religio|god|devil|hell|satan|curse|stupid|idiot|ugly|fat")
+sensitive_lt <- unique(c(lt$lt_cue[grepl(sensitive_en, lt$en_cue)],
+                         lt$lt_target[grepl(sensitive_en, lt$en_target)]))
+lt_words <- setdiff(lt_words, sensitive_lt)
+
+# single words of 4 to 8 letters
+lt_words <- lt_words[!grepl(" ", lt_words) & nchar(lt_words) %in% 4:8]
+lt_fakes <- lt_fakes[!grepl(" ", lt_fakes) & nchar(lt_fakes) %in% 4:8]
+
+pick_w <- sample(lt_words, 5)
+pick_f <- sample(lt_fakes, 5)
+
+lt_practice <- data.frame(
+  lt_cue = c(pick_f[1], pick_w[5], pick_f[2:4]),
+  lt_target = c(pick_w[1], pick_f[5], pick_w[2:4]),
+  cue_type = c("nonword", "word", "nonword", "nonword", "nonword"),
+  target_type = c("word", "nonword", "word", "word", "word"))
+
+# no practice pair is a trial
+nrow(merge(lt_practice, lt_final, by = c("lt_cue", "lt_target")))
+
+export(lt_practice, paste0(out_path, "/lt/lt_practice_trials.csv"))
+```
+
+## lv Latvian
+
+Latvian was not in SPAML. Its words and nonwords were corrected with the scripts in `new_language/` (see the README), as for Basque, so a word may appear in more than one pair and the duplicate and "everyone has a mate" checks below can show a few repeats on purpose. Similarity uses the words2many Latvian model trained on subtitles and Wikipedia together (`subs_vec/lv_300_5_sg_wxd.csv`). Words not in the model get a cosine of 0.
+
+```{r eval = F}
+set.seed(42)
+
+# original words
+lv <- import(paste0(out_path, "/lv/lv_translated_final.xlsx"))
+lv$en_cue <- gsub("digusting", "disgusting", lv$en_cue)
+
+lv$lv_cue <- lv$lv_cue_trans
+lv$lv_target <- lv$lv_target_trans
+lv$lv_fake_cue <- lv$lv_fake_cue_trans
+lv$lv_fake_target <- lv$lv_fake_target_trans
+
+lv <- lv %>% 
+  select(en_cue, en_target, lv_cue, lv_target, 
+         lv_fake_cue, lv_fake_target) 
+
+sum(duplicated(lv$lv_cue))
+sum(duplicated(lv$lv_target))
+sum(duplicated(lv$lv_fake_cue))
+sum(duplicated(lv$lv_fake_target))
+
+nrow(lv %>% filter(lv_cue == lv_target))
+
+export(order_matched(lv), paste0(match_path, "/lv_matched.csv"), row.names = F)
+
+# create possible trials ----
+lv_trials <- lv[ , c("lv_cue", "lv_target")]
+lv_trials$type <- "related"
+lv_trials$cue_type <- "word"
+lv_trials$target_type <- "word"
+
+en <- import(paste0(out_path, "/en/en_trials_final.csv"))
+lv$en_cue <- tolower(lv$en_cue)
+lv$en_target <- tolower(lv$en_target)
+# match unrelated pairs as a start 
+lv_unrelated <- en %>% filter(type == "unrelated")
+for (i in 1:nrow(lv_unrelated)){
+  lv_unrelated$en_cue[i] <- lv$lv_cue[lv$en_cue == lv_unrelated$en_cue[i]]
+  lv_unrelated$en_target[i] <- lv$lv_target[lv$en_target == lv_unrelated$en_target[i]]
+}
+
+lv_trials <- rbind(lv_trials,
+                   lv_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
+                     rename("lv_cue" = "en_cue", 
+                            "lv_target" = "en_target"), 
+                   data.frame(lv_cue = lv$lv_fake_cue,
+                              lv_target = lv$lv_target[sample(1:1000,
+                                                              1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "word"),
+                   data.frame(lv_cue = lv$lv_cue[sample(1:1000,
+                                                        1000)],
+                              lv_target = lv$lv_fake_target,
+                              type = "nonword",
+                              cue_type = "word",
+                              target_type = "nonword"),
+                   data.frame(lv_cue = lv$lv_fake_cue[sample(1:1000,
+                                                        1000)],
+                              lv_target = lv$lv_fake_target[sample(1:1000,
+                                                        1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "nonword"))
+
+# check dups run until 0
+sum(duplicated(lv_trials[ , c("lv_cue", "lv_target")]))
+
+# update with low cosines from random shuffle ----
+# set up model
+lv_model <- import(paste0(spaml_path, "/subs_vec/lv_300_5_sg_wxd.csv"))
+# the file's header row (word, 0, 1, ...) is read in as a row; drop it
+lv_model <- lv_model[lv_model$V1 != "word", ]
+lv_model <- na.omit(lv_model)
+lv_model$V1 <- tolower(lv_model$V1)
+lv_model <- lv_model[!duplicated(lv_model$V1), ]
+rownames(lv_model) <- lv_model$V1
+lv_model <- lv_model[ , -1]
+
+# vectorized cosine lookups over just the words we actually need, so the
+# reshuffle/swap loops below don't re-subset the large model per pair.
+# words missing from the model get cosine 0 (same fallback used in the
+# ja/ko/cs sections above).
+lv_key <- function(x) tolower(x)
+
+lv_vocab <- unique(lv_key(c(lv_trials$lv_cue, lv_trials$lv_target,
+                     lv_trials$lv_fake_cue, lv_trials$lv_fake_target)))
+lv_vocab <- lv_vocab[lv_vocab %in% rownames(lv_model)]
+lv_vec_mat <- as.matrix(lv_model[lv_vocab, ])
+lv_vec_norms <- sqrt(rowSums(lv_vec_mat^2))
+names(lv_vec_norms) <- lv_vocab
+
+# the model is lowercase, so look words up in lowercase (acronyms keep
+# their capitals in the trials)
+get_cosine_safe <- function(cue, target) {
+  cue <- lv_key(cue); target <- lv_key(target)
+  if (!(cue %in% lv_vocab) || !(target %in% lv_vocab)) return(0)
+  as.numeric((lv_vec_mat[cue, ] %*% lv_vec_mat[target, ]) /
+    (lv_vec_norms[cue] * lv_vec_norms[target]))
+}
+
+# cosine between one word and many candidate words at once
+cosine_many <- function(word, words) {
+  word <- lv_key(word); words <- lv_key(words)
+  out <- rep(0, length(words))
+  if (!(word %in% lv_vocab)) return(out)
+  idx <- match(words, lv_vocab)
+  valid <- !is.na(idx)
+  if (any(valid)) {
+    dots <- as.vector(lv_vec_mat[idx[valid], , drop = FALSE] %*% lv_vec_mat[word, ])
+    out[valid] <- dots / (lv_vec_norms[idx[valid]] * lv_vec_norms[word])
+  }
+  out
+}
+
+lv_trials$lv_cosine <- NA
+
+# get cosine
+for (row in 1:nrow(lv_trials)){
+
+  if(lv_trials$type[row] != "nonword") {
+
+    lv_trials$lv_cosine[row] <- get_cosine_safe(lv_trials$lv_cue[row], lv_trials$lv_target[row])
+
+  }
+
+}
+
+# update trials that have cosines too big
+lv_trials$ok <- TRUE
+lv_trials$ok[lv_trials$type == "unrelated" & abs(lv_trials$lv_cosine) > .15] <- FALSE
+
+good_trials <- lv_trials %>% filter(ok == TRUE)
+bad_trials <- lv_trials %>% filter(ok == FALSE)
+
+# iterate on those bad trials until all gone
+# run reshuffle passes until the bad_trials count is stable for 5
+# iterations in a row (or hits 0), instead of a single manual pass
+prev_counts <- integer(0)
+iter <- 0
+repeat {
+  iter <- iter + 1
+
+  bad_trials$lv_target <- sample(bad_trials$lv_target,
+                                 size = length(bad_trials$lv_target),
+                                 replace = FALSE)
+  for (row in 1:nrow(bad_trials)){
+      bad_trials$lv_cosine[row] <- get_cosine_safe(bad_trials$lv_cue[row], bad_trials$lv_target[row])
+  }
+
+  good_trials <- bind_rows(good_trials,
+                           (bad_trials %>% filter(lv_cosine < .15)))
+  bad_trials <- bad_trials %>% filter(lv_cosine >= .15)
+
+  n_bad <- nrow(bad_trials)
+  message("reshuffle iter ", iter, " bad_trials: ", n_bad)
+  prev_counts <- c(prev_counts, n_bad)
+
+  if (n_bad == 0) break
+  if (length(prev_counts) >= 5 && length(unique(tail(prev_counts, 5))) == 1) break
+  if (iter >= 300) break
+}
+nrow(bad_trials)
+
+# resolve remaining bad pairs by swapping targets 1:1 against the good
+# unrelated pool, removing each used good pair from that pool as soon as
+# it's consumed. That's the fix for the old bug: the previous version let
+# multiple bad pairs pick the *same* good pair as a swap partner, which
+# added more new rows than it removed and inflated the trial count past
+# 1000. Doing it one-at-a-time with removal guarantees the total unrelated
+# count is conserved exactly, no matter how many pairs get swapped.
+remaining_good <- good_trials %>% filter(type == "unrelated")
+other_trials <- good_trials %>% filter(type != "unrelated")
+
+new_pairs <- data.frame(lv_cue = character(), lv_target = character(),
+                        type = character(), cue_type = character(),
+                        target_type = character(), lv_cosine = numeric())
+still_bad <- bad_trials[0, ]
+
+for (i in seq_len(nrow(bad_trials))) {
+  cue_b <- bad_trials$lv_cue[i]
+  target_b <- bad_trials$lv_target[i]
+
+  if (nrow(remaining_good) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  cos_to_target_b <- cosine_many(target_b, remaining_good$lv_cue)
+  cos_from_cue_b  <- cosine_many(cue_b, remaining_good$lv_target)
+
+  candidates <- which(abs(cos_to_target_b) < .15 & abs(cos_from_cue_b) < .15)
+
+  if (length(candidates) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  best <- candidates[which.min(abs(cos_to_target_b[candidates]) + abs(cos_from_cue_b[candidates]))]
+
+  cue_g <- remaining_good$lv_cue[best]
+  target_g <- remaining_good$lv_target[best]
+
+  new_pairs <- bind_rows(new_pairs,
+    data.frame(lv_cue = cue_b, lv_target = target_g, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               lv_cosine = cos_from_cue_b[best]),
+    data.frame(lv_cue = cue_g, lv_target = target_b, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               lv_cosine = cos_to_target_b[best]))
+
+  remaining_good <- remaining_good[-best, ]
+}
+
+message("swapped ", nrow(bad_trials) - nrow(still_bad), " of ", nrow(bad_trials),
+       " -- still unresolved (kept, flagged for manual review): ", nrow(still_bad))
+
+# unresolved pairs keep their original (over-threshold) pairing rather
+# than being dropped, so the total row count still lands on exactly 1000
+lv_final <- bind_rows(other_trials, remaining_good, new_pairs, still_bad)
+lv_final$still_over_threshold <- lv_final$lv_cue %in% still_bad$lv_cue &
+  lv_final$lv_target %in% still_bad$lv_target
+
+# only a few found
+sum(duplicated(lv_final[ , c("lv_cue", "lv_target")]))
+
+# check cosines
+tapply(lv_final$lv_cosine, lv_final$type, mean, na.rm = T)
+tapply(lv_final$lv_cosine, lv_final$type, min, na.rm = T)
+tapply(lv_final$lv_cosine, lv_final$type, max, na.rm = T)
+
+# check that everyone has a mate
+target_table <- lv_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  count(lv_target) %>% 
+  filter(n != 2)
+
+weird_trials <- lv_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  filter(lv_target %in% target_table$lv_target)
+
+# check for NA
+sum(is.na(lv_final$lv_cue))
+sum(is.na(lv_final$lv_target))
+sum(grepl("^NA", lv_final$lv_cue))
+sum(grepl("^NA", lv_final$lv_target))
+
+# check rows
+nrow(lv_final)
+table(lv_final$type, lv_final$cue_type, lv_final$target_type)
+
+lv_final$ok <- NULL
+
+export(dplyr::rename_with(lv_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/lv/lv_trials_final.csv"))
+```
+
+Practice trials are made as for Basque.
+
+```{r eval = F}
+set.seed(42)
+
+lv_words <- unique(c(lv_final$lv_cue[lv_final$cue_type == "word"],
+                     lv_final$lv_target[lv_final$target_type == "word"]))
+lv_fakes <- unique(c(lv_final$lv_cue[lv_final$cue_type == "nonword"],
+                     lv_final$lv_target[lv_final$target_type == "nonword"]))
+# practice comes first, so keep its words neutral: leave out any word whose
+# English source is about sex, death, violence, drugs, illness, religion,
+# insults and the like (this also drops a few harmless words, which is fine)
+sensitive_en <- paste0("sex|penis|vagina|breast|nude|naked|rape|kill|murder|dead|death|die|",
+  "suicide|blood|gun|bomb|drug|hate|terror|war|corpse|abuse|violen|nazi|slave|",
+  "prostitut|porn|torture|cancer|disease|vomit|piss|shit|fuck|bitch|whore|condom|",
+  "orgasm|erotic|sperm|virgin|genital|kidnap|weapon|shoot|stab|poison|grave|funeral|",
+  "tumor|aids|hiv|drunk|alcohol|cocaine|heroin|pregnan|abort|gay|lesbian|racis|",
+  "jew|muslim|christian|religio|god|devil|hell|satan|curse|stupid|idiot|ugly|fat")
+sensitive_lv <- unique(c(lv$lv_cue[grepl(sensitive_en, lv$en_cue)],
+                         lv$lv_target[grepl(sensitive_en, lv$en_target)]))
+lv_words <- setdiff(lv_words, sensitive_lv)
+
+# single words of 4 to 8 letters
+lv_words <- lv_words[!grepl(" ", lv_words) & nchar(lv_words) %in% 4:8]
+lv_fakes <- lv_fakes[!grepl(" ", lv_fakes) & nchar(lv_fakes) %in% 4:8]
+
+pick_w <- sample(lv_words, 5)
+pick_f <- sample(lv_fakes, 5)
+
+lv_practice <- data.frame(
+  lv_cue = c(pick_f[1], pick_w[5], pick_f[2:4]),
+  lv_target = c(pick_w[1], pick_f[5], pick_w[2:4]),
+  cue_type = c("nonword", "word", "nonword", "nonword", "nonword"),
+  target_type = c("word", "nonword", "word", "word", "word"))
+
+# no practice pair is a trial
+nrow(merge(lv_practice, lv_final, by = c("lv_cue", "lv_target")))
+
+export(lv_practice, paste0(out_path, "/lv/lv_practice_trials.csv"))
+```
+
+## sv Swedish
+
+Swedish was not in SPAML. Its words and nonwords were corrected with the scripts in `new_language/` (see the README), as for Basque, so a word may appear in more than one pair and the duplicate and "everyone has a mate" checks below can show a few repeats on purpose. Similarity uses the words2many Swedish model trained on subtitles and Wikipedia together (`subs_vec/sv_300_5_sg_wxd.csv`). Words not in the model get a cosine of 0.
+
+```{r eval = F}
+set.seed(42)
+
+# original words
+sv <- import(paste0(out_path, "/sv/sv_translated_final.xlsx"))
+sv$en_cue <- gsub("digusting", "disgusting", sv$en_cue)
+
+sv$sv_cue <- sv$sv_cue_trans
+sv$sv_target <- sv$sv_target_trans
+sv$sv_fake_cue <- sv$sv_fake_cue_trans
+sv$sv_fake_target <- sv$sv_fake_target_trans
+
+sv <- sv %>% 
+  select(en_cue, en_target, sv_cue, sv_target, 
+         sv_fake_cue, sv_fake_target) 
+
+sum(duplicated(sv$sv_cue))
+sum(duplicated(sv$sv_target))
+sum(duplicated(sv$sv_fake_cue))
+sum(duplicated(sv$sv_fake_target))
+
+nrow(sv %>% filter(sv_cue == sv_target))
+
+export(order_matched(sv), paste0(match_path, "/sv_matched.csv"), row.names = F)
+
+# create possible trials ----
+sv_trials <- sv[ , c("sv_cue", "sv_target")]
+sv_trials$type <- "related"
+sv_trials$cue_type <- "word"
+sv_trials$target_type <- "word"
+
+en <- import(paste0(out_path, "/en/en_trials_final.csv"))
+sv$en_cue <- tolower(sv$en_cue)
+sv$en_target <- tolower(sv$en_target)
+# match unrelated pairs as a start 
+sv_unrelated <- en %>% filter(type == "unrelated")
+for (i in 1:nrow(sv_unrelated)){
+  sv_unrelated$en_cue[i] <- sv$sv_cue[sv$en_cue == sv_unrelated$en_cue[i]]
+  sv_unrelated$en_target[i] <- sv$sv_target[sv$en_target == sv_unrelated$en_target[i]]
+}
+
+sv_trials <- rbind(sv_trials,
+                   sv_unrelated %>% select(-any_of(c("en_cosine", "en_cosine_original"))) %>% 
+                     rename("sv_cue" = "en_cue", 
+                            "sv_target" = "en_target"), 
+                   data.frame(sv_cue = sv$sv_fake_cue,
+                              sv_target = sv$sv_target[sample(1:1000,
+                                                              1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "word"),
+                   data.frame(sv_cue = sv$sv_cue[sample(1:1000,
+                                                        1000)],
+                              sv_target = sv$sv_fake_target,
+                              type = "nonword",
+                              cue_type = "word",
+                              target_type = "nonword"),
+                   data.frame(sv_cue = sv$sv_fake_cue[sample(1:1000,
+                                                        1000)],
+                              sv_target = sv$sv_fake_target[sample(1:1000,
+                                                        1000)],
+                              type = "nonword",
+                              cue_type = "nonword",
+                              target_type = "nonword"))
+
+# check dups run until 0
+sum(duplicated(sv_trials[ , c("sv_cue", "sv_target")]))
+
+# update with low cosines from random shuffle ----
+# set up model
+sv_model <- import(paste0(spaml_path, "/subs_vec/sv_300_5_sg_wxd.csv"))
+# the file's header row (word, 0, 1, ...) is read in as a row; drop it
+sv_model <- sv_model[sv_model$V1 != "word", ]
+sv_model <- na.omit(sv_model)
+sv_model$V1 <- tolower(sv_model$V1)
+sv_model <- sv_model[!duplicated(sv_model$V1), ]
+rownames(sv_model) <- sv_model$V1
+sv_model <- sv_model[ , -1]
+
+# vectorized cosine lookups over just the words we actually need, so the
+# reshuffle/swap loops below don't re-subset the large model per pair.
+# words missing from the model get cosine 0 (same fallback used in the
+# ja/ko/cs sections above).
+sv_key <- function(x) tolower(x)
+
+sv_vocab <- unique(sv_key(c(sv_trials$sv_cue, sv_trials$sv_target,
+                     sv_trials$sv_fake_cue, sv_trials$sv_fake_target)))
+sv_vocab <- sv_vocab[sv_vocab %in% rownames(sv_model)]
+sv_vec_mat <- as.matrix(sv_model[sv_vocab, ])
+sv_vec_norms <- sqrt(rowSums(sv_vec_mat^2))
+names(sv_vec_norms) <- sv_vocab
+
+# the model is lowercase, so look words up in lowercase (acronyms keep
+# their capitals in the trials)
+get_cosine_safe <- function(cue, target) {
+  cue <- sv_key(cue); target <- sv_key(target)
+  if (!(cue %in% sv_vocab) || !(target %in% sv_vocab)) return(0)
+  as.numeric((sv_vec_mat[cue, ] %*% sv_vec_mat[target, ]) /
+    (sv_vec_norms[cue] * sv_vec_norms[target]))
+}
+
+# cosine between one word and many candidate words at once
+cosine_many <- function(word, words) {
+  word <- sv_key(word); words <- sv_key(words)
+  out <- rep(0, length(words))
+  if (!(word %in% sv_vocab)) return(out)
+  idx <- match(words, sv_vocab)
+  valid <- !is.na(idx)
+  if (any(valid)) {
+    dots <- as.vector(sv_vec_mat[idx[valid], , drop = FALSE] %*% sv_vec_mat[word, ])
+    out[valid] <- dots / (sv_vec_norms[idx[valid]] * sv_vec_norms[word])
+  }
+  out
+}
+
+sv_trials$sv_cosine <- NA
+
+# get cosine
+for (row in 1:nrow(sv_trials)){
+
+  if(sv_trials$type[row] != "nonword") {
+
+    sv_trials$sv_cosine[row] <- get_cosine_safe(sv_trials$sv_cue[row], sv_trials$sv_target[row])
+
+  }
+
+}
+
+# update trials that have cosines too big
+sv_trials$ok <- TRUE
+sv_trials$ok[sv_trials$type == "unrelated" & abs(sv_trials$sv_cosine) > .15] <- FALSE
+
+good_trials <- sv_trials %>% filter(ok == TRUE)
+bad_trials <- sv_trials %>% filter(ok == FALSE)
+
+# iterate on those bad trials until all gone
+# run reshuffle passes until the bad_trials count is stable for 5
+# iterations in a row (or hits 0), instead of a single manual pass
+prev_counts <- integer(0)
+iter <- 0
+repeat {
+  iter <- iter + 1
+
+  bad_trials$sv_target <- sample(bad_trials$sv_target,
+                                 size = length(bad_trials$sv_target),
+                                 replace = FALSE)
+  for (row in 1:nrow(bad_trials)){
+      bad_trials$sv_cosine[row] <- get_cosine_safe(bad_trials$sv_cue[row], bad_trials$sv_target[row])
+  }
+
+  good_trials <- bind_rows(good_trials,
+                           (bad_trials %>% filter(sv_cosine < .15)))
+  bad_trials <- bad_trials %>% filter(sv_cosine >= .15)
+
+  n_bad <- nrow(bad_trials)
+  message("reshuffle iter ", iter, " bad_trials: ", n_bad)
+  prev_counts <- c(prev_counts, n_bad)
+
+  if (n_bad == 0) break
+  if (length(prev_counts) >= 5 && length(unique(tail(prev_counts, 5))) == 1) break
+  if (iter >= 300) break
+}
+nrow(bad_trials)
+
+# resolve remaining bad pairs by swapping targets 1:1 against the good
+# unrelated pool, removing each used good pair from that pool as soon as
+# it's consumed. That's the fix for the old bug: the previous version let
+# multiple bad pairs pick the *same* good pair as a swap partner, which
+# added more new rows than it removed and inflated the trial count past
+# 1000. Doing it one-at-a-time with removal guarantees the total unrelated
+# count is conserved exactly, no matter how many pairs get swapped.
+remaining_good <- good_trials %>% filter(type == "unrelated")
+other_trials <- good_trials %>% filter(type != "unrelated")
+
+new_pairs <- data.frame(sv_cue = character(), sv_target = character(),
+                        type = character(), cue_type = character(),
+                        target_type = character(), sv_cosine = numeric())
+still_bad <- bad_trials[0, ]
+
+for (i in seq_len(nrow(bad_trials))) {
+  cue_b <- bad_trials$sv_cue[i]
+  target_b <- bad_trials$sv_target[i]
+
+  if (nrow(remaining_good) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  cos_to_target_b <- cosine_many(target_b, remaining_good$sv_cue)
+  cos_from_cue_b  <- cosine_many(cue_b, remaining_good$sv_target)
+
+  candidates <- which(abs(cos_to_target_b) < .15 & abs(cos_from_cue_b) < .15)
+
+  if (length(candidates) == 0) {
+    still_bad <- bind_rows(still_bad, bad_trials[i, ])
+    next
+  }
+
+  best <- candidates[which.min(abs(cos_to_target_b[candidates]) + abs(cos_from_cue_b[candidates]))]
+
+  cue_g <- remaining_good$sv_cue[best]
+  target_g <- remaining_good$sv_target[best]
+
+  new_pairs <- bind_rows(new_pairs,
+    data.frame(sv_cue = cue_b, sv_target = target_g, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               sv_cosine = cos_from_cue_b[best]),
+    data.frame(sv_cue = cue_g, sv_target = target_b, type = "unrelated",
+               cue_type = "word", target_type = "word",
+               sv_cosine = cos_to_target_b[best]))
+
+  remaining_good <- remaining_good[-best, ]
+}
+
+message("swapped ", nrow(bad_trials) - nrow(still_bad), " of ", nrow(bad_trials),
+       " -- still unresolved (kept, flagged for manual review): ", nrow(still_bad))
+
+# unresolved pairs keep their original (over-threshold) pairing rather
+# than being dropped, so the total row count still lands on exactly 1000
+sv_final <- bind_rows(other_trials, remaining_good, new_pairs, still_bad)
+sv_final$still_over_threshold <- sv_final$sv_cue %in% still_bad$sv_cue &
+  sv_final$sv_target %in% still_bad$sv_target
+
+# only a few found
+sum(duplicated(sv_final[ , c("sv_cue", "sv_target")]))
+
+# check cosines
+tapply(sv_final$sv_cosine, sv_final$type, mean, na.rm = T)
+tapply(sv_final$sv_cosine, sv_final$type, min, na.rm = T)
+tapply(sv_final$sv_cosine, sv_final$type, max, na.rm = T)
+
+# check that everyone has a mate
+target_table <- sv_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  count(sv_target) %>% 
+  filter(n != 2)
+
+weird_trials <- sv_final %>% 
+  filter(target_type == "word") %>% 
+  filter(type != "nonword") %>% 
+  filter(sv_target %in% target_table$sv_target)
+
+# check for NA
+sum(is.na(sv_final$sv_cue))
+sum(is.na(sv_final$sv_target))
+sum(grepl("^NA", sv_final$sv_cue))
+sum(grepl("^NA", sv_final$sv_target))
+
+# check rows
+nrow(sv_final)
+table(sv_final$type, sv_final$cue_type, sv_final$target_type)
+
+sv_final$ok <- NULL
+
+export(dplyr::rename_with(sv_final, ~ sub("_cosine$", "_cosine_original", .x)), paste0(out_path, "/sv/sv_trials_final.csv"))
+```
+
+Practice trials are made as for Basque.
+
+```{r eval = F}
+set.seed(42)
+
+sv_words <- unique(c(sv_final$sv_cue[sv_final$cue_type == "word"],
+                     sv_final$sv_target[sv_final$target_type == "word"]))
+sv_fakes <- unique(c(sv_final$sv_cue[sv_final$cue_type == "nonword"],
+                     sv_final$sv_target[sv_final$target_type == "nonword"]))
+# practice comes first, so keep its words neutral: leave out any word whose
+# English source is about sex, death, violence, drugs, illness, religion,
+# insults and the like (this also drops a few harmless words, which is fine)
+sensitive_en <- paste0("sex|penis|vagina|breast|nude|naked|rape|kill|murder|dead|death|die|",
+  "suicide|blood|gun|bomb|drug|hate|terror|war|corpse|abuse|violen|nazi|slave|",
+  "prostitut|porn|torture|cancer|disease|vomit|piss|shit|fuck|bitch|whore|condom|",
+  "orgasm|erotic|sperm|virgin|genital|kidnap|weapon|shoot|stab|poison|grave|funeral|",
+  "tumor|aids|hiv|drunk|alcohol|cocaine|heroin|pregnan|abort|gay|lesbian|racis|",
+  "jew|muslim|christian|religio|god|devil|hell|satan|curse|stupid|idiot|ugly|fat")
+sensitive_sv <- unique(c(sv$sv_cue[grepl(sensitive_en, sv$en_cue)],
+                         sv$sv_target[grepl(sensitive_en, sv$en_target)]))
+sv_words <- setdiff(sv_words, sensitive_sv)
+
+# single words of 4 to 8 letters
+sv_words <- sv_words[!grepl(" ", sv_words) & nchar(sv_words) %in% 4:8]
+sv_fakes <- sv_fakes[!grepl(" ", sv_fakes) & nchar(sv_fakes) %in% 4:8]
+
+pick_w <- sample(sv_words, 5)
+pick_f <- sample(sv_fakes, 5)
+
+sv_practice <- data.frame(
+  sv_cue = c(pick_f[1], pick_w[5], pick_f[2:4]),
+  sv_target = c(pick_w[1], pick_f[5], pick_w[2:4]),
+  cue_type = c("nonword", "word", "nonword", "nonword", "nonword"),
+  target_type = c("word", "nonword", "word", "word", "word"))
+
+# no practice pair is a trial
+nrow(merge(sv_practice, sv_final, by = c("sv_cue", "sv_target")))
+
+export(sv_practice, paste0(out_path, "/sv/sv_practice_trials.csv"))
+```

@@ -460,7 +460,7 @@ hegoaldeko,mendebaldeko,related,word,word,0.699094780499811,FALSE
 heldu,guraso,related,word,word,0.205381794177352,FALSE
 iritsi,etorri,related,word,word,0.54843666115288,FALSE
 etorrera,irteera,related,word,word,0.256410900724036,FALSE
-herdoildu,hautstsu,related,word,word,0,FALSE
+herdoildu,hautsa bildu,related,word,word,0,FALSE
 herensuge,lehoi,related,word,word,0.389813736019212,FALSE
 heriotza,desagerpen,related,word,word,0.29299199115294,FALSE
 heroi,salbatzaile,related,word,word,0.335979986865269,FALSE
@@ -825,7 +825,7 @@ praktika,ariketa,related,word,word,0.368113693338989,FALSE
 premiazko,larrialdi,related,word,word,0.414842257788006,FALSE
 prest,prestatu,related,word,word,0.391298902227394,FALSE
 prestakuntza,plangintza,related,word,word,0.328816236305174,FALSE
-sukaldari,sukaldaburu,related,word,word,0,FALSE
+sukaldari,chef,related,word,word,0,FALSE
 pertsonal,intimo,related,word,word,0.374960375790237,FALSE
 pribatu,pribatutasun,related,word,word,0.12926846729175,FALSE
 pribilegio,ohore,related,word,word,0.339103115962295,FALSE
@@ -1453,7 +1453,7 @@ apusteko,ken,nonword,nonword,word,,FALSE
 haibo,jazarri,nonword,nonword,word,,FALSE
 haseute,helbide,nonword,nonword,word,,FALSE
 hade,tiratu,nonword,nonword,word,,FALSE
-haalagai,sukaldaburu,nonword,nonword,word,,FALSE
+haalagai,chef,nonword,nonword,word,,FALSE
 atsi,nortasun,nonword,nonword,word,,FALSE
 hesualde,psikologiko,nonword,nonword,word,,FALSE
 heataldeko,saldu,nonword,nonword,word,,FALSE
@@ -1808,7 +1808,7 @@ urketu,gramo,nonword,nonword,word,,FALSE
 pikaia,autobide,nonword,nonword,word,,FALSE
 plantsa,gurin,nonword,nonword,word,,FALSE
 luan,lepoko,nonword,nonword,word,,FALSE
-luayboy,hautstsu,nonword,nonword,word,,FALSE
+luayboy,hautsa bildu,nonword,nonword,word,,FALSE
 ukazer,betirako,nonword,nonword,word,,FALSE
 pobrodia,adrenalina,nonword,nonword,word,,FALSE
 zilit,aski,nonword,nonword,word,,FALSE
@@ -4630,7 +4630,7 @@ zine,erraz,unrelated,word,word,0.0225593602854104,FALSE
 triste,igorgailu,unrelated,word,word,0.0900099724862176,FALSE
 jeep,ezagutza,unrelated,word,word,0.128732187544064,FALSE
 zuzengabekeria,usain,unrelated,word,word,0,FALSE
-beheko,hautstsu,unrelated,word,word,0,FALSE
+beheko,hautsa bildu,unrelated,word,word,0,FALSE
 uda,jainkozko,unrelated,word,word,0.0407199554408894,FALSE
 kanpo,opari,unrelated,word,word,0.0165597283742071,FALSE
 burmuin,zeinu,unrelated,word,word,0.14200304056238,FALSE
@@ -4991,7 +4991,7 @@ pozoin,lazgarri,unrelated,word,word,0.078972407157503,FALSE
 detonatzaile,patetiko,unrelated,word,word,0,FALSE
 gutunazal,laidotu,unrelated,word,word,0,FALSE
 lehenengo,urdai,unrelated,word,word,0.0935933788737481,FALSE
-marraskilo,sukaldaburu,unrelated,word,word,0,FALSE
+marraskilo,chef,unrelated,word,word,0,FALSE
 zarata,misio,unrelated,word,word,0.0452183975643545,FALSE
 madarikazio,entzuleria,unrelated,word,word,0.0453207145184466,FALSE
 gaztigu,mukizapi,unrelated,word,word,0,FALSE

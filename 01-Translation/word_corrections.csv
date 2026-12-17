@@ -135,3 +135,5 @@
 "ko","~에 대한","에 대한",TRUE,"stray ~ removed; same word, so its data carries over"
 "et","šerlokk","sherlock",TRUE,"spelled as Estonian writes the name; SPAML did not run Estonian, so there is no old data"
 "ko","할수있게하다","할 수 있게 하다",TRUE,"spacing added; same words, so its data carries over"
+"eu","hautstsu","hautsa bildu",FALSE,"no good dusty form (too rare); replaced with a rhyme of herdoildu, meaning gathered dust"
+"eu","sukaldaburu","chef",FALSE,"too rare; replaced with the common word"

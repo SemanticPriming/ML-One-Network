@@ -83,7 +83,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 월,주,related,word,word,0.160346630400098
 틀린,옳은,related,word,word,0.419769629581891
 재정적으로,자금 지원,related,word,word,
-자석의,전기성의,related,word,word,
+자석의,전기의,related,word,word,
 못,이빨,related,word,word,0.173073257754848
 뭐라고요,저것,related,word,word,0.217986497914446
 구경,총알,related,word,word,0.204413462686496
@@ -256,7 +256,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 자살,살인,related,word,word,0.393868671936072
 공무상,공식적인,related,word,word,
 구름,안개,related,word,word,0.48493556161636
-타바고,담배,related,word,word,
+타바코,담배,related,word,word,
 의미,중요성,related,word,word,0.343460461028638
 미술,문학,related,word,word,0.583020361000903
 증거물,증거,related,word,word,0.742514039887158
@@ -428,7 +428,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 바다,대양,related,word,word,
 반대,상반하는,related,word,word,
 긴급한,비상,related,word,word,0.378452437355402
-밖,~에 대한,related,word,word,
+밖,에 대한,related,word,word,
 인종 차별 주의자,공산주의자,related,word,word,
 은행가,투자자,related,word,word,0.364619932899539
 무게,키,related,word,word,0.299058790437961
@@ -458,7 +458,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 피아노,기타,related,word,word,0.376898045613901
 현상,이벤트,related,word,word,0.40605510761724
 남부,서부,related,word,word,0.476585842146539
-고아원,수도희,related,word,word,
+고아원,수도회,related,word,word,
 망원경,현미경,related,word,word,0.51022531376078
 불가능한,쉬운,related,word,word,0.258025868487889
 당나귀,말,related,word,word,0.279789487083234
@@ -529,7 +529,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 외과 의사,의사,related,word,word,
 질투하는,화난,related,word,word,0.373243930471271
 현실,공상,related,word,word,0.484348257102307
-첩죄,사보타주,related,word,word,
+간첩죄,사보타주,related,word,word,
 취미,스포츠,related,word,word,0.35280956452606
 장소,위치,related,word,word,0.333955456740247
 잠수함,배,related,word,word,0.25925031209831
@@ -556,7 +556,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 램프,양초,related,word,word,0.482404972958782
 달콤한,귀여운,related,word,word,0.215063423943038
 초록색,주황색,related,word,word,0.530436966886586
-욕을하다,맹세,related,word,word,
+욕하다,맹세,related,word,word,
 자필,사진 작가,related,word,word,
 마피아,카르텔,related,word,word,0.598478066708035
 천국,지옥,related,word,word,0.531335338658654
@@ -564,7 +564,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 방울,한모금,related,word,word,0.527594165659011
 상처,타박상,related,word,word,0.354004193658347
 달리다,걷다,related,word,word,
-녹슨,먼지가 자뜩한,related,word,word,
+녹슨,먼지가 잔뜩 낀,related,word,word,
 코치,선수,related,word,word,0.378646319131269
 요가,마사지,related,word,word,0.324006001203719
 아마추어,전문의,related,word,word,0.336937686919538
@@ -577,7 +577,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 궁전,성,related,word,word,0.367232112877716
 탱크,엔진,related,word,word,0.457228488246105
 오류,실수,related,word,word,0.294468823404955
-미확인 배행물체,외계인,related,word,word,
+미확인 비행물체,외계인,related,word,word,
 때때로,자주,related,word,word,0.18224696723459
 술,약,related,word,word,0.332500631112738
 부츠,신발,related,word,word,0.442024918477605
@@ -746,7 +746,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 브리프 케이스,캐리어,related,word,word,
 회사,법인,related,word,word,0.350988788751574
 지프,트럭,related,word,word,
-단다나게,강하게,related,word,word,
+단단하게,강하게,related,word,word,
 연습,운동,related,word,word,0.429524328305594
 호르몬,아드레날린,related,word,word,0.583873953752896
 무덤,묘지,related,word,word,0.402538930034636
@@ -826,7 +826,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 교수형,실행,related,word,word,0.270946539498829
 감자,토마토,related,word,word,0.436971506415517
 갤러리,전시회,related,word,word,0.418835694558377
-할수있게하다,제공하다,related,word,word,
+할 수 있게 하다,제공하다,related,word,word,
 질,성기,related,word,word,0.273356656730357
 비싼,싼,related,word,word,0.451741053268664
 가난,고통,related,word,word,
@@ -975,7 +975,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 운이 없는,불행,related,word,word,
 도착,출발,related,word,word,0.432378327398301
 요법,치료,related,word,word,0.559811475384654
-눌다,게임,related,word,word,
+놀다,게임,related,word,word,
 전보,편지,related,word,word,0.413674624898203
 허리케인,대선풍,related,word,word,
 충실한,성실한,related,word,word,0.655768473735262
@@ -1090,7 +1090,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 영원한,옮기다,unrelated,word,word,0
 영어,줄이다,unrelated,word,word,0
 겁주다,약한,unrelated,word,word,0
-눌다,팩스,unrelated,word,word,0
+놀다,팩스,unrelated,word,word,0
 당연히,십억,unrelated,word,word,0.0875750687819442
 부드러운,우승자,unrelated,word,word,0.119644360410403
 소년들,모니터,unrelated,word,word,0.134768027652752
@@ -1102,7 +1102,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 환각,부가적인,unrelated,word,word,0
 샌드위치,사용하다,unrelated,word,word,0
 옷감,화요일,unrelated,word,word,0
-기지,전기성의,unrelated,word,word,0
+기지,전기의,unrelated,word,word,0
 낮은,자백하다,unrelated,word,word,0
 폐하,엄지손가락,unrelated,word,word,0
 도로,행동,unrelated,word,word,0.146541581858028
@@ -1211,7 +1211,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 가난한,점검,unrelated,word,word,0.102435399869242
 절도,어딘가에,unrelated,word,word,0.135577716834877
 회전하다,순찰,unrelated,word,word,0
-첩죄,검은 색,unrelated,word,word,0
+간첩죄,검은 색,unrelated,word,word,0
 연금,확인하다,unrelated,word,word,0
 레이더,점심,unrelated,word,word,0.118594241623576
 영웅,닫다,unrelated,word,word,0
@@ -1236,7 +1236,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 예방하다,주황색,unrelated,word,word,0
 바나나,격노,unrelated,word,word,0
 낮잠,사보타주,unrelated,word,word,0
-단다나게,감정적 인,unrelated,word,word,0
+단단하게,감정적 인,unrelated,word,word,0
 바꾸다,성기,unrelated,word,word,0
 필요한 만큼,국가,unrelated,word,word,0
 제안하다,그램,unrelated,word,word,0
@@ -1264,7 +1264,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 자격이 있는,전문의,unrelated,word,word,0
 떠나다,드레스,unrelated,word,word,0.0650369239207697
 척추,감탄시키다,unrelated,word,word,0
-미확인 배행물체,싱크대,unrelated,word,word,0
+미확인 비행물체,싱크대,unrelated,word,word,0
 인상깊은,살인,unrelated,word,word,0
 부검,강하게,unrelated,word,word,0.115525244909005
 엔지니어,투표자,unrelated,word,word,0
@@ -1348,7 +1348,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 맥박,파리,unrelated,word,word,0.141079144255641
 수도사,우아한,unrelated,word,word,0
 상표,관대 한,unrelated,word,word,0
-할수있게하다,과장하다,unrelated,word,word,0
+할 수 있게 하다,과장하다,unrelated,word,word,0
 여우,수리하다,unrelated,word,word,0
 생쥐,사진 작가,unrelated,word,word,0
 단지,보조,unrelated,word,word,0.112613199783284
@@ -1363,7 +1363,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 노예,대선풍,unrelated,word,word,0
 빈도,침착한,unrelated,word,word,0
 조용한,어업,unrelated,word,word,0
-뼈,~에 대한,unrelated,word,word,0
+뼈,에 대한,unrelated,word,word,0
 바람,일반적으로,unrelated,word,word,0.110323368755157
 관리하다,가슴,unrelated,word,word,0
 브리프 케이스,능력,unrelated,word,word,0
@@ -1417,7 +1417,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 카메라,짓다,unrelated,word,word,0
 로켓,부인,unrelated,word,word,0.0177571712232994
 긍정적 인,은하,unrelated,word,word,0
-욕을하다,소스,unrelated,word,word,0
+욕하다,소스,unrelated,word,word,0
 모욕하다,안에,unrelated,word,word,0
 초자연의,강의,unrelated,word,word,0
 리셉션,귀여운,unrelated,word,word,0
@@ -1451,13 +1451,13 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 슬퍼,송신기,unrelated,word,word,0.137011700063988
 지프,지식,unrelated,word,word,0
 부당,냄새가 나다,unrelated,word,word,0
-아래쪽의,먼지가 자뜩한,unrelated,word,word,0
+아래쪽의,먼지가 잔뜩 낀,unrelated,word,word,0
 여름,신성한,unrelated,word,word,0.113029611415438
 오늘,실지로,unrelated,word,word,0
 자매,선수권 대회,unrelated,word,word,0
 뇌,징후,unrelated,word,word,0
 요리하다,에너지,unrelated,word,word,0
-타바고,왕,unrelated,word,word,0
+타바코,왕,unrelated,word,word,0
 도착하다,불쾌한,unrelated,word,word,0
 프로필,대양,unrelated,word,word,0
 곡물,아이러니 한,unrelated,word,word,0
@@ -1481,7 +1481,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 운이 없는,무엇,unrelated,word,word,0
 대학,캐리어,unrelated,word,word,0
 방패,불공정,unrelated,word,word,0
-거짓말하다,수도희,unrelated,word,word,0
+거짓말하다,수도회,unrelated,word,word,0
 충성심,신문,unrelated,word,word,0.13754371693609
 시현,범죄,unrelated,word,word,0
 무서운,알리다,unrelated,word,word,0
@@ -1517,7 +1517,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 거뛸,전투,nonword,nonword,word,
 거였이,성기,nonword,nonword,word,
 거존한,상징,nonword,nonword,word,
-걱자,~에 대한,nonword,nonword,word,
+걱자,에 대한,nonword,nonword,word,
 건만,긴,nonword,nonword,word,
 건사다,박물관,nonword,nonword,word,
 건지있는,미친,nonword,nonword,word,
@@ -1752,7 +1752,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 렀지,대대,nonword,nonword,word,
 렀지,아파트,nonword,nonword,word,
 레기,문단,nonword,nonword,word,
-레나한,먼지가 자뜩한,nonword,nonword,word,
+레나한,먼지가 잔뜩 낀,nonword,nonword,word,
 레를,케이크,nonword,nonword,word,
 레어,어제,nonword,nonword,word,
 레이히,전시회,nonword,nonword,word,
@@ -1965,7 +1965,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 비국터,털다,nonword,nonword,word,
 비요,승인,nonword,nonword,word,
 비츠,고기,nonword,nonword,word,
-빈둥다,전기성의,nonword,nonword,word,
+빈둥다,전기의,nonword,nonword,word,
 빗애,은,nonword,nonword,word,
 빝집,쥐,nonword,nonword,word,
 빨번대째,위성,nonword,nonword,word,
@@ -2126,7 +2126,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 오펠,행동,nonword,nonword,word,
 오피,현실적인,nonword,nonword,word,
 오피,직관,nonword,nonword,word,
-오하열러아,수도희,nonword,nonword,word,
+오하열러아,수도회,nonword,nonword,word,
 온겁,계속하다,nonword,nonword,word,
 온름,외부의,nonword,nonword,word,
 온증,패배,nonword,nonword,word,
@@ -2639,7 +2639,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 고집스러운,렁디,nonword,word,nonword,
 폐하,객을,nonword,word,nonword,
 비슷한,랬어,nonword,word,nonword,
-첩죄,긴요,nonword,word,nonword,
+간첩죄,긴요,nonword,word,nonword,
 페인트,랐을,nonword,word,nonword,
 정맥,국덫,nonword,word,nonword,
 차량,저철,nonword,word,nonword,
@@ -2696,7 +2696,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 국제적인,충룽적 인,nonword,word,nonword,
 천사,멋진부시,nonword,word,nonword,
 상태,고상민,nonword,word,nonword,
-할수있게하다,하냐 조달,nonword,word,nonword,
+할 수 있게 하다,하냐 조달,nonword,word,nonword,
 상황,매힝테다,nonword,word,nonword,
 용량,트씨,nonword,word,nonword,
 갑자기,적일,nonword,word,nonword,
@@ -2870,7 +2870,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 학생,질꺼,nonword,word,nonword,
 힘,굴긴한,nonword,word,nonword,
 여기,무우히의,nonword,word,nonword,
-눌다,셜을,nonword,word,nonword,
+놀다,셜을,nonword,word,nonword,
 킬로미터,좋겠실,nonword,word,nonword,
 분명히,뻔했한,nonword,word,nonword,
 디브이디,단을,nonword,word,nonword,
@@ -2878,7 +2878,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 행성,골유한,nonword,word,nonword,
 이동하다,이넷,nonword,word,nonword,
 가짜,많하,nonword,word,nonword,
-타바고,니둘,nonword,word,nonword,
+타바코,니둘,nonword,word,nonword,
 피,렀고,nonword,word,nonword,
 아주머니,장다,nonword,word,nonword,
 당나귀,속곡,nonword,word,nonword,
@@ -2887,7 +2887,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 도구,테론,nonword,word,nonword,
 샌드위치,파에,nonword,word,nonword,
 오케스트라,조아,nonword,word,nonword,
-단다나게,레스성,nonword,word,nonword,
+단단하게,레스성,nonword,word,nonword,
 치마,들흔다,nonword,word,nonword,
 구월,랐을,nonword,word,nonword,
 슬퍼,즈글긴,nonword,word,nonword,
@@ -3359,7 +3359,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 반대,리상,nonword,word,nonword,
 공기,팽의,nonword,word,nonword,
 명령하다,아올,nonword,word,nonword,
-미확인 배행물체,코끼에,nonword,word,nonword,
+미확인 비행물체,코끼에,nonword,word,nonword,
 피부,고릴,nonword,word,nonword,
 방패,수류,nonword,word,nonword,
 거룩한,리토,nonword,word,nonword,
@@ -3375,7 +3375,7 @@ ko_cue,ko_target,type,cue_type,target_type,ko_cosine_original
 정보원,유치학,nonword,word,nonword,
 화면,보야,nonword,word,nonword,
 이름,찮리,nonword,word,nonword,
-욕을하다,대했,nonword,word,nonword,
+욕하다,대했,nonword,word,nonword,
 클럽,슨과,nonword,word,nonword,
 웨이터,갖나어 체의,nonword,word,nonword,
 맛좋은,무계,nonword,word,nonword,

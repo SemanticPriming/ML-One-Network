@@ -186,6 +186,7 @@
 "bulego","bulego","bulego","bulego","idazmahai","ibai","idazmahaibulego","ibaibulego",0.297191045925743,0.42480333326242,0.997339393578005,NA,NA
 "buruz","buruz","buruz","buruz","kanpo","hezur","kanpoburuz","hezurburuz",0.593600186745366,0.405341897069769,0.975265359826817,NA,NA
 "buruzagi","buruzagi","buruzagi","buruzagi","bazkide","ikaragarri","bazkideburuzagi","ikaragarriburuzagi",0.506706766220415,0.498710880809757,0.979989432136358,NA,NA
+"chef","chef","chef","chef","sukaldari","marraskilo","sukaldarichef","marraskilochef",0.848588694344285,0.354578937568745,0.977084699206787,NA,NA
 "dantzatu","dantzatu","dantzatu","dantzatu","dantzari","paranoiko","dantzaridantzatu","paranoikodantzatu",0.8494994179601,0.423896916400704,0.98848336816659,NA,NA
 "deabru","deabru","deabru","deabru","aingeru","galdera","aingerudeabru","galderadeabru",0.51301166249549,0.379302665891146,0.98635954417485,NA,NA
 "defendatu","defendatu","defendatu","defendatu","babestu","eztarri","babestudefendatu","eztarridefendatu",0.915053338088926,0.389718357173284,0.993859226564664,NA,NA
@@ -436,8 +437,8 @@
 "hauteskunde","hauteskunde","hauteskunde","hauteskunde","kanpaina","supituki","kanpainahauteskunde","supitukihauteskunde",0.560967598586288,0.399901354097874,0.996911702444608,NA,NA
 "hautesle","hautesle","hautesle","hautesle","hautagai","ingeniari","hautagaihautesle","ingeniarihautesle",0.466646503573185,0.326469079276434,0.996948849095803,NA,NA
 "hauts","hauts","hauts","hauts","errauts","irekiera","errautshauts","irekierahauts",0.551287043040702,0.408520384291487,0.992339051888357,NA,NA
+"hautsa bildu","hautsa bildu","hautsa bildu","hautsa bildu","herdoildu","beheko","herdoilduhautsa bildu","behekohautsa bildu",0.404402307434279,0.318770285944241,0.993209955843042,NA,NA
 "hautsi","hautsi","hautsi","hautsi","apurtu","estadio","apurtuhautsi","estadiohautsi",0.935690610212189,0.369208805822901,0.988570737190345,NA,NA
-"hautstsu","hautstsu","hautstsu","hautstsu","herdoildu","beheko","herdoilduhautstsu","behekohautstsu",0.450890635959678,0.458506027940124,0.982273942808897,NA,NA
 "hegaldi","hegaldi","hegaldi","hegaldi","lurreratze","etekin","lurreratzehegaldi","etekinhegaldi",0.56251539025126,0.534228641477354,0.996076481528377,NA,NA
 "hegan","hegan","hegan","hegan","lur","eragozpen","lurhegan","eragozpenhegan",0.538470431990974,0.393813416861274,0.99158426440163,NA,NA
 "helbide","helbide","helbide","helbide","zenbaki","egiazko","zenbakihelbide","egiazkohelbide",0.606287992977525,0.470567146745203,0.993253938132805,NA,NA
@@ -886,7 +887,6 @@
 "subjektu","subjektu","subjektu","subjektu","objektu","autografo","objektusubjektu","autografosubjektu",0.866568635807399,0.355218911093485,0.97533412787962,NA,NA
 "sudur","sudur","sudur","sudur","aho","sute","ahosudur","sutesudur",0.414687280774155,0.537864517646482,0.999007363315266,NA,NA
 "suge","suge","suge","suge","zizare","maratoi","zizaresuge","maratoisuge",0.596341335813287,0.308956750239733,0.993600191003358,NA,NA
-"sukaldaburu","sukaldaburu","sukaldaburu","sukaldaburu","sukaldari","marraskilo","sukaldarisukaldaburu","marraskilosukaldaburu",0.480662761523113,0.402506076923592,0.990098800976874,NA,NA
 "sukalde","sukalde","sukalde","sukalde","labe","emaitza","labesukalde","emaitzasukalde",0.40453261830519,0.422824203236957,0.99857443094465,NA,NA
 "sukar","sukar","sukar","sukar","eztul","kudeatzaile","eztulsukar","kudeatzailesukar",0.500866112801479,0.413174359588816,0.993919196982904,NA,NA
 "sumin","sumin","sumin","sumin","haserre","zenbaki","haserresumin","zenbakisumin",0.422811926002245,0.484799579613278,0.98453719957122,NA,NA

@@ -20,7 +20,7 @@ EDITS = {
     27: ("viršus", "apačia", P + " / " + F),
     28: ("namas", "butas", W),
     29: (None, "apgailėtinas", F),
-    32: ("lauke", "viduje", EN + " + " + P + "; replaced pair out > about"),
+    32: ("lauke", "maždaug", EN + " + " + P + "; replaced pair out > about"),
     34: (None, "apkabinimas", "part of speech"),
     36: ("apvalus", None, W + ": raundas = boxing round"),
     39: (None, "suimti", "part of speech"),

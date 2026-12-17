@@ -1,0 +1,6 @@
+hy_cue,hy_target,cue_type,target_type
+տերմինքն,սպիտակ,nonword,word
+վնասվածք,կրեսակի,word,nonword
+անհանցար,կեսգիշեր,nonword,word
+թոհոլ,տեղական,nonword,word
+նմուրդ,մարտիկ,nonword,word
