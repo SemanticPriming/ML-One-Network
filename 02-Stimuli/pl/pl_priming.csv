@@ -60,7 +60,7 @@
 "bronić","bronić","bronić","bronić","chronić","stworzenie","chronićbronić","stworzeniebronić",0.95354961955467,0.464011134916864,0.939135578741245,0.0599654850140001,12.7028233594218
 "broń","broń","broń","broń","pistolet","plus","pistoletbroń","plusbroń",0.792538669529144,0.440009800382125,0.922901307405643,0.0931553117664771,12.3562918213995
 "brudny","brudny","brudny","brudny","ohydny","status","ohydnybrudny","statusbrudny",0.608292832913974,0.381747182309548,0.934335543120088,-0.209618231035533,-81.1708492108041
-"brzuszny","brzuszny","brzuszny","brzuszny","grzebietowy","waszyngton","grzebietowybrzuszny","waszyngtonbrzuszny",0.598437214288719,0.359918214461509,0.949461239298095,0.369674893423118,102.830888868927
+"brzuszny","brzuszny","brzuszny","brzuszny","grzbietowy","waszyngton","grzbietowybrzuszny","waszyngtonbrzuszny",0.690990139552299,0.359918214461509,0.925746790488745,0.369674893423118,102.830888868927
 "brzydki","brzydki","brzydki","brzydki","obrzydliwy","ofiara","obrzydliwybrzydki","ofiarabrzydki",0.797193506005538,0.395638194195445,0.973230298696033,-0.0904235489277954,-26.1006134396832
 "budować","budować","budować","budować","budowa","kamera","budowabudować","kamerabudować",0.852007887591839,0.446697987588337,0.955170408847063,-0.165261966599205,11.355076333486
 "budynek","budynek","budynek","budynek","wieża","ciepły","wieżabudynek","ciepłybudynek",0.712717845966951,0.505310351990858,0.934050556511355,0.0282940652709595,27.2560933942765
@@ -149,7 +149,7 @@
 "dziedziczyć","dziedziczyć","dziedziczyć","dziedziczyć","spadek","postęp","spadekdziedziczyć","postępdziedziczyć",0.459555353636845,0.534877156523369,0.979242984203703,0.273092191823364,121.891617064182
 "dzielnica","dzielnica","dzielnica","dzielnica","powiat","zabójca","powiatdzielnica","zabójcadzielnica",0.833199127608563,0.380619848945446,0.835431058119187,0.247895900123687,71.1851364567053
 "dziennikarz","dziennikarz","dziennikarz","dziennikarz","reporter","drogi","reporterdziennikarz","drogidziennikarz",0.924060038726231,0.404577485926945,0.962343128021305,0.0740919426712921,27.3498454237586
-"dziewczyny","dziewczyny","dziewczyny","dziewczyny","chłopcy.","przekupstwo","chłopcy.dziewczyny","przekupstwodziewczyny",0.697675285442764,0.335898043451344,0.911850712500586,0.11528945185436,31.889826872331
+"dziewczyny","dziewczyny","dziewczyny","dziewczyny","chłopcy","przekupstwo","chłopcydziewczyny","przekupstwodziewczyny",0.787329759416853,0.335898043451344,0.907395795225036,0.11528945185436,31.889826872331
 "dziwny","dziwny","dziwny","dziwny","niezwykłe","diament","niezwykłedziwny","diamentdziwny",0.864809871547272,0.356609072033422,0.945571510455643,-0.0662801476754213,-13.9348315381939
 "dziękować","dziękować","dziękować","dziękować","wdzięczny","zachód słońca","wdzięcznydziękować","zachód słońcadziękować",0.755792248864698,0.421616997099838,0.961769123683161,0.140305054253323,32.6790336775118
 "dzwonek","dzwonek","dzwonek","dzwonek","brzdęk","tutaj","brzdękdzwonek","tutajdzwonek",0.56252535982962,0.372931955304488,0.959125774407592,-0.0113125356851117,18.1152271625541
@@ -233,7 +233,7 @@
 "idiota","idiota","idiota","idiota","głupiec","wskazać","głupiecidiota","wskazaćidiota",0.911398561683185,0.388654578652278,0.921685648962404,0.100857331259563,42.6597893327192
 "ilość","ilość","ilość","ilość","suma","prawy","sumailość","prawyilość",0.763719401327752,0.366680830287722,0.952442478383316,0.293844175713594,81.1466971780341
 "imperium","imperium","imperium","imperium","dynastia","komisja","dynastiaimperium","komisjaimperium",0.668941170062736,0.564364375103386,0.953670400237443,0.121445624795345,12.4488091298705
-"imponować","imponować","imponować","imponować","pochlebiać","grzebietowy","pochlebiaćimponować","grzebietowyimponować",0.699401837480813,0.358457857919137,0.940547167154666,0.457964391362551,141.625083877409
+"imponować","imponować","imponować","imponować","pochlebiać","grzbietowy","pochlebiaćimponować","grzbietowyimponować",0.699401837480813,0.325669392727816,0.947133775173858,0.457964391362551,141.625083877409
 "impreza","impreza","impreza","impreza","przyjęcie","tytoń","przyjęcieimpreza","tytońimpreza",0.789985493681484,0.476857954112608,0.944206537615289,-0.0341401275451659,-25.6519919805321
 "indyk","indyk","indyk","indyk","kurczak","duma","kurczakindyk","dumaindyk",0.433274385268725,0.402104442716449,0.878852537144718,0.249997021478704,49.2633286101207
 "infekcja","infekcja","infekcja","infekcja","wirus","dowódca","wirusinfekcja","dowódcainfekcja",0.549344402105758,0.339153827039182,0.948191959910904,0.182097326939062,26.008132241472
@@ -391,7 +391,7 @@
 "miłość","miłość","miłość","miłość","nienawiść","środowisko","nienawiśćmiłość","środowiskomiłość",0.68500255253183,0.45915080703748,0.943008648607746,-0.0737538945753837,-37.8177891461212
 "mocz","mocz","mocz","mocz","krew","ryzykowny","krewmocz","ryzykownymocz",0.600395741725634,0.291871773291178,0.939836601907508,0.272505627715617,108.94229545606
 "mokry","mokry","mokry","mokry","suchy","ryzyko","suchymokry","ryzykomokry",0.811276821874322,0.28151573868537,0.9049812218027,0.222801752296938,52.2934499469518
-"monitor","monitor","monitor","monitor","ekran","chłopcy.","ekranmonitor","chłopcy.monitor",0.661875205299495,0.279703786595273,0.92085830938849,0.852388250354268,203.948256665125
+"monitor","monitor","monitor","monitor","ekran","chłopcy","ekranmonitor","chłopcymonitor",0.661875205299495,0.356611205228437,0.933277591258252,0.852388250354268,203.948256665125
 "morderca","morderca","morderca","morderca","zabójca","krzew","zabójcamorderca","krzewmorderca",0.830272164880239,0.467029738110116,0.955205912350094,0.0756551808659417,24.0243117434303
 "morderstwo","morderstwo","morderstwo","morderstwo","samobójstwo","imponujący","samobójstwomorderstwo","imponującymorderstwo",0.824668028705589,0.350577754429145,0.969716819393968,0.376666893956745,123.309834661346
 "morfina","morfina","morfina","morfina","aspiryna","miejsce","aspirynamorfina","miejscemorfina",0.500843831541486,0.307359514301876,0.908053227332605,0.205782348156495,39.237148215552
