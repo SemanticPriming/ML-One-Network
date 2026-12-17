@@ -630,7 +630,10 @@ if (file.exists(second_file)) {
         as.character(quanteda::tokens(norm_term(psg), what = "word", remove_punct = TRUE,
                                       remove_symbols = TRUE, remove_numbers = TRUE)[[1]])
       }
-      v <- v[!v %in% sw]
+      # not there on its own: count it inside a hyphenated form too
+      # ("pikniko-ziklotimikoak")
+      if (!w %in% v) v <- unlist(strsplit(v, "-", fixed = TRUE))
+      v <- v[nzchar(v) & !v %in% sw]
       pos <- which(v == w)
       if (!length(pos)) next
       if (length(v) > 1000) {

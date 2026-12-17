@@ -358,7 +358,7 @@
 "laen","laen","laen","laen","krediit","raiskama","krediitlaen","raiskamalaen",0.658089911763299,0.546788810367452,0.983774390480484,NA,NA
 "laev","laev","laev","laev","meeskond","lihtsalt","meeskondlaev","lihtsaltlaev",0.504591469803352,0.457611285967702,0.989716772523185,NA,NA
 "laevastik","laevastik","laevastik","laevastik","mereväe","kujutlusvõime","mereväelaevastik","kujutlusvõimelaevastik",0.721261754115937,0.379238023661889,0.994538512944231,NA,NA
-"lahing","lahing","lahing","lahing","sõda","šerlokk","sõdalahing","šerlokklahing",0.568699840700701,0.432688448428486,0.987260566562986,NA,NA
+"lahing","lahing","lahing","lahing","sõda","sherlock","sõdalahing","sherlocklahing",0.568699840700701,0.394148362466203,0.993859337229522,NA,NA
 "lahinguväli","lahinguväli","lahinguväli","lahinguväli","areen","kihlus","areenlahinguväli","kihluslahinguväli",0.520547313307408,0.34523920299804,0.995169440860928,NA,NA
 "lahkumine","lahkumine","lahkumine","lahkumine","saabumine","sealiha","saabuminelahkumine","sealihalahkumine",0.604299275116246,0.406563415508223,0.992949916090015,NA,NA
 "lai","lai","lai","lai","kitsas","kaine","kitsaslai","kainelai",0.510816469583897,0.576964019833417,0.994456537460642,NA,NA
@@ -965,7 +965,7 @@
 "võlur","võlur","võlur","võlur","maagia","uputama","maagiavõlur","uputamavõlur",0.552826100245992,0.347543680222654,0.994946348385419,NA,NA
 "võluv","võluv","võluv","võluv","atraktiivne","kannatama","atraktiivnevõluv","kannatamavõluv",0.760369889788879,0.374047528815751,0.994963487072264,NA,NA
 "võrk","võrk","võrk","võrk","internet","klann","internetvõrk","klannvõrk",0.542562115119462,0.544557903199602,0.995570569221067,NA,NA
-"watson","watson","watson","watson","šerlokk","kokaiin","šerlokkwatson","kokaiinwatson",0.322470518030153,0.405373812242238,0.986084658664194,NA,NA
+"watson","watson","watson","watson","sherlock","kokaiin","sherlockwatson","kokaiinwatson",0.29731564586766,0.405373812242238,0.950229484287097,NA,NA
 "äike","äike","äike","äike","välk","muljetavaldav","välkäike","muljetavaldaväike",0.655730257939066,0.453656212605252,0.996865268063882,NA,NA
 "ära viima","ära viima","ära viima","ära viima","röövima","trofee","röövimaära viima","trofeeära viima",0.63293080210343,0.367565476420602,0.988893439761949,NA,NA
 "äri","äri","äri","äri","tööstus","jumal","tööstusäri","jumaläri",0.712171715828177,0.419152024117855,0.983565772888824,NA,NA
