@@ -85,7 +85,7 @@ file.info(txt_path)$size / 1e6  # size in MB
 
 ## Tokenizer
 
-Default path is Unicode-aware word extraction (`stringi::stri_extract_all_words`), which works fine for space-delimited languages and, via ICU's dictionary-based break iterator, for Thai too (checked against a sample -- it segments real Thai words correctly out of the box).
+Default path is Unicode-aware word extraction (`stringi::stri_extract_all_words`), which works fine for space-delimited languages and, via ICU's dictionary-based break iterator, for Thai too (checked against a sample -- it segments real Thai words correctly out of the box). ICU does cut about half of the Thai study words into pieces (ห้องสมุด "library" -> ห้อง + สมุด), so Thai is counted by `th_text.R`, which 02 and 03 also use: as for Japanese, a study word spelled by a run of whole pieces is also counted as one unit, in `th/th_unit_counts.csv`, and the piece counts are not changed. **A changed Thai real word therefore needs this step again, not only 02 and 03.**
 
 In Catalan and Italian, articles and pronouns joined by an apostrophe (`l'home`, `dona'm`, `dell'isola`) are first split off as separate words (`split_elided()` in `paths.R`).
 
@@ -127,6 +127,14 @@ if (lang_code == "ja") {
   ja_text$count_corpus(txt_path, count_path, paste0(lang_dir, "ja_unit_counts.csv"),
                        unique(trimws(c(trials$ja_cue, trials$ja_target))))
   freq_all <- as.data.table(utils::read.csv(count_path, encoding = "UTF-8"))
+} else if (lang_code == "th") {
+  # ICU pieces, plus split study words counted as units (th_text.R)
+  source("th_text.R")
+  trials <- import_words("../01-Translation/04_final_languages/th/th_trials_final.csv",
+                         encoding = "UTF-8")
+  trials <- trials[trials$type == "related", ]
+  freq_all <- th_count_corpus(txt_path, paste0(lang_dir, "th_unit_counts.csv"),
+                              unique(trimws(c(trials$th_cue, trials$th_target))))
 } else {
   con <- file(txt_path, "rt", encoding = "UTF-8")
   chunk_size <- 200000

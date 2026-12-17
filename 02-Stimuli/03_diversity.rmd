@@ -82,6 +82,11 @@ build_context_space <- function(
     if (language == "ja") {
       return(paste(ja_text$segment_lines(ln, keep_always), collapse = " "))
     }
+    # Thai: ICU pieces as in 01_subs_count (th_text.R), with split study words
+    # also added as one unit
+    if (language == "th") {
+      return(paste(th_segment_lines(ln, keep_always), collapse = " "))
+    }
     # lowercase line by line with stringi: base tolower() on one long non-ASCII
     # string takes quadratic time (minutes per 100,000-line chunk)
     stringi::stri_trans_nfc(paste(split_elided(lower_text(ln, language), language),
@@ -114,7 +119,7 @@ build_context_space <- function(
     toks <- quanteda::tokens(
       corp,
       # Japanese is already cut; "word" would cut it again, differently
-      what           = if (language == "ja") "fastestword" else "word",
+      what           = if (language %in% c("ja", "th")) "fastestword" else "word",
       remove_punct   = TRUE,
       remove_symbols = TRUE,
       remove_numbers = TRUE
@@ -413,6 +418,7 @@ if (language == "ja") {
   reticulate::py_require(c("fugashi", "unidic-lite"))
   ja_text <- reticulate::import_from_path("ja_text", path = ".")
 }
+if (language == "th") source("th_text.R")
 path <- corpus_dir(language)  # cc100 for hi (see paths.R), else open_subs
 
 # OpenSubtitles2024 ships as one monolithic file per language (see
@@ -545,6 +551,8 @@ sw <- setdiff(norm_term(c(sw, unlist(elided_forms[[language]]))), norm_term(my_k
 found <- list()
 if (length(need) && settings$keep_fraction < 1) {
   plain_ok <- grepl("^[\\p{L}\\p{M}\\p{N}]+$", names(need), perl = TRUE)
+  # Thai has no spaces between words: find its words in the line text instead
+  if (language == "th") plain_ok[] <- FALSE
   stride <- 10L   # each round looks at every 10th unsampled chunk, so passages are spread out
   for (offset in 0:(stride - 1L)) {
     if (!any(need > 0)) break
@@ -578,9 +586,13 @@ if (length(need) && settings$keep_fraction < 1) {
       }
       for (w in names(hits)) {
         win <- max(1L, hits[[w]] - 150L):min(length(low), hits[[w]] + 150L)
-        v <- as.character(quanteda::tokens(paste(low[win], collapse = " "),
-                                           what = "word", remove_punct = TRUE,
-                                           remove_symbols = TRUE, remove_numbers = TRUE)[[1]])
+        v <- if (language == "th") {
+          unlist(strsplit(th_segment_lines(paste(low[win], collapse = " "), my_keep), " "))
+        } else {
+          as.character(quanteda::tokens(paste(low[win], collapse = " "),
+                                        what = "word", remove_punct = TRUE,
+                                        remove_symbols = TRUE, remove_numbers = TRUE)[[1]])
+        }
         v <- v[!v %in% sw]
         pos <- which(v == w)
         if (!length(pos)) next   # only part of a longer token
@@ -626,6 +638,8 @@ if (file.exists(second_file)) {
     for (psg in sec$passage[sec$word_n == w]) {
       v <- if (language == "ja") {
         unlist(strsplit(ja_text$segment_lines(psg, my_keep), " "))
+      } else if (language == "th") {
+        unlist(strsplit(th_segment_lines(psg, my_keep), " "))
       } else {
         as.character(quanteda::tokens(norm_term(psg), what = "word", remove_punct = TRUE,
                                       remove_symbols = TRUE, remove_numbers = TRUE)[[1]])

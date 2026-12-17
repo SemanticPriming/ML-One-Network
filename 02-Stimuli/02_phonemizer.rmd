@@ -100,11 +100,11 @@ if (file.exists(trials_file)) {
   study_words <- unique(c(study_words, sub("^-+|-+$", "", study_words)))
 }
 
-# Japanese: add the counts of study words that the segmenter cuts into several
-# pieces (made by 01_subs_count.rmd), so they have a frequency. Text is not
-# searched again below, because every study word then has a row
-if (lang_code == "ja") {
-  units <- import_words(paste0(lang_dir, "ja_unit_counts.csv"), encoding = "UTF-8")
+# Japanese and Thai: add the counts of study words that the segmenter cuts into
+# several pieces (made by 01_subs_count.rmd), so they have a frequency. Text is
+# not searched again below, because every study word then has a row
+if (lang_code %in% c("ja", "th")) {
+  units <- import_words(paste0(lang_dir, lang_code, "_unit_counts.csv"), encoding = "UTF-8")
   subs_DF <- bind_rows(distinct(subs_DF, unigram, unigram_freq), units) %>%
     group_by(unigram) %>%
     summarise(unigram_freq = sum(unigram_freq), .groups = "drop")

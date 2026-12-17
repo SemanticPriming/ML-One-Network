@@ -79,7 +79,7 @@ Catalan joins articles and pronouns to words with an apostrophe (`l'home`, `d'or
 
 ### Japanese
 
-Japanese is written without spaces, so `ja_text.py` handles its text for steps 01 to 03.
+Japanese is written without spaces, so `ja_text.py` handles its text for steps 01 to 03. Thai is also written without spaces; ICU cuts it into words, and `th_text.R` adds the study words that ICU cuts into pieces (ห้องสมุด) as one unit, for steps 01 to 03.
 
 - Text is cut into pieces by `fugashi` (MeCab, unidic-lite), the same way in 01 and 03.
 - A study word cut into several pieces (お金) is also counted as one unit wherever whole pieces spell it. The pieces are still counted, so other words don't change. The unit counts are in `ja/ja_unit_counts.csv`; step 02 adds them to the word's frequency.
