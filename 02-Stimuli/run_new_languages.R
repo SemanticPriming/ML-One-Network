@@ -24,7 +24,8 @@
 
 # languages whose <lang>.Rmd has been rewritten; add each one as it is done
 ready_to_combine <- c("af", "bg", "br_pt", "ca", "en", "et", "eu", "gl", "it", "ja", "ko", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "tr", "uk",
-                      "hr", "hy", "id", "lt", "lv", "sv", "ur", "th")
+                      "hr", "hy", "id", "lt", "lv", "sv", "ur", "th",
+                      "ta", "vi", "zh", "zh_hk")
 
 # where the folder code differs from the OPUS or espeak-ng code
 opus_codes <- c(br_pt = "pt_BR", zh = "zh_CN", zh_hk = "zh_TW")  # zh_hk: traditional script
