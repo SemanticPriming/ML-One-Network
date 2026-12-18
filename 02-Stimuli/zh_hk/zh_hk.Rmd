@@ -57,7 +57,7 @@ nrow(DF)
 
 ## Lexical Data
 
-Needs `zh_hk_subs_phono.csv` in this folder, made by `01_subs_count.rmd` and then `02_phonemizer.rmd`. Chinese is written without spaces, so the counts are of the words `jieba` cuts (`01_subs_count.rmd`). A study word that `jieba` cuts into pieces is not counted as one unit there, so its frequency and the measures that come from the counts stay missing until that is handled (`ja` and `th` have their own counting for this). The pronunciations come from espeak-ng's Mandarin voice (`cmn`), because espeak-ng has no Cantonese voice in this setup, so the phonological measures for the Hong Kong words are Mandarin ones. Length is the number of characters.
+Needs `zh_hk_subs_phono.csv` in this folder, made by `01_subs_count.rmd` and then `02_phonemizer.rmd`. Chinese is written without spaces, so the counts are of the words `jieba` cuts (`01_subs_count.rmd`). A study word that `jieba` cuts into pieces is also counted as one unit wherever a run of whole pieces spells it (`zh_text.R`, in `zh_hk_unit_counts.csv`); the piece counts are not changed. The pronunciations come from espeak-ng's Mandarin voice (`cmn`), because espeak-ng has no Cantonese voice in this setup, so the phonological measures for the Hong Kong words are Mandarin ones. Length is the number of characters.
 
 ```{r lexical}
 # keep the spelling in the trials for later joins

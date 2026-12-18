@@ -87,6 +87,11 @@ build_context_space <- function(
     if (language == "th") {
       return(paste(th_segment_lines(ln, keep_always), collapse = " "))
     }
+    # Chinese: cut with jieba as 01_subs_count does (zh_text.R), with split study
+    # words also added as one unit
+    if (language %in% c("zh", "zh_hk")) {
+      return(paste(zh_segment_lines(ln, keep_always), collapse = " "))
+    }
     # lowercase line by line with stringi: base tolower() on one long non-ASCII
     # string takes quadratic time (minutes per 100,000-line chunk)
     stringi::stri_trans_nfc(paste(split_elided(lower_text(ln, language), language),
@@ -118,8 +123,8 @@ build_context_space <- function(
     )
     toks <- quanteda::tokens(
       corp,
-      # Japanese is already cut; "word" would cut it again, differently
-      what           = if (language %in% c("ja", "th")) "fastestword" else "word",
+      # Japanese, Thai and Chinese are already cut; "word" would cut them again, differently
+      what           = if (language %in% c("ja", "th", "zh", "zh_hk")) "fastestword" else "word",
       remove_punct   = TRUE,
       remove_symbols = TRUE,
       remove_numbers = TRUE
@@ -419,6 +424,10 @@ if (language == "ja") {
   ja_text <- reticulate::import_from_path("ja_text", path = ".")
 }
 if (language == "th") source("th_text.R")
+if (language %in% c("zh", "zh_hk")) {
+  reticulate::py_require("jieba")
+  source("zh_text.R")
+}
 path <- corpus_dir(language)  # cc100 for hi (see paths.R), else open_subs
 
 # OpenSubtitles2024 ships as one monolithic file per language (see
@@ -552,7 +561,7 @@ found <- list()
 if (length(need) && settings$keep_fraction < 1) {
   plain_ok <- grepl("^[\\p{L}\\p{M}\\p{N}]+$", names(need), perl = TRUE)
   # Thai has no spaces between words: find its words in the line text instead
-  if (language == "th") plain_ok[] <- FALSE
+  if (language %in% c("th", "zh", "zh_hk")) plain_ok[] <- FALSE
   stride <- 10L   # each round looks at every 10th unsampled chunk, so passages are spread out
   for (offset in 0:(stride - 1L)) {
     if (!any(need > 0)) break
@@ -588,6 +597,8 @@ if (length(need) && settings$keep_fraction < 1) {
         win <- max(1L, hits[[w]] - 150L):min(length(low), hits[[w]] + 150L)
         v <- if (language == "th") {
           unlist(strsplit(th_segment_lines(paste(low[win], collapse = " "), my_keep), " "))
+        } else if (language %in% c("zh", "zh_hk")) {
+          unlist(strsplit(zh_segment_lines(low[win], my_keep), " "))
         } else {
           as.character(quanteda::tokens(paste(low[win], collapse = " "),
                                         what = "word", remove_punct = TRUE,
@@ -640,6 +651,8 @@ if (file.exists(second_file)) {
         unlist(strsplit(ja_text$segment_lines(psg, my_keep), " "))
       } else if (language == "th") {
         unlist(strsplit(th_segment_lines(psg, my_keep), " "))
+      } else if (language %in% c("zh", "zh_hk")) {
+        unlist(strsplit(zh_segment_lines(psg, my_keep), " "))
       } else {
         as.character(quanteda::tokens(norm_term(psg), what = "word", remove_punct = TRUE,
                                       remove_symbols = TRUE, remove_numbers = TRUE)[[1]])

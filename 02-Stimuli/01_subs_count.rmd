@@ -89,7 +89,7 @@ Default path is Unicode-aware word extraction (`stringi::stri_extract_all_words`
 
 In Catalan and Italian, articles and pronouns joined by an apostrophe (`l'home`, `dona'm`, `dell'isola`) are first split off as separate words (`split_elided()` in `paths.R`).
 
-Chinese and Japanese don't get spaces *or* a working ICU dictionary segmenter: ICU splits Chinese into character-ish fragments (e.g. it cuts `图书馆` "library" into `图书` + `馆`) and mangles Japanese verb conjugations. Those two get a real segmenter instead, via reticulate: `jieba` for Chinese, `fugashi` (MeCab) for Japanese. `fugashi` segments at the morpheme level (standard practice for Japanese frequency lists -- e.g. it'll split a conjugated verb into stem + inflection), which is expected, not a bug. Japanese is counted by `ja_text.py`, which 02 and 03 also use. A study word cut into several pieces (お金) is additionally counted as one unit, in `ja/ja_unit_counts.csv`; the piece counts are not changed. **A changed Japanese real word therefore needs this step again, not only 02 and 03.**
+Chinese and Japanese don't get spaces *or* a working ICU dictionary segmenter: ICU splits Chinese into character-ish fragments (e.g. it cuts `图书馆` "library" into `图书` + `馆`) and mangles Japanese verb conjugations. Those two get a real segmenter instead, via reticulate: `jieba` for Chinese, `fugashi` (MeCab) for Japanese. `fugashi` segments at the morpheme level (standard practice for Japanese frequency lists -- e.g. it'll split a conjugated verb into stem + inflection), which is expected, not a bug. Japanese is counted by `ja_text.py`, which 02 and 03 also use. A study word cut into several pieces (お金) is additionally counted as one unit, in `ja/ja_unit_counts.csv`; the piece counts are not changed. **A changed Japanese real word therefore needs this step again, not only 02 and 03.** Chinese is counted by `zh_text.R` (also used by 03), with the same jieba cut as before: a study word spelled by a run of two or more whole jieba pieces (图书 + 馆) is additionally counted as one unit, in `zh/zh_unit_counts.csv` (`zh_hk/zh_hk_unit_counts.csv`), and the piece counts are not changed. **A changed Chinese real word therefore needs this step again, not only 02 and 03.**
 
 ```{r python-tokenizers}
 library(reticulate)
@@ -127,6 +127,15 @@ if (lang_code == "ja") {
   ja_text$count_corpus(txt_path, count_path, paste0(lang_dir, "ja_unit_counts.csv"),
                        unique(trimws(c(trials$ja_cue, trials$ja_target))))
   freq_all <- as.data.table(utils::read.csv(count_path, encoding = "UTF-8"))
+} else if (lang_code %in% c("zh", "zh_hk")) {
+  # jieba pieces, plus split study words counted as units (zh_text.R)
+  source("zh_text.R")
+  trials <- import_words(trials_path(lang_code), encoding = "UTF-8")
+  trials <- trials[trials$type == "related", ]
+  p <- trials_prefix(lang_code)
+  freq_all <- zh_count_corpus(txt_path, paste0(lang_dir, lang_code, "_unit_counts.csv"),
+                              unique(trimws(c(trials[[paste0(p, "_cue")]],
+                                              trials[[paste0(p, "_target")]]))))
 } else if (lang_code == "th") {
   # ICU pieces, plus split study words counted as units (th_text.R)
   source("th_text.R")
